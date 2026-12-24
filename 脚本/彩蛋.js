@@ -62,7 +62,10 @@
   };
   const book = el('dialog', 'jmEggBook');
   let clueSpot, enteringClue = false;
-  const fromBook = () => history.state?.jm?.trail?.at(-1) === 'eggs';
+  const fromBook = () => {
+    const trail = history.state?.jm?.trail;
+    return trail?.[trail.length - 1] === 'eggs';
+  };
   function returnLabel() {
     return '← 返回机缘簿 · 已得 ' + found.size + ' / ' + seals.length + ' 印';
   }

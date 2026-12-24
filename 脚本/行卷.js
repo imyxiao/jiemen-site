@@ -1,6 +1,8 @@
 // 目录、内页、展画共用一条浏览记录。同一卷内翻页只换地址，退回时保留来处的筛选与滚动。
 (() => {
   const chapters = ['home', 'records', 'sayings', 'map', 'library', 'trial', 'rank', 'love', 'arts'];
+  const chapterIndex = key => window.JMTian?.matches(key) ? 6 : chapters.indexOf(key);
+  const chapterKey = n => n === 6 && window.JMTian ? JMTian.key() : chapters[n];
   const hash = () => location.hash.slice(1) || 'home';
   const share = $('#jmSharePanel');
   const feedback = new WeakMap();
@@ -48,7 +50,7 @@
     return true;
   }
   function mark(key, layer, trail, replace) {
-    here = { key, layer, base: tab, trail };
+    here = { key, layer, base: tab, trail, section: chapterKey(tab) };
     const next = location.href.split('#')[0] + '#' + key;
     try {
       const state = { jm: here };
@@ -71,8 +73,12 @@
       return;
     }
     if (key === here.key) return;
-    if (layer === 'chapter') return mark(key, layer, [], false);
-    if ((key === 'gallery' || key === 'films') && here.trail.at(-1) === key) return retreat(key, layer);
+    if (layer === 'chapter') {
+      const sameList = here.layer === 'chapter' && tab === 6 && here.base === tab &&
+        key.split('-')[0] === here.key.split('-')[0];
+      return mark(key, layer, [], sameList);
+    }
+    if ((key === 'gallery' || key === 'films') && here.trail[here.trail.length - 1] === key) return retreat(key, layer);
     if (layer !== 'panel' && layer === here.layer && here.key !== 'films') replace = true;
     const trail = replace && here.layer === layer ? here.trail : [...here.trail, here.key];
     mark(key, layer, trail, replace && here.layer === layer);
@@ -95,16 +101,24 @@
     if (!restoring && layers.includes(here.layer)) {
       if (pane.open && currentPane?.route) retreat(currentPane.route, 'panel');
       else if (here.layer !== 'panel' && here.trail.includes('directory')) retreat('directory', 'panel');
-      else retreat(chapters[tab], 'chapter');
+      else retreat(chapterKey(tab), 'chapter');
     }
   }
   window.JMNav = {
     go,
     visit(key) {
-      const index = chapters.indexOf(key);
+      const index = chapterIndex(key);
       if (index >= 0) {
         if (pane.open) closePane();
-        switchTab(index);
+        const within = tab === 6 && index === 6;
+        switchTab(index, !within, key);
+        if (within) {
+          const gate = $('#tjGate');
+          const top = gate.getBoundingClientRect().top;
+          if (top < ($('.mastHead').offsetHeight || $('header').offsetHeight)) {
+            gate.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        }
       } else if (JMStage.matches(key)) JMStage.open(key, true);
       else read(key);
     },
@@ -115,7 +129,7 @@
         history.pushState({ jm: here, seal: true }, '', location.href);
       } catch {}
     },
-    tab: (n) => go(chapters[n], 'chapter'),
+    tab: (n) => go(chapterKey(n), 'chapter'),
     returnPane(key) {
       resetShare(share);
       share.hidden = !key;
@@ -147,6 +161,9 @@
     }
     if (page !== undefined || !/^\d+$/.test(value)) return;
     switch (name) {
+      case 'ming':
+        if (p && window.JMTian?.has(p.i)) JMMing.open(p.i);
+        break;
       case 'member':
         if (p) profile(p.i);
         break;
@@ -186,6 +203,7 @@
     if (/^(record|night)/.test(key)) return 1;
     if (/^(book|lesson)/.test(key)) return 4;
     if (/^omen/.test(key)) return 3;
+    if (/^ming-/.test(key)) return 6;
     if (/^(scroll|mv-)/.test(key)) return 8;
     return 0;
   }
@@ -193,7 +211,7 @@
     const key = hash();
     const prior = history.state?.jm;
     const saved = prior?.key === key && chapters[prior.base] ? prior : null;
-    const n = chapters.indexOf(key);
+    const n = chapterIndex(key);
     const base = n >= 0 ? n : (saved?.base ?? background(key));
     const gallery =
       key === 'gallery' || (/^painting-\d+$/.test(key) && archive.outings.some((a) => a.id === +key.slice(9)));
@@ -202,12 +220,13 @@
     try {
       if (!gallery || !$('#jmGallery').open) JMStage.clear();
       if ($('#jmReader')?.open && !key.startsWith('scroll-')) $('#jmReader').close();
-      if (tab !== base) switchTab(base, false);
+      const section = n === 6 ? key : (saved?.section || (key.startsWith('ming-') ? 'ledger' : 'rank'));
+      if (tab !== base || (base === 6 && chapterKey(6) !== section)) switchTab(base, false, section);
       if (gallery && ($('#jmGallery').open || (pane.open && saved?.trail.includes(currentPane?.route)))) {
         JMArt.open(+key.slice(9) || 0);
       } else if (pane.open && currentPane?.route === key) {
         panel(key, true);
-      } else if (pane.open && frames.at(-1)?.route === key) {
+      } else if (pane.open && frames[frames.length - 1]?.route === key) {
         backPane();
       } else {
         if (pane.open) closePane();
@@ -215,7 +234,7 @@
         else if (JMStage.matches(key)) JMStage.open(key);
         else read(key);
       }
-      const target = rendered || { key: chapters[base], layer: 'chapter' };
+      const target = rendered || { key: chapterKey(base), layer: 'chapter' };
       // 已在正确历史项时沿用它，避免极速翻卷触发 WebKit 的 History 写入上限。
       if (saved?.key === target.key && saved.layer === target.layer && saved.base === tab) here = saved;
       else mark(target.key, target.layer, saved?.trail || [], true);

@@ -1,0 +1,870 @@
+/* 门人命簿 · 以金线标所选，以青墨记全期。 */
+#panel:has(.jmMing) {
+  width: 1000px;
+}
+.jmMing {
+  --leaf: #97e1c8;
+  --wash: #1d3d3b;
+  --fine: #b6cfca;
+  --edge: #baad814f;
+  --inset: clamp(14px, 3.3vw, 34px);
+  --gap: clamp(12px, 2vw, 20px);
+  font: var(--body)/1.65 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #081d20;
+  overflow-wrap: anywhere;
+}
+.jmMing :is(h2, h3) {
+  font-family: var(--serif);
+  color: var(--gold);
+}
+.jmMing :is(button, select, summary) {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.jmMing :is(button, summary, input, select):focus-visible {
+  outline: 2px solid #ffe7b3;
+  outline-offset: -2px;
+}
+.jmMing button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.jmMing :is([tabindex='-1']):focus {
+  outline: none;
+}
+.jmMing .tjBtn {
+  min-height: 44px;
+  justify-content: center;
+}
+.jmMing b {
+  color: var(--paper);
+}
+.jmMing small {
+  font-size: var(--small);
+  color: var(--fine);
+}
+.mbTop {
+  padding: 12px var(--inset) 20px;
+  background:
+    linear-gradient(94deg, #071a1eee 0%, #112a2ee8 50%, #0d201fe3),
+    var(--art) center/cover;
+}
+.mbBar,
+.mbDoors,
+.mbName > div,
+.mbTitle,
+.mbEnd,
+.mbMonthTools,
+.mbLegend,
+.mbDayInfo,
+.mbPaging {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mbBar {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--edge);
+  font-size: var(--small);
+  color: #d6e1d9;
+}
+.mbBar select,
+.jmMing input {
+  color: #fce4b5;
+  background: #0c2528;
+  border: 1px solid #c9b17d66;
+  border-radius: 6px;
+  min-height: 42px;
+  padding: 5px 10px;
+  font: 16px/1.4 var(--sans);
+}
+.mbBar select {
+  width: 7.7em;
+}
+.mbBar > span > span,
+.mbMonthly time,
+.mbWords li small span {
+  display: inline-block;
+  white-space: nowrap;
+}
+.mbFront {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 22px;
+  padding: 17px 0 20px;
+}
+.mbPortrait {
+  grid-row: 1/3;
+  position: relative;
+  padding: 5px;
+  border-radius: 50%;
+  border: 1px solid #ffe3a18f;
+  background: linear-gradient(165deg, #98724b36, #131f22dc);
+  box-shadow: 0 3px 14px #03131082;
+}
+.mbPortrait:before,
+.mbPortrait:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: #f1c680;
+  transform: translateY(-50%) rotate(45deg);
+}
+.mbPortrait:before {
+  left: -5px;
+}
+.mbPortrait:after {
+  right: -5px;
+}
+.mbPortrait .painting {
+  border: 1px solid #ddbd84bc;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.mbName > div {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.mbName h2 {
+  font-size: clamp(26px, 3.6vw, 36px);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: var(--paper);
+}
+.mbName strong {
+  border: 1px solid #e9c89d80;
+  border-radius: 4px;
+  background: #ab763924;
+  padding: 2px 8px;
+  color: #ffdb99;
+  font: 600 var(--body)/1.5 var(--serif);
+}
+.mbName p {
+  font-size: var(--small);
+  color: var(--fine);
+  margin-top: 5px;
+}
+.mbRed {
+  grid-column: 2/-1;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+.mbRed b {
+  flex: none;
+  width: 2.7em;
+  text-align: center;
+  font: 600 15px/1.12 var(--serif);
+  padding: 3px 0;
+  color: #ffe7c7;
+  background: #873a2e;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px #ffd29b9c,
+    0 0 0 2px #823428;
+  transform: rotate(-4deg);
+}
+.mbRed p {
+  color: #ffe6ca;
+  font: var(--quote)/1.68 var(--kai);
+}
+.mbFacts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #06161999;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+.mbFacts > div {
+  padding: 13px 6px;
+  text-align: center;
+  color: var(--fine);
+  font-size: var(--small);
+}
+.mbFacts > div + div {
+  border-left: 1px solid var(--edge);
+}
+.mbFacts span {
+  display: block;
+}
+.mbFacts b {
+  color: var(--gold);
+  font:
+    600 clamp(25px, 2.5vw, 32px)/1.2 Georgia,
+    var(--sans);
+}
+.mbRecord {
+  margin-top: 14px;
+}
+.mbDetail {
+  display: block;
+  line-height: 1.65;
+  margin-top: 5px;
+}
+.mbLinks {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: #0a1d20;
+  box-shadow: 0 3px 12px #00141899;
+  border-block: 1px solid #d4b17552;
+}
+.mbLinks button {
+  color: var(--gold);
+  font: 600 var(--body)/1.4 var(--serif);
+  min-height: 46px;
+}
+.mbLinks button + button {
+  border-left: 1px solid #d4b17533;
+}
+.mbBody {
+  display: grid;
+  gap: var(--gap);
+  padding: var(--gap);
+}
+.mbCard {
+  min-width: 0;
+  padding: clamp(14px, 2.2vw, 24px);
+  background: linear-gradient(145deg, #173536, #0d2629 74%);
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+}
+.mbMonth,
+.mbPair,
+.mbWords {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.mbMonth,
+.mbWords {
+  gap: clamp(20px, 3.2vw, 40px);
+}
+.mbTitle {
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.mbTitle h3 {
+  font-size: clamp(21px, 2.1vw, 25px);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.mbTitle h3:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  outline: 1px solid #d9b78796;
+  outline-offset: 2px;
+  margin-left: 4px;
+}
+.mbTrend,
+.mbCalendar {
+  min-width: 0;
+}
+.mbPlot {
+  --above: 35px;
+  --below: 52px;
+  --plot: clamp(114px, 15vw, 170px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c6a66d #112925;
+  margin: 12px 0;
+}
+.mbPlot > div {
+  position: relative;
+  min-width: calc(var(--cols) * 52px);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+}
+.mbPlotArea,
+.mbPlotMark {
+  position: absolute;
+  inset: var(--above) 0 var(--below);
+}
+.mbPlotArea {
+  background: linear-gradient(#9ae0ce26 1px, transparent 1px) top/100% 25%;
+  box-shadow: inset 0 -1px #a3d2c091;
+}
+.mbPlotArea svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mbPlot button {
+  height: calc(var(--plot) + var(--above) + var(--below));
+  position: relative;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: var(--small);
+  min-width: 0;
+}
+.mbPlot button[aria-pressed='true'] {
+  background: #e9b3741a;
+  color: var(--gold);
+}
+.mbPlotMark i {
+  position: absolute;
+  left: 50%;
+  height: 10px;
+  width: 10px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--leaf);
+  border-radius: 50%;
+  background: #0f302f;
+}
+.mbPlotMark b {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translateX(-50%);
+  font: 600 var(--small)/1.5 var(--sans);
+  white-space: nowrap;
+  color: var(--ink);
+  text-shadow: 0 1px 3px #051a18;
+}
+.mbPlot button[aria-pressed='true'] i {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: 0 0 0 4px #ffce8433;
+}
+.mbPlot button[aria-pressed='true'] b {
+  color: var(--gold);
+}
+.mbAxis {
+  position: absolute;
+  bottom: 11px;
+  left: 0;
+  right: 0;
+}
+.mbMonthly {
+  padding: 12px 14px;
+  border-left: 2px solid #dbb573;
+  background: #0c202190;
+  border-radius: 0 6px 6px 0;
+}
+.mbMonthly b,
+.mbDayInfo b {
+  color: var(--gold);
+}
+.mbMonthly p {
+  font-size: var(--small);
+  margin-top: 4px;
+}
+.mbMonthTools button,
+.mbPaging button {
+  min-width: 44px;
+  min-height: 42px;
+  border-radius: 6px;
+  color: var(--gold);
+  border: 1px solid #c9a76f7a;
+}
+.mbMonthTools button {
+  font: 26px/1 Georgia;
+}
+.mbMonthTools strong {
+  font: 600 var(--quote)/1.4 var(--serif);
+  color: #fbe3ae;
+}
+.mbDates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+  margin: 12px 0;
+}
+.mbDates span {
+  font-size: var(--small);
+  color: var(--fine);
+}
+.mbDates .mbOff,
+.mbDates button {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  border-radius: 5px;
+}
+.mbDates button {
+  font-size: var(--body);
+  font-weight: 550;
+  line-height: 1.3;
+}
+.mbDates button[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 2px #ffdc96,
+    inset 0 0 0 3px #684410;
+}
+.mbDates .mbOff {
+  color: #a2b6b4;
+  font-size: var(--small);
+  background: repeating-linear-gradient(-45deg, #091e2111 0 3px, #64938122 3px 4px);
+}
+.jmMing [data-level='0'] {
+  background: #0a2022;
+  color: #adc4be;
+}
+.jmMing [data-level='1'] {
+  background: #204842;
+  color: #e2eee4;
+}
+.jmMing [data-level='2'] {
+  background: #286356;
+  color: #f3ffeb;
+}
+.jmMing [data-level='3'] {
+  background: #79b89c;
+  color: #082622;
+}
+.jmMing [data-level='4'] {
+  background: #bee9c6;
+  color: #0a2925;
+}
+.mbDayInfo {
+  min-height: 46px;
+  color: var(--ink);
+  font-size: var(--small);
+  justify-content: flex-start;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+}
+.mbDayInfo b {
+  font-size: var(--body);
+}
+.mbLegend {
+  justify-content: flex-start;
+  gap: 5px;
+  color: var(--fine);
+  font-size: var(--caption);
+  flex-wrap: wrap;
+}
+.mbLegend i {
+  width: 15px;
+  height: 13px;
+  border: 1px solid #c3d9cb26;
+  border-radius: 2px;
+}
+.mbLegend small {
+  margin-left: auto;
+  font-size: inherit;
+}
+.mbClock {
+  width: min(100%, 330px);
+  aspect-ratio: 1;
+  margin: 14px auto;
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #172f31 66%, #041a1b50);
+}
+.mbClock svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mbClock [data-mb-arc] {
+  fill: #6dc7a7;
+  cursor: pointer;
+}
+.mbClock [data-mb-arc].mbActive {
+  fill: #ffce82;
+}
+.mbClock button {
+  position: absolute;
+  width: clamp(36px, 14%, 44px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 600 var(--quote)/1 var(--serif);
+  border: 1px solid #b0caba70;
+  color: #d1ebe1;
+  background: #163336;
+}
+.mbClock button[aria-pressed='true'] {
+  color: #262217;
+  background: #f9d599;
+  border-color: #fff0bc;
+}
+.mbClockInfo {
+  position: absolute;
+  inset: 28%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+  font-size: var(--caption);
+  color: var(--fine);
+}
+.mbClockInfo strong {
+  font: 600 var(--body)/1.45 var(--serif);
+  color: var(--gold);
+}
+.mbClockInfo b {
+  font-size: var(--quote);
+  color: var(--leaf);
+}
+.mbWatchLead {
+  font-size: var(--body);
+}
+.mbTimes > div {
+  display: flex;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: var(--small);
+}
+.mbTimes > div span:last-child {
+  margin-left: auto;
+}
+.jmMing summary {
+  color: var(--gold);
+  min-height: 44px;
+  padding: 9px 0;
+  font-size: var(--body);
+}
+.jmMing input {
+  width: 100%;
+  margin-top: 12px;
+  color: var(--ink);
+}
+.jmMing input::placeholder {
+  color: #aac5bc;
+}
+.mbRoomRows {
+  margin: 6px 0;
+}
+.mbRoomRows summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 5px 9px;
+  list-style: none;
+}
+.mbRoomRows summary::-webkit-details-marker {
+  display: none;
+}
+.mbRoomRows summary span:first-child {
+  color: var(--fine);
+  font-size: var(--small);
+}
+.mbRoomRows summary b {
+  font-weight: 500;
+}
+.mbRoomRows summary b:after {
+  content: '⌄';
+  color: var(--gold);
+  margin-left: 6px;
+}
+.mbRoomRows details[open] b:after {
+  content: '⌃';
+}
+.mbRoomRows em {
+  color: var(--leaf);
+  font-size: var(--small);
+  font-style: normal;
+}
+.mbRoomRows details > div {
+  font-size: var(--small);
+  color: var(--fine);
+  padding: 0 0 5px 23px;
+}
+.mbTrack {
+  height: 5px;
+  border-radius: 4px;
+  background: #082024;
+  margin-bottom: 8px;
+}
+.mbTrack i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: linear-gradient(90deg, #458874, #91dcbf);
+  border-radius: 4px;
+}
+.mbPaging {
+  font-size: var(--small);
+  margin-top: 16px;
+}
+.mbPaging button {
+  padding: 4px 10px;
+}
+.mbBlank {
+  padding: 20px 0;
+  color: var(--fine);
+}
+.mbChips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mbWords details .mbChips {
+  max-height: min(340px, 48dvh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b29068 #0f2626;
+}
+.mbChips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  background: #123031;
+  border: 1px solid #7bb9a756;
+  padding: 4px 9px;
+  border-radius: 6px;
+  color: #c3efda;
+}
+.mbChips b {
+  font: var(--small)/1.5 var(--sans);
+}
+.mbMarked {
+  margin-bottom: 20px;
+}
+.mbMarked span {
+  background: #5130269c;
+  border-color: #f8bb935c;
+  color: #ffd8ad;
+}
+.mbWords ol {
+  padding: 0;
+  list-style: none;
+}
+.mbWords li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mbWords li small {
+  display: block;
+  font-size: var(--caption);
+}
+.mbWords li:before {
+  content: '◇';
+  color: #d4ae75;
+  margin-right: 9px;
+  font-size: var(--small);
+}
+.mbRanks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.mbRanks > div {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 12px 6px;
+  background: #091c2073;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  text-align: center;
+  color: var(--fine);
+  font-size: var(--small);
+}
+.mbRanks strong {
+  font: 600 var(--quote)/1.5 var(--serif);
+  color: var(--leaf);
+}
+.mbRanks .mbTopRank {
+  background: linear-gradient(140deg, #79422b73, #8659312e);
+  border-color: #f0c88288;
+}
+.mbTopRank strong {
+  color: #ffda97;
+}
+.mbEnd {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+@media (hover: hover) {
+  .jmMing :is(button, summary):not(:disabled):hover {
+    filter: brightness(1.18);
+  }
+  .mbLinks button:hover,
+  .mbPlot button:hover {
+    background: #b8915925;
+  }
+  .mbClock [data-mb-arc]:hover {
+    fill: #c3ecd5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .mbTrack i {
+    animation: mbTrace 0.36s ease-out;
+    transform-origin: left;
+  }
+  html:not(.still) .mbClock button {
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+  @keyframes mbTrace {
+    from {
+      transform: scaleX(0.1);
+    }
+  }
+}
+@media (max-width: 830px) {
+  .mbFront {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .mbPortrait {
+    grid-row: auto;
+  }
+  .mbRed,
+  .mbDoors {
+    grid-column: 1/-1;
+  }
+  .mbDoors {
+    grid-row: 3;
+  }
+  .mbDoors button {
+    flex: 1;
+  }
+  .mbPair,
+  .mbMonth,
+  .mbWords {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mbPlot {
+    --plot: 112px;
+  }
+  .mbTrend,
+  .mbCalendar {
+    width: 100%;
+  }
+  .mbCalendar {
+    max-width: 550px;
+    justify-self: center;
+  }
+  .mbDates .mbOff,
+  .mbDates button {
+    min-height: 43px;
+  }
+}
+@media (max-width: 560px) {
+  .mbName > div {
+    gap: 5px;
+  }
+  .mbRed {
+    gap: 10px;
+    margin-left: 2px;
+  }
+  .mbRed p {
+    font-size: var(--body);
+  }
+  .mbName strong {
+    font-size: var(--small);
+    padding: 1px 5px;
+  }
+  .mbFront {
+    grid-template-columns: 77px minmax(0, 1fr);
+    padding-block: 14px;
+    gap: 12px;
+  }
+  .mbName h2 {
+    font-size: 25px;
+  }
+  .mbBar {
+    font-size: var(--caption);
+  }
+  .mbBar select {
+    width: 96px;
+    padding: 4px;
+  }
+  .mbFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mbFacts > div {
+    padding: 8px 4px;
+  }
+  .mbFacts > div:nth-child(3) {
+    border-left: 0;
+  }
+  .mbFacts > div:nth-child(n + 3) {
+    border-top: 1px solid var(--edge);
+  }
+  .mbFacts b {
+    font-size: 24px;
+  }
+  .mbLinks button {
+    font-size: clamp(14px, 4.2vw, 17px);
+    min-height: 44px;
+  }
+  .mbBody {
+    padding: 10px;
+  }
+  .mbCard {
+    padding: 12px;
+  }
+  .mbTrend > p,
+  .mbRoomRows summary {
+    font-size: var(--small);
+  }
+  .mbPlot > div {
+    min-width: calc(var(--cols) * 49px);
+  }
+  .mbPlotMark b {
+    font-size: 14px;
+  }
+  .mbDates {
+    gap: 3px;
+  }
+  .mbDayInfo {
+    gap: 5px 9px;
+  }
+  .mbLegend {
+    gap: 4px;
+  }
+  .mbRoomRows summary {
+    gap: 5px 7px;
+  }
+  .mbRanks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mbEnd {
+    gap: 7px;
+  }
+  .mbEnd .tjBtn {
+    flex: 1 0 auto;
+  }
+}
+@media (max-height: 480px) {
+  .mbLinks {
+    position: static;
+  }
+}
+@media (max-width: 365px) {
+  .mbClockInfo {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .mbClockInfo b {
+    font-size: 18px;
+  }
+  .mbClockInfo strong {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}

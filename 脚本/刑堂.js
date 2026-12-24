@@ -593,7 +593,7 @@
       return;
     }
     if ('jcIndex' in d) {
-      if (frames.at(-1)?.route === 'court') backPane();
+      if (frames[frames.length - 1]?.route === 'court') backPane();
       else openPane(list(), '杰门刑堂', true, 'court');
       return;
     }

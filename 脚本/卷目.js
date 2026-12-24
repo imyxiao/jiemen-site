@@ -81,6 +81,18 @@
         [s.who, s.title, fates[i]?.aliases, ...s.cast.map((id) => people[id].title), '女主播'].join(' '),
         s.preview
       ])
+    ],
+    [
+      '天机',
+      '天机阁',
+      [
+        ['ledger','万言簿','八榜 · 弹幕量排行','统计 归心榜 夜行榜 传音榜 云游榜 金句榜 勤修榜 惜字榜'],
+        ['duel','同门斗法','任选两位比一比','PK 比较 对决 海报 阿绿 CS哥'],
+        ['peaks','诸峰香火','按房间看门人','房间 主播 足迹'],
+        ['peaks-pairs','同日同游','谁常同日同房','相逢 同框 同场'],
+        ['guess','天机竞猜','每日五问','游戏 每日揭榜 答题'],
+        ['ming-989610','天机命簿','从杰哥起，翻遍各席','日历 时辰 个人 弹幕量']
+      ]
     ]
   ];
   const members = people.map((p) => ['member-' + p.uid, p.title, p.dao || p.pos, p.words, p.face]);

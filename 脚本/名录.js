@@ -18,7 +18,7 @@ const groups = ['全部门人', '宗门中枢', '峰谷长席', '三堂二使', 
 const branches = ['祖师', '执掌山门', '峰谷长席', '三堂', '二使', '亲传与内门', '外门'];
 const groupOf = new Map(branches.map((b, i) => [b, [1, 1, 2, 3, 3, 4, 4][i]]));
 const originalSeats = 17;
-const tabs = ['门人名录', '传功实录', '语录阁', '宗门图', '藏经阁', '入门试炼', '风云榜', '问情谱', '听曲赏画'];
+const tabs = ['门人名录', '传功实录', '语录阁', '宗门图', '藏经阁', '入门试炼', '天机阁', '问情谱', '听曲赏画'];
 const qs = [],
   pool = [],
   pane = $('#panel'),
@@ -1145,6 +1145,7 @@ function render() {
     return;
   }
   if (tab === 6) {
+    if (window.JMTian?.extra()) return JMTian.mount(grid);
     grid.innerHTML = ranking();
     window.JMDouBang.mount(grid, filter);
     return;
@@ -1218,7 +1219,7 @@ const parts = [
   hanNumber(people.length) + '人',
   hanNumber(books.length) + '卷',
   '双卷',
-  '八擂三榜',
+  '掌卷',
   hanNumber(fates.length) + '折',
   '雅集'
 ];
@@ -1229,11 +1230,11 @@ const summaries = [
   '一人一境，万径同源',
   '半弧未合，十卷已成',
   '两卷五十问，一盏茶试心',
-  '八擂猜高下，三榜读原笺',
+  '山中岁月无人记，一字一句皆天机',
   '五境听潮，铃落谁家',
   '一笺入曲，四卷留声'
 ];
-function switchTab(n, scroll = true) {
+function switchTab(n, scroll = true, section = 'rank') {
   if (tab === 8 && n !== 8) stopSongs();
   state[tab] = { q: field.value, f: filter };
   tab = n;
@@ -1245,8 +1246,13 @@ function switchTab(n, scroll = true) {
   document.body.dataset.page = n;
   filter = state[n].f;
   field.value = state[n].q;
+  window.JMTian?.setup(section);
   controls();
   lecture();
+  if (n === 6 && window.JMTian?.extra()) {
+    $('.toolbar').hidden = true;
+    $('#lecture').hidden = true;
+  }
   render();
   $('#filters').scrollLeft = 0;
   if (scroll) {
@@ -1989,7 +1995,7 @@ function unpackTrial(raw, slot, nested = false) {
   });
   const current = trialCards[paper.key];
   valid(list(sequence, current && !current.answers ? current.refs.length : 0));
-  if (current && !current.answers && paper.choice !== null) valid(sequence.join() === paper.log.at(-1).pick.join());
+  if (current && !current.answers && paper.choice !== null) valid(sequence.join() === paper.log[paper.log.length - 1].pick.join());
   paper.sequence = sequence;
   return paper;
 }
@@ -2716,6 +2722,7 @@ function profile(id, step = false) {
           sections
             .map(([k, title]) => (title ? '<button data-jump="' + k + '">' + title + '</button>' : ''))
             .join('') +
+          (window.JMTian?.has(id) ? '<button data-ming="' + id + '">命簿</button>' : '') +
           '</div>'
         : '') +
       '<div class="bio">' +
@@ -2763,10 +2770,11 @@ function highlightSection() {
   if (!bar) return;
   const stops = [...bar.querySelectorAll('[data-jump]')];
   const line = inner.getBoundingClientRect().top + bar.offsetHeight + 20;
-  const active = stops.filter((button) => {
+  const passed = stops.filter((button) => {
     const target = inner.querySelector(profileSections[button.dataset.jump]);
     return target && target.getBoundingClientRect().top <= line;
-  }).at(-1) || stops[0];
+  });
+  const active = passed[passed.length - 1] || stops[0];
   for (const button of stops) {
     if (button === active) button.setAttribute('aria-current', 'location');
     else button.removeAttribute('aria-current');

@@ -331,7 +331,7 @@
         <section class="rxWords">
           <div class="rxProgress" aria-label="共${steps}折">${Array.from({length:steps},(_,n)=>`<i class="${n <= path.length ? 'lit' : ''}"></i>`).join('')}<small>${branch} · 演义</small></div>
           <h2>${item.title}</h2>
-          ${path ? `<p class="rxLast">${ending ? '来路　' + trail.join(' → ') : '落笔　' + trail.at(-1)}</p>` : ''}
+          ${path ? `<p class="rxLast">${ending ? '来路　' + trail.join(' → ') : '落笔　' + trail[trail.length - 1]}</p>` : ''}
           ${item.body.split('|').map(t=>`<p>${t}</p>`).join('')}
           ${ending ? `<div class="rxPoem">${item.poem.replace('，','，<br>')}</div>
           <span class="rxGet">${preview ? '此为来信，亲自入戏方可得印。' : '已收进结局册　·　' + state.seen.length + ' / ' + book.endings.length}</span>` : choices(book,state,path,item)}

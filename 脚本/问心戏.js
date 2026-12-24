@@ -193,7 +193,7 @@
     const d = b.dataset,
       live = !!b.closest('.jdTheatre');
     if ('dpList' in d) {
-      if (live && frames.at(-1)?.route === 'drama') {
+      if (live && frames[frames.length - 1]?.route === 'drama') {
         backPane();
         list(true);
       } else list(live);
