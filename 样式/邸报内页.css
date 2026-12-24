@@ -1,0 +1,578 @@
+/* 账册、个人足迹与答卷。按实有纸宽换列，窄屏不横向翻页。 */
+.nwSheet :is(.nwPersonal, .newsBook, .newsQuiz) {
+  container-type: inline-size;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.nwSheet .nwOrder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.nwSheet .nwOrder select {
+  max-width: 100%;
+  min-height: 44px;
+}
+.nwSheet .nwPersonal .nwOrder .nwPerson {
+  font: 700 1.45rem/1.5 var(--serif);
+}
+.nwSheet .nwPersonal .nwOrder img {
+  width: 44px;
+  height: 44px;
+}
+.nwSheet .nwStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 14px 0 20px;
+  padding: 12px 0;
+  row-gap: 10px;
+  background: #1647440c;
+  border-block: 3px double #16474482;
+  text-align: center;
+  font-size: var(--small);
+  line-height: 1.6;
+}
+.nwSheet .nwStats > div + div {
+  border-left: 1px solid #76654250;
+}
+.nwSheet .nwStats b {
+  display: block;
+  color: #164744;
+  font: 700 clamp(1.3rem, 4cqi, 1.75rem)/1.4 var(--serif);
+}
+.nwSheet .nwStats > div:first-child b {
+  color: #993f2f;
+}
+.nwSheet .nwPersonal .nwGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-block: 20px;
+}
+.nwSheet .nwPersonal .nwGrid > section {
+  min-width: 0;
+}
+.nwSheet .nwPersonal .nwGrid .nwEye:not(:first-child) {
+  margin-top: 22px;
+}
+.nwSheet .nwRooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(3.2em, auto)) minmax(4.6em, auto);
+  margin-block: 10px 12px;
+  border-block: 1px solid #16474488;
+  font: 500 var(--small)/1.45 var(--sans);
+  text-align: right;
+}
+.nwSheet .nwRooms > * {
+  padding: 9px 6px;
+  min-width: 0;
+  align-content: center;
+}
+.nwSheet .nwRooms b {
+  background: #164744;
+  color: #fff2d6;
+}
+.nwSheet .nwRooms > :nth-child(4n + 1) {
+  text-align: left;
+  text-wrap: balance;
+}
+.nwSheet .nwRooms > :nth-child(8n + 5),
+.nwSheet .nwRooms > :nth-child(8n + 6),
+.nwSheet .nwRooms > :nth-child(8n + 7),
+.nwSheet .nwRooms > :nth-child(8n + 8) {
+  background: #92703911;
+}
+.nwSheet .nwRooms strong {
+  color: #993f2f;
+}
+.nwSheet .nwPast {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin: 8px 0;
+  padding: 9px 12px;
+  min-height: 48px;
+  border: 1px solid #8f795d84;
+  color: #164744;
+}
+.nwSheet .nwPast small {
+  font: 500 var(--small)/1.5 var(--sans);
+}
+.nwSheet .nwPast b:last-child {
+  color: #993f2f;
+}
+@container (max-width: 43rem) {
+  .nwSheet .nwPersonal .nwGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 26rem) {
+  .nwSheet .nwStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nwSheet .nwStats > div:nth-child(3) {
+    border-left: 0;
+  }
+  .nwSheet .nwRooms > * {
+    padding-inline: 3px;
+  }
+  .nwSheet .nwRooms > :nth-child(4n) {
+    padding-left: 6px;
+  }
+  .nwSheet .nwPersonal .nwGrid .nwEye {
+    font-size: var(--small);
+    letter-spacing: 0.04em;
+    gap: 8px;
+    text-wrap: balance;
+  }
+  .nwSheet .nwPast small {
+    order: 1;
+    flex-basis: 100%;
+    text-align: left;
+  }
+}
+
+/* 藏卷 */
+.nwSheet .nwArchive,
+.nwSheet .nwRoster {
+  display: grid;
+  gap: 10px;
+  margin-block: 16px 25px;
+}
+.nwSheet .nwArchive {
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+.nwSheet .nwArchive > button {
+  display: grid;
+  align-content: start;
+  text-align: left;
+  gap: 8px;
+  padding: 1.15rem;
+  border: 1px solid #90744f;
+  outline: 1px solid #92744887;
+  outline-offset: -6px;
+  background: linear-gradient(115deg, #fff8e499, #be90451c);
+  color: #164744;
+}
+.nwSheet .nwArchive > button:focus-visible {
+  outline: 2px solid #993f2f;
+}
+.nwSheet .nwArchive small,
+.nwSheet .nwArchive span {
+  font: 500 var(--small)/1.55 var(--sans);
+  color: #394f49;
+}
+.nwSheet .nwArchive small {
+  color: #993f2f;
+}
+.nwSheet .nwArchive b {
+  font: 700 1.35rem/1.45 var(--serif);
+}
+.nwSheet .nwRoster {
+  grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr));
+  gap: 8px;
+}
+.nwSheet .nwRoster > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  border: 1px solid #78643e69;
+  padding: 5px 9px;
+  color: #164744;
+  text-align: left;
+  font: 700 1rem/1.4 var(--serif);
+}
+.nwSheet .nwRoster img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px #907449;
+}
+@container (max-width: 26rem) {
+  .nwSheet .nwRoster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .nwSheet .nwRoster > button {
+    padding-inline: 5px;
+    gap: 5px;
+    font-size: var(--small);
+  }
+  .nwSheet .nwRoster img {
+    width: 28px;
+    height: 28px;
+  }
+  .nwSheet .nwArchive > button {
+    padding: 15px;
+  }
+}
+
+/* 听风楼五问 */
+.nwSheet .newsQuiz {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.nwSheet .newsQuiz .nwCap > b {
+  color: #993f2f;
+  white-space: nowrap;
+}
+.nwSheet .nwSteps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  background: linear-gradient(#91805f8c, #91805f8c) center/100% 1px no-repeat;
+}
+.nwSheet .nwSteps span {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: #f4ecd4;
+  border: 1px solid #74654c;
+  color: #474731;
+  font: 600 1rem/1.3 var(--serif);
+}
+.nwSheet .nwSteps .now {
+  outline: 1px solid #993f2f;
+  outline-offset: 3px;
+  color: #993f2f;
+}
+.nwSheet .nwSteps .win,
+.nwSheet .nwSteps .lose {
+  background: #164744;
+  color: #fff4db;
+  border-color: transparent;
+}
+.nwSheet .nwSteps .lose {
+  background: #993f2f;
+}
+.nwSheet .newsQuiz > h2 {
+  font: 700 1.3rem/1.65 var(--serif);
+  color: #164744;
+  margin: 1.1rem 0 0.9rem;
+}
+.nwSheet .nwOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nwSheet .nwOptions button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  color: #243636;
+  font: 600 1rem/1.5 var(--serif);
+  border: 1px solid #827355ac;
+  padding: 8px 12px;
+  text-align: left;
+}
+.nwSheet .nwOptions b {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #164744;
+  border: 1px solid;
+  flex: none;
+}
+.nwSheet .nwOptions button:disabled {
+  opacity: 1;
+  cursor: default;
+  -webkit-text-fill-color: currentColor;
+}
+.nwSheet .nwOptions button.win {
+  background: #16474418;
+  border-color: #164744;
+  color: #164744;
+}
+.nwSheet .nwOptions button.lose {
+  background: #993f2f10;
+  border-color: #993f2f;
+  color: #993f2f;
+}
+.nwSheet .nwOptions .win b {
+  background: #164744;
+  color: #fff4db;
+}
+.nwSheet .nwOptions .lose b {
+  background: #993f2f;
+  color: #fff4db;
+}
+.nwSheet .nwAnswer {
+  padding-block: 14px 4px;
+  margin-top: 18px;
+  border-top: 3px double #16474480;
+  scroll-margin-top: 10px;
+}
+.nwSheet .nwAnswer h3 {
+  color: #164744;
+  font: 700 1.25rem/1.55 var(--serif);
+}
+.nwSheet .nwAnswer button.nwPrimary {
+  display: block;
+  margin: 15px 0 0 auto;
+}
+.nwSheet .nwAward {
+  margin: 1.35rem auto;
+  text-align: center;
+  padding: 1rem;
+  border: 4px double #90744f;
+  background: radial-gradient(ellipse at top, #fff9e6b0, #dbc99a22);
+}
+.nwSheet .nwAward > b {
+  display: inline-block;
+  color: #fff6db;
+  background: #993f2f;
+  padding: 2px 9px;
+  font: 700 var(--small)/1.6 var(--serif);
+  letter-spacing: 0.11em;
+}
+.nwSheet .nwAward > h2 {
+  font: 700 2rem/1.6 var(--kai);
+  color: #164744;
+}
+.nwSheet .nwAward > button {
+  margin-top: 10px;
+}
+.nwSheet .newsQuiz > details {
+  border-top: 1px solid #87704577;
+  padding-bottom: 6px;
+}
+.nwSheet .newsQuiz > details > summary {
+  padding: 11px 0;
+  color: #164744;
+  font: 700 1rem/1.65 var(--serif);
+}
+.nwSheet .newsQuiz > details > b {
+  color: #993f2f;
+}
+@container (max-width: 27rem) {
+  .nwSheet .nwOptions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .nwSheet .nwOptions button {
+    padding: 6px 10px;
+    min-height: 48px;
+  }
+  .nwSheet .newsQuiz > h2 {
+    font-size: 1.14rem;
+  }
+  .nwSheet .nwAnswer h3 {
+    font-size: 1.1rem;
+    text-wrap: balance;
+  }
+  .nwSheet .newsQuiz .nwCap .nwEye {
+    letter-spacing: 0.03em;
+    gap: 6px;
+    font-size: var(--small);
+  }
+  .nwSheet .nwAnswer button.nwPrimary {
+    width: 100%;
+  }
+}
+@media (hover: hover) {
+  .nwSheet :is(.nwArchive, .nwRoster, .nwOptions) > button:enabled:hover,
+  .nwSheet .nwPast:hover {
+    background-color: #16474416;
+    border-color: #164744;
+    color: #164744;
+  }
+}
+
+/* 两期六日共用刻度。窄纸分行，表格保留所有数字。 */
+.nwSheet .nwInside:has(> .nwTable),
+.nwSheet .nwTable {
+  container-type: inline-size;
+}
+.nwSheet .nwChart {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.nwSheet .nwChart > section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.nwSheet .nwChart > section > b {
+  writing-mode: vertical-rl;
+  padding: 9px 4px 5px;
+  color: #fff4db;
+  background: #164744;
+  font: 700 var(--small)/1.25 var(--serif);
+  letter-spacing: 0.24em;
+}
+.nwSheet .nwChart > section:first-child > b {
+  background: #745630;
+}
+.nwSheet .nwDates {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  font: 500 1rem/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: #164744;
+}
+.nwSheet .nwDates.prev {
+  color: #745630;
+}
+.nwSheet .nwDates > div > div {
+  height: 74px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  background: repeating-linear-gradient(to top, transparent 0 23px, #95794e32 23px 24px);
+  border-bottom: 1px solid #90744f;
+  margin: 4px 0;
+}
+.nwSheet .nwDates i {
+  width: min(48%, 42px);
+  background: linear-gradient(to bottom, #286862, #164744);
+}
+.nwSheet .nwDates.prev i {
+  background: linear-gradient(to bottom, #b88a52, #856133);
+}
+.nwSheet .nwDates small {
+  font-size: var(--small);
+}
+.nwSheet .nwTable {
+  margin-block: 12px;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid #164744;
+}
+.nwSheet .nwColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) 1fr 1fr 1.25fr 1fr 1.2rem;
+  gap: 5px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 11px;
+  text-align: right;
+  font: 500 1rem/1.45 var(--sans);
+  color: #243636;
+}
+.nwSheet div.nwColumns {
+  background: #164744;
+  color: #fff3d8;
+  font-size: var(--small);
+}
+.nwSheet .nwColumns > span:first-child {
+  display: flex;
+  gap: 9px;
+  text-align: left;
+  align-items: center;
+  min-width: 0;
+}
+.nwSheet .nwColumns em {
+  font: 700 var(--small)/1.75 var(--sans);
+  min-width: 1.75em;
+  text-align: center;
+  border-radius: 50%;
+}
+.nwSheet .nwColumns em {
+  color: #4b5c56;
+}
+.nwSheet .nwColumns img {
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+}
+.nwSheet .nwColumns b {
+  font-family: var(--serif);
+  color: #164744;
+  overflow-wrap: anywhere;
+}
+.nwSheet .nwColumns strong {
+  color: #164744;
+}
+.nwSheet button.nwColumns > span:last-child {
+  font-size: 1.4rem;
+  color: #164744;
+}
+.nwSheet button.nwColumns:nth-child(even) {
+  background-color: #a2804813;
+}
+.nwSheet .nwDelta small {
+  display: block;
+  color: #4a5953;
+  font: 500 var(--caption)/1.55 var(--sans);
+}
+.nwSheet .nwDelta.up {
+  color: #993f2f;
+}
+.nwSheet .nwDelta.down {
+  color: #164744;
+}
+@media (hover: hover) {
+  .nwSheet button.nwColumns:hover {
+    background-color: #16474418;
+    color: #164744;
+  }
+}
+@container (max-width: 40rem) {
+  .nwSheet .nwChart {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .nwSheet .nwDates > div > div {
+    height: 46px;
+    background-size: auto 22px;
+  }
+  .nwSheet .nwTable div.nwColumns {
+    display: none;
+  }
+  .nwSheet button.nwColumns {
+    grid-template-columns: 1fr 1fr 1.4fr 1fr;
+    gap: 5px 2px;
+    font-size: var(--small);
+    padding: 10px 6px;
+    text-align: center;
+    border-top: 1px solid #96794a6b;
+    align-items: start;
+  }
+  .nwSheet .nwColumns > span:first-child {
+    grid-area: 1/1/2/-1;
+    font-size: 1rem;
+    padding-right: 24px;
+  }
+  .nwSheet button.nwColumns > span:last-child {
+    grid-area: 1/4;
+    text-align: right;
+    align-self: center;
+    padding-right: 6px;
+  }
+  .nwSheet .nwColumns > :nth-child(2)::before {
+    content: '前期';
+  }
+  .nwSheet .nwColumns > :nth-child(3)::before {
+    content: '本期';
+  }
+  .nwSheet .nwColumns > :nth-child(4)::before {
+    content: '增减';
+  }
+  .nwSheet .nwColumns > :nth-child(5)::before {
+    content: '凌晨';
+  }
+  .nwSheet .nwColumns > :nth-child(n + 2)::before {
+    color: #4a5953;
+    font: 500 var(--caption)/1.5 var(--sans);
+    display: block;
+    margin-bottom: 2px;
+  }
+}

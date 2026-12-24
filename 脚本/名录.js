@@ -1246,6 +1246,7 @@ function switchTab(n, scroll = true, section = 'rank') {
   document.body.dataset.page = n;
   filter = state[n].f;
   field.value = state[n].q;
+  document.title = '杰门群英录 2.0 · ' + tabs[n];
   window.JMTian?.setup(section);
   controls();
   lecture();
@@ -1259,7 +1260,6 @@ function switchTab(n, scroll = true, section = 'rank') {
     window.scrollTo(0, 0);
     $('#shelf').focus({ preventScroll: true });
   }
-  document.title = '杰门群英录 2.0 · ' + tabs[n];
   window.JMNav?.tab(n);
   window.JMGuide?.section(n);
 }

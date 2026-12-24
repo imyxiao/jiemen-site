@@ -76,6 +76,12 @@
     if (layer === 'chapter') {
       const sameList = here.layer === 'chapter' && tab === 6 && here.base === tab &&
         key.split('-')[0] === here.key.split('-')[0];
+      if (sameList && key.startsWith('gazette')) {
+        const before = JMNews.parse(here.key);
+        const next = JMNews.parse(key);
+        const swap = before?.page === 'me' && next?.page === 'me' && before.d.no === next.d.no;
+        return mark(key, layer, [], swap);
+      }
       return mark(key, layer, [], sameList);
     }
     if ((key === 'gallery' || key === 'films') && here.trail[here.trail.length - 1] === key) return retreat(key, layer);

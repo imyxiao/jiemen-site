@@ -103,6 +103,7 @@
     );
   };
   const views = [
+    ['gazette', '听风楼', '杰门邸报', 'news'],
     ['rank', '风云榜', '猜榜首、看原笺', 'book'],
     ['ledger', '万言簿', '八榜 · 弹幕排行', 'mount'],
     ['duel', '同门斗法', '两人对决 · 海报', 'cross'],
@@ -116,6 +117,7 @@
   $('.toolbar').before(gate);
   const periodOf = (code) => (code ? code.slice(0, 4) + '-' + code.slice(4) : 'all');
   function parse(key) {
+    if (window.JMNews?.parse(key)) return {view:'gazette', period:'all', key};
     const match =
       /^(rank|guess|ledger(?:-[a-z]+)?|peaks(?:-pairs|-crowd)?|duel(?:-\d{1,3}-\d{1,3})?)(?:-([0-9]{6}))?$/.exec(
         key
@@ -139,6 +141,7 @@
   const extra = () => at.view !== 'rank';
   function setup(key) {
     gate.hidden = tab !== 6;
+    document.body.classList.toggle('hasNews', !gate.hidden && !!window.JMNews?.parse(key));
     if (gate.hidden) return;
     at = parse(key) || parse('rank');
     gate.innerHTML =
@@ -146,11 +149,11 @@
       views
         .map(
           ([id, title, small]) =>
-            `<button data-tj-go="${route(id, ['rank', 'guess'].includes(id) ? 'all' : at.period)}" aria-pressed="${id === at.view}"><b>${title}</b><small>${small}</small></button>`
+            `<button data-tj-go="${route(id, ['rank', 'guess', 'gazette'].includes(id) ? 'all' : at.period)}" aria-pressed="${id === at.view}"><b>${title}</b><small>${small}</small></button>`
         )
         .join('') +
       '</div>';
-    if (extra()) {
+    if (extra() && at.view !== 'gazette') {
       const tools =
         at.view === 'guess'
           ? '<span class="tjRibbon">每日一卷 · 北京时间</span>'
@@ -174,6 +177,7 @@
     grid.className = 'tjPage';
     grid.innerHTML = '<div id="tjBody"></div>';
     const stage = grid.firstElementChild;
+    if (at.view === 'gazette') return JMNews.mount(stage,at.key);
     if (at.view === 'duel') window.JMDuel.mount(stage, at.period, at.left, at.right);
     if (at.view === 'ledger') ledger(stage);
     if (at.view === 'peaks') window.JMPeaks.mount(stage, at.period, at.mode);
