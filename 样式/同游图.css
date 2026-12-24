@@ -30,7 +30,7 @@ body:has(#jmGallery[open]) {
 }
 .jgBar,
 .jgSave,
-.jgLeft nav,
+.jgTurn,
 .jgFind,
 .jgHost,
 .jgMore,
@@ -47,7 +47,7 @@ body:has(#jmGallery[open]) {
 .jgHost,
 .jgTip,
 .jgSave,
-.jgLeft nav,
+.jgTurn,
 .jgPromo {
   justify-content: space-between;
 }
@@ -64,14 +64,14 @@ body:has(#jmGallery[open]) {
 }
 .jgBar span,
 .jgTip,
-.jgLeft nav small {
+.jgTurn small {
   color: #a5bfba;
   font-size: 14px;
 }
 .jgBar button,
 .jgSave a,
 .jgSave button,
-.jgLeft nav button,
+.jgTurn button,
 .jgMore button,
 .jgTip button,
 .jgRelated button {
@@ -256,14 +256,20 @@ body:has(#jmGallery[open]) {
   border-bottom: 1px solid var(--line);
   padding: 5px 0;
 }
-.jgLeft nav {
+.jgTurn {
   margin-top: 8px;
 }
-.jgLeft nav button {
+.jgTurn button {
   background: #bd9a6021;
   border: 1px solid #c99c5466;
   border-radius: 5px;
   padding: 0 16px;
+}
+.jgTail {
+  display: none;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
 }
 .jgDetail h2 {
   margin: 13px 0;
@@ -273,6 +279,7 @@ body:has(#jmGallery[open]) {
   font: 18px/1.8 var(--kai);
   color: #e2cda7;
   margin: 10px 0 19px;
+  text-wrap: balance;
 }
 .jgDetail p {
   font: 18px/1.91 var(--serif);
@@ -288,6 +295,9 @@ body:has(#jmGallery[open]) {
 }
 .jgHost a {
   color: #b5dad1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
 }
 .jgBody .jgNote {
   color: #a8bdb7;
@@ -392,6 +402,13 @@ body:has(#jmGallery[open]) {
   display: block;
   font: 600 clamp(17px, 2vw, 23px)/1.6 var(--serif);
 }
+.jgPromo small {
+  font-size: 14px;
+  color: #c2dacf;
+}
+.jgPromo em {
+  font-style: normal;
+}
 .jgFan {
   position: relative;
   display: flex;
@@ -477,6 +494,9 @@ body:has(#jmGallery[open]) {
   .jgFind {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
+  .jgFind select {
+    font-size: 16px;
+  }
   .jgDetail {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -517,6 +537,9 @@ body:has(#jmGallery[open]) {
     position: static;
     margin-bottom: 20px;
   }
+  .jgTail {
+    display: flex;
+  }
   .jgDetail h2 {
     font-size: 30px;
   }
@@ -526,7 +549,7 @@ body:has(#jmGallery[open]) {
   }
   .jgFind {
     gap: 7px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-columns: minmax(102px, 1fr) minmax(0, 1.8fr);
   }
   .jgFind div,
   .jgFind label {
@@ -538,8 +561,7 @@ body:has(#jmGallery[open]) {
     height: 42px;
   }
   .jgFind select {
-    font-size: 14px;
-    padding: 0 6px;
+    padding: 0 4px;
   }
   .jgPromo {
     padding: 10px 14px;
@@ -588,6 +610,23 @@ body:has(#jmGallery[open]) {
   .jgLeft {
     position: static;
   }
+  .jgTail {
+    display: flex;
+  }
+}
+.large .jgDetail article > p:not(.jgNote),
+.large .jgExtra p,
+.large .jgDetail h4,
+.large .jgTime blockquote {
+  font-size: 19px;
+}
+.large .jgTime li div,
+.large .jgTime li b {
+  font-size: 14px;
+}
+.large .jgBody .jgNote,
+.large .jgSave {
+  font-size: 15px;
 }
 #jmGate {
   margin: auto;
@@ -600,6 +639,8 @@ body:has(#jmGallery[open]) {
   box-shadow: 0 10px 88px #000b;
   max-width: 94vw;
   max-height: 95dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 #jmGate::backdrop {
   background: #000b;
@@ -647,6 +688,28 @@ body:has(#jmGallery[open]) {
   height: 42px;
   font-size: 26px;
 }
+@media (min-width: 530px) and (max-height: 520px) {
+  #jmGate article {
+    display: grid;
+    grid-template-columns: min(36vw, 64dvh, 248px) 1fr;
+    align-items: center;
+    gap: 5px 20px;
+    padding: 18px 30px 18px 18px;
+  }
+  #jmGate img {
+    grid-area: 1/1/5/2;
+    width: 100%;
+    margin: 0;
+  }
+  #jmGate h2 {
+    font-size: clamp(20px, 3.7vw, 29px);
+    margin: 0;
+  }
+  #jmGate a {
+    justify-self: center;
+    margin-top: 5px;
+  }
+}
 .jgSave:has([data-gate]) {
   flex-wrap: wrap;
   gap: 3px 10px;
@@ -657,7 +720,7 @@ body:has(#jmGallery[open]) {
   color: #f4d19a;
   border: 1px solid #cfa56280;
   border-radius: 5px;
-  min-height: 36px;
+  min-height: 42px;
   padding: 5px 10px;
   font: 14px/1.4 var(--serif);
 }

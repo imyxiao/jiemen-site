@@ -1,9 +1,15 @@
 /* 戏译和原笺分色。所有控件留在当前卷内，切流派时只换笺上的墨迹。 */
 #panel:has(.jmTranslate) {
   width: 750px;
+  /* 来稿逐字变长时，保持书写处和关窗按钮稳定。 */
+  height: min(760px, 92dvh);
+}
+#panel:has(.jmTranslate) #inner {
+  flex: 1;
 }
 .jmTranslate {
   --jtAccent: #a9e6ce;
+  min-height: 100%;
   padding: 20px clamp(14px, 4vw, 32px) 25px;
   background: radial-gradient(100% 25% at 10% 0%, #2150458a, transparent), #0d2324;
   color: var(--ink);
@@ -28,7 +34,7 @@
 }
 .jtTop button {
   font-size: var(--small);
-  min-height: 36px;
+  min-height: 40px;
   padding: 3px 15px;
   color: #bed5ce;
   border-radius: 5px;
@@ -48,8 +54,8 @@
 .jtTools select {
   color: inherit;
   font: inherit;
-  min-height: 40px;
-  width: 9.4em;
+  min-height: 44px;
+  width: 9em;
   min-width: 0;
   text-overflow: ellipsis;
   cursor: pointer;
@@ -61,14 +67,15 @@
   background: #132e2d;
 }
 .jtTools button, .jtRecord button {
-  min-height: 40px;
+  min-height: 44px;
   flex: none;
   white-space: nowrap;
 }
 .jtTools [data-jt-clear] {
-  color: var(--muted);
+  color: var(--gold);
   margin-left: auto;
   padding-inline: 6px;
+  min-width: 52px;
 }
 .jtTools button:hover, .jtRecord button:hover, .jtTop button:hover, .jtStyles button:hover {
   color: #ffde9f;
@@ -130,6 +137,7 @@
   color: #ffdfaa;
   background: linear-gradient(#413629, #343328);
   border-color: #cfb477;
+  box-shadow: inset 0 -2px #cfb477;
 }
 .jtStyles button[aria-pressed=true]::before {
   content: "◆";
@@ -262,6 +270,9 @@
   from { opacity: 0; transform: scale(1.4) rotate(20deg); }
 }
 @media (max-width: 560px) {
+  #panel:has(.jmTranslate) {
+    height: 96dvh;
+  }
   .jmTranslate {
     padding: 15px 14px 21px;
   }
@@ -275,6 +286,10 @@
   .jtTools {
     margin: 7px 0 3px;
     gap: 10px;
+  }
+  .jtTools select {
+    font-size: 16px;
+    width: 8.5em;
   }
   .jtWriting {
     padding: 9px 11px 7px;

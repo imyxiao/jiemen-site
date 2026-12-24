@@ -1,0 +1,255 @@
+// 目录只做索引，入口共用原卷的路由、收藏和进度。
+(() => {
+  const groups = [
+    [
+      '杰语',
+      '杰语与心法',
+      [
+        ['quotes', '杰哥经典', '镇宗十句与点评', '肖哥 名言 十大 语录'],
+        ['sayings', '语录阁', '查全门原话', '筛选 弹幕 眉批 日期 房间'],
+        ['saved', '我的收藏', '重读本机藏句', '书签 收藏夹'],
+        ['translate', '杰语翻译器', '一句话，四种说法', '翻译 说情话'],
+        ['library', '藏经阁', '十卷秘籍与口诀', '功法'],
+        ['lessons', '传灯十八课', '跟门人学杰语', '传功 手札 课目']
+      ]
+    ],
+    [
+      '人物',
+      '门人与山河',
+      [
+        ['roster', '门人名录', '查姓名与小传', '斗鱼 昵称 UID 人物 ID'],
+        ['photo', '门人群像', '看合影与海报', '合照 下载'],
+        ['map', '宗门图', '寻人、游山、点灯', '地图 仙境 山头'],
+        ['tree', '师承架构', '看堂口与辈分', '组织 关系 树'],
+        ['rules', '杰门十约', '查宗门守则', '规矩 戒律'],
+        ['lineage', '传承大典', '追溯六脉杰语', '源流']
+      ]
+    ],
+    [
+      '互动',
+      '试炼与奇遇',
+      [
+        ['trial', '入门试炼', '答题、续卷、重修', '考试 一盏茶'],
+        ['mirror', '照心鉴', '测你像谁', '测测你是杰门中的谁 测试 性格'],
+        ['court', '杰门刑堂', '判十二桩案', '审案 断案'],
+        ['rank', '风云榜', '猜榜首、看三榜', '擂台 排行榜'],
+        ['sim', '杰学模拟器', '替门人接话', '模拟 弹幕'],
+        ['eggs', '机缘簿', '找线索、集暗印', '彩蛋']
+      ]
+    ],
+    [
+      '故事',
+      '故事与情缘',
+      [
+        ['love', '问情谱', '五境情缘与旧笺', '女主播 女君列传'],
+        ['romance', '情缘番外', '五段故事由你选', '互动 结局'],
+        ['drama', '问心小戏', '猜下一句弹幕', '互动 对话'],
+        ['records', '传功实录', '同场接招与对读', '故事 回目'],
+        ['night-1', '五更外传', '从一盏咖啡读起', '故事 初更'],
+        ['draw', '抽一支杰签', '看签文与出处', '抽签']
+      ]
+    ],
+    [
+      '影音',
+      '听曲与赏画',
+      [
+        ['films', '留影阁', '短片与琴歌', '动画 电影 视频 MV 下载'],
+        [
+          'arts',
+          '听曲赏画',
+          '三首歌，六个版本',
+          '音乐 歌曲 试听 下载 ' + archive.songs.map((s) => s.name).join(' ')
+        ],
+        ['gallery', '同游图', '看插画、读原笺', '画册 图片 相册 合影'],
+        [
+          'artwork',
+          '长图画卷',
+          '放大阅读与下载',
+          '长卷 海报 丹青 ' + archive.artworks.map((a) => a.name).join(' ')
+        ],
+        ['opening', '重映序章', '重看开场动画', '视频 片头'],
+        ['mv-1', '琴歌首映', archive.songs[0].name, '音乐 MV']
+      ]
+    ],
+    [
+      '列传',
+      '女君列传',
+      archive.heroines.map((s, i) => [
+        'river' + (i + 1),
+        s.who.split(' · ')[0],
+        s.place,
+        [s.who, s.title, fates[i]?.aliases, ...s.cast.map((id) => people[id].title), '女主播'].join(' '),
+        s.preview
+      ])
+    ]
+  ];
+  const members = people.map((p) => ['member-' + p.uid, p.title, p.dao || p.pos, p.words, p.face]);
+  const catalog = [...groups, ['', '门人小传', members]];
+  function group([, name, entries], i) {
+    return (
+      '<section data-index="' +
+      i +
+      '"><h3>' +
+      esc(name) +
+      '</h3><div>' +
+      entries
+        .map(
+          ([key, title, detail, , preview]) =>
+            '<button data-dest="' +
+            esc(key) +
+            '">' +
+            (preview
+              ? '<img loading="lazy" decoding="async" alt="" src="' + esc(jmAsset(preview)) + '">'
+              : '') +
+            '<b>' +
+            esc(title) +
+            '</b><small>' +
+            esc(detail) +
+            '</small></button>'
+        )
+        .join('') +
+      '</div></section>'
+    );
+  }
+  function open() {
+    focusId = -1;
+    openPane(
+      `<div class="jmDirectory">
+      <div class="jmIndexHead"><label>${icon('search')}<input id="jmFind" type="search" maxlength="90" autocomplete="off" aria-label="搜索全站目录" placeholder="搜功能、门人或别称"></label>
+      <div role="group" aria-label="目录分类">${['全部', ...groups.map((g) => g[0])].map((name, i) => '<button data-kind="' + (i - 1) + '" aria-pressed="' + !i + '">' + name + '</button>').join('')}</div></div>
+      <div class="jmSections">${catalog.map(group).join('')}</div>
+      <p role="status" hidden>未找到入口。<button data-dest="lookup">用这个词搜弹幕原话 →</button></p></div>`,
+      '全站目录',
+      false,
+      'directory'
+    );
+    const search = $('#jmFind');
+    const menu = inner.querySelector('.jmDirectory');
+    function filterMenu(selected) {
+      const terms = jmTerms(search.value);
+      menu.classList.toggle('searching', !!terms.length);
+      let total = 0;
+      for (const button of menu.querySelectorAll('[data-kind]'))
+        button.setAttribute('aria-pressed', +button.dataset.kind === selected);
+      menu.querySelectorAll('[data-index]').forEach((section, i) => {
+        const [kind, name, entries] = catalog[i];
+        const show = selected === i || (!kind && selected === 1) || (selected === -1 && (kind || terms.length));
+        let count = 0;
+        section.querySelectorAll('[data-dest]').forEach((button, j) => {
+          const match =
+            show &&
+            jmMatches(norm([kind, name, ...entries[j].slice(0, 4)].join(' ')).replaceAll(' ', ''), terms);
+          button.hidden = !match;
+          if (match) count++;
+        });
+        total += count;
+        section.hidden = !count;
+      });
+      menu.querySelector('p').hidden = !!total;
+      inner.scrollTop = 0;
+    }
+    const remembered = history.state?.jm?.key === 'directory' ? history.state.directory : null;
+    search.value = remembered?.text || '';
+    filterMenu(remembered?.kind ?? -1);
+    if (remembered) inner.scrollTop = remembered.scroll;
+    menu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-kind],[data-dest]');
+      if (!b) return;
+      if (b.dataset.dest) {
+        // 离开面板去主卷或画册时，和浏览器当前这条历史一起保存。分享链接不含搜索词。
+        if (history.state?.jm?.key === 'directory') {
+          const kind = +menu.querySelector('[data-kind][aria-pressed=true]').dataset.kind;
+          const prior = history.state.directory || { kind: -1, text: '', scroll: 0 };
+          if (kind !== prior.kind || search.value !== prior.text || inner.scrollTop !== prior.scroll) {
+            try {
+              history.replaceState(
+                { ...history.state, directory: { kind, text: search.value, scroll: inner.scrollTop } },
+                ''
+              );
+            } catch {}
+          }
+        }
+        if (b.dataset.dest === 'lookup') {
+          closePane();
+          JMQuotes.openArchive(search.value.trim());
+        } else visit(b.dataset.dest);
+      } else {
+        search.value = '';
+        filterMenu(+b.dataset.kind);
+      }
+    });
+    search.addEventListener('input', () => filterMenu(-1));
+    search.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.key !== 'Enter') return;
+      const selector = 'section:not([hidden]) [data-dest]:not([hidden])';
+      const first = menu.querySelector(selector + '[data-dest^="member-"]') || menu.querySelector(selector);
+      first?.click();
+    });
+    if (matchMedia('(pointer:fine) and (min-width:760px)').matches) search.focus({ preventScroll: true });
+  }
+  function scrollToItem(target) {
+    if (!target) return;
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+  const roster = () => scrollToItem($('.toolbar'));
+  function visit(key) {
+    if (key === 'saved') return JMQuotes.saved();
+    if (key === 'draw') return draw();
+    if (key === 'roster') {
+      JMNav.visit('home');
+      return roster();
+    }
+    if (key === 'tree' || key === 'rules' || key === 'artwork') {
+      JMNav.visit(key === 'artwork' ? 'arts' : 'map');
+      return scrollToItem(
+        key === 'tree' ? $('.tree') : key === 'rules' ? $('.vows').previousElementSibling : $('#artShelf')
+      );
+    }
+    JMNav.visit(key);
+  }
+  function contents(items) {
+    const host = $('#nightDesk');
+    host.querySelector('.jmContents')?.remove();
+    if (!items.length) return;
+    host.insertAdjacentHTML(
+      'afterbegin',
+      '<label class="jmContents">' +
+        icon('book') +
+        '<select aria-label="跳到实录篇目"><option value="">选读篇目　·　共 ' +
+        items.length +
+        ' 回</option>' +
+        items
+          .map((s) => '<option value="' + s.i + '">' + numeral(s.i) + '　' + esc(s.title) + '</option>')
+          .join('') +
+        '</select></label>'
+    );
+    host.querySelector('select').onchange = (e) => {
+      const id = e.target.value;
+      if (id !== '') scrollToItem(grid.querySelector('[data-story="' + id + '"]'));
+      e.target.selectedIndex = 0;
+    };
+  }
+  // 让章节内的相关入口留在同卷，选篇不清空原来筛选。
+  const nearby = { 3: [['rules', '杰门十约']], 4: [['lineage', '传承大典']], 8: [['films', '留影阁']] };
+  function section(n) {
+    $('.jmRelated')?.remove();
+    if (!nearby[n]) return;
+    $('#partNote').insertAdjacentHTML(
+      'afterend',
+      '<div class="jmRelated">' +
+        nearby[n].map(([key, title]) => '<button data-near="' + key + '">' + title + ' ↗</button>').join('') +
+        '</div>'
+    );
+  }
+  $('.chapterHead').addEventListener('click', (e) => {
+    const key = e.target.closest('[data-near]')?.dataset.near;
+    if (!key) return;
+    if (key === 'rules') return scrollToItem($('.vows').previousElementSibling);
+    visit(key);
+  });
+  $('#jmRoster').onclick = roster;
+  $('#jmBrowse').onclick = open;
+  window.JMGuide = { open, roster, contents, section };
+})();

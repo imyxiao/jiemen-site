@@ -453,9 +453,26 @@ dialog#jmSim {
   font-size: var(--small);
 }
 #jmSim summary {
+  min-height: 44px;
   padding: 11px 0;
   cursor: pointer;
   color: #e4cc9e;
+}
+#jmSim .jsmRestart {
+  margin: 0 var(--pad) max(10px, env(safe-area-inset-bottom));
+}
+.jsmRestart summary span {
+  float: right;
+  color: #bdd1ca;
+  font-size: var(--caption);
+}
+#jmSim .jsmRestart button {
+  width: 100%;
+  border: 1px solid #d59468a6;
+  border-radius: 7px;
+  background: #422d25;
+  color: #ffdcc4;
+  padding: 8px;
 }
 #jmSim details[open] {
   padding-bottom: 14px;

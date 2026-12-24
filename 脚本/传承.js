@@ -336,10 +336,10 @@
  <span>六脉传灯　·　${hanNumber(allSteps)}折</span>
  <button data-lin="close" autofocus aria-label="合卷退出" title="合卷退出">${icon('cross')}</button>
  </div>
- <div class="linPage">
+ <div class="linPage" tabindex="0" role="region" aria-label="本脉原笺与肖评">
  <div class="linPaths" role="group" aria-label="选择传承一脉">${scrolls.map(([name], i) => `<button data-vein="${i}"><small>${numeral(i)}</small>${name}</button>`).join('')}</div>
  <div class="linStage">
- <div class="linGuide"><b></b><span>点像翻笺</span></div>
+ <div class="linGuide"><b></b><span>点头像跳转</span></div>
  <div class="linHills" role="group" aria-label="金线循时序，点选人物翻至该折"></div>
  </div>
  <div class="linSheet"></div>
@@ -353,6 +353,15 @@
  </div>
  <div class="linReader" role="status" aria-live="polite" aria-atomic="true"></div>`;
     document.body.appendChild(modal);
+    // 接手滚动阅读时停在这一折，避免未读完就跳到下一页。
+    const readManually = () => {
+      if (!auto) return;
+      auto = false;
+      clearTimeout(timer);
+      updateControls();
+    };
+    for (const type of ['wheel', 'touchmove'])
+      find('.linPage').addEventListener(type, readManually, { passive: true });
     modal.addEventListener('click', (e) => {
       const button = e.target.closest('button');
       if (!button) {
@@ -392,6 +401,7 @@
     modal.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (e.altKey || e.metaKey || e.ctrlKey || e.isComposing) return;
+      if (['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) readManually();
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         advance(e.key === 'ArrowRight' ? 1 : -1);
@@ -429,8 +439,17 @@
   function schedule() {
     clearTimeout(timer);
     if (!auto || end() || counting || document.hidden || !modal.open) return;
-    const n = find('.linSheet').textContent.length;
-    timer = setTimeout(() => advance(1, true), Math.min(18000, Math.max(6900, n * 60)));
+    const page = find('.linPage'), sheet = find('.linSheet');
+    const n = sheet.textContent.length;
+    const advancePage = () => {
+      if (!auto || !modal.open || document.hidden) return;
+      const rest = sheet.offsetTop + sheet.offsetHeight - page.scrollTop - page.clientHeight;
+      if (rest > 2) {
+        page.scrollTop += Math.min(rest + 8, Math.ceil(page.clientHeight * .72));
+        timer = setTimeout(advancePage, 5200);
+      } else advance(1, true);
+    };
+    timer = setTimeout(advancePage, Math.min(18000, Math.max(6900, n * 75)));
   }
   function updateControls() {
     find('[data-lin="prev"]').disabled = !chapter && !index;
@@ -469,10 +488,17 @@
     paint(changed);
     if (newName() && !still()) countDown();
     else unveil();
-    const page = find('.linPage');
-    page.scrollTop = page.clientHeight < 425 && !changed ? find('.linSheet').offsetTop : 0;
+    if (opening) find('.linPage').scrollTop = 0;
+    else if (counting) fitLetter();
     if (modal.open && !modal.contains(document.activeElement))
       find('[data-lin="next"]').focus({ preventScroll: true });
+  }
+  function fitLetter() {
+    const page = find('.linPage'), sheet = find('.linSheet'), paths = find('.linPaths');
+    // 矮屏优先露出原笺和肖评，长笺始终从标题读起。
+    const top = sheet.offsetTop - (getComputedStyle(paths).position === 'sticky' ? paths.offsetHeight : 0) - 6;
+    // 头像本身也是选页按钮，翻折时不把它们截成半张脸。
+    page.scrollTop = page.scrollHeight - page.clientHeight >= top ? top : 0;
   }
   // 画像的中心沿两列山脊错落排布，大小屏共享同一条墨线。
   function paint(changed) {
@@ -546,6 +572,8 @@
     const [i, , kind, title, note] = leaf;
     const p = people[i];
     const rows = entries(leaf);
+    const day = rows[0].t.slice(5, 10);
+    const oneDay = rows.length > 1 && rows.every((q) => q.t.slice(5, 10) === day);
     const heading = p.title + ' · ' + (p.abode || p.mountain);
     const signed = chapter === 5 && index >= 5;
     const signature = signed
@@ -553,15 +581,15 @@
       : '';
     const relevant = rows
       .map(
-        (q) => `<div class="linWord">
- <time datetime="${esc(q.t.replace(' ', 'T'))}">${esc(q.t.slice(5))}</time>
+        (q) => `<div class="linWord${oneDay ? ' linTimed' : ''}">
+ <time datetime="${esc(q.t.replace(' ', 'T'))}" title="${esc(q.t)}">${esc(q.t.slice(oneDay ? 11 : 5))}</time>
  <blockquote>${esc(q.m)}</blockquote>
  </div>`
       )
       .join('');
     find('.linSheet').innerHTML = `<article class="linLetter">
  <div class="linHeading"><b>${kind}</b><h3>${title}</h3>${counter()}</div>
- <div class="linProvenance"><b>${esc(heading)}</b><span>${esc(rows[0].r)} · 弹幕原话</span></div>
+ <div class="linProvenance"><b>${esc(heading)}</b><span>${esc(rows[0].r)} · ${oneDay ? esc(day) + ' · ' : ''}弹幕原话</span></div>
  ${signature}
  ${relevant}
  <div class="linNotes"><b>${end() ? '出师肖评' : '肖评'}</b><p>${note}</p></div>
@@ -575,6 +603,7 @@
       '肖评，' + note
     ].join('。');
     updateControls();
+    fitLetter();
     if (revealFocus) find('[data-lin="next"]').focus({ preventScroll: true });
     schedule();
   }

@@ -1,0 +1,871 @@
+/* 山门常驻一行。窄屏让九卷随页上移，保留轻巧的目录与阅读设置。 */
+.mastHead {
+  display: contents;
+}
+body > header .mast {
+  width: min(1460px, 100% - 48px);
+  gap: clamp(10px, 1.25vw, 22px);
+}
+.mast .brand {
+  min-height: 44px;
+  order: 0;
+}
+.mast nav {
+  order: 1;
+  flex: 1;
+  gap: 0;
+  justify-content: space-evenly;
+}
+.mast nav button {
+  padding-inline: clamp(4px, 0.55vw, 11px);
+  font-size: clamp(16px, 1.2vw, 18px);
+  letter-spacing: 0.025em;
+}
+.mast .artsLink {
+  order: 2;
+}
+.mast #jmBrowse {
+  order: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex: none;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #eed299;
+  border-radius: 6px 2px;
+  color: #28302a;
+  font: 700 16px/1.25 var(--serif);
+  background: linear-gradient(120deg, #ffe6b8, #e3bd7a);
+  box-shadow: inset 0 0 0 2px #78532c28;
+}
+.mast #jmBrowse svg {
+  width: 17px;
+  height: 17px;
+}
+.mast #jmBrowse:is(:focus-visible, :hover) {
+  background: #ffedc8;
+}
+.mast .tools {
+  order: 4;
+  flex-shrink: 0;
+  gap: 5px;
+}
+#jmRoster {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  min-height: 38px;
+  color: #ffe2ad;
+  font: inherit;
+  letter-spacing: inherit;
+}
+#jmRoster .ico {
+  transform: rotate(90deg);
+  width: 16px;
+}
+#jmRoster:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1280px) {
+  .mast #sound span:last-child {
+    display: none;
+  }
+  .mast .brand {
+    font-size: 25px;
+    gap: 6px;
+  }
+  .mast .brand svg {
+    width: 32px;
+    height: 34px;
+  }
+}
+@media (max-width: 1160px) {
+  :root {
+    --stick: 56px;
+    --header: 104px;
+  }
+  body > header {
+    top: auto;
+    position: relative;
+    background: #091d1e;
+  }
+  body > header .mast {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding-top: var(--stick);
+  }
+  .mast .mastHead {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: var(--stick);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #071819fc;
+    border-bottom: 1px solid #96c9c125;
+    padding: 0 var(--gutter);
+  }
+  .mast #jmBrowse {
+    order: 1;
+  }
+  .mast .artsLink {
+    margin: 0;
+    height: 40px;
+    width: auto;
+    white-space: nowrap;
+    padding: 0 10px;
+  }
+  .mast .tools {
+    margin-left: auto;
+    gap: 8px;
+  }
+  .mast #sound span:last-child {
+    display: inline;
+  }
+  .mast #sound .wave,
+  .mast .brand svg {
+    display: flex;
+  }
+  body > header .mast nav {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: 48px;
+    height: auto;
+    gap: 0;
+    margin: 0;
+    padding: 0 var(--gutter);
+  }
+  body > header .mast nav button {
+    padding-inline: 0;
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 680px) {
+  :root {
+    --stick: 52px;
+    --header: 136px;
+  }
+  body > header .mast nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 42px 42px;
+    padding-inline: 9px;
+  }
+  .mast .mastHead {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .mast .brand {
+    font-size: 22px;
+    letter-spacing: 1px;
+    gap: 4px;
+  }
+  .mast .tools {
+    gap: 0;
+  }
+  .mast .tools button {
+    min-width: 40px;
+    min-height: 42px;
+    gap: 3px;
+  }
+  .mast .artsLink,
+  .mast #jmBrowse {
+    min-height: 38px;
+    height: 38px;
+    font-size: 15px;
+    gap: 4px;
+    padding-inline: 7px;
+  }
+  .mast #size,
+  .mast #motion {
+    font-size: 15px;
+  }
+}
+@media (max-width: 510px) {
+  .mast #sound span:last-child,
+  .mast .tools:before,
+  .mast .artsLink svg {
+    display: none;
+  }
+  .mast .brand svg {
+    width: 26px;
+    height: 28px;
+  }
+  .mast .mastHead {
+    gap: 6px;
+    padding-inline: 9px;
+  }
+  .mast .tools #sound {
+    min-width: 36px;
+  }
+}
+@media (max-width: 408px) {
+  .mast #jmBrowse svg {
+    display: none;
+  }
+  .mast .brand {
+    font-size: 20px;
+  }
+  .mast .mastHead {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  .mast .artsLink,
+  .mast #jmBrowse {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 366px) {
+  .mast .brand span {
+    display: none;
+  }
+  .mast .brand {
+    justify-content: center;
+    min-width: 32px;
+  }
+  .mast .artsLink,
+  .mast #jmBrowse {
+    padding-inline: 5px;
+    font-size: 14px;
+  }
+  body > header .mast nav button {
+    font-size: 15px;
+  }
+}
+
+/* 索引：桌面上一屏并列六栏，手机分类与检索不随结果滚走。 */
+#panel:has(.jmDirectory) {
+  width: 1110px;
+  height: min(92dvh, 790px);
+  background: linear-gradient(155deg, #112c2c, #0a1d20 58%, #0e2526);
+}
+.jmDirectory {
+  --gap: clamp(14px, 2.3vw, 30px);
+  padding: 0 var(--gap) var(--gap);
+}
+#panel:has(.jmDirectory) #inner {
+  scroll-padding-top: 84px;
+}
+#panel:has(.jmDirectory) #panelName {
+  text-align: left;
+  padding-left: 10px;
+  font-size: 18px;
+}
+.jmIndexHead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #102729;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.jmIndexHead label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  max-width: 380px;
+  padding: 0 12px;
+  color: var(--gold);
+  border: 1px solid #73999596;
+  background: #061a1c;
+  border-radius: 7px;
+}
+.jmIndexHead label:focus-within {
+  border-color: var(--gold);
+}
+#jmFind {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  font-size: max(16px, var(--body));
+  background: transparent;
+  color: var(--paper);
+  border: 0;
+  outline: 0;
+}
+#jmFind::placeholder {
+  color: #abc7c2;
+}
+.jmIndexHead div {
+  display: flex;
+  gap: 4px;
+}
+.jmIndexHead button {
+  color: #c7dcd8;
+  font-size: var(--small);
+  min-height: 42px;
+  white-space: nowrap;
+  min-width: 48px;
+  padding: 4px 11px;
+  border-radius: 6px;
+}
+.jmIndexHead button[aria-pressed='true'] {
+  color: #ffe1ad;
+  background: #e1b77020;
+  box-shadow: inset 0 0 0 1px #f3bd685e;
+}
+.jmSections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--gap);
+}
+.jmSections h3 {
+  font: 600 17px/1.5 var(--serif);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 19px 0 10px;
+  letter-spacing: 0.07em;
+}
+.jmSections h3:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  margin-left: 2px;
+}
+.jmSections h3:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, #94afa954, transparent);
+}
+.jmSections section {
+  --accent: #f4ce92;
+}
+.jmSections section:nth-child(2n) {
+  --accent: #93d7ca;
+}
+.jmSections section:nth-child(3n) {
+  --accent: #f4b8a3;
+}
+.jmSections section > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.jmSections button {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding: 10px 12px;
+  min-height: 70px;
+  border: 1px solid #93bdba38;
+  background: #8bc7bb0b;
+  border-radius: 6px;
+  text-align: left;
+  transition: background 0.15s;
+}
+.jmSections button b {
+  font: 600 calc(var(--body) + 1px)/1.4 var(--serif);
+  color: var(--paper);
+}
+.jmSections button small {
+  font: var(--caption)/1.55 var(--sans);
+  color: #bbd2ce;
+}
+.jmSections button:is(:hover, :focus-visible) {
+  background: #79c1bb18;
+  border-color: var(--accent);
+}
+.jmDirectory p {
+  margin: 26px auto;
+  text-align: center;
+  color: var(--muted);
+}
+.jmDirectory p button {
+  color: var(--gold);
+  min-height: 44px;
+}
+@media (max-width: 999px) {
+  .jmSections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jmIndexHead button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .jmIndexHead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 0 6px;
+    gap: 6px;
+  }
+  .jmIndexHead label {
+    max-width: none;
+  }
+  .jmIndexHead div {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .jmIndexHead button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0;
+    min-height: 40px;
+    font-size: 14px;
+  }
+  #panel:has(.jmDirectory) #inner {
+    scroll-padding-top: 122px;
+  }
+}
+@media (max-width: 660px) {
+  .jmSections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jmSections button {
+    padding: 8px;
+    min-height: 64px;
+  }
+  .jmSections h3 {
+    margin: 16px 0 8px;
+  }
+  #panel:has(.jmDirectory) {
+    max-width: calc(100% - 16px);
+    height: 95dvh;
+    max-height: 95dvh;
+  }
+}
+@media (max-height: 480px) {
+  .jmIndexHead {
+    position: static;
+  }
+  #panel:has(.jmDirectory) #inner {
+    scroll-padding-top: 6px;
+  }
+}
+
+/* 长卷内的二级入口 */
+.jmRelated {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.jmRelated button,
+.jmContents {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  border: 1px solid #d0ad706e;
+  background: #0a1d1ef5;
+  border-radius: 6px;
+  min-height: 42px;
+  font-size: var(--small);
+  padding: 5px 12px;
+}
+.jmRelated button:hover,
+.jmContents:focus-within {
+  border-color: var(--gold);
+}
+.jmContents {
+  justify-content: flex-start;
+  gap: 10px;
+  padding-block: 0;
+  margin-bottom: 12px;
+}
+.jmContents select {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  font: var(--body)/1.5 var(--sans);
+  background: #0a1d1e;
+  color: #f6deb1;
+  border: none;
+  min-height: 46px;
+}
+@media (max-width: 860px) {
+  .chapterHead .wrap:has(.jmRelated) #partNote {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  .jmRelated button {
+    font-size: 14px;
+    padding-inline: 9px;
+    min-height: 40px;
+  }
+  .jmRelated {
+    gap: 6px;
+  }
+  .chapterHead #part {
+    font-size: 13px;
+  }
+  body[data-page='2'] #part {
+    writing-mode: horizontal-tb;
+    letter-spacing: 1px;
+    padding: 7px 5px;
+  }
+  .chapterHead .wrap #partName {
+    flex: none;
+  }
+  .chapterHead .wrap #partNote {
+    max-width: none;
+    text-wrap: balance;
+  }
+  body[data-page='2'] .chapterHead #partNote {
+    display: none;
+  }
+  body[data-page='2'] #filters button,
+  body[data-page='4'] #filters button {
+    min-width: 42px;
+    justify-content: center;
+  }
+}
+@media (max-width: 410px) {
+  .chapterHead .wrap:has(.jmRelated) {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-block: 10px;
+  }
+  .chapterHead .wrap:has(.jmRelated) #part {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0;
+    padding: 6px 4px;
+  }
+  .chapterHead .wrap:has(.jmRelated) #partName {
+    font-size: 24px;
+  }
+  .jmRelated button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 366px) {
+  .chapterHead .wrap:has(.jmRelated) #part {
+    display: none;
+  }
+}
+
+/* 人物章节与联动 */
+.profile .bookmarks {
+  padding-inline: clamp(4px, 2vw, 16px);
+}
+.profile .bookmarks button {
+  font-size: var(--body);
+  position: relative;
+  color: #cdded9;
+}
+.profile .bookmarks [aria-current] {
+  color: #ffe0a1;
+  background: linear-gradient(to top, #d9ac5521, transparent);
+  box-shadow: inset 0 -2px #dfb875;
+}
+.profile .jmTogether {
+  border-top: 1px solid var(--line);
+  margin: 24px 0;
+  padding-top: 18px;
+}
+.profile .jmTogether h3 {
+  margin: 0 0 12px;
+  font: 600 1.18rem/1.5 var(--serif);
+  color: var(--paper);
+}
+.profile .jmTogether .jmDest button {
+  flex: auto;
+  min-height: 44px;
+  padding: 7px 10px;
+}
+.profile .jmTogether .jmDest [data-river] {
+  color: #b6ebdc;
+  border-color: #82bcab5c;
+  background: #65b0990d;
+}
+.profile .jmTogether .jmDest [data-river]:is(:hover, :focus-visible) {
+  background: #21504b;
+}
+.profile .bio .taleHead small,
+.profile .who small,
+.profile .bio .meta,
+.profile .bio .tale small,
+.profile .jmCastDeck small {
+  font-size: var(--caption);
+}
+.profile .bio .tale > p,
+.chapter > p,
+.entry > p,
+.vows article > p {
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+.profile .bio .tale > p:not(.note),
+.entry > p,
+.chapter > p:not(.note, .vigil) {
+  color: #d5e4df;
+}
+.profile .tale details summary {
+  padding-block: 9px;
+}
+.profile .bio {
+  overflow-wrap: anywhere;
+}
+.profile .sourceTitle {
+  padding-top: 4px;
+}
+#content .entry:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+.jmMovie .jmMovieText small,
+.jmCompanion small,
+.jmMapQuote small,
+.tree button small,
+.vows small,
+.library .leaf {
+  font-size: var(--caption);
+  line-height: 1.45;
+}
+.jmMapHeader .jmAtmos select,
+.jmMapHeader .jmAtmos button,
+.jmTrail select {
+  min-height: 42px;
+}
+.jmTrail select {
+  font-size: 16px;
+}
+.jmPrologue {
+  min-height: 40px;
+}
+body #toTop {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  z-index: 4;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: max(12px, env(safe-area-inset-right));
+  opacity: 1;
+}
+body:has(dialog[open]) #toTop {
+  visibility: hidden;
+}
+#toTop:hover {
+  background: #28453d;
+}
+#toTop svg {
+  pointer-events: none;
+}
+@media (max-width: 925px) {
+  #finder input {
+    font-size: max(16px, var(--body));
+  }
+}
+@media (max-width: 760px) {
+  #jmStageLinks button b {
+    font-size: clamp(13px, 3.65vw, 16px);
+  }
+  #jmStageLinks {
+    grid-template-columns: 1fr 1fr 1.15fr 1.37fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  #content .card .body .id,
+  .card .body .famous small,
+  .card .scrollRank {
+    font-size: var(--caption);
+  }
+  #content .card .body .famous {
+    font-size: var(--body);
+    line-height: 1.6;
+  }
+  #content .card .body .line {
+    font-size: var(--small);
+  }
+  .jmMovie .jmMovieText small {
+    line-height: 1.45;
+  }
+  .jmScroll [data-peak] {
+    font-size: 16px;
+  }
+}
+@media (max-width: 580px) {
+  #jmQuests button small {
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  #jmQuests button b {
+    font-size: clamp(16px, 4.45vw, 18px);
+  }
+  .large #jmQuests button small {
+    font-size: 14px;
+  }
+  .large #jmQuests button b {
+    font-size: 17px;
+  }
+}
+@media (max-width: 374px) {
+  #jmQuests button {
+    padding-inline: 5px;
+    gap: 2px 4px;
+  }
+  #jmQuests button b {
+    letter-spacing: 0;
+  }
+  .profile .bookmarks button {
+    font-size: min(var(--body), 17px);
+  }
+}
+@media (max-height: 480px) {
+  #panel .panelbar {
+    height: 40px;
+  }
+  .profile .bookmarks button {
+    min-height: 38px;
+  }
+  .profile .switch {
+    padding-block: 1px;
+  }
+  .profile .switch > * {
+    min-height: 36px;
+  }
+}
+
+/* 小屏把回顶收进工具栏，避免压在正文的收藏、分享或头像上。 */
+@media (max-width: 1160px) {
+  .mast #toTop {
+    position: static;
+    order: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border-color: #d9b37466;
+    flex: none;
+    background: #e7ac460d;
+    box-shadow: none;
+  }
+  .mast #toTop svg {
+    width: 19px;
+  }
+}
+@media (max-width: 465px) {
+  .mast .mastHead:has(#toTop:not([hidden])) .brand span {
+    display: none;
+  }
+  .mast #toTop {
+    width: 36px;
+    height: 38px;
+  }
+}
+@media (max-width: 366px) {
+  .mast .mastHead:has(#toTop:not([hidden])) #jmBrowse span span {
+    display: none;
+  }
+}
+.jmDirectory.searching .jmSections section:last-child {
+  order: -1;
+}
+@media (min-width: 1000px) {
+  #panel:has(.jmDirectory) {
+    height: min(94dvh, 730px);
+  }
+  .jmSections:not(:has(section:not([hidden]) ~ section:not([hidden]))) section {
+    grid-column: 1/-1;
+  }
+  .jmSections:not(:has(section:not([hidden]) ~ section:not([hidden]))) section > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.jmSections [data-dest^='river'] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.jmSections [data-dest^='river'] img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(80%, 158px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  mask-image: linear-gradient(90deg, transparent, #000 72%);
+  z-index: -1;
+  opacity: 0.85;
+}
+.jmSections [data-dest^='river'] :is(b, small) {
+  text-shadow:
+    0 1px 3px #061718,
+    0 0 5px #061718;
+}
+.jmSections [data-dest^='river'] small {
+  color: #fff2da;
+}
+.jmSections [data-dest^='member-']:has(img) {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 9px;
+}
+.jmSections [data-dest^='member-'] img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  grid-row: 1/3;
+  border: 1px solid #d4b97b88;
+}
+@media (max-width: 380px) {
+  .jmSections [data-dest^='member-']:has(img) {
+    column-gap: 6px;
+  }
+  .jmSections [data-dest^='member-'] img {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (min-width: 1100px) {
+  body[data-page='0'] #finder {
+    width: 305px;
+  }
+}
+
+/* 单独翻列传时，给同框的两人都留足画面。 */
+.jmDirectory:has([data-kind='5'][aria-pressed='true']) .jmSections {
+  grid-template-columns: minmax(0, 1fr);
+}
+.jmDirectory:has([data-kind='5'][aria-pressed='true']) [data-dest^='river'] {
+  padding: 0 0 9px;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  row-gap: 8px;
+}
+.jmDirectory:has([data-kind='5'][aria-pressed='true']) [data-dest^='river'] img {
+  position: static;
+  grid-column: 1/-1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.8;
+  opacity: 1;
+  mask-image: none;
+}
+.jmDirectory:has([data-kind='5'][aria-pressed='true']) [data-dest^='river'] b {
+  padding-left: 9px;
+}
+.jmDirectory:has([data-kind='5'][aria-pressed='true']) [data-dest^='river'] small {
+  padding-right: 9px;
+  color: var(--gold);
+}
+@media (min-width: 760px) {
+  .jmDirectory:has([data-kind='5'][aria-pressed='true']) .jmSections section > div {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+  }
+}

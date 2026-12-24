@@ -145,11 +145,11 @@ body[data-page='0'] #jqPortal {
 .jqPills button,
 .jqVoid button,
 .jqLinks button {
-  min-height: 38px;
+  min-height: 42px;
   font-size: var(--small);
   padding: 5px 12px;
   border-radius: 5px;
-  border: 1px solid #64888473;
+  border: 1px solid #57736f;
   color: #e8e8d7;
 }
 .jqPills button:is(:hover, [aria-pressed='true']),
@@ -160,15 +160,14 @@ body[data-page='0'] #jqPortal {
   border-color: #d3a66b;
 }
 .jqFilter {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 10px 0 0;
 }
 .jqFilter select,
 .jqRefine select {
   min-width: 0;
   border: 1px solid #557571;
   background: #112a2a;
-  min-height: 39px;
+  min-height: 42px;
   border-radius: 5px;
   padding: 3px 8px;
   color: #f0e6d1;
@@ -176,7 +175,29 @@ body[data-page='0'] #jqPortal {
 }
 .jqTotal {
   margin-left: auto;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+.jqTotal:empty {
+  display: none;
+}
+.jqPills [data-jq-fold] svg {
+  transform: rotate(90deg);
+  width: 15px;
+  height: 15px;
+}
+.jqPills [data-jq-fold][aria-expanded='true'] svg {
+  transform: rotate(-90deg);
+}
+.jqPills [data-jq-fold].hasFilter {
+  color: var(--gold);
+  border-color: #bf9d6a;
+}
+#jqAdvanced {
+  padding-top: 10px;
+}
+.jqCards {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
 }
 .jqCard {
   padding: 18px 0 12px;
@@ -205,8 +226,9 @@ body[data-page='0'] #jqPortal {
 .jqReview summary {
   cursor: pointer;
   font-size: var(--small);
-  color: #d2b887;
-  padding: 7px 0;
+  color: #e7c894;
+  min-height: 42px;
+  padding: 9px 0;
 }
 .jqReview p {
   padding: 3px 0 7px 13px;
@@ -220,6 +242,7 @@ body[data-page='0'] #jqPortal {
 }
 .jqButtons button {
   min-height: 42px;
+  padding-inline: 3px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -293,13 +316,30 @@ body[data-page='2'] #jqArchive {
 .jqShare {
   color: var(--gold);
   font-size: 14px;
-  min-height: 40px;
+  min-height: 42px;
   white-space: nowrap;
   gap: 3px;
 }
 .jqShortcuts button:hover,
 .jqShare:hover {
   color: #ffeac6;
+}
+.jqShortcuts [data-jq-open="saved"] span {
+  margin-left: 4px;
+  color: #c5d8d5;
+  font-variant-numeric: tabular-nums;
+}
+#content.quotes .say [data-jq-keep] {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: #c5d8d5;
+  font-size: var(--small);
+}
+#content.quotes .say [data-jq-keep]:is(:hover, [aria-pressed=true]) {
+  color: var(--gold);
 }
 body[data-page='2'] #results {
   margin: 0 0 12px;
@@ -316,8 +356,26 @@ body[data-page='2'] #results {
   flex-wrap: wrap;
   gap: 0 8px;
 }
+#panel:has(.jqDesk:is([data-quote-id], [data-empty-saved])) {
+  height: fit-content;
+}
+#panel:has(.jqDesk:is([data-quote-id], [data-empty-saved])) #inner {
+  flex: 0 1 auto;
+}
 .jqDesk[data-quote-id] .jqCard {
-  padding-top: 22px;
+  border: none;
+  padding-bottom: 0;
+}
+.jqDesk[data-quote-id] .jqCard blockquote {
+  font-size: calc(var(--quote) + 3px);
+  line-height: 1.6;
+  color: #ffdfaa;
+  margin-block: 12px;
+}
+.jqDesk[data-quote-id] .jqButtons {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
 }
 @media (max-width: 960px) {
   body[data-page='2'] .toolbar {
@@ -334,6 +392,10 @@ body[data-page='2'] #results {
   }
 }
 @media (max-width: 680px) {
+  #content.quotes .say [data-jq-keep] {
+    right: 7px;
+    top: 7px;
+  }
   body[data-page='2'] #filters button {
     font-size: clamp(14px, 3.7vw, 16px);
     gap: 3px;
@@ -420,12 +482,24 @@ body[data-page='2'] #results {
   }
   .jqPills button {
     font-size: 14px;
-    min-height: 36px;
-    padding: 4px 9px;
+    min-height: 42px;
+    padding: 4px 8px;
+  }
+  .jqDesk > .jqPills {
+    display: grid;
+    grid-template-columns: 1.1fr 1.15fr 1fr .86fr;
+    gap: 5px;
+  }
+  .jqDesk > .jqPills button {
+    padding-inline: 1px;
+  }
+  .jqTotal {
+    grid-column: 1/-1;
+    font-size: 14px;
   }
   .jqFilter {
     gap: 6px;
-    padding: 10px 0;
+    padding-top: 8px;
   }
   .jqFilter select {
     flex: 1;
@@ -437,6 +511,7 @@ body[data-page='2'] #results {
   .jqButtons button {
     gap: 3px;
     font-size: 14px;
+    padding-inline: 0;
   }
   .jqButtons svg {
     width: 16px;
@@ -457,13 +532,16 @@ body[data-page='2'] #results {
   .jqButtons [data-jq-links] svg {
     display: none;
   }
-  .jqFilter {
-    flex-wrap: wrap;
-  }
-  .jqFilter select {
-    min-width: 108px;
+  .jqDesk > .jqPills {
+    gap: 4px;
   }
   .jqButtons {
     gap: 4px 10px;
+  }
+  .jqDesk > .jqPills [data-jq-fold] svg {
+    width: 12px;
+  }
+  .jqPills button {
+    padding-inline: 5px;
   }
 }

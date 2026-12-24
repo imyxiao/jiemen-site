@@ -48,7 +48,7 @@
   position:relative;
   color:var(--mxMint);
   font:600 var(--body)/1 var(--serif);
-  min-width:0; min-height:40px; border-radius:4px;
+  min-width:0; min-height:44px; border-radius:4px;
   background:#81d6b414; border-bottom:2px solid #7ebfa5a0;
 }
 .jmMirror .mxSteps [aria-current] {
@@ -56,6 +56,7 @@
 }
 .jmMirror .mxSteps :disabled {
   color:#a1b5b1; background:#05151970; border-color:#648b8236; cursor:default; opacity:1;
+  -webkit-text-fill-color: currentColor;
 }
 .jmMirror .mxClue { color:var(--muted); font-size:var(--small); gap:10px; }
 .jmMirror .mxClue b {
@@ -129,7 +130,7 @@
 .jmMirror progress::-webkit-progress-bar { background:#253f3e; }
 .jmMirror progress::-webkit-progress-value { background:linear-gradient(90deg,#5bafa0,#f2d38d); border-radius:6px; }
 .jmMirror .mxLedger { font-size:var(--small); color:#c4d7d3; }
-.jmMirror .mxLedger summary { padding:10px 0; cursor:pointer; color:var(--mxGold); }
+.jmMirror .mxLedger summary { padding:10px 0; min-height:44px; cursor:pointer; color:var(--mxGold); }
 .jmMirror .mxLedger button {
   display:grid; grid-template-columns:1fr 16px; gap:3px 10px;
   font-size:var(--small); padding:10px; margin:7px 0;
@@ -151,7 +152,7 @@
 .jmMirror .mxOriginal small { color:var(--muted); font-size:var(--caption); }
 @media(max-width:510px) {
   .jmMirror .mxSteps { gap:3px; margin:15px 0; }
-  .jmMirror .mxSteps button { min-height:36px; }
+  .jmMirror .mxSteps button { font-size:var(--small); }
   .jmMirror h3 { font-size:var(--quote); margin:8px 0 13px; }
   .jmMirror .mxChoices button, .jmMirror .mxPartner { gap:9px; padding:10px; }
   .jmMirror .mxChoices i { width:26px; height:26px; }
@@ -168,7 +169,7 @@
   .jmMirror h2 { font-size:21px; }
   .jmMirror .mxChoices .ico { display:none; }
   .jmMirror .mxClue,.jmMirror .mxTools { gap:8px; }
-  .jmMirror .mxTools button { padding-inline:9px; }
+  .jmMirror .mxTools button { padding-inline:9px; margin-left:auto; }
 }
 @media(prefers-reduced-motion:no-preference) {
   html:not(.still) .jmMirror .mxGlass { animation:mxLight .75s ease-out; }

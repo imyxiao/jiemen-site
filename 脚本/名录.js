@@ -1042,7 +1042,7 @@ function story(s) {
     days = new Set(s.parts.map((x) => x.t.slice(5, 10))),
     multi = rooms.size > 1 || days.size > 1;
   return (
-    '<article class="entry"><div class="num">卷' +
+    '<article class="entry" data-story="' + s.i + '"><div class="num">卷' +
     numeral(s.i) +
     '　·　' +
     (multi ? '跨卷对读' : esc(s.parts[0].t.slice(5, 10) + '　' + s.parts[0].r)) +
@@ -1109,7 +1109,7 @@ function controls() {
     .join('');
   field.placeholder =
     [
-      '搜称谓、斗鱼 ID、UID、仙境',
+      '搜称谓、斗鱼 ID 或 UID',
       '搜人物、房间、故事',
       '搜原话、人物、房间、眉批',
       '',
@@ -1199,6 +1199,7 @@ function render() {
   if (tab === 0) showing = items;
 
   grid.innerHTML = items.map((x) => [card, story, quote, null, volume][tab](x)).join('');
+  if (tab === 1) window.JMGuide?.contents(items);
   if (tab === 0 && !filter && !rosterQuery) grid.insertAdjacentHTML('beforeend', nightAd());
   if (tab === 2 && window.JMQuotes) return window.JMQuotes.report(filter, rows.length, items.length);
   $('#results').innerHTML =
@@ -1254,6 +1255,7 @@ function switchTab(n, scroll = true) {
   }
   document.title = '杰门群英录 2.0 · ' + tabs[n];
   window.JMNav?.tab(n);
+  window.JMGuide?.section(n);
 }
 function life(p) {
   const scenes = stories.filter((s) => s.parts.some((q) => q.p.i === p.i)),
@@ -2040,23 +2042,30 @@ function trialName() {
   return grade(exam.score);
 }
 function trialHome() {
-  const resumes = trialSlots.map((slot) => {
+  function cover(slot, action, level, description) {
     const paper = trialSaved.get(slot);
-    if (!paper) return '';
-    const verb = paper.finished && paper.last ? '回看' : '续答';
-    const name = trialNames[slot] + (paper.previous ? '错简' : '');
-    return `<button class="resumePaper" data-resume="${slot}">${verb}${name} · ${paper.log.length} / ${paper.total} ${icon('arrow')}</button>`;
-  }).join('');
-  const fresh = (slot) => trialSaved.has(slot) ? '重开 · ' : '';
+    const title = trialNames[slot];
+    if (paper) {
+      const verb = paper.finished && paper.last ? '回看' : '续答';
+      level = `${verb} · ${paper.log.length} / ${paper.total}`;
+      const place = paper.previous ? '错简重修' : slot === 'draw' ? '随缘五问' : `第${numeral(paper.g)}关`;
+      description = `${place} · 已答中 ${paper.score} 题`;
+    }
+    return `<div class="paperChoice" data-kind="${slot}">
+      <button class="paperFront" ${paper ? `data-resume="${slot}"` : action}>
+        <small>${level}</small><b>${title} ${icon('arrow')}</b><span>${description}</span>
+      </button>
+      ${paper ? `<button class="paperRestart" ${action}>重开${title}</button>` : ''}
+    </div>`;
+  }
   return `<div class="seal">戒律堂监试　◇　藏经阁命题</div>
     <h2>阁下的杰学，修至第几重？</h2>
     <p>祖师隐身，亲临监考。方才怕你不知，已在公屏说了。</p>
-    ${resumes}
     <p class="paperRules">${trialLocal ? '三卷各留一份进度，重开只替换所选一卷。' : '浏览器未能存卷。本页可随时换卷，刷新后进度可能丢失。'}</p>
     <div class="papers">
-      <button data-start><small>${fresh('entry')}初阶 · 二十五问</small><b>入门卷 ${icon('arrow')}</b><span>补半句，辨真迹。听见三声，莫急着答。</span></button>
-      <button data-deep><small>${fresh('deep')}进阶 · 二十五问</small><b>亲传卷 ${icon('arrow')}</b><span>比师徒，排旧笺。连祖师也得翻弹幕。</span></button>
-      <button data-draw-paper><small>${fresh('draw')}随缘 · 抽签五问</small><b>一盏茶 ${icon('arrow')}</b><span>两卷随机拈题，一盏茶间便见分晓。</span></button>
+      ${cover('entry', 'data-start', '初阶 · 二十五问', '补半句，辨真迹。听见三声，莫急着答。')}
+      ${cover('deep', 'data-deep', '进阶 · 二十五问', '比师徒，排旧笺。连祖师也得翻弹幕。')}
+      ${cover('draw', 'data-draw-paper', '随缘 · 抽签五问', '两卷随机拈题，一盏茶间便见分晓。')}
     </div>
     <div class="jpAside"><button data-fun="mirror">照心鉴 · 测测你是杰门中的谁 ${icon('arrow')}</button><button data-fun="court">杰门刑堂 · 今日你来判 ${icon('arrow')}</button></div>
     ${window.JMPlay.promo()}
@@ -2183,7 +2192,7 @@ function trialEnd() {
     })
     .join('');
   return `<div class="final">${figure}<div>
-    <small>${trialNames[mode]}　${full ? stage + ' ' + marks + ' / 5　·　' : ''}共中 ${score} / ${log.length}</small>
+    <small class="paperScore"><span>${trialNames[mode]}</span>${full ? `<span>${stage} ${marks} / 5</span>` : ''}<span>共中 ${score} / ${log.length}</span></small>
     <h2>${name}</h2><p>${remark}</p></div></div>
     <div class="paperMarks" aria-label="各题成绩">${log
       .map(
@@ -2191,7 +2200,7 @@ function trialEnd() {
           `<span class="${m.ok ? 'hit' : 'miss'}" title="第${i + 1}问${m.ok ? '答对' : '答错'}">${m.ok ? '✓' : '×'}</span>`
       )
       .join('')}</div>
-    <p class="paperStats">最多连中 ${best} 问　·　借灯 ${hints} 次　·　失手 ${log.length - score} 问</p>
+    <p class="paperStats"><span>最多连中 ${best} 问</span><span>借灯 ${hints} 次</span><span>失手 ${log.length - score} 问</span></p>
     <div class="trialnav"><button class="ornate" ${action}${icon('arrow')}</button>
     ${last && mode !== 'repair' ? '<button class="to" data-result>抄录战帖</button>' : ''}
     ${miss.length ? `<button class="to" data-repair>只练错简 · ${miss.length} 问</button>` : ''}
@@ -2212,6 +2221,9 @@ function trialRefresh(focus) {
   if (focus) {
     const element = grid.querySelector(focus);
     element?.focus({ preventScroll: true });
+    if (focus === 'h2' && element && element.getBoundingClientRect().top < ($('.mastHead')?.offsetHeight || $('header').offsetHeight)) {
+      element.scrollIntoView({ block: 'start' });
+    }
     return;
   }
   grid.focus({ preventScroll: true });
@@ -2224,7 +2236,7 @@ function trialMark(pick) {
   trialRefresh('.explain');
   const feedback = $('.feedback'),
     rect = feedback.getBoundingClientRect();
-  const safe = $('header').offsetHeight + 10;
+  const safe = ($('.mastHead')?.offsetHeight || $('header').offsetHeight) + 10;
   if (rect.bottom > innerHeight - 18 || rect.top < safe) {
     window.scrollBy(0, rect.height > innerHeight - safe - 18 ? rect.top - safe : rect.bottom - innerHeight + 18);
   }
@@ -2653,8 +2665,9 @@ topBtn.onclick = () => {
   window.scrollTo(0, 0);
   $('[data-tab][aria-pressed=true]').focus({ preventScroll: true });
 };
+const profileSections = ['.tale', '.stats', '.ode, .sutra', '.sourceTitle', '.jmTogether'];
 function jumpTo(n) {
-  const target = inner.querySelector(['.tale', '.stats', '.ode, .sutra', '.sourceTitle'][n]);
+  const target = inner.querySelector(profileSections[n]);
   if (!target) return;
   const gap = inner.querySelector('.bookmarks').offsetHeight + 12;
   inner.scrollTop += target.getBoundingClientRect().top - inner.getBoundingClientRect().top - gap;
@@ -2683,7 +2696,13 @@ function profile(id, step = false) {
     .filter(([, v]) => v)
     .map(([k, v]) => '<span><small>' + k + '</small>' + esc(v) + '</span>')
     .join('');
-  const sections = ['小传', stats && '法宝', p.poem ? '题诗' : p.chant && '心诀', p.tags.length ? '原话' : ''];
+  const sections = [
+    [0, '小传'],
+    [4, '同游'],
+    [1, stats && '法宝'],
+    [2, p.poem ? '题诗' : p.chant && '心诀'],
+    [3, p.tags.length && '原话']
+  ];
   const homepage = /^https:\/\/yuba\.douyu\.com\/member\/[a-z0-9]+(?:\/|$)/i.test(p.url)
     ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">鱼吧主页 ↗</a>'
     : '';
@@ -2692,10 +2711,10 @@ function profile(id, step = false) {
       p.tone +
       '">' +
       who(p, true) +
-      (sections.filter(Boolean).length > 1
-        ? '<div class="bookmarks">' +
+      (sections.filter(([, title]) => title).length > 1
+        ? '<div class="bookmarks" role="group" aria-label="小传章节">' +
           sections
-            .map((title, k) => (title ? '<button data-jump="' + k + '">' + title + '</button>' : ''))
+            .map(([k, title]) => (title ? '<button data-jump="' + k + '">' + title + '</button>' : ''))
             .join('') +
           '</div>'
         : '') +
@@ -2705,10 +2724,12 @@ function profile(id, step = false) {
           fireLamp() +
           '<p>赤鳞卧西极，一炬照万沙；<br>不求域外拜，但使识宗名。</p></div>'
         : '') +
+      tale(p) +
+      '<section class="jmTogether"><h3>与' + esc(p.title) + '同游</h3>' +
       artsLinks(p) +
       window.fateLinks(p) +
-      tale(p) +
       window.JMArt.strip(id) +
+      '</section>' +
       (stats ? '<div class="stats">' + stats + '</div>' : '') +
       (p.story ? '<p>' + esc(p.story) + '</p>' : '') +
       (p.legend ? '<p class="note">' + esc(p.legend) + '</p>' : '') +
@@ -2735,7 +2756,23 @@ function profile(id, step = false) {
     step,
     'member-' + p.uid
   );
+  highlightSection();
 }
+function highlightSection() {
+  const bar = inner.querySelector('.profile .bookmarks');
+  if (!bar) return;
+  const stops = [...bar.querySelectorAll('[data-jump]')];
+  const line = inner.getBoundingClientRect().top + bar.offsetHeight + 20;
+  const active = stops.filter((button) => {
+    const target = inner.querySelector(profileSections[button.dataset.jump]);
+    return target && target.getBoundingClientRect().top <= line;
+  }).at(-1) || stops[0];
+  for (const button of stops) {
+    if (button === active) button.setAttribute('aria-current', 'location');
+    else button.removeAttribute('aria-current');
+  }
+}
+inner.addEventListener('scroll', highlightSection, { passive: true });
 function turn(n) {
   if (focusId >= 0 && cycle.length > 1)
     profile(cycle[(cycle.indexOf(focusId) + n + cycle.length) % cycle.length], true);
@@ -2766,7 +2803,7 @@ function draw(chosen) {
       icon('cast') +
       '再抽一签</button></div></div>',
     '杰门灵签',
-    pane.open,
+    !!currentPane?.route?.startsWith('lot-'),
     'lot-' + q.id
   );
 }
@@ -2833,7 +2870,10 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button,a');
   if (!b) return;
   const d = b.dataset;
-  if ('tab' in d) switchTab(+d.tab);
+  if ('tab' in d) {
+    switchTab(+d.tab);
+    if (tab === 0) window.JMGuide?.roster();
+  }
   if ('filter' in d) {
     filter = +d.filter;
     all('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', x === b));
@@ -2882,6 +2922,7 @@ document.addEventListener('keydown', (e) => {
     }
     return;
   }
+  if (e.target.closest('input, select, [contenteditable], dialog')) return;
   if (!$('.toolbar').hidden && !$('#finder').hidden && e.key === '/' && !e.metaKey && !e.ctrlKey) {
     e.preventDefault();
     $('#shelf').scrollIntoView();

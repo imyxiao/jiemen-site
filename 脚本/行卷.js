@@ -21,9 +21,28 @@
   // history.go 是异步的。回退途中若已打开另一页，保留新的选择。
   function returned() {
     if (!returning) return false;
-    const { source, target } = returning;
+    const { source, target, direct } = returning;
+    if (direct && hash() === direct) {
+      // 个别浏览器先派发直达的 hashchange，稍后才完成旧的 history.go。
+      // 若浏览器已经取消了回退，仍须打开直达页。
+      const pending = returning;
+      setTimeout(() => {
+        if (returning !== pending || hash() !== direct) return;
+        returning = null;
+        restore();
+      }, 160);
+      return true;
+    }
     returning = null;
-    if (hash() !== target || source === here) return false;
+    if (hash() !== target) return false;
+    // 先收到直达地址的 popstate，随后才到旧卷的回退。让 restore 按新地址开卷。
+    if (direct && here === source) {
+      try {
+        history.pushState(null, '', '#' + direct);
+      } catch {}
+      return false;
+    }
+    if (source === here) return false;
     const trail = source.trail.slice(0, source.trail.lastIndexOf(target) + 1);
     mark(here.key, here.layer, here.layer === 'chapter' ? [] : trail, false);
     return true;
@@ -32,7 +51,11 @@
     here = { key, layer, base: tab, trail };
     const next = location.href.split('#')[0] + '#' + key;
     try {
-      history[replace ? 'replaceState' : 'pushState']({ jm: here }, '', next);
+      const state = { jm: here };
+      if (replace && key === 'directory' && history.state?.jm?.key === key) {
+        state.directory = history.state.directory;
+      }
+      history[replace ? 'replaceState' : 'pushState'](state, '', next);
     } catch {
       // 某些本地文件浏览器禁用 History API，阅读和复制仍可使用。
     }
@@ -71,11 +94,20 @@
   function closed(...layers) {
     if (!restoring && layers.includes(here.layer)) {
       if (pane.open && currentPane?.route) retreat(currentPane.route, 'panel');
+      else if (here.layer !== 'panel' && here.trail.includes('directory')) retreat('directory', 'panel');
       else retreat(chapters[tab], 'chapter');
     }
   }
   window.JMNav = {
     go,
+    visit(key) {
+      const index = chapters.indexOf(key);
+      if (index >= 0) {
+        if (pane.open) closePane();
+        switchTab(index);
+      } else if (JMStage.matches(key)) JMStage.open(key, true);
+      else read(key);
+    },
     panel,
     closed,
     seal() {
@@ -101,6 +133,7 @@
     const i = Number(value) - 1;
     const p = people.find((person) => String(person.uid) === value);
     if (/^(court|translate|mirror|romance)(-|$)/.test(key)) return JMFun.open(key);
+    if (key === 'directory') return JMGuide.open();
     if (key === 'quotes') return JMQuotes.open();
     if (/^quote-[a-z\d-]+$/i.test(key)) return JMQuotes.open(key.slice(6));
     if (key === 'photo') return photograph();
@@ -183,7 +216,9 @@
         else read(key);
       }
       const target = rendered || { key: chapters[base], layer: 'chapter' };
-      mark(target.key, target.layer, saved?.trail || [], true);
+      // 已在正确历史项时沿用它，避免极速翻卷触发 WebKit 的 History 写入上限。
+      if (saved?.key === target.key && saved.layer === target.layer && saved.base === tab) here = saved;
+      else mark(target.key, target.layer, saved?.trail || [], true);
     } finally {
       restoring = false;
     }
@@ -193,7 +228,10 @@
   gate.addEventListener('close', () => {
     if (!gate.open && history.state?.seal) history.back();
   });
-  addEventListener('popstate', () => {
+  addEventListener('popstate', (event) => {
+    if (returning && !event.state?.jm && hash() !== returning.target && hash() !== returning.source.key) {
+      returning.direct = hash();
+    }
     if (history.state?.seal) gate.showModal();
     else if (gate.open) gate.close();
   });

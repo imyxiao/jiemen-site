@@ -17,11 +17,15 @@
   margin: 8px 0 22px;
 }
 .jdPromo > span {
-  height: 128px;
+  min-height: 128px;
+  align-self: stretch;
+  position: relative;
   display: block;
   mask-image: linear-gradient(90deg, #000 70%, transparent);
 }
 .jdPromo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -139,6 +143,7 @@
   font: 600 17px/1.55 var(--serif);
   color: #edd8b4;
   display: block;
+  text-wrap: balance;
 }
 .jdMenu i {
   margin-left: auto;
@@ -155,6 +160,7 @@
   justify-content: flex-start;
 }
 .jdPanel img {
+  flex: none;
   width: 40%;
   height: auto;
   align-self: stretch;
@@ -166,8 +172,12 @@
 .jdPanel p {
   margin: 0;
 }
+article:has(.jdReveal) .jdPanel p {
+  text-wrap: balance;
+}
 .jdPanel h2 {
   font-size: 30px;
+  text-wrap: balance;
 }
 .jdChoices {
   display: grid;
@@ -225,6 +235,13 @@
   font: 18px/1.75 var(--kai);
   margin-bottom: 0;
 }
+.jdPicked {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: #bcd2c8;
+  font: 15px/1.6 system-ui, sans-serif;
+}
 .jdStory p {
   font: 18px/1.92 var(--serif);
 }
@@ -244,7 +261,7 @@
   }
   .jdPromo small,
   .jdPromo em {
-    font-size: 12px;
+    font-size: 14px;
     display: block;
   }
   .jdPromo b {
@@ -253,7 +270,10 @@
     margin: 4px 0;
   }
   .jdPromo > span {
-    height: 105px;
+    min-height: 105px;
+  }
+  .jdPromo img {
+    object-position: 36% 42%;
   }
   .jdPanel {
     display: block;
@@ -275,6 +295,15 @@
   .jdFoot a {
     font-size: 14px;
     padding: 8px 10px;
+  }
+  .jdScore + .jdFoot > * {
+    flex: 1 0 auto;
+    text-align: center;
+  }
+  .jdFoot button[data-dp] {
+    background: #e7c087;
+    color: #122523;
+    font-weight: 600;
   }
   .jdTheatre small {
     font-size: 13px;
@@ -298,8 +327,17 @@
     font-size: 13px;
   }
   .jdFoot small {
-    font-size: 12px;
+    font-size: 13px;
   }
+}
+.large .jdTheatre :is(p, .jdChoices button, blockquote) {
+  font-size: 19px;
+}
+.large .jdTheatre :is(.jdMenu b, .jdPicked) {
+  font-size: 17px;
+}
+.large .jdTheatre small {
+  font-size: 14px;
 }
 @media (max-width: 1150px) and (min-width: 761px) {
   #jmStageLinks button > i {

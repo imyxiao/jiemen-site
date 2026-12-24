@@ -175,7 +175,7 @@
       <div class="mxSteps" role="group" aria-label="已答各题可回看">${steps}</div>
       <div class="mxClue"><b>${place}</b>第 ${cursor + 1} / ${count} 问　·　${weight} 分</div>
       <h3 tabindex="-1">${ask}</h3><div class="mxChoices">${choices}</div>
-      <div class="mxTools"><span>${editing ? '改选一项，即可重新开签。' : cursor ? '点上方题号，可回头改选。' : '无关对错，凭心选一项。'}</span>
+      <div class="mxTools"><span>${editing ? '改选一项，即可重新开签。' : answers.length ? '点上方题号，可回头改选。' : '无关对错，凭心选一项。'}</span>
       ${editing ? '<button class="jpBtn" data-mr-finish>回看签文</button>' : cursor ? `<button class="jpBtn" data-mr-to="${cursor - 1}">上一问</button>` : ''}</div>
       <p class="mxQuiet">${stored ? '所选仅留本机。分享签文时只带人物编号。' : '浏览器未能留卷，进度仅在本页保留。'}</p>`, 'mirror', replace);
   }
@@ -210,10 +210,9 @@
     const partner = friend ? `<button class="mxPartner" data-person="${friend.i}">${pic(friend.i)}<span>
       <small>最佳同门</small><strong>${esc(friend.title)}</strong>
       <span>${sign.bond}</span></span>${icon('arrow')}</button>` : '';
-    const again = answers.length && !mine
-      ? `<button class="jpBtn" data-mr-return>${own ? '看我的签' : '继续作答'}</button>` : '';
-    const retry = mine || !answers.length
-      ? `<button class="jpBtn" data-mr-new>${mine ? '再照一次' : '我也测测'}</button>` : '';
+    const play = answers.length
+      ? `<button class="jpBtn primary" data-mr-return>${own ? '看我的签' : '继续作答'}</button>`
+      : '<button class="jpBtn primary" data-mr-new>我也测测</button>';
     render(`<div class="mxResult" data-mr-uid="${sign.uid}">
        <div class="mxIdentity">
          <div class="mxGlass">${pic(p.i)}</div>
@@ -226,8 +225,10 @@
        <div class="mxPoem">${sign.verse.replace('，', '，<wbr>')}</div>
        <p class="mxNote">${sign.note}</p>
        ${mine ? breakdown(own) : ''}
-       <div class="mxButtons"><button class="jpBtn primary" data-share-route="${key}">分享此签 ${icon('arrow')}</button>
-         <button class="jpBtn" data-person="${p.i}">访${title}</button>${again}${retry}</div>
+       <div class="mxButtons">${mine ? '' : play}
+         <button class="jpBtn${mine ? ' primary' : ''}" data-share-route="${key}">分享此签 ${icon('arrow')}</button>
+         <button class="jpBtn" data-person="${p.i}">访${title}</button>
+         ${mine ? '<button class="jpBtn" data-mr-new>再照一次</button>' : ''}</div>
        <p class="mxQuiet">${mine ? (stored ? '只分享人物签文，不带分数和选项。' : '本机未能存卷，记得先分享签文。') : '签文依宗门故事戏拟，来客的作答不会随签传出。'}</p>
        ${partner}${original(sign)}
       </div>`, key, replace);

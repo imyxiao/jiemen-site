@@ -21,7 +21,7 @@
       esc(s.who) +
       '</small><strong>' +
       esc(s.title) +
-      '</strong><em>展开图卷　' +
+      '</strong><em>展开图卷 · 共' + hanNumber(s.stages.length) + '折' +
       icon('arrow') +
       '</em></span></button>'
     );
@@ -65,7 +65,7 @@
         .join('') +
       '</div><article><small>第' +
       hanNumber(n + 1) +
-      '折　·　宗门演义</small><h3>' +
+      '折 / 共' + hanNumber(s.stages.length) + '折　·　宗门演义</small><h3>' +
       esc(act.name) +
       '</h3><p>' +
       esc(act.body) +
@@ -115,9 +115,11 @@
         (s.room === '8727436' ? '<button data-gate>放大方印 · 此路通何处？</button>' : '') +
         '</div></div>' +
         frame(i, page) +
-      '<button class="jmAsideTale" data-fun="romance-' + (i + 1) + '"><b>' + esc(s.place) + ' · 互动番外</b> 入画替他回一句 ' + icon('arrow') + '</button>' +
+        '<section class="jmTaleLinks"><button class="jmAsideTale" data-fun="romance-' + (i + 1) + '">' +
+        '<span><b>' + esc(s.place) + ' · 互动番外</b>替他回一句，另写个结局</span>' + icon('arrow') + '</button>' +
+        window.JMPlay.byRoom(s.room) +
         window.JMArt.byRoom(s.room) +
-        '<section><small>同卷人物</small><div class="jmCompanions">' +
+        '<small>同卷人物</small><div class="jmCompanions">' +
         s.cast.map((k) => author(people[k])).join('') +
         '</div><a class="jmRoom" href="https://www.douyu.com/' +
         esc(s.room) +
@@ -127,7 +129,11 @@
       s.place + ' · ' + s.title,
       replace, riverKey(i, page)
     );
-    if (page) inner.querySelector('#riverAct').scrollIntoView({ block: 'start' });
+    if (page) alignAct(inner.querySelector('#riverAct'));
+  }
+  function alignAct(act) {
+    // 长短折互换后，浏览器可能已把旧滚动位置截到新卷末。按新折的实际位置对齐。
+    inner.scrollTop += act.getBoundingClientRect().top - inner.getBoundingClientRect().top - 6;
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -137,12 +143,10 @@
     if ('scenePage' in d) {
       const root = b.closest('[data-river-open]'),
         slot = root.querySelector('#riverAct');
-      const box = inner.getBoundingClientRect();
-      const delta = slot.getBoundingClientRect().top - box.top;
       slot.outerHTML = frame(+root.dataset.riverOpen, +d.scenePage);
       window.JMNav?.panel(riverKey(+root.dataset.riverOpen, +d.scenePage), true);
       const active = root.querySelector('#riverAct');
-      if (delta < 0) inner.scrollTop += delta - 8;
+      alignAct(active);
       active.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
     }
     if ('abode' in d) {

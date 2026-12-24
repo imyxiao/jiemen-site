@@ -61,10 +61,24 @@
     return b;
   };
   const book = el('dialog', 'jmEggBook');
+  let clueSpot, enteringClue = false;
+  const fromBook = () => history.state?.jm?.trail?.at(-1) === 'eggs';
+  function returnLabel() {
+    return '← 返回机缘簿 · 已得 ' + found.size + ' / ' + seals.length + ' 印';
+  }
+  function syncReturn() {
+    const button = root.querySelector('.jmEggReturn');
+    if (button) button.textContent = returnLabel();
+  }
+  function revisit() {
+    if (fromBook() && window.JMNav) {
+      window.JMNav.returnPane('eggs');
+    } else window.JMStage.open('eggs');
+  }
   book.id = 'jmEggBook';
   book.setAttribute('aria-labelledby', 'jmEggTitle');
   book.innerHTML =
-    '<div class="jmEggHead"><h2 id="jmEggTitle">山门拾遗</h2><button type="button" aria-label="关闭线索簿">×</button></div>' +
+    '<div class="jmEggHead"><h2 id="jmEggTitle">机缘簿</h2><button type="button" aria-label="关闭机缘簿">×</button></div>' +
     '<section class="jmEggBody"><div class="jmEggLead"><div><small>暗印线索簿</small><strong></strong></div>' +
     '<div class="jmEggTrack" aria-hidden="true"></div></div><p>循笺访人，在小传卷首点按法器。连点须一气呵成。</p>' +
     '<div class="jmEggList"></div><div class="jmEggToggles"></div><small class="jmEggSave"></small></section>';
@@ -81,9 +95,12 @@
     for (const item of seals) {
       const unlocked = found.has(item.id);
       const b = clicker('', 'jmEggClue' + (unlocked ? ' solved' : ''), () => {
+        clueSpot = { id: item.id, top: book.querySelector('.jmEggBody').scrollTop };
+        enteringClue = true;
         book.close();
         profile(item.p.i);
         requestAnimationFrame(() => {
+          enteringClue = false;
           const target = root.querySelector('[data-egg="' + item.id + '"]');
           if (target) {
             target.focus({ preventScroll: true });
@@ -99,7 +116,7 @@
         el('small', '', item.p.title + '　·　访 ' + item.prop + ' ↗')
       );
       b.append(el('span', 'jmEggStamp', unlocked ? item.seal : '？'), desc);
-      b.setAttribute('aria-label', (unlocked ? '已得印，' : '未得印，') + item.title + '。' + item.hint);
+      b.setAttribute('aria-label', (unlocked ? '已得印，' : '未得印，') + item.title + '。' + item.hint + '访' + item.prop);
       list.append(b);
     }
     const switches = book.querySelector('.jmEggToggles');
@@ -125,7 +142,14 @@
   function open() {
     drawBook();
     if (!book.open) book.showModal();
-    book.querySelector('.jmEggBody').scrollTop = 0;
+    const body = book.querySelector('.jmEggBody');
+    body.scrollTop = clueSpot?.top || 0;
+    if (clueSpot) {
+      const clue = book.querySelector('[data-clue="' + clueSpot.id + '"]');
+      clue.focus({ preventScroll: true });
+      clue.scrollIntoView({ block: 'nearest' });
+      clueSpot = null;
+    }
   }
   book.querySelector('.jmEggHead button').onclick = () => book.close();
   book.addEventListener('click', (e) => {
@@ -136,6 +160,7 @@
   window.addEventListener('storage', (e) => {
     if (e.key === storage) {
       found = known();
+      syncReturn();
       if (book.open) drawBook();
     }
   });
@@ -201,8 +226,13 @@
     } else {
       for (const x of document.querySelectorAll('.jmEggShade')) x.remove();
     }
-    for (const b of root.querySelectorAll('[data-egg="cloak"]')) b.textContent = cloak ? '现身' : '隐身';
-    for (const b of root.querySelectorAll('[data-egg="letter"]')) b.textContent = letter ? '还原' : '戒尺';
+    for (const b of root.querySelectorAll('[data-egg="cloak"], [data-egg="letter"]')) {
+      const item = byId(b.dataset.egg);
+      const undo = item.id === 'cloak' ? cloak && '现身' : letter && '还原';
+      b.textContent = undo || item.prop;
+      b.title = undo ? (item.id === 'cloak' ? '现身 · 召回杰哥' : '还原 · 恢复原字') : item.hint;
+      b.setAttribute('aria-label', b.title);
+    }
     const leader = root.querySelector('.jmCast[data-uid="989610"]');
     if (leader) {
       const btn = leader.parentElement.querySelector('.jmEggSeek');
@@ -346,6 +376,7 @@
       }
       document.dispatchEvent(new CustomEvent('jm:egg', { detail: { id: item.id, count: found.size } }));
     }
+    syncReturn();
     if (item.id === 'woof') chime();
     if (item.id === 'cloak') setCloak(!cloak);
     if (item.id === 'letter') setLetter(!letter);
@@ -366,6 +397,11 @@
     const stage = root.querySelector('.jmCast');
     if (!stage || stage.dataset.secret) return;
     const items = seals.filter((s) => s.uid === stage.dataset.uid);
+    // 浏览器前进或刷新小传后，仍能沿原来的来路回到线索。
+    if ((enteringClue || fromBook()) && !root.querySelector('.jmEggReturn')) {
+      if (items.length && !clueSpot) clueSpot = { id: items[0].id, top: 0 };
+      stage.after(clicker(returnLabel(), 'jmEggReturn', revisit));
+    }
     if (!items.length) return;
     stage.dataset.secret = 'bound';
     const title = stage.querySelector('.jmCastTitle');

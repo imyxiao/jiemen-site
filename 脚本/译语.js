@@ -249,7 +249,7 @@
       '<div class="jtTop"><strong>一笺两读</strong><div role="group" aria-label="翻译方向">' +
       buttons(['人话 → 杰语', '杰语 → 人话'], 'mode') + '</div></div>' +
       '<div class="jtTools"><select aria-label="挑选例句"></select>' +
-      '<button type="button" data-jt-random>抽一句</button><button type="button" data-jt-clear>清空</button></div>' +
+      '<button type="button" data-jt-random>抽一句</button><button type="button" data-jt-clear>自己写</button></div>' +
       '<div class="jtWriting"><textarea rows="2" maxlength="160" aria-label="写一句心里话" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="写一句心里话，边写边译…"></textarea>' +
       '<div class="jtHint"><span>随写随译，分享链接不含来稿</span><small></small></div></div>' +
       '<div class="jtStyles" role="group" aria-label="杰语流派">' + buttons(schools.map(([name]) => name), 'style') + '</div>' +
@@ -295,6 +295,9 @@
       root.querySelectorAll('[data-jt-style]').forEach((b) =>
         b.setAttribute('aria-pressed', String(+b.dataset.jtStyle === style)));
       find('.jtHint small').textContent = draft.value.length + ' / ' + draft.maxLength;
+      const clear = find('[data-jt-clear]');
+      clear.textContent = example >= 0 ? '自己写' : '清空';
+      clear.title = example >= 0 ? '清空例句，写自己的话' : '清空输入';
       again.disabled = copy.disabled = !current;
       again.textContent = reverse ? '下一句原话' : '换个说法';
       src.hidden = !q;
@@ -320,7 +323,7 @@
         b.setAttribute('aria-pressed', String(+b.dataset.jtMode === +reverse)));
       find('.jtReading').hidden = !reverse;
       for (const e of root.querySelectorAll('.jtWriting,.jtStyles,[data-jt-clear]')) e.hidden = reverse;
-      picker.innerHTML = '<option value="">挑' + (reverse ? '一句原话' : '个例句') + ' · ' + pieces.length + ' 则</option>' +
+      picker.innerHTML = '<option value="">挑' + (reverse ? '原话' : '例句') + ' · ' + pieces.length + ' 则</option>' +
         pieces.map(([s, , id], i) => {
           const text = reverse ? source(id)?.m || s : s;
           return '<option value="' + i + '">' + (i + 1) + '　' + esc(text) + '</option>';

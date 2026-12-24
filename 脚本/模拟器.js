@@ -505,11 +505,11 @@
       choice = done ? null : scene.choices[history[turn]];
     const panel = done ? finale() : choice ? response(scene, choice) : question(scene);
     const restart = !done && history.length
-      ? `<div class="jsmBody"><details><summary>${progressSaved ? '本局已存于本机' : '本局仅在本页保留'} · 重新开始</summary>
-          <button data-sim-retry>清空本局，从第一折重来 ${icon('arrow')}</button></details></div>`
+      ? `<details class="jsmRestart"><summary>重新开始<span>${progressSaved ? '进度已存于本机' : '进度仅在本页保留'}</span></summary>
+          <button data-sim-retry>清空本局，从第一折重来 ${icon('arrow')}</button></details>`
       : '';
     const foot = done
-      ? `<button data-sim-retry>再入山门</button><button class="jsmAction" data-sim-save>下载战绩海报</button>`
+      ? `<button data-sim-retry>再玩一局</button><button class="jsmAction" data-sim-save>下载战绩海报</button>`
       : choice
         ? `<span>杰化程度 <b>${scores()[5]}</b></span><button class="jsmAction" data-sim-next>${turn === chapters.length - 1 ? '揭晓称号' : '下一折'} ${icon('arrow')}</button>`
         : '';

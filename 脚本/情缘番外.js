@@ -247,7 +247,7 @@
     return `<button type="button" class="rxTile" style="--rx:${book.color}" data-rx-enter="${index}">
       <span class="rxCover">${artTag(picture(index, 0), index > 0)}<i>${book.emblem}</i></span>
       <span class="rxLabel">
-        <small>${esc(archive.heroines[index].place)}　·　${book.cast}</small>
+        <small>${esc(archive.heroines[index].place)} · <span>${book.cast}</span></small>
         <b>${book.title}</b><span>${book.hook}</span>
         <em>${state.seen.length} / ${book.endings.length} 局　 <strong>${state.path ? '续读第' + hanNumber(state.path.length + 1) + '折' : '入卷'} →</strong></em>
       </span></button>`;
@@ -278,7 +278,7 @@
     </section>`;
   }
 
-  function evidence(refs, expanded) {
+  function evidence(refs, expanded, index) {
     const lines = refs.split(' ').map((key) => {
       const ref = archive.idx[key];
       if (!ref) return '';
@@ -289,7 +289,9 @@
       return `<li data-rx-ref="${esc(key)}"><small><b>${esc(p.title)}</b> · ${esc(room)}　<time>${esc(time)}</time></small><blockquote>${esc(text)}</blockquote></li>`;
     }).filter(Boolean);
     return `<details class="rxProof" ${expanded ? 'open' : ''}>
-      <summary>弹幕原笺 <small>${lines.length} 句 · 保留时间与房间</small></summary><ol>${lines.join('')}</ol></details>`;
+      <summary>弹幕原笺 <small>${lines.length} 句 · 保留时间与房间</small></summary><ol>${lines.join('')}</ol>
+      <button class="jpBtn" data-river="${index}">女君列传 · ${esc(archive.heroines[index].place)} ↗</button>
+    </details>`;
   }
 
   function choices(book, state, path, step) {
@@ -344,7 +346,7 @@
           <button class="jpBtn" data-plate="${plate}">翻同游图 ↗</button>
           ${room.room === '8727436' ? '<button class="jpBtn" data-gate>放大方印</button>' : ''}
         </div>
-        ${evidence(item.refs, ending)}
+        ${evidence(item.refs, ending, i)}
         <section class="rxLedger" tabindex="-1">
           <h3>本卷结局册　<small>${state.seen.length} / ${book.endings.length}</small></h3>
           ${collection(i,state)}

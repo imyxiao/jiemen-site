@@ -74,7 +74,7 @@
     roomCount(plates) +
     ' 境</small><b>随人入画，循笺看戏</b></span><span class="jgFan">' +
     [1, 13, 5].map((i) => photo(findPlate(i), 'fan')).join('') +
-    '</span><span>展卷 →</span></button>';
+    '</span><span><em>展卷</em> →</span></button>';
   function strip(i, short = false) {
     const items = plates.filter((a) => a.seat === i + 1);
     if (short && items.length > 1)
@@ -198,7 +198,7 @@
       '</div><label><span>⌕</span><input type="search" placeholder="搜人名、山头、原话或梗" aria-label="搜同游图" autocomplete="off"></label><select aria-label="选择门人" data-jg-seat><option value="">各峰门人</option>' +
       people.map((p) => '<option value="' + (p.i + 1) + '">' + esc(p.title) + '</option>').join('') +
       '</select><select aria-label="选择女君" data-jg-host><option value="">各境女君</option>' +
-      hosts.map((a) => '<option value="' + a.room + '">' + esc(phrase(a)) + '</option>').join('') +
+      hosts.map((a) => '<option value="' + a.room + '">' + esc(a.host + '·' + a.place) + '</option>').join('') +
       '</select></div><div class="jgTip"><span class="jgCount" aria-live="polite"></span><button data-jg="reset">重看全卷</button></div><div class="jgGrid"></div><p class="jgNote">取公开封面与旧画入绘。对望、动作及情节为宗门演义，所列弹幕保留原字与房名。</p></div>';
     const input = sel('input');
     input.value = state.q;
@@ -263,7 +263,7 @@
       '.png">存原图 ↓</a>' +
       (a.room === '8727436' ? '<button data-gate>放大方印</button>' : '') +
       (a.quotes.length ? '<button data-jg="jump">看原话 ↓</button>' : '') +
-      '</div><nav>' +
+      '</div><nav class="jgTurn" aria-label="翻画">' +
       nav +
       '</nav></div><article><small>宗门演义　·　' +
       esc(nick(a)) +
@@ -303,7 +303,9 @@
       esc(nick(a)) +
       '</button><button data-jg="more-room">再访' +
       esc(a.place) +
-      '</button><button data-jg="list">回画目</button></div></article></div></div>';
+      '</button><button data-jg="list">回画目</button></div>' +
+      (rows.length > 1 && idx >= 0 ? '<nav class="jgTurn jgTail" aria-label="卷末翻画">' + nav + '</nav>' : '') +
+      '</article></div></div>';
     sel('.jgBody').focus({ preventScroll: true });
   }
   function address(key) {

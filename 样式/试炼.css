@@ -19,8 +19,13 @@
   gap: 14px;
   margin: 26px 0 14px;
 }
-.ordeal .papers button {
+.ordeal .paperChoice {
   --seal: #f1ce90;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 6px;
+}
+.ordeal .paperFront {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -35,13 +40,17 @@
     inset 0 0 0 4px #081d1e69,
     0 4px 19px #0002;
 }
-.ordeal .papers [data-deep] {
+.ordeal .paperChoice[data-kind='deep'] {
   --seal: #ffc6a6;
+}
+.ordeal [data-kind='deep'] .paperFront {
   background: linear-gradient(140deg, #51342fd9, #261d1bec);
   border-color: #ce8c6d99;
 }
-.ordeal .papers [data-draw-paper] {
+.ordeal .paperChoice[data-kind='draw'] {
   --seal: #a3e0cd;
+}
+.ordeal [data-kind='draw'] .paperFront {
   background: linear-gradient(140deg, #214143dc, #0b1c25ec);
   border-color: #7dbbb28f;
 }
@@ -57,6 +66,10 @@
 }
 .ordeal .papers small {
   font-size: var(--small);
+}
+.ordeal .papers [data-resume] small {
+  font-weight: 700;
+  color: #ffdfa0;
 }
 .ordeal .papers b {
   width: 100%;
@@ -75,6 +88,16 @@
 .ordeal .trialFoot {
   color: #c3d8d2;
   font-size: var(--small);
+}
+.ordeal .final .paperScore,
+.ordeal .paperStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 1em;
+  line-height: 1.65;
+}
+.ordeal :is(.paperScore, .paperStats) span {
+  white-space: nowrap;
 }
 .ordeal .paperType,
 .ordeal .slipOrder,
@@ -182,18 +205,30 @@
   border-top: 1px solid var(--line);
 }
 .ordeal .trialFoot button,
-.ordeal .resumePaper {
+.ordeal .paperRestart,
+.ordeal .trialnav .to {
   min-height: 44px;
-  color: var(--lamp);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-color: #ecd09c65;
+  padding: 6px 12px;
+  border: 1px solid #739c927d;
+  border-radius: 6px;
+  background: #0c2526bd;
+  color: #d4e5df;
+  font-size: var(--small);
+  text-decoration: none;
 }
-.ordeal .resumePaper {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 10px 16px 0 0;
+.ordeal .trialFoot [data-trial-hint],
+.ordeal .trialnav [data-repair] {
+  background: #54402040;
+  border-color: #bd9e649c;
+  color: var(--lamp);
+}
+.ordeal :is(.trialnav .to, .trialFoot button):is(:focus-visible, :hover) {
+  border-color: var(--lamp);
+  color: #ffe8b8;
+}
+.ordeal .mistakes summary {
+  padding-block: 9px;
+  min-height: 44px;
 }
 .ordeal .feedback .verse,
 .ordeal .mistakes .verse {
@@ -253,7 +288,7 @@
     margin: 16px 0 10px;
     gap: 10px;
   }
-  .ordeal .papers button {
+  .ordeal .paperFront {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
@@ -283,8 +318,22 @@
   }
 }
 @media (max-width: 440px) {
-  .ordeal .papers button {
+  .ordeal .paperFront {
     padding: 12px;
+  }
+  .ordeal .final .painting {
+    max-width: 108px;
+  }
+  .ordeal .trialFoot,
+  .ordeal .trialnav {
+    gap: 8px;
+  }
+  .ordeal .trialnav button {
+    flex: auto;
+    justify-content: center;
+  }
+  .ordeal .trialnav .ornate {
+    flex-basis: 100%;
   }
   .ordeal .paperMarks {
     display: grid;

@@ -261,7 +261,8 @@
       return `${dots}<div class="dbFinish"><small>猜中 ${wins} / ${total} 席</small><h3 tabindex="-1">${title}</h3>
       <p>${wins === total ? '一眼识尽满山仙，蒙面也知谁递笺。' : '山外有山楼外楼，认错同门莫低头。'}</p>
       <div class="dbReview">${order.map((i, k) => `<button data-db-review="${i}"><small>${right(k) ? '中' : '误'} · ${boards[i].title}</small>${esc(boards[i].ranked[0].name)} ↗</button>`).join('')}</div>
-      ${wins < total ? '<button class="dbGold" data-db-retry>再猜失手的几席</button>' : ''}<button class="dbReset" data-db-start>重开全局</button></div>`;
+      <div class="dbAgain">${wins < total ? '<button class="dbGold" data-db-retry>再猜错题 · ' + (total - wins) + ' 席</button>' : ''}
+      <button class="${wins === total ? 'dbGold' : 'dbReset'}" data-db-start>重猜八榜</button></div></div>`;
     }
     const board = boards[order[step]],
       answer = board.ranked[0],
@@ -286,20 +287,23 @@
     function draw(target) {
       if (target) save();
       box.classList.toggle('dbFolded', folded);
-      const resume = paused && paused.step === paused.order.length ? '回看战绩' : '继续猜榜';
+      const round = game || paused;
+      const resume = round && round.step === round.order.length ? '回看战绩' : '继续猜榜';
       box.innerHTML = `<div class="dbBanner"><div><small>杰门 · 八榜会武</small><h2>风云擂台</h2>
         <p>${stored ? '只比笺中趣，不量席外心。' : '未能存擂，进度仅在本页保留。'}</p></div>
-        <div class="dbActions">${folded ? '<button data-db-expand>展榜</button>' : game ? '<button data-db-fold>暂看旧榜</button>' : '<button data-db-fold>直达旧榜</button>'}
-        <button class="dbGold" data-db-toggle>${game && !folded ? '回看分榜' : game ? '续擂' : paused ? resume : '猜榜首'} ${icon('arrow')}</button></div></div>
+        <div class="dbActions">${folded ? '<button data-db-expand>展开分榜</button>' : '<button data-db-fold>收起擂台</button>'}
+        <button class="dbGold" data-db-toggle>${game && !folded ? '回看分榜' : round ? resume : '猜榜首'} ${icon('arrow')}</button></div></div>
         ${folded ? '' : `<div class="dbInner">${game ? match() : reading()}</div>`}`;
       if (!target) return;
       const focus = box.querySelector(target);
       if (focus) {
         focus.focus({ preventScroll: true });
         const rect = focus.getBoundingClientRect();
-        if (target.includes('dbPlay') || target.includes('dbReply'))
-          focus.scrollIntoView({ block: 'start', behavior: 'instant' });
-        else if (rect.top < 94 || rect.bottom > innerHeight - 20)
+        if (focus.matches('.dbReply b'))
+          focus.parentElement.scrollIntoView({ block: 'center', behavior: 'instant' });
+        else if (focus.matches('.dbPlay h3, .dbFinish h3'))
+          box.querySelector('.dbRoute').scrollIntoView({ block: 'start', behavior: 'instant' });
+        else if (rect.top < ($('.mastHead')?.offsetHeight || $('header').offsetHeight) || rect.bottom > innerHeight - 20)
           focus.scrollIntoView({ block: 'center', behavior: 'instant' });
       }
     }
@@ -325,7 +329,7 @@
         } else if ('dbRetry' in d) launch(game.order.filter((i, k) => game.picks[k] !== boards[i].ranked[0]));
         else if (!folded || !game) launch(boards.map((_, k) => k));
         folded = tucked = false;
-        draw(game ? '.dbPlay h3, .dbFinish h3' : '[data-db-tab][aria-pressed=true]');
+        draw(!game ? '[data-db-tab][aria-pressed=true]' : game.picks.length > game.step ? '.dbReply b' : '.dbPlay h3, .dbFinish h3');
       } else if ('dbTab' in d || 'dbReview' in d) {
         if (game) paused = game;
         game = null;

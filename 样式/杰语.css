@@ -1,3 +1,87 @@
+/* 问情谱的三处入口并列，五境题签放在它们下方。 */
+#content.fates > .folio {
+  padding: 8px 0 18px;
+}
+#content.fates > :is(.jmAsideTale,.jdPromo,.jgPromo) {
+  margin: 0 0 10px;
+  min-height: 84px;
+}
+#content.fates > .jmAsideTale {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  align-content: center;
+  text-align: left;
+  text-wrap: balance;
+  padding: 10px 14px;
+  gap: 6px;
+}
+#content.fates > .jmAsideTale b {
+  grid-area: 1/1;
+  line-height: 1.45;
+}
+#content.fates > .jmAsideTale .ico {
+  grid-area: 1/2/3/3;
+}
+#content.fates > .passes {
+  margin-top: 8px;
+}
+@media (min-width: 760px) {
+  #content.fates {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);
+    gap: 0 14px;
+  }
+  #content.fates > :not(.jmAsideTale,.jdPromo,.jgPromo) {
+    grid-column: 1/-1;
+  }
+  #content.fates > :is(.jmAsideTale,.jdPromo,.jgPromo) {
+    min-height: 116px;
+    padding-inline: 18px;
+    gap: 8px;
+  }
+  #content.fates > :is(.jmAsideTale,.jdPromo,.jgPromo) b {
+    font-size: clamp(17px,1.6vw,22px);
+    text-wrap: balance;
+  }
+  #content.fates > .jdPromo {
+    grid-template-columns: 29% minmax(0,1fr) 22px;
+    padding-left: 0;
+  }
+  #content.fates .jdPromo > span {
+    min-height: 114px;
+  }
+  #content.fates .jdPromo img {
+    object-position: 28% 42%;
+  }
+  #content.fates .jgFan {
+    width: 28%;
+  }
+  #content.fates .jgFan img {
+    width: 70%;
+    top: 33px;
+  }
+  #content.fates .jgFan img:nth-child(2) {
+    top: 25px;
+  }
+  #content.fates .jgPromo > span:last-child em {
+    display: none;
+  }
+}
+@media (min-width: 760px) and (max-width: 1120px) {
+  #content.fates {
+    grid-template-columns: minmax(0,1.08fr) minmax(0,1.1fr) minmax(0,1fr);
+  }
+  #content.fates > :is(.jmAsideTale,.jdPromo,.jgPromo) {
+    padding-inline: 12px;
+  }
+  #content.fates > .jdPromo {
+    grid-template-columns: minmax(0,1fr) 22px;
+  }
+  #content.fates .jdPromo > span,
+  #content.fates .jgFan {
+    display: none;
+  }
+}
 .jmTaleBanner {
   width: 100%;
   display: grid;
@@ -15,7 +99,6 @@
   height: auto;
   display: block;
   mask-image: linear-gradient(to right, #000 84%, transparent);
-  transition: transform 0.6s;
 }
 .jmTaleBanner > span {
   padding: 24px;
@@ -40,9 +123,6 @@
   display: flex;
   gap: 10px;
   align-items: center;
-}
-.jmTaleBanner:hover img {
-  transform: scale(1.04);
 }
 .jmHeroine a,
 .jmHeroine img {
@@ -163,8 +243,45 @@
 .jmCompanions {
   margin: 10px 0 18px;
 }
-html:not(.still) .jmPage article {
-  animation: jmReadIn 0.34s ease-out both;
+.jmScroll > .jmTaleLinks {
+  padding-top: 0;
+  padding-bottom: 24px;
+}
+.jmTaleLinks .jmAsideTale {
+  justify-content: space-between;
+  text-align: left;
+  flex-wrap: nowrap;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.jmTaleLinks .jmAsideTale b {
+  display: block;
+  margin-bottom: 5px;
+}
+.jmTaleLinks .jgRelated {
+  padding: 12px 0 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.jmTaleLinks .jgRelated small {
+  width: 100%;
+}
+.jmTaleLinks .jgRelated button {
+  font-size: 15px;
+  text-align: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .jmPage article {
+    animation: jmReadIn 0.34s ease-out both;
+  }
+  @media (hover: hover) {
+    html:not(.still) .jmTaleBanner img {
+      transition: transform 0.6s;
+    }
+    html:not(.still) .jmTaleBanner:hover img {
+      transform: scale(1.04);
+    }
+  }
 }
 @keyframes jmReadIn {
   0% {
@@ -176,10 +293,19 @@ html:not(.still) .jmPage article {
     transform: none;
   }
 }
-html.still .jmTaleBanner:hover img {
-  transform: none;
-}
 @media (max-width: 675px) {
+  #content.fates .passes {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: 3px;
+  }
+  #content.fates .passes button {
+    padding-inline: 0;
+    font-size: clamp(14px, 4.2vw, 16px);
+  }
+  #content.fates .passes button[aria-pressed='true'] {
+    background: linear-gradient(transparent, #ecbd6924);
+  }
   .jmTaleBanner {
     display: block;
     margin-bottom: 25px;
@@ -204,19 +330,33 @@ html.still .jmTaleBanner:hover img {
   }
   .jmPaginator button {
     padding: 5px;
-    font-size: 14px;
+    font-size: 15px;
+  }
+  .jmPaginator button:last-child:nth-child(odd) {
+    grid-column: 1/-1;
   }
   .jmHeroine h2 {
     font-size: 1.38rem;
   }
   .jmHeroine p {
     font-size: 1.1rem;
+    text-wrap: balance;
   }
   .jmPage {
     padding-top: 4px;
   }
   .jmScroll .jmEvidence .meta {
     white-space: normal;
+  }
+  .jmTaleLinks .jgRelated button {
+    flex: 1 0 auto;
+    max-width: 100%;
+    justify-content: flex-start;
+    min-height: 44px;
+  }
+  .jmPage article p {
+    font-size: 1.12rem;
+    line-height: 1.8;
   }
 }
 .family .jmFamilyRow {

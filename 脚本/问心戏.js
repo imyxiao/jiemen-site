@@ -35,8 +35,8 @@
       img(scenes[0]) +
       '</span><div><small>问心小戏　·　' +
       hanNumber(scenes.length) +
-      '折</small><b>下一句，他敢这么说？</b><em>猜原话，读肖评。' +
-      (played() ? notice() : '读过上文，且猜下句。') +
+      '折</small><b>下一句，他敢这么说？</b><em>' +
+      (played() ? notice() : '三签择一，猜原话，读肖评。') +
       '</em></div><i>' +
       icon('arrow') +
       '</i></button>'
@@ -45,6 +45,17 @@
   function strip(i) {
     const idx = scenes.findIndex((a) => a.seat === i + 1);
     return idx < 0 ? '' : '<button data-dp="' + idx + '">问心小戏 · ' + esc(names(scenes[idx])) + ' ↗</button>';
+  }
+  function byRoom(room) {
+    const same = scenes.filter((a) => a.room === room);
+    if (!same.length) return '';
+    const seats = [...new Set(same.map((a) => a.seat))];
+    return '<div class="jgRelated"><small>问心小戏 · 猜他下句</small>' +
+      seats.map((seat) => {
+        const tales = same.filter((a) => a.seat === seat);
+        const scene = tales.find((a) => !done(a)) || tales[0];
+        return '<button data-dp="' + scenes.indexOf(scene) + '">' + esc(names(scene)) + ' ↗</button>';
+      }).join('') + '</div>';
   }
   const total = () =>
     '<div class="jdScore"><span>' + notice() + '</span><strong>猜中 ' + score() + ' 折</strong></div>';
@@ -119,7 +130,9 @@
         (solved[a.key] ? '失手了 · 原笺在此' : '正中 · 果然是本门中人') +
         '</small><blockquote>' +
         esc(line['发言']) +
-        '</blockquote><p><b>肖哥点评　</b>' +
+        '</blockquote>' +
+        (solved[a.key] ? '<div class="jdPicked">你选的戏作　' + esc(choices[solved[a.key]]) + '</div>' : '') +
+        '<p><b>肖哥点评　</b>' +
         esc(a.quiz.answer) +
         '</p></div>'
       : '<div class="jdChoices">' +
@@ -213,5 +226,5 @@
       list(true);
     }
   });
-  window.JMPlay = { promo, strip, list, show };
+  window.JMPlay = { promo, strip, byRoom, list, show };
 })();
