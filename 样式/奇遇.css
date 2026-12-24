@@ -1,0 +1,239 @@
+#jmQuests,
+#jmSayTranslate {
+  display: none;
+}
+body[data-page='0'] #jmQuests {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+#jmQuests button {
+  --ink: #ffb291;
+  --shade: #492d27;
+  --vein: #a46347;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  padding: 17px clamp(10px, 1.25vw, 22px);
+  color: var(--ink);
+  background: linear-gradient(112deg, var(--shade), #102223 115%);
+  border: 1px solid color-mix(in srgb, var(--vein) 63%, #1e3032);
+  border-radius: 8px;
+}
+#jmQuests [data-fun='translate'] {
+  --ink: #92e2c6;
+  --shade: #124237;
+  --vein: #548d75;
+}
+#jmQuests [data-fun='mirror'] {
+  --ink: #f4d090;
+  --shade: #443825;
+  --vein: #b59457;
+}
+#jmQuests [data-fun='romance'] {
+  --ink: #ffc2d2;
+  --shade: #482d3a;
+  --vein: #a86a7b;
+}
+#jmQuests button:before,
+#jmQuests button:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 125px;
+  height: 125px;
+  right: -45px;
+  bottom: -93px;
+  border: 1px solid var(--vein);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px #ffffff08,
+    0 0 0 13px #ffffff08;
+  opacity: 0.55;
+}
+#jmQuests button:after {
+  bottom: -110px;
+  right: 12px;
+  opacity: 0.3;
+}
+#jmQuests button:is(:hover, :focus-visible) {
+  border-color: currentColor;
+}
+#jmQuests button > svg:first-child {
+  width: clamp(32px, 3.2vw, 46px);
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 3px 4px #0005);
+}
+#jmQuests button > .ico {
+  margin-left: auto;
+  width: 17px;
+  height: 17px;
+}
+#jmQuests b,
+#jmQuests small {
+  display: block;
+}
+#jmQuests b {
+  font: 700 clamp(18px, 1.5vw, 22px)/1.4 var(--serif);
+  letter-spacing: 0.055em;
+}
+#jmQuests small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e4e5d9;
+  margin-top: 4px;
+}
+html:not(.still) #jmQuests button:hover > svg:first-child {
+  animation: jpRise 0.45s ease-out;
+}
+@keyframes jpRise {
+  50% {
+    transform: translateY(-3px) rotate(-8deg);
+  }
+}
+.jmPlay {
+  font-size: var(--body, 16px);
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+.jmPlay .jpBtn,
+.jpAside button,
+body[data-page='2'] #jmSayTranslate,
+.jmAsideTale {
+  color: #efd4a2;
+  background: #dec68b0d;
+  border: 1px solid #d2ae716b;
+  border-radius: 7px;
+  min-height: 42px;
+  padding: 8px 15px;
+  font-size: 15px;
+  line-height: 1.5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.jmPlay .jpBtn.primary {
+  color: #2d2110;
+  background: linear-gradient(115deg, #f8e1a2, #dab47b);
+  font-weight: 650;
+  border-color: #fbe0a6;
+}
+.jmPlay .jpBtn:not(:disabled):is(:hover, :focus-visible),
+.jpAside button:hover,
+#jmSayTranslate:hover,
+.jmAsideTale:hover {
+  border-color: var(--paper);
+  filter: brightness(1.12);
+}
+.jmPlay .jpBtn:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.jpAside {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 18px 0;
+}
+body[data-page='2'] #jmSayTranslate,
+.jmAsideTale {
+  width: 100%;
+  padding-block: 13px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: #c2e2d1;
+  background: linear-gradient(110deg, #112c28, #173332);
+  border-color: #85ab8a60;
+}
+#jmSayTranslate b,
+.jmAsideTale b {
+  font: 700 18px var(--serif);
+  color: var(--gold);
+}
+.jmAsideTale {
+  background: linear-gradient(110deg, #372c2c, #202b30);
+  border-color: #d4968866;
+  color: #f3d2c4;
+}
+@media (max-width: 1120px) {
+  #jmQuests button > .ico {
+    display: none;
+  }
+}
+@media (max-width: 935px) {
+  body[data-page='0'] #jmQuests {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #jmQuests button {
+    padding: 13px 16px;
+    gap: 14px;
+  }
+  #jmQuests button > .ico {
+    display: block;
+  }
+}
+@media (max-width: 580px) {
+  body[data-page='0'] #jmQuests {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  #jmQuests button {
+    padding: 11px;
+    gap: 6px;
+  }
+  #jmQuests button > .ico {
+    display: none;
+  }
+  #jmQuests b {
+    font-size: 17px;
+    letter-spacing: 0.025em;
+  }
+  #jmQuests small {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  #jmQuests button > svg:first-child {
+    width: 28px;
+  }
+}
+@media (max-width: 389px) {
+  #jmQuests button {
+    padding: 9px 7px;
+    gap: 5px;
+  }
+  #jmQuests button > svg:first-child {
+    width: 24px;
+  }
+  #jmQuests b {
+    font-size: 16px;
+  }
+  #jmQuests small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 401px) {
+  #jmQuests button {
+    display: grid;
+    grid-template-columns: 23px auto;
+    justify-content: center;
+    gap: 2px 6px;
+  }
+  #jmQuests button > span {
+    display: contents;
+  }
+  #jmQuests small {
+    grid-column: 1/-1;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

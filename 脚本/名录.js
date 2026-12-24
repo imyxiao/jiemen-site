@@ -915,6 +915,7 @@ function letterBook(i, replaceCurrent = false) {
 function feeling() {
   return (
     sectionTitle('', '五境开卷，门人递笺。戏中言行皆属演义，旧笺另列。只数弹幕，不算姻缘。') +
+    '<button class="jmAsideTale" data-fun="romance"><b>五大情缘 · 互动番外</b> 谁先开口，哪句当真？由你落笔。' + icon('arrow') + '</button>' +
     window.JMPlay.promo() +
     window.JMArt.promo() +
     '<div class="passes">' +
@@ -2057,6 +2058,7 @@ function trialHome() {
       <button data-deep><small>${fresh('deep')}进阶 · 二十五问</small><b>亲传卷 ${icon('arrow')}</b><span>比师徒，排旧笺。连祖师也得翻弹幕。</span></button>
       <button data-draw-paper><small>${fresh('draw')}随缘 · 抽签五问</small><b>一盏茶 ${icon('arrow')}</b><span>两卷随机拈题，一盏茶间便见分晓。</span></button>
     </div>
+    <div class="jpAside"><button data-fun="mirror">照心鉴 · 测测你是杰门中的谁 ${icon('arrow')}</button><button data-fun="court">杰门刑堂 · 今日你来判 ${icon('arrow')}</button></div>
     ${window.JMPlay.promo()}
     <p class="paperRules">不计时。每题可请先生点拨一次，照常计分，战帖另记借灯数。答后可查原话、房间与时辰。</p>
     <details class="mistakes"><summary>看五关名帖与七等品阶</summary>
@@ -2586,6 +2588,7 @@ function backPane() {
   cycle = last.cycle;
   inner.replaceChildren(...last.nodes);
   panelLabel(last.label);
+  inner.dispatchEvent(new CustomEvent('jm:resume'));
   window.JMNav?.returnPane(last.route);
   inner.scrollTop = last.scroll;
   (inner.contains(last.active) ? last.active : $('#close')).focus({ preventScroll: true });
@@ -2865,6 +2868,7 @@ pane.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.target.tagName === 'TEXTAREA') return;
   if (pane.open) {
+    if (e.target.closest('input, select, [contenteditable], .jmPlay')) return;
     if (e.key === 'ArrowRight') turn(1);
     if (e.key === 'ArrowLeft') turn(-1);
     return;

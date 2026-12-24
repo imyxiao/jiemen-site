@@ -115,6 +115,7 @@
         (s.room === '8727436' ? '<button data-gate>放大方印 · 此路通何处？</button>' : '') +
         '</div></div>' +
         frame(i, page) +
+      '<button class="jmAsideTale" data-fun="romance-' + (i + 1) + '"><b>' + esc(s.place) + ' · 互动番外</b> 入画替他回一句 ' + icon('arrow') + '</button>' +
         window.JMArt.byRoom(s.room) +
         '<section><small>同卷人物</small><div class="jmCompanions">' +
         s.cast.map((k) => author(people[k])).join('') +

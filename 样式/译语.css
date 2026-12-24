@@ -1,0 +1,339 @@
+/* 戏译和原笺分色。所有控件留在当前卷内，切流派时只换笺上的墨迹。 */
+#panel:has(.jmTranslate) {
+  width: 750px;
+}
+.jmTranslate {
+  --jtAccent: #a9e6ce;
+  padding: 20px clamp(14px, 4vw, 32px) 25px;
+  background: radial-gradient(100% 25% at 10% 0%, #2150458a, transparent), #0d2324;
+  color: var(--ink);
+}
+.jtTop, .jtTop > div, .jtTools, .jtHint, .jtActions, .jtRecord {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.jtTop strong {
+  color: var(--paper);
+  font: 600 26px/1.4 var(--serif);
+  letter-spacing: .12em;
+}
+.jtTop > div {
+  gap: 3px;
+  border-radius: 7px;
+  background: #071819;
+  border: 1px solid var(--line);
+  padding: 3px;
+}
+.jtTop button {
+  font-size: var(--small);
+  min-height: 36px;
+  padding: 3px 15px;
+  color: #bed5ce;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.jtTop button[aria-pressed=true] {
+  color: #effff4;
+  background: #245045;
+  box-shadow: inset 0 0 0 1px #6fba9b88;
+}
+.jtTools {
+  gap: 14px;
+  margin: 12px 0 5px;
+  color: var(--jtAccent);
+  font-size: var(--small);
+}
+.jtTools select {
+  color: inherit;
+  font: inherit;
+  min-height: 40px;
+  width: 9.4em;
+  min-width: 0;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+}
+.jtTools option {
+  color: var(--paper);
+  background: #132e2d;
+}
+.jtTools button, .jtRecord button {
+  min-height: 40px;
+  flex: none;
+  white-space: nowrap;
+}
+.jtTools [data-jt-clear] {
+  color: var(--muted);
+  margin-left: auto;
+  padding-inline: 6px;
+}
+.jtTools button:hover, .jtRecord button:hover, .jtTop button:hover, .jtStyles button:hover {
+  color: #ffde9f;
+}
+.jtWriting, .jtReading {
+  background: #071819;
+  box-shadow: inset 0 3px 10px #02121480;
+  border: 1px solid #6ba28d75;
+  border-radius: 8px;
+  padding: 11px 15px 8px;
+}
+.jtWriting:focus-within {
+  border-color: #a9e6ce;
+}
+.jtWriting textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  color: #fff1d7;
+  font-size: var(--body);
+  line-height: 1.65;
+  min-height: 3.3em;
+  max-height: 10em;
+  background: none;
+  caret-color: var(--gold);
+}
+.jtWriting textarea::placeholder {
+  color: var(--muted);
+}
+.jtHint {
+  color: var(--muted);
+  font-size: var(--caption);
+  margin-top: 4px;
+}
+.jtHint small {
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.jtStyles, .jtActions {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 9px;
+  margin: 15px 0;
+}
+.jtStyles button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #d0ddd8;
+  font: 600 var(--body) var(--serif);
+  letter-spacing: .08em;
+}
+.jtStyles button[aria-pressed=true] {
+  color: #ffdfaa;
+  background: linear-gradient(#413629, #343328);
+  border-color: #cfb477;
+}
+.jtStyles button[aria-pressed=true]::before {
+  content: "◆";
+  font-size: 10px;
+  margin-right: .65em;
+  vertical-align: 2px;
+}
+.jtPaper {
+  color: #172c2a;
+  position: relative;
+  isolation: isolate;
+  border-radius: 6px;
+  overflow: hidden;
+  min-height: 155px;
+  background:
+    repeating-linear-gradient(0deg, #83591e06, #83591e06 1px, transparent 1px, transparent 3px),
+    radial-gradient(at 20% 30%,#fff9e7,#eddcbb 85%);
+  box-shadow: 0 4px 12px #02090944;
+}
+.jtPaper::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #a07d463d;
+  pointer-events: none;
+}
+.jtMountains {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: min(69%, 290px);
+  height: auto;
+  color: #235e56;
+  z-index: -1;
+  opacity: .19;
+}
+.jtInk {
+  padding: 19px 26px 28px;
+}
+.jtInk b {
+  display: grid;
+  position: absolute;
+  place-items: center;
+  right: 19px;
+  top: 15px;
+  width: 33px;
+  height: 33px;
+  border-radius: 4px 6px 3px 4px;
+  background: #a23727;
+  box-shadow: inset 0 0 0 2px #a23727, inset 0 0 0 3px #f9d2a4;
+  font: 700 21px/1 var(--kai);
+  color: #fff1d3;
+  transform: rotate(7deg);
+}
+.jtInk small {
+  color: #824126;
+  font: 600 var(--small)/1.7 var(--serif);
+  letter-spacing: .13em;
+}
+.jtInk p, .jtSource blockquote, .jtReading blockquote {
+  font: var(--quote)/1.72 var(--kai);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.jtInk p {
+  margin-top: 12px;
+  font-size: calc(var(--quote) + 2px);
+  font-weight: 600;
+}
+.jtInk .jtEmpty {
+  color: #62513b;
+  font-size: var(--quote);
+}
+.jtActions {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  margin: 13px 0 18px;
+}
+.jtSource {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.jtRecord {
+  color: var(--jtAccent);
+  font-size: var(--small);
+}
+.jtRecord b {
+  font-weight: 500;
+}
+.jtRecord button {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gold);
+}
+.jtRecord svg {
+  margin-left: 4px;
+  width: 16px;
+}
+.jtReading {
+  padding-block: 16px;
+  margin-bottom: 18px;
+}
+.jtReading small {
+  font-size: var(--small);
+  color: var(--jtAccent);
+}
+.jtReading blockquote, .jtSource blockquote {
+  color: var(--paper);
+  margin: 4px 0;
+}
+.jtReading blockquote {
+  font-size: calc(var(--quote) + 3px);
+}
+.jtGloss {
+  color: #bfd3cc;
+  font-size: var(--small);
+  margin-top: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .jtInk:not(.jtTyping) b {
+    animation: jtSeal .35s cubic-bezier(.32,.7,.27,1.28) backwards;
+  }
+  html:not(.still) .jtInk:not(.jtTyping) p {
+    animation: jtWrite .29s ease-out both;
+  }
+}
+@keyframes jtWrite {
+  from { opacity: .1; transform: translateY(3px); }
+}
+@keyframes jtSeal {
+  from { opacity: 0; transform: scale(1.4) rotate(20deg); }
+}
+@media (max-width: 560px) {
+  .jmTranslate {
+    padding: 15px 14px 21px;
+  }
+  .jtTop strong {
+    font-size: 19px;
+    letter-spacing: .04em;
+  }
+  .jtTop button {
+    padding-inline: 10px;
+  }
+  .jtTools {
+    margin: 7px 0 3px;
+    gap: 10px;
+  }
+  .jtWriting {
+    padding: 9px 11px 7px;
+  }
+  .jtHint {
+    font-size: 12px;
+  }
+  .jtStyles {
+    gap: 5px;
+    margin: 11px 0;
+  }
+  .jtStyles button {
+    min-height: 42px;
+    letter-spacing: 0;
+    font-size: min(var(--body), 4.7vw);
+  }
+  .jtStyles button[aria-pressed=true]::before {
+    display: none;
+  }
+  .jtInk {
+    padding: 17px 18px 23px;
+  }
+  .jtInk b {
+    width: 29px;
+    height: 29px;
+    font-size: 18px;
+    right: 16px;
+    top: 14px;
+  }
+  .jtInk p {
+    font-size: var(--quote);
+    line-height: 1.65;
+    margin-top: 9px;
+  }
+  .jtActions {
+    margin: 11px 0 13px;
+  }
+  .jtActions .jpBtn {
+    padding-inline: 4px;
+  }
+  .jtSource {
+    padding-top: 5px;
+  }
+  .jtRecord {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .jtReading {
+    padding: 12px;
+  }
+}
+@media (max-width: 385px) {
+  .jtTop strong {
+    display: none;
+  }
+  .jtTop > div, .jtTop button {
+    flex: 1;
+  }
+  .jtHint {
+    gap: 3px;
+  }
+}

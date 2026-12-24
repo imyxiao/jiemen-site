@@ -100,6 +100,7 @@
     const [name, value, page] = key.split('-');
     const i = Number(value) - 1;
     const p = people.find((person) => String(person.uid) === value);
+    if (/^(court|translate|mirror|romance)(-|$)/.test(key)) return JMFun.open(key);
     if (key === 'quotes') return JMQuotes.open();
     if (/^quote-[a-z\d-]+$/i.test(key)) return JMQuotes.open(key.slice(6));
     if (key === 'photo') return photograph();
@@ -146,7 +147,9 @@
     }
   }
   function background(key) {
-    if (/^(river|letter|drama)/.test(key)) return 7;
+    if (/^(river|letter|drama|romance)/.test(key)) return 7;
+    if (/^(court|mirror)/.test(key)) return 5;
+    if (/^translate/.test(key)) return 2;
     if (/^(record|night)/.test(key)) return 1;
     if (/^(book|lesson)/.test(key)) return 4;
     if (/^omen/.test(key)) return 3;
