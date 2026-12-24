@@ -14,10 +14,12 @@
   modal.id = 'jmGate';
   modal.setAttribute('aria-labelledby', 'jmGateTitle');
   modal.innerHTML =
-    '<article><button data-gate-close aria-label="关闭通行印">×</button><small>倾云阙　·　歪门正道</small><h2 id="jmGateTitle">这一笑，歪到哪儿了？</h2><img width="462" height="462" alt="FG 直播间的二维码" loading="lazy" src="素材/通行印.png"><p>本向暖门寻一笑，谁知拐进枫哥庙。</p><a target="_blank" rel="noopener noreferrer" href="https://www.douyu.com/9999">去看枫哥 · 斗鱼 9999 ↗</a></article>';
+    '<article><button data-gate-close aria-label="关闭通行印">×</button><small>倾云阙　·　歪门正道</small><h2 id="jmGateTitle">这一笑，歪到哪儿了？</h2><img width="462" height="462" alt="FG 直播间的二维码" loading="lazy" src="' + esc(jmAsset('素材/通行印.png')) + '"><p>本向暖门寻一笑，谁知拐进枫哥庙。</p><a target="_blank" rel="noopener noreferrer" href="https://www.douyu.com/9999">去看枫哥 · 斗鱼 9999 ↗</a></article>';
   document.body.append(modal);
   const open = () => {
-    if (!modal.open) modal.showModal();
+    if (modal.open) return;
+    modal.showModal();
+    window.JMNav?.seal();
   };
   modal.addEventListener('click', (e) => {
     e.stopPropagation();

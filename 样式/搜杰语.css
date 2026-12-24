@@ -10,11 +10,11 @@
   border: 1px solid #c891504f;
   background: linear-gradient(105deg, #25332d, #10292a 60%, #0e2426);
 }
-body:is([data-page='0'], [data-page='2']) #jqPortal {
+body[data-page='0'] #jqPortal {
   display: grid;
 }
 .jqLead,
-.jqLead a,
+.jqLead button,
 .jqButtons,
 .jqPills,
 .jqFilter,
@@ -27,7 +27,7 @@ body:is([data-page='0'], [data-page='2']) #jqPortal {
 .jqLead {
   gap: 22px;
 }
-.jqLead a {
+.jqLead button {
   min-height: 40px;
   color: #f5d49d;
   white-space: nowrap;
@@ -163,7 +163,8 @@ body:is([data-page='0'], [data-page='2']) #jqPortal {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
-.jqFilter select {
+.jqFilter select,
+.jqRefine select {
   min-width: 0;
   border: 1px solid #557571;
   background: #112a2a;
@@ -226,6 +227,7 @@ body:is([data-page='0'], [data-page='2']) #jqPortal {
   color: #cee2dc;
 }
 .jqButtons [data-jq-copy],
+.jqActions .jqShare,
 .jqButtons button:hover,
 .jqButtons button[aria-pressed='true'] {
   color: #f2cc8e;
@@ -254,6 +256,129 @@ body:is([data-page='0'], [data-page='2']) #jqPortal {
 }
 .jqVoid button {
   margin: 5px;
+}
+/* 语录阁的范围、主搜索与筛选共用一行结果。 */
+#jqArchive {
+  display: none;
+}
+body[data-page='2'] .toolbar {
+  margin-bottom: 0;
+}
+body[data-page='2'] #finder {
+  width: min(39%, 420px);
+}
+body[data-page='2'] #jqArchive,
+.jqRefine,
+.jqShortcuts,
+.jqShortcuts button,
+.jqActions,
+.jqShare,
+body[data-page='2'] #results {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-page='2'] #jqArchive {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 14px 0 4px;
+}
+.jqRefine {
+  flex-wrap: wrap;
+}
+.jqShortcuts {
+  gap: 20px;
+}
+.jqShortcuts button,
+.jqShare {
+  color: var(--gold);
+  font-size: 14px;
+  min-height: 40px;
+  white-space: nowrap;
+  gap: 3px;
+}
+.jqShortcuts button:hover,
+.jqShare:hover {
+  color: #ffeac6;
+}
+body[data-page='2'] #results {
+  margin: 0 0 12px;
+  gap: 4px 15px;
+  min-height: 36px;
+  flex-wrap: wrap;
+}
+.jqActions {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  gap: 12px;
+}
+.qbar:has(.jqActions) {
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.jqDesk[data-quote-id] .jqCard {
+  padding-top: 22px;
+}
+@media (max-width: 960px) {
+  body[data-page='2'] .toolbar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 10px;
+  }
+  body[data-page='2'] #finder {
+    width: 100%;
+  }
+  body[data-page='2'] #filters {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 680px) {
+  body[data-page='2'] #filters button {
+    font-size: clamp(14px, 3.7vw, 16px);
+    gap: 3px;
+    padding: 12px 0;
+  }
+  body[data-page='2'] #filters button:nth-child(-n + 2) span {
+    display: inline;
+    font-size: 13px;
+  }
+  body[data-page='2'] #filters button:nth-child(n + 3) span {
+    display: none;
+  }
+  body[data-page='2'] #jqArchive {
+    gap: 4px;
+    padding-top: 10px;
+  }
+  .jqRefine {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr minmax(112px, 1.15fr);
+    gap: 5px;
+  }
+  .jqRefine select {
+    width: 100%;
+    padding-inline: 2px;
+    font-size: 14px;
+    text-overflow: ellipsis;
+  }
+  .jqShortcuts {
+    justify-content: flex-start;
+  }
+  body[data-page='2'] #results {
+    min-height: 30px;
+    margin-bottom: 8px;
+  }
+  .jqActions {
+    gap: 9px;
+  }
+  .lot .controls:has(.jqActions) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .lot .jqActions {
+    margin-inline-start: 0;
+  }
 }
 @media (max-width: 790px) {
   #jqPortal {

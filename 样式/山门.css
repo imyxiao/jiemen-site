@@ -1,10 +1,10 @@
 @font-face {
   font-family: brush;
-  src: url('../素材/brush.ttf') format('truetype');
+  src: url('../素材/brush.ttf?v=9472e95cad14') format('truetype');
   font-display: swap;
 }
 :root {
-  --art: url('../素材/横幅.webp');
+  --art: url('../素材/横幅.webp?v=b29e6282d858');
   --gold: #e9c68b;
   --paper: #f8edd5;
   --muted: #a2b6b3;
@@ -533,9 +533,9 @@ svg {
 }
 
 :root {
-  --portraits: url('../素材/画像.webp');
-  --scenes: url('../素材/插图.webp');
-  --family: url('../素材/合影.webp');
+  --portraits: url('../素材/画像.webp?v=2459841c5cc5');
+  --scenes: url('../素材/插图.webp?v=1094cd5ec71b');
+  --family: url('../素材/合影.webp?v=7062dfae9c55');
 }
 /* 色彩和字阶 */
 :root {

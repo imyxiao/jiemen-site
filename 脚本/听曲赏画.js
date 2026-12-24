@@ -94,7 +94,7 @@
     const p = roster.get(item.uid);
     const save = /^长图\/[^/\\?#]+\.png$/i.test(item.file)
       ? '<a target="_blank" rel="noopener noreferrer" href="' +
-        esc(item.file) +
+        esc(jmAsset(item.file)) +
         '" download="' +
         esc(item.file.slice(3)) +
         '" aria-label="下载' +
@@ -217,7 +217,7 @@
         old.outerHTML = takeRow(tracks[current], current);
       }
       current = i;
-      player.src = t.file;
+      player.src = jmAsset(t.file);
     }
     if (player.ended) player.currentTime = 0;
     try {
@@ -250,17 +250,5 @@
       switchTab(8);
       visit(grid.querySelector('[data-song="' + d.hear + '"]').closest('.songCard'));
     }
-    if ('tab' in d || 'hear' in d || button.classList.contains('brand')) {
-      if (tab === 8 || location.hash === '#arts') {
-        try {
-          history.replaceState(history.state, '', tab === 8 ? '#arts' : '#home');
-        } catch {}
-      }
-    }
   });
-  function openFromHash() {
-    if (location.hash === '#arts' && tab !== 8) switchTab(8);
-  }
-  window.addEventListener('hashchange', openFromHash);
-  openFromHash();
 })();

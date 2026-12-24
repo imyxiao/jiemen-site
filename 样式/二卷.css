@@ -2045,14 +2045,19 @@ dialog:has(.family) {
   }
 }
 
-:root {
-  --keeper: url('../素材/掌帚使.webp');
-}
 .painting.keeper {
-  background: var(--keeper) left center / 200% 100% no-repeat;
+  background: none;
 }
-.scene .painting.keeper {
-  background-position: right center;
+.painting.keeper img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: left;
+  border-radius: inherit;
+}
+.scene .painting.keeper img {
+  object-position: right;
 }
 @media (max-width: 680px) {
   .seats:has(button:nth-child(8)) {

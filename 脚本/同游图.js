@@ -24,13 +24,14 @@
   const stamp = (a) => String(a.id).padStart(2, '0');
   const roomCount = (rows) => new Set(rows.map((a) => a.room)).size;
   const phrase = (a) => a.host + ' · ' + a.place;
-  const photo = (a, full = false) =>
-    '<img src="素材/' +
-    esc(full ? a.art : a.thumb) +
+  const miniatures = new Map(archive.drama.filter((a) => a.mini).map((a) => [a.image, a.mini]));
+  const photo = (a, mode = 'card') =>
+    '<img src="' +
+    esc(jmAsset((mode === 'fan' && miniatures.get(a.thumb)) || '素材/' + a.thumb)) +
     '" alt="' +
     esc(nick(a) + '与' + a.host + ' · ' + a.title) +
     '" width="1536" height="1024" ' +
-    (full ? 'fetchpriority="high"' : 'loading="lazy"') +
+    (mode === 'detail' ? 'fetchpriority="high"' : 'loading="lazy"') +
     ' decoding="async">';
   const quoteList = (a) => a.quotes.map((x) => x['发言']).join(' ');
   const archiveText = (a) =>
@@ -54,8 +55,7 @@
   document.body.append(dialog);
   let origin = null,
     viewId = 0,
-    state,
-    fromPanel = false;
+    state;
   const sel = (q) => dialog.querySelector(q);
   const ownerButton = (a, short = false) =>
     '<button data-plate="' +
@@ -73,7 +73,7 @@
     '<button class="jgPromo" data-stage="gallery"><span><small>同游图　·　' +
     roomCount(plates) +
     ' 境</small><b>随人入画，循笺看戏</b></span><span class="jgFan">' +
-    [1, 13, 5].map((i) => photo(findPlate(i))).join('') +
+    [1, 13, 5].map((i) => photo(findPlate(i), 'fan')).join('') +
     '</span><span>展卷 →</span></button>';
   function strip(i, short = false) {
     const items = plates.filter((a) => a.seat === i + 1);
@@ -111,7 +111,7 @@
     (isList
       ? roomCount(plates) + ' 境　·　' + plates.length + ' 幅'
       : esc(findPlate(viewId).place) + '　／　卷 ' + stamp(findPlate(viewId))) +
-    '</span><button data-jg="exit" aria-label="关闭同游图">收卷　×</button></div>';
+    '</span><button class="jmLink" data-share-route>分享</button><button data-jg="exit" aria-label="关闭同游图">收卷　×</button></div>';
   function timeline(rows) {
     return (
       '<ol class="jgTime">' +
@@ -133,12 +133,12 @@
     );
   }
   function result() {
-    const words = norm(state.q).split(' ').filter(Boolean);
+    const words = jmTerms(state.q);
     return plates.filter(
       (a) =>
         (!state.host || a.room === state.host) &&
         (!state.seat || a.seat === +state.seat) &&
-        words.every((k) => texts.get(a).includes(k))
+        jmMatches(texts.get(a), words)
     );
   }
   function renderRows() {
@@ -177,7 +177,7 @@
   function list(keep = false) {
     const last = viewId;
     viewId = 0;
-    if (!fromPanel) address('gallery');
+    address('gallery');
     dialog.innerHTML =
       head(true) +
       '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>一纸同游</h2><p>山门' +
@@ -236,7 +236,7 @@
     if (!a) return;
     if (!viewId && sel('.jgBody')) state.y = sel('.jgBody').scrollTop;
     viewId = a.id;
-    if (!fromPanel) address(detailUrl(viewId));
+    address(detailUrl(viewId));
     const rows = result(),
       idx = rows.indexOf(a);
     const nav =
@@ -247,13 +247,13 @@
           rows.length +
           '</small><button data-jg="next">下幅 →</button>'
         : '<button data-jg="reset">看全卷 →</button>';
-    const file = '素材/' + esc(a.art);
+    const file = esc(jmAsset('素材/' + a.art));
     dialog.innerHTML =
       head(false) +
       '<div class="jgBody" tabindex="-1"><div class="jgDetail"><div class="jgLeft"><a class="jgImage" href="' +
       file +
       '" target="_blank" rel="noopener">' +
-      photo(a, true) +
+      photo(a, 'detail') +
       '</a><div class="jgSave"><a href="' +
       file +
       '" target="_blank" rel="noopener">看原画 ↗</a><a href="' +
@@ -307,22 +307,19 @@
     sel('.jgBody').focus({ preventScroll: true });
   }
   function address(key) {
-    try {
-      history.replaceState(history.state, '', location.href.split('#')[0] + (key ? '#' + key : ''));
-    } catch {}
+    window.JMNav?.go(key, key === 'gallery' ? 'gallery' : 'painting');
   }
   function reset() {
     state = { mode: 'plates', q: '', seat: '', host: '', y: 0 };
   }
-  function start(id = 0, inPanel = false) {
+  function start(id = 0) {
     if (!dialog.open) {
       origin = document.activeElement;
-      fromPanel = inPanel;
       reset();
       dialog.showModal();
     }
     if (id && findPlate(id)) show(id);
-    else list();
+    else list(!!viewId);
   }
   function turn(delta) {
     const rows = result(),
@@ -332,7 +329,7 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-plate]');
     if (!b || dialog.contains(b)) return;
-    start(+b.dataset.plate, pane.open);
+    start(+b.dataset.plate);
   });
   dialog.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -396,14 +393,12 @@
   });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
-    if (!fromPanel && /^#(gallery|painting-\d+)$/.test(location.hash))
-      address({ 3: 'map', 5: 'trial', 7: 'love', 8: 'arts' }[tab] || '');
+    window.JMNav?.closed('gallery', 'painting');
     if (origin?.isConnected && !document.querySelector('dialog[open]:not(#panel)'))
       origin.focus({ preventScroll: true });
     dialog.replaceChildren();
     viewId = 0;
     origin = null;
-    fromPanel = false;
     document.dispatchEvent(new CustomEvent('jm:end', { detail: 'gallery' }));
   });
   window.JMArt = {

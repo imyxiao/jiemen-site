@@ -1,4 +1,9 @@
 'use strict';
+// 发布版按文件内容标记版本，原始路径继续用于数据校验、下载命名和离线阅读。
+function jmAsset(file) {
+  const rev = window.JM_ASSETS?.[file];
+  return rev ? file + '?v=' + rev : file;
+}
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const esc = (v) =>
@@ -31,6 +36,35 @@ const norm = (s) =>
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
+// 别称只用于检索，房间、名帖与弹幕均按原字呈现。独立词才扩展，避免把 UID 中的 251 当房名。
+const jmAliases = new Map();
+for (const names of [
+  ['英梓', '英子', '狼王', 'zyz英梓', '啸月女君', '啸月台', '12899567'],
+  ['暖子', '暖妹', '暖妹QWQ', '一姐', '九霄帝姬', '倾云阙', '8727436'],
+  ['文文', '251', '鼠鼠', '易惜文O', '子墨仙姝', '子墨楼', '11518380'],
+  ['徐哥', '温华', '徐凤年', '温华1234', '徐凤年1234', '问情剑君'],
+  ['大鹅', '大鹅uvuv', '叫我好姑娘吧', '云汀仙子', '留灯渡', '9088841'],
+  ['毛毛mum', '毛毛ma', '12875865'],
+  ['迪士尼o', '迪士尼o-O', '12157371'],
+  ['宝姐', '电饭宝OoO', '9046690'],
+  ['牛姐', '水牛户外', '水牛渡', '9314167'],
+  ['杰哥', 'Jered-杰', '无名道君']
+]) {
+  const group = names.map(norm);
+  for (const name of group) jmAliases.set(name, group);
+}
+function jmTerms(text) {
+  return norm(text)
+    .replace(/(cs|1) +哥/g, '$1哥')
+    .split(' ')
+    .filter(Boolean)
+    .map((word) => jmAliases.get(word) || [word]);
+}
+function jmMatches(compact, terms) {
+  return terms.every((aliases) =>
+    aliases.some((word) => (word === '251' ? /(?:^|\D)251(?!\d)/.test(compact) : compact.includes(word)))
+  );
+}
 for (const p of people) {
   if (!groupOf.has(p.branch)) p.branch = '外门';
   p.g = groupOf.get(p.branch);
@@ -58,15 +92,10 @@ for (const p of people) {
       p.i === 6 ? '麻将哥 cs 哥' : '',
       p.i === 12 ? '1 哥 一哥' : '',
       p.i === 16 ? '扫把管理员 扫地僧 扫帚 看管扫帚' : '',
-      p.i === 4 ? '251 鼠鼠 文文 徐哥 徐凤年' : '',
+      p.i === 4 ? '徐哥 徐凤年' : '',
       p.abode,
-      p.i === 3
-        ? '烟皇 大鹅 留灯渡'
-        : p.i === 2
-          ? '执笔人 记录者 传播者'
-          : p.uid === '51542735'
-            ? '苏少 金阙峰 厦门王 万宝阁 杰门财神爷 暖子的小狗'
-            : ''
+      p.i === 2 ? '执笔人 记录者 传播者' : '',
+      p.uid === '51542735' ? '苏少 金阙峰 厦门王 万宝阁 杰门财神爷' : ''
     ].join(' ')
   );
   p.tags = p.qs.map(([type, t, r, m]) => {
@@ -80,8 +109,9 @@ for (const [member, line, term, note] of archive.glosses) {
   people[+member].tags[+line].gloss = { term, note };
 }
 function annotation(q) {
-  return q.gloss
-    ? '<aside class="gloss"><b>眉批 · ' + esc(q.gloss.term) + '</b>' + esc(q.gloss.note) + '</aside>'
+  const note = q.gloss || window.JMQuotes?.top(q);
+  return note
+    ? '<aside class="gloss"><b>' + (q.gloss ? '眉批' : '镇宗十句') + ' · ' + esc(note.term || note.title) + '</b>' + esc(note.note) + '</aside>'
     : '';
 }
 const stories = [
@@ -156,7 +186,7 @@ function titleNote(p, large = false) {
   return p.dao && p.dao !== '待定' ? p.dao : '';
 }
 function face(p) {
-  return '<img alt="" src="' + esc(p.face) + '">';
+  return '<img alt="" loading="lazy" decoding="async" src="' + esc(jmAsset(p.face)) + '">';
 }
 function extraPeak(p) {
   return p.mountain && !p.pos.includes(p.mountain);
@@ -191,8 +221,8 @@ function author(p) {
     p.tone +
     '" data-person="' +
     p.i +
-    '"><img class="mini" alt="" src="' +
-    esc(p.face) +
+    '"><img class="mini" alt="" loading="lazy" decoding="async" src="' +
+    esc(jmAsset(p.face)) +
     '">' +
     esc(p.title) +
     '</button>'
@@ -210,7 +240,9 @@ function qmeta(q) {
   );
 }
 function copyBtn(q) {
-  return '<button class="copy" data-copy="' + q.id + '">' + icon('copy') + '复制</button>';
+  const button = '<button class="copy" data-copy="' + q.id + '">' + icon('copy') + '复制</button>';
+  const share = window.JMQuotes?.share(q);
+  return share ? '<span class="jqActions">' + button + share + '</span>' : button;
 }
 function quote(q, inside = false) {
   return (
@@ -257,13 +289,22 @@ function pic(i, scene = false) {
   if (i >= originalSeats) {
     const p = people[i];
     const image = scene === true ? p.scene : p.portrait;
+    const thumb = scene === true ? p.sceneThumb : p.portraitThumb;
     const dedicated = /^头像\/\d+-(?:portrait|scene)\.(?:jpg|png|webp)$/.test(image);
     const label = p.title + (dedicated ? (scene === true ? '故事插图' : '仙侠画像') : '头像');
     return (
-      '<img class="painting individual" alt="' + esc(label) + '" src="' + esc(dedicated ? image : p.face) + '">'
+      '<img class="painting individual" loading="lazy" decoding="async" alt="' +
+      esc(label) +
+      '" src="' +
+      esc(jmAsset(dedicated ? thumb || image : p.face)) +
+      '">'
     );
   }
-  if (i === 16) return '<span class="painting keeper" role="img" aria-label="司尘道人仙侠画像"></span>';
+  if (i === 16)
+    return (
+      '<span class="painting keeper" role="img" aria-label="司尘道人仙侠画像">' +
+      '<img alt="" loading="lazy" decoding="async" src="' + esc(jmAsset('素材/掌帚使.webp')) + '"></span>'
+    );
   return (
     '<span class="painting" style="--x:' +
     ((i % 4) * 100) / 3 +
@@ -388,7 +429,8 @@ function learn(id, replaceCurrent = false) {
       (k === lessons.length - 1 ? '从头再学' : '下一课') +
       ' →</button></div>',
     '杰学传灯 · ' + item.title,
-    replaceCurrent
+    replaceCurrent,
+    'lesson-' + p.uid
   );
 }
 function studyList() {
@@ -414,7 +456,7 @@ function studyList() {
         )
         .join('') +
       '</section>',
-    '杰学传灯 · 课目'
+    '杰学传灯 · 课目', false, 'lessons'
   );
 }
 const nightCastSize = new Set(archive.night.flatMap((act) => act.cast)).size;
@@ -512,7 +554,8 @@ function nightStory(i, replaceCurrent = false) {
       (i === 4 ? '重读' : '下一更') +
       ' →</button></div>',
     '五更外传 · ' + act.name,
-    replaceCurrent
+    replaceCurrent,
+    'night-' + (i + 1)
   );
 }
 function lecture() {
@@ -864,7 +907,8 @@ function letterBook(i, replaceCurrent = false) {
       esc(people[next].title) +
       ' →</button></div>',
     p.title + ' · 问情别传',
-    replaceCurrent
+    replaceCurrent,
+    'letter-' + p.uid
   );
 }
 
@@ -984,8 +1028,13 @@ function bookView(id, replaceCurrent = false) {
       ((id + 1) % books.length) +
       '">下一卷 →</button></div>',
     b.name,
-    replaceCurrent
+    replaceCurrent,
+    'book-' + (id + 1)
   );
+}
+function openRecord(i) {
+  focusId = -1;
+  openPane('<div class="excerpt">' + story(stories[i]) + '</div>', '传功实录', false, 'record-' + (i + 1));
 }
 function story(s) {
   const rooms = new Set(s.parts.map((x) => x.r)),
@@ -1020,7 +1069,7 @@ const state = tabs.map(() => ({ f: 0, q: '' }));
 const filters = [
   groups,
   ['全部实录', '同场接招', '跨卷对读', '宗主出场'],
-  ['全部语录', '宗主语录', '门人弹幕', '水友转引', '笺边眉批'],
+  ['全阁', '杰哥', '门人', '转引', '眉批'],
   [],
   ['全部秘籍', '情门', '身法', '心法', '号令'],
   [],
@@ -1034,7 +1083,7 @@ function candidates(t, k) {
   if (t === 1) return stories.filter((s) => [true, !isCross(s), isCross(s), s.parts.some((q) => q.p.i === 0)][k]);
   if (t === 2)
     return qs.filter(
-      (q) => [true, q.p.i === 0, q.p.i !== 0 && q.type === '本人弹幕', q.type === '水友转引', !!q.gloss][k]
+      (q) => [true, q.p.i === 0 && q.type === '本人弹幕', q.p.i !== 0 && q.type === '本人弹幕', q.type === '水友转引', !!q.gloss][k]
     );
   if (t === 4) return books.filter((b) => !k || b.school === filters[4][k]);
   if (t === 6) return [ten, ten.slice(0, 3), votes][k];
@@ -1068,6 +1117,7 @@ function controls() {
       '',
       ''
     ][tab] || '';
+  field.setAttribute('aria-label', tabs[tab] + '搜索');
   all('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.tab === tab));
 }
 function render() {
@@ -1098,16 +1148,11 @@ function render() {
     window.JMDouBang.mount(grid, filter);
     return;
   }
-  const query = norm(field.value)
-      .replace(/(cs|1) +哥/g, '$1哥')
-      .split(' '),
-    match = (s) => {
-      const haystack = norm(s),
-        compact = haystack.replaceAll(' ', '');
-      return query.every((w) => haystack.includes(w) || compact.includes(w));
-    };
+  const query = jmTerms(field.value),
+    match = (s) => jmMatches(norm(s).replaceAll(' ', ''), query);
   const text = (q) => q.p.words + ' ' + q.t + ' ' + q.r + ' ' + q.m;
-  const rosterQuery = query.join('').toLowerCase();
+  const rosterQuery = norm(field.value).replaceAll(' ', '');
+  const rosterNames = jmAliases.get(rosterQuery) || [rosterQuery];
   const exactMatch = (p) =>
     [
       p.title,
@@ -1119,38 +1164,42 @@ function render() {
       p.mountain && p.mountain + '主',
       ...p.old,
       ...(realmFor(p.i) ? [realmFor(p.i).peak, realmFor(p.i).lady, ...realmFor(p.i).aliases.split(' ')] : [])
-    ].some((label) => label && norm(label).replaceAll(' ', '') === rosterQuery);
+    ].some((label) => label && rosterNames.includes(norm(label).replaceAll(' ', '')));
   const precise = tab === 0 && rosterQuery && people.some(exactMatch);
-  const items = candidates(tab, filter).filter((x) =>
-    precise
-      ? exactMatch(x)
-      : match(
-          tab === 0
-            ? [
-                x.words,
-                x.i === 0 ? '白毛 国民大舅哥 白发台 英子' : '',
-                window.JMArt?.words(x.i),
-                x.poem?.replaceAll('/', ''),
-                x.chant?.replaceAll('/', ''),
-                x.story,
-                x.legend,
-                ...(archive.tales[x.i] || []).slice(0, 4),
-                realmFor(x.i)?.peak,
-                realmFor(x.i)?.lady,
-                realmFor(x.i)?.aliases,
-                lessonFor(x.i)?.title
-              ].join(' ')
-            : tab === 1
-              ? [x.title, x.text, ...x.parts.map(text)].join(' ')
-              : tab === 2
-                ? [text(x), x.gloss?.term, x.gloss?.note].join(' ')
-                : [x.name, x.desc, x.back, x.chant, x.chant?.replaceAll('/', ''), ...x.pages.map(text)].join(' ')
-        )
-  );
+  const rows = candidates(tab, filter);
+  const items = rows.filter((x) => {
+    if (precise) return exactMatch(x);
+    if (tab === 2 && window.JMQuotes) return window.JMQuotes.matches(x, query);
+    return match(
+      tab === 0
+        ? [
+            x.words,
+            // 房间关联只在门人名录生效，避免温华在别处的每句话也被计入子墨楼。
+            x.i === 0 ? '白毛 国民大舅哥 白发台 英子' : '',
+            x.uid === '51542735' ? '暖子的小狗' : '',
+            window.JMArt?.words(x.i),
+            x.poem?.replaceAll('/', ''),
+            x.chant?.replaceAll('/', ''),
+            x.story,
+            x.legend,
+            ...(archive.tales[x.i] || []).slice(0, 4),
+            realmFor(x.i)?.peak,
+            realmFor(x.i)?.lady,
+            realmFor(x.i)?.aliases,
+            lessonFor(x.i)?.title
+          ].join(' ')
+        : tab === 1
+          ? [x.title, x.text, ...x.parts.map(text)].join(' ')
+          : tab === 2
+            ? [text(x), x.gloss?.term, x.gloss?.note].join(' ')
+            : [x.name, x.desc, x.back, x.chant, x.chant?.replaceAll('/', ''), ...x.pages.map(text)].join(' ')
+    );
+  });
   if (tab === 0) showing = items;
 
   grid.innerHTML = items.map((x) => [card, story, quote, null, volume][tab](x)).join('');
   if (tab === 0 && !filter && !rosterQuery) grid.insertAdjacentHTML('beforeend', nightAd());
+  if (tab === 2 && window.JMQuotes) return window.JMQuotes.report(filter, rows.length, items.length);
   $('#results').innerHTML =
     items.length && !field.value.trim()
       ? tab === 4
@@ -1203,6 +1252,7 @@ function switchTab(n, scroll = true) {
     $('#shelf').focus({ preventScroll: true });
   }
   document.title = '杰门群英录 2.0 · ' + tabs[n];
+  window.JMNav?.tab(n);
 }
 function life(p) {
   const scenes = stories.filter((s) => s.parts.some((q) => q.p.i === p.i)),
@@ -1279,10 +1329,10 @@ function photograph() {
   openPane(
     '<div class="family"><h2>' +
       title +
-      '</h2><p>循名叩访，皆有别传。　<a class="jmRoom" href="杰门群英录_合影.png" target="_blank" rel="noopener">看群像海报 ↗</a></p>' +
+      '</h2><p>循名叩访，皆有别传。　<a class="jmRoom" href="' + esc(jmAsset('杰门群英录_合影.png')) + '" target="_blank" rel="noopener">看群像海报 ↗</a></p>' +
       rows +
       '<h3>开山旧影 · 初代十七人</h3><div class="groupFrame"><button class="ensemble" aria-label="放大或还原合影" aria-pressed="false" data-zoom><span>放大合影</span></button></div></div>',
-    title
+    title, false, 'photo'
   );
 }
 const gates = [
@@ -1786,8 +1836,20 @@ const thresholds = [0, 5, 10, 15, 19, 23, 25];
 const grade = (s) => badges[thresholds.filter((n) => s >= n).length - 1];
 const quickRanks = ['水牛渡迷路客', '门前听雨客', '小卖部跑堂', '啸月台值夜使', '藏经阁执笔人', '一盏茶宗师'];
 const letters = '甲乙丙丁';
-let exam = null,
-  savedExam = null;
+const trialSlots = ['entry', 'deep', 'draw'];
+const trialStore = 'jiemen.trial.v1.';
+const trialSaved = new Map();
+let exam = null;
+let trialLocal = true;
+
+// 只跟随题号、选项顺序和判卷依据更新，换图、添人、改评语均不影响续答。
+function progressVersion(rows) {
+  const text = JSON.stringify(rows);
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
+}
+const trialEdition = progressVersion(trialCards.map(({ refs, answers }) => [refs, answers]));
 
 function shuffle(a) {
   a = a.slice();
@@ -1797,9 +1859,15 @@ function shuffle(a) {
   }
   return a;
 }
-function gateStart(g = 0, mode = 'entry', previous = null) {
+function trialRounds(mode) {
   const offset = mode === 'deep' ? regularBook.length : 0;
-  let rounds = gates.map((_, i) => Array.from({ length: 5 }, (_, j) => offset + 5 * i + j));
+  return gates.map((_, i) => Array.from({ length: 5 }, (_, j) => offset + 5 * i + j));
+}
+function missedKeys(paper) {
+  return paper.log.filter((m) => !m.ok && (paper.last || m.g === paper.g)).map((m) => m.k);
+}
+function gateStart(g = 0, mode = 'entry', previous = null) {
+  let rounds = trialRounds(mode);
   if (mode === 'draw') {
     // 每关抽一题，至少有一道排笺，不会抽到重复题。
     const sortGate = Math.floor(Math.random() * gates.length);
@@ -1811,13 +1879,22 @@ function gateStart(g = 0, mode = 'entry', previous = null) {
     ];
   }
   if (mode === 'repair') {
-    rounds = [previous.log.filter((m) => !m.ok && (previous.last || m.g === previous.g)).map((m) => m.k)];
+    rounds = [missedKeys(previous)];
     previous = previous.previous || previous;
   }
+  const order = trialCards.map((t) => {
+    const ids = shuffle((t.answers || t.refs).map((_, i) => i));
+    if (!t.answers && ids.every((x, i) => x === i)) ids.push(ids.shift());
+    return ids;
+  });
+  return trialPaper(mode, previous, rounds, g, order);
+}
+function trialPaper(mode, previous, rounds, g, order) {
   return {
     mode,
     previous,
     rounds,
+    order,
     g,
     n: 0,
     choice: null,
@@ -1841,13 +1918,105 @@ function gateStart(g = 0, mode = 'entry', previous = null) {
     },
     get key() {
       return this.round[this.n];
-    },
-    order: trialCards.map((t) => {
-      const order = shuffle((t.answers || t.refs).map((_, i) => i));
-      if (!t.answers && order.every((x, i) => x === i)) order.push(order.shift());
-      return order;
-    })
+    }
   };
+}
+function trialRecord(paper, k, g, pick) {
+  const item = trialCards[k];
+  const given = item.answers ? item.answers[pick] : pick.map((x) => letters[paper.order[k].indexOf(x)]).join(' → ');
+  const ok = item.answers ? pick === 0 : pick.every((x, i) => x === i);
+  return { k, g, pick, given, ok, helped: !!paper.help[k] };
+}
+// 每卷保留一局。错简连同原卷保存，二次重练仍只嵌一层。分数、称号和文字从题库重算。
+function packTrial(paper) {
+  const { mode, g, n, sequence, previous } = paper;
+  return {
+    mode, g, n, sequence,
+    rows: paper.rounds.flat().map((k, i) => [k, paper.order[k], paper.help[k] || 0, paper.log[i]?.pick ?? null]),
+    previous: previous && packTrial(previous)
+  };
+}
+function unpackTrial(raw, slot, nested = false) {
+  const { mode, g, n, sequence, rows, previous } = raw;
+  const valid = (ok) => {
+    if (!ok) throw Error('旧卷与题册不符');
+  };
+  const index = (x, length) => Number.isInteger(x) && x >= 0 && x < length;
+  const list = (values, length) =>
+    Array.isArray(values) && values.length <= length && new Set(values).size === values.length &&
+    values.every((x) => index(x, length));
+  valid(mode === slot || (!nested && mode === 'repair'));
+  valid(Array.isArray(rows) && rows.length > 0 && rows.length <= regularBook.length);
+  const ids = rows.map((row) => row[0]);
+  valid(list(ids, trialCards.length));
+  const parent = mode === 'repair' ? unpackTrial(previous, slot, true) : null;
+  let rounds;
+  if (parent) {
+    const misses = missedKeys(parent);
+    valid(parent.finished && ids.every((k) => misses.includes(k)));
+    rounds = [ids];
+  } else if (mode === 'draw') {
+    valid(ids.length === gates.length && ids.every((k, i) => Math.floor((k % regularBook.length) / 5) === i));
+    valid(ids.some((k) => !trialCards[k].answers));
+    rounds = [ids];
+  } else {
+    rounds = trialRounds(mode);
+    valid(ids.join() === rounds.flat().join());
+  }
+  valid(index(g, rounds.length) && index(n, rounds[g].length + 1));
+  const paper = trialPaper(mode, parent, rounds, g, []);
+  paper.n = n;
+  const cursor = rounds.slice(0, g).flat().length + n;
+  rows.forEach((row, i) => {
+    valid(Array.isArray(row) && row.length === 4);
+    const [k, order, hint, pick] = row;
+    const { answers, refs } = trialCards[k];
+    const count = (answers || refs).length;
+    valid(list(order, count) && order.length === count && index(hint, 4));
+    paper.order[k] = order;
+    const current = i === cursor && !paper.finished;
+    if (i >= cursor && !current) return valid(!hint && pick === null);
+    if (hint) paper.help[k] = hint;
+    if (pick === null) return valid(current);
+    if (answers) valid(index(pick, count) && (!hint || !pick || pick === hint));
+    else valid(list(pick, count) && pick.length === count);
+    const mark = trialRecord(paper, k, rounds.findIndex((round) => round.includes(k)), pick);
+    paper.log.push(mark);
+    if (current) paper.choice = answers ? pick : Number(!mark.ok);
+  });
+  const current = trialCards[paper.key];
+  valid(list(sequence, current && !current.answers ? current.refs.length : 0));
+  if (current && !current.answers && paper.choice !== null) valid(sequence.join() === paper.log.at(-1).pick.join());
+  paper.sequence = sequence;
+  return paper;
+}
+function saveTrial() {
+  const slot = exam?.previous?.mode || exam?.mode;
+  if (exam) trialSaved.set(slot, exam);
+  try {
+    if (exam) {
+      localStorage.setItem(trialStore + slot, JSON.stringify({ edition: trialEdition, paper: packTrial(exam) }));
+      localStorage.setItem(trialStore + 'active', slot);
+      trialLocal = true;
+    } else localStorage.removeItem(trialStore + 'active');
+  } catch {
+    trialLocal = false;
+  }
+}
+try {
+  for (const slot of trialSlots) {
+    const text = localStorage.getItem(trialStore + slot);
+    if (!text || text.length > 8192) continue;
+    try {
+      const saved = JSON.parse(text);
+      if (saved.edition === trialEdition) trialSaved.set(slot, unpackTrial(saved.paper, slot));
+    } catch {
+      // 单卷损坏时仍可读取另外两卷，下次重开该卷即覆盖。
+    }
+  }
+  exam = trialSaved.get(localStorage.getItem(trialStore + 'active')) || null;
+} catch {
+  trialLocal = false;
 }
 function trialStats() {
   let streak = 0,
@@ -1870,14 +2039,23 @@ function trialName() {
   return grade(exam.score);
 }
 function trialHome() {
+  const resumes = trialSlots.map((slot) => {
+    const paper = trialSaved.get(slot);
+    if (!paper) return '';
+    const verb = paper.finished && paper.last ? '回看' : '续答';
+    const name = trialNames[slot] + (paper.previous ? '错简' : '');
+    return `<button class="resumePaper" data-resume="${slot}">${verb}${name} · ${paper.log.length} / ${paper.total} ${icon('arrow')}</button>`;
+  }).join('');
+  const fresh = (slot) => trialSaved.has(slot) ? '重开 · ' : '';
   return `<div class="seal">戒律堂监试　◇　藏经阁命题</div>
     <h2>阁下的杰学，修至第几重？</h2>
     <p>祖师隐身，亲临监考。方才怕你不知，已在公屏说了。</p>
-    ${savedExam ? `<button class="resumePaper" data-resume>续答${trialNames[savedExam.mode]}　·　已答 ${savedExam.log.length} / ${savedExam.total} ${icon('arrow')}</button><small>另选一卷，重新计分。</small>` : ''}
+    ${resumes}
+    <p class="paperRules">${trialLocal ? '三卷各留一份进度，重开只替换所选一卷。' : '浏览器未能存卷。本页可随时换卷，刷新后进度可能丢失。'}</p>
     <div class="papers">
-      <button data-start><small>初阶 · 二十五问</small><b>入门卷 ${icon('arrow')}</b><span>补半句，辨真迹。听见三声，莫急着答。</span></button>
-      <button data-deep><small>进阶 · 二十五问</small><b>亲传卷 ${icon('arrow')}</b><span>比师徒，排旧笺。连祖师也得翻弹幕。</span></button>
-      <button data-draw-paper><small>随缘 · 抽签五问</small><b>一盏茶 ${icon('arrow')}</b><span>两卷随机拈题，一盏茶间便见分晓。</span></button>
+      <button data-start><small>${fresh('entry')}初阶 · 二十五问</small><b>入门卷 ${icon('arrow')}</b><span>补半句，辨真迹。听见三声，莫急着答。</span></button>
+      <button data-deep><small>${fresh('deep')}进阶 · 二十五问</small><b>亲传卷 ${icon('arrow')}</b><span>比师徒，排旧笺。连祖师也得翻弹幕。</span></button>
+      <button data-draw-paper><small>${fresh('draw')}随缘 · 抽签五问</small><b>一盏茶 ${icon('arrow')}</b><span>两卷随机拈题，一盏茶间便见分晓。</span></button>
     </div>
     ${window.JMPlay.promo()}
     <p class="paperRules">不计时。每题可请先生点拨一次，照常计分，战帖另记借灯数。答后可查原话、房间与时辰。</p>
@@ -1952,7 +2130,8 @@ function trialQuestion() {
           ? `<span role="status">${help}</span>`
           : `<button data-trial-hint>借灯 · ${item.answers ? '划去两项' : '指明首句'}</button>`
     }
-    <button data-papers>${mode === 'repair' ? '回原卷' : '换卷'}</button></div>`;
+    ${mode === 'repair' ? '<button data-papers>回原卷</button>' : ''}
+    <button ${mode === 'repair' ? 'data-paper-list' : 'data-papers'}>换卷</button></div>`;
 }
 
 function trialEnd() {
@@ -2015,16 +2194,18 @@ function trialEnd() {
     ${last && mode !== 'repair' ? '<button class="to" data-result>抄录战帖</button>' : ''}
     ${miss.length ? `<button class="to" data-repair>只练错简 · ${miss.length} 问</button>` : ''}
     ${full && marks < 5 ? '<button class="to" data-retry>重修此关</button>' : ''}
-    ${mode !== 'repair' ? '<button class="to" data-papers>换卷</button>' : ''}</div>
+    <button class="to" ${mode === 'repair' ? 'data-paper-list' : 'data-papers'}>换卷</button></div>
     ${miss.length ? `<details class="mistakes"><summary>${last ? '全卷' : '本关'}错简 · ${miss.length} 问</summary>${review}</details>` : ''}
     ${full ? `<details class="mistakes"><summary>查阅宗门品阶</summary>${trialRanks()}</details>` : ''}`;
 }
 function quiz() {
   $('.chapterHead').hidden = !!exam;
   const html = !exam ? trialHome() : exam.finished ? trialEnd() : trialQuestion();
-  grid.innerHTML = `<section class="exam ordeal${exam ? '' : ' opening'}">${html}</section>`;
+  const message = exam && !trialLocal ? '<p class="paperRules" role="status">未能存卷，刷新后进度可能丢失。</p>' : '';
+  grid.innerHTML = `<section class="exam ordeal${exam ? '' : ' opening'}">${html}${message}</section>`;
 }
 function trialRefresh(focus) {
+  saveTrial();
   quiz();
   if (focus) {
     const element = grid.querySelector(focus);
@@ -2034,9 +2215,10 @@ function trialRefresh(focus) {
   grid.focus({ preventScroll: true });
   $('#shelf').scrollIntoView();
 }
-function trialMark(choice, given) {
-  exam.choice = choice;
-  exam.log.push({ k: exam.key, g: exam.g, ok: choice === 0, given, helped: !!exam.help[exam.key] });
+function trialMark(pick) {
+  const mark = trialRecord(exam, exam.key, exam.g, pick);
+  exam.choice = Array.isArray(pick) ? Number(!mark.ok) : pick;
+  exam.log.push(mark);
   trialRefresh('.explain');
   const feedback = $('.feedback'),
     rect = feedback.getBoundingClientRect();
@@ -2073,18 +2255,12 @@ function trialClick(button) {
   const d = button.dataset;
   if ('start' in d || 'deep' in d || 'drawPaper' in d) {
     exam = gateStart(0, 'deep' in d ? 'deep' : 'drawPaper' in d ? 'draw' : 'entry');
-    savedExam = null;
-  } else if ('resume' in d && savedExam) {
-    exam = savedExam;
-    savedExam = null;
+  } else if ('resume' in d && trialSaved.has(d.resume)) {
+    exam = trialSaved.get(d.resume);
   } else if (!exam) {
     return;
-  } else if ('papers' in d) {
-    if (exam.mode === 'repair') exam = exam.previous;
-    else {
-      savedExam = exam.finished && exam.last ? null : exam;
-      exam = null;
-    }
+  } else if ('papers' in d || 'paperList' in d) {
+    exam = 'papers' in d ? exam.previous : null;
   } else if (exam.finished) {
     if ('result' in d && exam.last) return trialShare(button);
     if ('repair' in d) {
@@ -2106,13 +2282,13 @@ function trialClick(button) {
     exam.choice = null;
     exam.sequence = [];
   } else if (exam.choice === null) {
-    const { key, sequence, order } = exam,
+    const { key, sequence } = exam,
       item = trialCards[key];
     if ('trialHint' in d && !exam.help[key]) {
       exam.help[key] = 1 + Math.floor(Math.random() * 3);
       return trialRefresh('h2');
     }
-    if ('answer' in d && item.answers) return trialMark(+d.answer, item.answers[+d.answer]);
+    if ('answer' in d && item.answers) return trialMark(+d.answer);
     if ('slip' in d && !item.answers) {
       const index = sequence.indexOf(+d.slip);
       if (index < 0) sequence.push(+d.slip);
@@ -2120,8 +2296,7 @@ function trialClick(button) {
       return trialRefresh(`[data-slip="${d.slip}"]`);
     }
     if ('submitSlips' in d && !item.answers && sequence.length === item.refs.length) {
-      const given = sequence.map((x) => letters[order[key].indexOf(x)]).join(' → ');
-      return trialMark(Number(sequence.some((x, i) => x !== i)), given);
+      return trialMark(sequence.slice());
     }
     return;
   } else return;
@@ -2164,8 +2339,7 @@ document.addEventListener('click', (e) => {
     switchTab(4);
   }
   if ('scene' in d) {
-    focusId = -1;
-    openPane('<div class="excerpt">' + story(stories[+d.scene]) + '</div>', '传功实录');
+    openRecord(+d.scene);
   }
   if (b.closest('.ordeal')) trialClick(b);
 });
@@ -2384,7 +2558,7 @@ function panelLabel(label) {
   $('#back').hidden = !frames.length;
   $('#notify').textContent = '';
 }
-function openPane(html, label, replaceCurrent = false) {
+function openPane(html, label, replaceCurrent = false, route = null) {
   if (!pane.open) frames.length = 0;
   else if (!replaceCurrent) {
     frames.push({
@@ -2395,21 +2569,24 @@ function openPane(html, label, replaceCurrent = false) {
     });
     if (frames.length > 12) frames.shift();
   }
-  currentPane = { label, focusId, cycle };
+  currentPane = { label, focusId, cycle, route };
   inner.innerHTML = html;
   panelLabel(label);
   if (!pane.open) pane.showModal();
   inner.scrollTop = 0;
   inner.focus({ preventScroll: true });
+  if (route) window.JMNav?.panel(route, replaceCurrent);
+  else $('#jmSharePanel').hidden = true;
 }
 function backPane() {
   const last = frames.pop();
   if (!last) return closePane();
-  currentPane = { label: last.label, focusId: last.focusId, cycle: last.cycle };
+  currentPane = { label: last.label, focusId: last.focusId, cycle: last.cycle, route: last.route };
   focusId = last.focusId;
   cycle = last.cycle;
   inner.replaceChildren(...last.nodes);
   panelLabel(last.label);
+  window.JMNav?.returnPane(last.route);
   inner.scrollTop = last.scroll;
   (inner.contains(last.active) ? last.active : $('#close')).focus({ preventScroll: true });
 }
@@ -2423,11 +2600,22 @@ pane.addEventListener('cancel', (e) => {
   backPane();
 });
 $('#back').onclick = backPane;
-$('#size').onclick = () => {
-  const enlarged = document.documentElement.classList.toggle('large');
+function syncTextSize(enlarged) {
+  document.documentElement.classList.toggle('large', enlarged);
   $('#size').setAttribute('aria-pressed', enlarged);
+  $('#size').setAttribute('aria-label', enlarged ? '恢复标准字号' : '放大正文');
   $('#size').textContent = enlarged ? '标准' : '大字';
   $('#size').title = enlarged ? '恢复标准字号' : '放大正文';
+}
+try {
+  syncTextSize(localStorage.getItem('jiemen.large') === '1');
+} catch {}
+$('#size').onclick = () => {
+  const enlarged = !document.documentElement.classList.contains('large');
+  syncTextSize(enlarged);
+  try {
+    localStorage.setItem('jiemen.large', enlarged ? '1' : '0');
+  } catch {}
   toast(enlarged ? '已放大正文' : '已恢复标准字号');
 };
 const motionBtn = $('#motion');
@@ -2541,14 +2729,15 @@ function profile(id, step = false) {
       (cycle.length === 1 ? 'disabled' : '') +
       '>下一位 →</button></div></div>',
     p.title + ' · 人物小传',
-    step
+    step,
+    'member-' + p.uid
   );
 }
 function turn(n) {
   if (focusId >= 0 && cycle.length > 1)
     profile(cycle[(cycle.indexOf(focusId) + n + cycle.length) % cycle.length], true);
 }
-function draw() {
+function draw(chosen) {
   focusId = -1;
   const key = (q) => norm(q.m.trim());
   let candidates = pool.filter((q) => !recent.includes(key(q)));
@@ -2556,7 +2745,7 @@ function draw() {
     recent = recent.slice(-1);
     candidates = pool.filter((q) => !recent.includes(key(q)));
   }
-  const q = candidates[Math.floor(Math.random() * candidates.length)];
+  const q = chosen || candidates[Math.floor(Math.random() * candidates.length)];
   recent.push(key(q));
   openPane(
     '<div class="lot"><div class="slips" aria-hidden="true"><i></i><i></i><i>杰</i><i></i><i></i></div><div class="place">◇　杰门灵签　·　第 ' +
@@ -2574,7 +2763,8 @@ function draw() {
       icon('cast') +
       '再抽一签</button></div></div>',
     '杰门灵签',
-    pane.open
+    pane.open,
+    'lot-' + q.id
   );
 }
 function toast(s) {
@@ -2649,6 +2839,7 @@ document.addEventListener('click', (e) => {
   if ('reset' in d) {
     field.value = '';
     filter = 0;
+    if (tab === 2) window.JMQuotes?.reset();
     controls();
     render();
     field.focus({ preventScroll: true });

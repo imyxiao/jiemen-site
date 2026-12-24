@@ -22,9 +22,9 @@
       .map(([id, [, j]]) => [owner.tags[j], id])
   );
   const ranks = new Map(ten.map(([id, title, note, volume], i) => [id, { title, note, volume, rank: i + 1 }]));
-  const items = owner.tags
-    .filter((q) => q.type === '本人弹幕')
-    .map((q) => {
+  const isMaster = (q) => q.p === owner && q.type === '本人弹幕';
+  const catalog = new Map(
+    qs.map((q) => {
       const id = refs.get(q),
         top = ranks.get(id);
       const day = q.t.slice(0, 10),
@@ -32,6 +32,8 @@
       const categories = topics.filter(([, re]) => re.test(q.m)).map(([tag]) => tag);
       const notes = [top?.note, q.gloss?.note].filter(Boolean);
       const words = [
+        q.p.words,
+        q.p.title,
         q.m,
         q.r,
         q.t,
@@ -41,12 +43,14 @@
         `${month}-${date}`,
         day.replaceAll('-', '/'),
         day.replaceAll('-', ''),
+        day.slice(5).replace('-', '/'),
+        day.slice(5).replace('-', '.'),
         ...categories,
         top?.title,
         q.gloss?.term,
         ...notes
       ];
-      const links = [
+      const links = !isMaster(q) ? [] : [
         ...books
           .filter((b) => b.i === top?.volume || b.pages.includes(q))
           .map((b) => `<button data-book="${b.i}">习《${esc(b.name)}》</button>`),
@@ -57,8 +61,10 @@
           .filter((s) => s.parts.includes(q))
           .map((s) => `<button data-scene="${s.i}">实录 · ${esc(s.title)}</button>`)
       ];
-      return { id, q, top, notes, day, links, fields: words.filter(Boolean).map(normalize) };
-    });
+      return [q, { id, q, top, notes, day, links, fields: words.filter(Boolean).map(normalize).join('\n') }];
+    })
+  );
+  const items = owner.tags.filter(isMaster).map((q) => catalog.get(q));
   const byId = new Map(items.map((row) => [row.id, row]));
   const saved = new Set();
   try {
@@ -66,7 +72,7 @@
     if (Array.isArray(keys)) keys.filter((k) => byId.has(k)).forEach((k) => saved.add(k));
   } catch {}
   function search(text, mode = 'all', room = '', day = '') {
-    const terms = norm(text).split(' ').filter(Boolean);
+    const terms = jmTerms(text);
     return items
       .filter(
         (row) =>
@@ -74,12 +80,12 @@
           (mode !== 'saved' || saved.has(row.id)) &&
           (!room || room === row.q.r) &&
           (!day || day === row.day) &&
-          terms.every((t) => row.fields.some((s) => s.includes(t)))
+          jmMatches(row.fields, terms)
       )
       .sort((a, b) => (mode === 'ten' ? a.top.rank - b.top.rank : b.q.t.localeCompare(a.q.t)));
   }
   function highlight(line, text) {
-    const parts = text.trim().split(/\s+/).filter(Boolean).slice(0, 10);
+    const parts = [...new Set(jmTerms(text).slice(0, 10).flat())].sort((a, b) => b.length - a.length);
     if (!parts.length) return esc(line);
     const re = new RegExp('(' + parts.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
     return line
@@ -90,13 +96,19 @@
   function favorite(id) {
     return saved.has(id) ? '★ 已收藏' : '☆ 收藏';
   }
-  function card({ id, q, top, notes, links }, text) {
+  function share(q) {
+    const id = refs.get(q);
+    return id && byId.has(id)
+      ? `<button type="button" class="jqShare" data-share-route="quote-${esc(id)}" title="分享这句杰语和点评">分享 ↗</button>`
+      : '';
+  }
+  function card({ id, q, top, notes, links }, text, single = false) {
     const title = top ? `第${hanNumber(top.rank)}句 · ${esc(top.title)}` : esc(q.gloss?.term || '');
     return `<article class="jqCard" data-jq-id="${esc(id)}">
       <div class="jqMeta">${title ? `<strong>${title}</strong>` : ''}<span>${esc(q.r)}</span><time>${esc(q.t)}</time></div>
       <blockquote>${highlight(q.m, text)}</blockquote>
-      ${notes.length ? `<details class="jqReview" ${top ? 'open' : ''}><summary>肖哥点评 · 戏评</summary>${notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
-      <div class="jqButtons"><button data-jq-copy>${icon('copy')}复制原话</button>
+      ${notes.length ? `<details class="jqReview" ${top || single ? 'open' : ''}><summary>肖哥点评 · 戏评</summary>${notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
+      <div class="jqButtons"><button data-jq-copy>${icon('copy')}复制原话</button>${share(q)}
         <button data-jq-star aria-pressed="${saved.has(id)}">${favorite(id)}</button>
         ${links.length ? `<button data-jq-links aria-expanded="false">心法与出处 ${icon('arrow')}</button>` : ''}
       </div>
@@ -132,8 +144,8 @@
   const portal = document.createElement('section');
   portal.id = 'jqPortal';
   portal.setAttribute('aria-label', '杰哥经典语录');
-  portal.innerHTML = `<div class="jqLead"><a href="#quotes"><strong>杰哥经典语录</strong><small>${items.length} 则</small></a>
-    <a href="#quotes" class="jqTen">镇宗十句 ${icon('arrow')}</a></div>
+  portal.innerHTML = `<div class="jqLead"><button type="button"><strong>杰哥经典语录</strong><small>${items.length} 则</small></button>
+    <button type="button" class="jqTen">镇宗十句 ${icon('arrow')}</button></div>
     <form class="jqSearch" role="search">${icon('search')}
       <input type="search" maxlength="128" autocomplete="off" placeholder="搜原话、点评、房间或日期" aria-label="搜杰哥经典语录">
       <button type="submit">搜杰语</button>
@@ -148,11 +160,25 @@
       peek.hidden = true;
     }
   });
+  function allCount(text) {
+    const terms = jmTerms(text);
+    return [...catalog.values()].filter((row) => jmMatches(row.fields, terms)).length;
+  }
+  function openArchive(text) {
+    reset();
+    state[2] = { q: text, f: 0 };
+    switchTab(2);
+  }
   quick.addEventListener('input', () => {
     const text = quick.value.trim();
     peek.hidden = !text;
     if (!text) return;
     const hits = search(text);
+    const elsewhere = hits.length ? 0 : allCount(text);
+    if (elsewhere) {
+      peek.innerHTML = `<button class="jqMore" data-jq-archive>杰哥选录暂无，去全阁看 ${elsewhere} 则 ${icon('arrow')}</button>`;
+      return;
+    }
     peek.innerHTML =
       hits
         .slice(0, 3)
@@ -165,50 +191,105 @@
   });
   portal.addEventListener('submit', (e) => {
     e.preventDefault();
-    show(quick.value);
+    if (quick.value.trim() && !search(quick.value).length && allCount(quick.value)) openArchive(quick.value);
+    else show(quick.value);
   });
   portal.addEventListener('click', (e) => {
-    const link = e.target.closest('a, .jqPeek button');
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('.jqLead button, .jqPeek button');
+    if (!link) return;
     e.preventDefault();
-    show(link.matches('a') || !peek.querySelector('[data-jq-jump]') ? '' : quick.value, link.dataset.jqJump);
+    if ('jqArchive' in link.dataset) openArchive(quick.value);
+    else if (link.closest('.jqLead')) show('', undefined, link.classList.contains('jqTen') ? 'ten' : 'all');
+    else show(peek.querySelector('[data-jq-jump]') ? quick.value : '', link.dataset.jqJump);
   });
   const options = (values) => [...new Set(values)].map((s) => `<option>${esc(s)}</option>`).join('');
-  const pills = [['ten', '镇宗十句'], ['all', '全部'], ...topics.map(([tag]) => [tag, tag]), ['saved', '收藏']];
-  let active = null;
-  function show(text = '', jump) {
-    if (active && pane.open) return;
-    if (location.hash !== '#quotes') location.hash = 'quotes';
+  const timeAndRoom = (rows) =>
+    `<select aria-label="出处房间"><option value="">全部房间</option>${options(rows.map((o) => o.q.r))}</select>
+     <select aria-label="发言日期"><option value="">全部日期</option>${options(rows.map((o) => o.day).sort().reverse())}</select>`;
+  // 语录阁直接复用各卷的 #query。换范围保留检索词和筛选，镇宗十句、收藏仍可单独展开。
+  const archiveBar = document.createElement('section');
+  archiveBar.id = 'jqArchive';
+  archiveBar.setAttribute('aria-label', '语录筛选与杰哥专卷');
+  archiveBar.innerHTML = `<div class="jqRefine">
+    <select aria-label="话题"><option value="">全部话题</option>${options(topics.map(([tag]) => tag))}</select>
+    ${timeAndRoom([...catalog.values()])}</div>
+    <div class="jqShortcuts"><button data-jq-open="ten">镇宗十句 ${icon('arrow')}</button>
+    <button data-jq-open="saved">★ 收藏的杰语</button></div>`;
+  document.querySelector('.toolbar').after(archiveBar);
+  const [topicFilter, roomFilter, dateFilter] = archiveBar.querySelectorAll('select');
+  archiveBar.addEventListener('change', () => {
+    if (tab === 2) render();
+  });
+  archiveBar.addEventListener('click', (e) => {
+    const mode = e.target.closest('[data-jq-open]')?.dataset.jqOpen;
+    if (mode) show('', undefined, mode);
+  });
+  const scopes = ['全阁选录', '杰哥原话', '其他门人原话', '水友转引', '笺边眉批'];
+  function matches(q, terms) {
+    const row = catalog.get(q);
+    return (
+      (!topicFilter.value || row.fields.includes(topicFilter.value)) &&
+      (!roomFilter.value || roomFilter.value === q.r) &&
+      (!dateFilter.value || dateFilter.value === row.day) &&
+      jmMatches(row.fields, terms)
+    );
+  }
+  function reset() {
+    topicFilter.value = roomFilter.value = dateFilter.value = '';
+  }
+  function report(scope, total, count) {
+    const label = scopes[scope];
+    const active = !!(field.value.trim() || topicFilter.value || roomFilter.value || dateFilter.value);
+    field.placeholder = scope === 1 ? '搜杰哥原话、房间或日期' : '搜原话、别称、房间或日期';
+    field.setAttribute('aria-label', '搜索' + label);
+    const status = document.getElementById('results');
+    status.innerHTML =
+      `<span>${label} ${total} 则${active ? ' · ' + (count ? '找到 ' + count + ' 则' : '未找到相关语录') : ''}</span>` +
+      (active ? '<button data-reset>清除筛选</button>' : '');
+    if (scope && active && !count) {
+      const terms = jmTerms(field.value);
+      const n = qs.filter((q) => matches(q, terms)).length;
+      if (n) status.insertAdjacentHTML('beforeend', `<button data-jq-widen>去全阁看 ${n} 则</button>`);
+    }
+  }
+  document.getElementById('results').addEventListener('click', (e) => {
+    if (e.target.closest('[data-jq-widen]')) $('#filters [data-filter="0"]')?.click();
+  });
+  const pills = [['ten', '镇宗十句'], ['all', '全部 ' + items.length + ' 则'], ...topics.map(([tag]) => [tag, tag]), ['saved', '收藏']];
+  function show(text = '', jump, startMode = 'ten') {
+    if (jump != null && !byId.has(jump)) return false;
     focusId = -1;
     openPane(
-      `<section class="jqDesk">
+      `<section class="jqDesk"${jump ? ` data-quote-id="${esc(jump)}"` : ''}>
       <div class="jqSticky"><div class="jqSearch">${icon('search')}
-        <input type="search" autocomplete="off" maxlength="128" aria-label="检索杰语" placeholder="搜原话、房间、日期，如 12-16 咖啡">
+        <input type="search" autocomplete="off" maxlength="128" aria-label="检索杰语" placeholder="搜杰语，如 12-15 咖啡">
         <button data-jq-clear>清空</button></div></div>
       <div class="jqPills" role="group" aria-label="杰语分类">${pills
         .map(([id, tag]) => `<button data-jq-tab="${id}">${tag}</button>`)
         .join('')}</div>
       <div class="jqFilter">
-        <select aria-label="出处房间"><option value="">全部房间</option>${options(items.map((o) => o.q.r))}</select>
-        <select aria-label="发言日期"><option value="">全部日期</option>${options(
-          items
-            .map((o) => o.day)
-            .sort()
-            .reverse()
-        )}</select>
+        ${timeAndRoom(items)}
         <span role="status" class="jqTotal"></span>
       </div><div class="jqCards"></div></section>`,
-      '杰哥经典语录'
+      '杰哥经典语录',
+      !!inner.querySelector('.jqDesk'),
+      jump ? 'quote-' + jump : 'quotes'
     );
-    const desk = (active = inner.querySelector('.jqDesk'));
+    const desk = inner.querySelector('.jqDesk');
     const input = desk.querySelector('input'),
       [room, day] = desk.querySelectorAll('select');
     const list = desk.querySelector('.jqCards');
-    let mode = text.trim() ? 'all' : 'ten';
+    let mode = jump ? 'quote' : text.trim() ? 'all' : startMode;
     input.value = text;
     function refresh() {
       const term = input.value.trim();
-      const result = search(term, mode, room.value, day.value);
+      const single = mode === 'quote';
+      if (!single && desk.dataset.quoteId) {
+        delete desk.dataset.quoteId;
+        currentPane.route = 'quotes';
+        window.JMNav?.panel('quotes', true);
+      }
+      const result = single ? [byId.get(jump)] : search(term, mode, room.value, day.value);
       const current = mode === 'all' && topics.some(([tag]) => tag === term) ? term : mode;
       for (const b of desk.querySelectorAll('[data-jq-tab]')) {
         b.setAttribute('aria-pressed', String(b.dataset.jqTab === current));
@@ -216,12 +297,12 @@
       }
       desk.querySelector('.jqTotal').textContent = result.length + ' 句';
       list.innerHTML = result.length
-        ? result.map((row) => card(row, term)).join('')
+        ? result.map((row) => card(row, term, single)).join('')
         : `<div class="jqVoid"><strong>${mode === 'saved' && !saved.size ? '尚未收藏' : '未找到这句杰语'}</strong>
         <p>${
           mode === 'saved' && !saved.size
             ? '点原话旁的「☆ 收藏」，下回就能在此翻阅。收藏只留在本机。'
-            : `本阁只收杰哥的 ${items.length} 则精选。试试少写几个字，或清除筛选。`
+            : `本卷只收杰哥的 ${items.length} 则精选。试试少写几个字，或清除筛选。`
         }</p>
         <button data-jq-tab="all">翻阅全部</button><button data-jq-tab="ten">镇宗十句</button></div>`;
       inner.scrollTop = 0;
@@ -232,11 +313,11 @@
       if (e.key === 'Escape' && e.target === input && input.value) {
         e.preventDefault();
         input.value = '';
-        refresh();
+        filterNow();
       } else if (e.key === 'Enter' && e.target === input) input.blur();
     });
     function filterNow() {
-      if (mode === 'ten') mode = 'all';
+      if (mode === 'ten' || mode === 'quote') mode = 'all';
       refresh();
     }
     input.addEventListener('input', filterNow);
@@ -284,26 +365,9 @@
       }
     });
     refresh();
-    if (jump) {
-      const result = [...list.children].find((a) => a.dataset.jqId === jump);
-      result?.scrollIntoView({ block: 'start' });
-      result?.querySelector('[data-jq-copy]').focus({ preventScroll: true });
-    }
+    if (jump) list.querySelector('[data-jq-copy]')?.focus({ preventScroll: true });
+    return true;
   }
-  pane.addEventListener('close', () => {
-    if (!active || pane.open) return;
-    active = null;
-    if (location.hash === '#quotes') {
-      try {
-        history.replaceState(history.state, '', location.href.split('#')[0]);
-      } catch {
-        location.hash = '';
-      }
-    }
-  });
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#quotes') show();
-    else if (active && pane.open) closePane();
-  });
-  if (location.hash === '#quotes') show();
+  window.JMQuotes = { open: (id) => show('', id), top: (q) => catalog.get(q)?.top, share, matches, report, reset };
+  if (tab === 2) render();
 })();

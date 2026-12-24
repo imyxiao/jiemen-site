@@ -529,6 +529,12 @@
     root.querySelector('[data-omen-here]')?.removeAttribute('data-omen-here');
     root.querySelector('[data-peak="' + report[0] + '"]').setAttribute('data-omen-here', '');
   }
+  window.JMOmen = (n) => {
+    if (!bulletins[n]) return false;
+    report = bulletins[n];
+    readReport();
+    return true;
+  };
   function readReport() {
     const [i, issue, title, tale, refs] = report;
     const s = sites[i];
@@ -542,7 +548,7 @@
       <button data-person="${i}">访${esc(s.p.title)} · 读小传</button></div>
       ${rows.length ? '<h3>' + esc(s.p.title) + ' · 弹幕原话</h3>' + rows.map((q) => quote(q, true)).join('') : '<h3>' + esc(s.name) + ' · 山志</h3><p>' + esc(s.note) + '</p>'}
       </section>`,
-      issue + ' · 宗门演义'
+      issue + ' · 宗门演义', false, 'omen-' + (bulletins.indexOf(report) + 1)
     );
   }
 
@@ -811,18 +817,4 @@
       centerMap(root);
     }
   });
-  function openFromHash() {
-    if (location.hash === '#map') {
-      if (tab !== 3) switchTab(3);
-      document.getElementById('mountainMap')?.scrollIntoView({ block: 'start' });
-    }
-  }
-  document.addEventListener('click', (e) => {
-    if (location.hash !== '#map' || tab === 3 || !e.target.closest('[data-tab],.brand')) return;
-    try {
-      history.replaceState(history.state, '', tab === 8 ? '#arts' : '#home');
-    } catch {}
-  });
-  window.addEventListener('hashchange', openFromHash);
-  openFromHash();
 })();

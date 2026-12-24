@@ -3,9 +3,9 @@
   const stories = archive.heroines;
 
   const img = (s) =>
-    '<img width="1536" height="1024" loading="lazy" src="素材/' +
-    esc(s.place) +
-    '.png" alt="' +
+    '<img width="1536" height="1024" loading="lazy" decoding="async" src="' +
+    esc(jmAsset(s.preview || '素材/' + s.place + '.png')) +
+    '" alt="' +
     esc(s.who) +
     ' · ' +
     esc(s.title) +
@@ -93,15 +93,15 @@
       '</nav></div>'
     );
   }
-  function openTale(i, replace = false) {
+  function openTale(i, replace = false, page = 0) {
     const s = stories[i];
     focusId = -1;
     openPane(
       '<div class="jmScroll" data-river-open="' +
         i +
-        '"><div class="jmHeroine"><a href="素材/' +
-        esc(s.place) +
-        '.png" target="_blank" rel="noopener">' +
+        '"><div class="jmHeroine"><a href="' +
+        esc(jmAsset('素材/' + s.place + '.png')) +
+        '" target="_blank" rel="noopener">' +
         img(s) +
         '<span>看原画 ↗</span></a><div><small>' +
         esc(s.place) +
@@ -114,7 +114,7 @@
         '</p><small>取斗鱼房间封面入画。故事与对白为演义。</small>' +
         (s.room === '8727436' ? '<button data-gate>放大方印 · 此路通何处？</button>' : '') +
         '</div></div>' +
-        frame(i, 0) +
+        frame(i, page) +
         window.JMArt.byRoom(s.room) +
         '<section><small>同卷人物</small><div class="jmCompanions">' +
         s.cast.map((k) => author(people[k])).join('') +
@@ -124,8 +124,9 @@
         esc(s.who.split(' · ')[0]) +
         '的斗鱼直播间 ↗</a></section></div>',
       s.place + ' · ' + s.title,
-      replace
+      replace, riverKey(i, page)
     );
+    if (page) inner.querySelector('#riverAct').scrollIntoView({ block: 'start' });
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -138,6 +139,7 @@
       const box = inner.getBoundingClientRect();
       const delta = slot.getBoundingClientRect().top - box.top;
       slot.outerHTML = frame(+root.dataset.riverOpen, +d.scenePage);
+      window.JMNav?.panel(riverKey(+root.dataset.riverOpen, +d.scenePage), true);
       const active = root.querySelector('#riverAct');
       if (delta < 0) inner.scrollTop += delta - 8;
       active.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
@@ -150,29 +152,8 @@
       m.scrollIntoView({ block: 'start' });
     }
   });
-  const deepLink = /^#(?:member-([0-9]+)|river[1-5])$/;
-  pane.addEventListener('close', () => {
-    if (!pane.open && deepLink.test(location.hash)) {
-      try {
-        history.replaceState(history.state, '', tab === 7 ? '#love' : location.href.split('#')[0]);
-      } catch {}
-    }
-  });
-  function route() {
-    const uid = location.hash.match(deepLink)?.[1];
-    if (uid) {
-      const person = people.find((p) => String(p.uid) === uid);
-      if (person) profile(person.i);
-    }
-    if (location.hash === '#love') switchTab(7);
-    if (location.hash === '#trial') switchTab(5);
-    if (location.hash === '#rank') switchTab(6);
-    if (/^#river[1-5]$/.test(location.hash)) {
-      switchTab(7);
-      openTale(+location.hash.at(-1) - 1);
-    }
+  function riverKey(i, n) {
+    return 'river' + (i + 1) + (n ? '-' + (n + 1) : '');
   }
-  addEventListener('hashchange', route);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', route);
-  else route();
+  window.JMRiver = openTale;
 })();

@@ -138,7 +138,7 @@
       }
       const members = [...new Set(texts.map((q) => q.p))];
       const name = members.map((p) => (p.i === 4 ? '徐哥' : p.title)).join(' × ');
-      return { caption, note, texts, members, name, value, label };
+      return { refs, caption, note, texts, members, name, value, label };
     });
     if (ranked.includes(null)) return null;
     ranked.sort((a, b) => a.value - b.value);
@@ -156,7 +156,68 @@
   let current = 0,
     seat = 0,
     game = null,
-    paused = null;
+    paused = null,
+    tucked = false,
+    stored = true;
+  // 只保存本局的榜号和席次，读回时重新关联原榜。原笺或名次变了就不套用旧答案。
+  const key = 'jiemen.rank.v1';
+  const edition = progressVersion(boards.map((b) => [b.title, b.ranked.map((row) => row.refs)]));
+  function save() {
+    const round = game || paused;
+    const data = { edition, current, seat, tucked, playing: !!game };
+    if (round) {
+      const { order, step, choices, picks } = round;
+      data.round = {
+        order, step,
+        choices: choices.map((list, i) => list.map((row) => boards[order[i]].ranked.indexOf(row))),
+        picks: picks.map((row, i) => choices[i].indexOf(row))
+      };
+    }
+    try {
+      localStorage.setItem(key, JSON.stringify(data));
+      stored = true;
+    } catch {
+      stored = false;
+    }
+  }
+  function restore() {
+    const raw = localStorage.getItem(key);
+    if (!raw || raw.length > 4096) return;
+    const data = JSON.parse(raw);
+    const index = (i, n) => Number.isInteger(i) && i >= 0 && i < n;
+    const distinct = (ids, n) => Array.isArray(ids) && ids.length <= n &&
+      new Set(ids).size === ids.length && ids.every((i) => index(i, n));
+    if (data?.edition !== edition || !index(data.current, boards.length) ||
+        !index(data.seat, boards[data.current].ranked.length)) return;
+    if (data.round) {
+      const { order, step, choices, picks } = data.round;
+      if (!distinct(order, boards.length) || !order.length || !index(step, order.length + 1) ||
+          !Array.isArray(choices) || choices.length !== order.length ||
+          !Array.isArray(picks) || picks.length > order.length ||
+          (picks.length !== step && picks.length !== step + 1)) return;
+      const round = { order, step, choices: [], picks: [] };
+      for (let i = 0; i < order.length; i++) {
+        const ranked = boards[order[i]].ranked;
+        if (!distinct(choices[i], ranked.length) || choices[i].length !== ranked.length) return;
+        const rows = choices[i].map((id) => ranked[id]);
+        round.choices.push(rows);
+        if (i < picks.length) {
+          if (!index(picks[i], rows.length)) return;
+          round.picks.push(rows[picks[i]]);
+        }
+      }
+      if (data.playing === true) game = round;
+      else paused = round;
+    }
+    current = data.current;
+    seat = data.seat;
+    tucked = data.tucked === true;
+  }
+  try {
+    restore();
+  } catch {
+    // 本机禁存或旧进度损坏时仍可照常开擂。
+  }
   function portraits(row) {
     return `<span class="dbFaces" aria-hidden="true">${row.members.map((p) => pic(p.i)).join('')}</span>`;
   }
@@ -172,6 +233,7 @@
   }
   function launch(all) {
     const order = shuffle(all);
+    paused = null;
     game = { order, step: 0, choices: order.map((i) => shuffle(boards[i].ranked)), picks: [] };
   }
   function reading() {
@@ -220,13 +282,15 @@
     box.className = 'jmDouBang';
     box.setAttribute('aria-label', '风云擂台');
     root.prepend(box);
-    let folded = filter !== 0;
+    let folded = filter !== 0 || tucked;
     function draw(target) {
+      if (target) save();
       box.classList.toggle('dbFolded', folded);
+      const resume = paused && paused.step === paused.order.length ? '回看战绩' : '继续猜榜';
       box.innerHTML = `<div class="dbBanner"><div><small>杰门 · 八榜会武</small><h2>风云擂台</h2>
-        <p>只比笺中趣，不量席外心。</p></div>
+        <p>${stored ? '只比笺中趣，不量席外心。' : '未能存擂，进度仅在本页保留。'}</p></div>
         <div class="dbActions">${folded ? '<button data-db-expand>展榜</button>' : game ? '<button data-db-fold>暂看旧榜</button>' : '<button data-db-fold>直达旧榜</button>'}
-        <button class="dbGold" data-db-toggle>${game && !folded ? '回看分榜' : game ? '续擂' : paused ? '继续猜榜' : '猜榜首'} ${icon('arrow')}</button></div></div>
+        <button class="dbGold" data-db-toggle>${game && !folded ? '回看分榜' : game ? '续擂' : paused ? resume : '猜榜首'} ${icon('arrow')}</button></div></div>
         ${folded ? '' : `<div class="dbInner">${game ? match() : reading()}</div>`}`;
       if (!target) return;
       const focus = box.querySelector(target);
@@ -244,25 +308,26 @@
       if (!b) return;
       const d = b.dataset;
       if ('dbFold' in d) {
-        folded = true;
+        folded = tucked = true;
         draw('[data-db-expand]');
       } else if ('dbExpand' in d) {
-        folded = false;
+        folded = tucked = false;
         if (game) paused = game;
         game = null;
         draw('[data-db-tab][aria-pressed=true]');
       } else if ('dbToggle' in d || 'dbStart' in d || 'dbRetry' in d) {
         if ('dbToggle' in d && game && !folded) {
-          paused = game.step < game.order.length ? game : null;
+          paused = game;
           game = null;
         } else if ('dbToggle' in d && paused) {
           game = paused;
           paused = null;
         } else if ('dbRetry' in d) launch(game.order.filter((i, k) => game.picks[k] !== boards[i].ranked[0]));
         else if (!folded || !game) launch(boards.map((_, k) => k));
-        folded = false;
+        folded = tucked = false;
         draw(game ? '.dbPlay h3, .dbFinish h3' : '[data-db-tab][aria-pressed=true]');
       } else if ('dbTab' in d || 'dbReview' in d) {
+        if (game) paused = game;
         game = null;
         current = Number(d.dbTab ?? d.dbReview);
         seat = 0;

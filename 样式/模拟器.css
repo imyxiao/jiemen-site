@@ -123,17 +123,17 @@ dialog#jmSim {
     linear-gradient(0deg, #061a1f88, transparent 35%);
 }
 .jsm-bg-tower {
-  --scene: url('../素材/啸月台.png');
+  --scene: var(--tower);
   --x: 25%;
   --y: 32%;
 }
 .jsm-bg-veil {
-  --scene: url('../素材/啸月台.png');
+  --scene: var(--tower);
   --x: 95%;
   --y: 18%;
 }
 .jsm-bg-dog {
-  --scene: url('../素材/啸月台.png');
+  --scene: var(--tower);
   --x: 99%;
   --y: 93%;
 }

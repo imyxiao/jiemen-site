@@ -1,7 +1,6 @@
 // 戏题只考上下文。揭晓后才列出原话和时辰，答错可在卷末重温。
 (() => {
   const scenes = archive.drama;
-  const path = /^#drama(?:-(\d+))?$/;
   const roomNames = {
     12899567: '杰哥与英梓',
     11518380: '徐哥与文文',
@@ -11,7 +10,10 @@
     182102: '白毛坐堂'
   };
   const names = (a) => (a.room === '8727436' ? (a.seat === 6 ? '阿绿与暖妹' : 'CS哥与暖妹') : roomNames[a.room]);
-  const img = (a) => '<img alt="" loading="lazy" width="1536" height="1024" src="素材/' + esc(a.image) + '">';
+  const img = (a, small = false) =>
+    '<img alt="" loading="lazy" decoding="async" width="1536" height="1024" src="' +
+    esc(jmAsset((small && a.mini) || a.preview || '素材/' + a.image)) +
+    '">';
   const key = 'jie.v2.quizplay';
   let solved = {};
   try {
@@ -46,9 +48,10 @@
   }
   const total = () =>
     '<div class="jdScore"><span>' + notice() + '</span><strong>猜中 ' + score() + ' 折</strong></div>';
-  function put(content, replace) {
+  function put(content, replace, n) {
     focusId = -1;
-    openPane('<section class="jdTheatre">' + content + '</section>', '问心小戏', replace);
+    openPane('<section class="jdTheatre">' + content + '</section>', '问心小戏', replace,
+      n === undefined ? 'drama' : 'drama-' + (n + 1));
   }
   function list(replace = false) {
     const next = scenes.findIndex((a) => !done(a));
@@ -69,7 +72,7 @@
               '<button data-dp="' +
               n +
               '">' +
-              img(a) +
+              img(a, true) +
               '<span><small>' +
               numeral(n) +
               ' · ' +
@@ -102,9 +105,10 @@
       '</small><blockquote>' +
       esc(x['发言']) +
       '</blockquote></div>';
+    const original = a.original || (a.preview && a.image);
     const src =
       (a.room === '8727436' ? '<button data-gate>放大方印</button>' : '') +
-      (a.original ? '<a href="素材/' + esc(a.original) + '" target="_blank" rel="noopener">看原画 ↗</a>' : '') +
+      (original ? '<a href="' + esc(jmAsset('素材/' + original)) + '" target="_blank" rel="noopener">看原画 ↗</a>' : '') +
       (a.room === '182102'
         ? '<a href="https://www.douyu.com/182102" target="_blank" rel="noopener noreferrer">国民大舅哥 ↗</a>'
         : '<button data-plate="' + a.plate + '">翻同游图 ↗</button>');
@@ -161,7 +165,7 @@
         answers +
         body +
         '</article>',
-      replace
+      replace, n
     );
   }
   function save() {
@@ -175,8 +179,13 @@
     if (!b) return;
     const d = b.dataset,
       live = !!b.closest('.jdTheatre');
-    if ('dpList' in d) list(live);
-    if ('dp' in d) show(+d.dp, live);
+    if ('dpList' in d) {
+      if (live && frames.at(-1)?.route === 'drama') {
+        backPane();
+        list(true);
+      } else list(live);
+    }
+    if ('dp' in d) show(+d.dp, live && !!b.closest('[data-dp-id]'));
     if ('dpChoose' in d) {
       const n = +b.closest('[data-dp-id]').dataset.dpId,
         a = scenes[n];
@@ -204,20 +213,5 @@
       list(true);
     }
   });
-  function route() {
-    const m = location.hash.match(path);
-    if (!m) return;
-    switchTab(7);
-    if (m[1] && scenes[Number(m[1]) - 1]) show(Number(m[1]) - 1, true);
-    else list(true);
-  }
-  addEventListener('hashchange', route);
-  document.addEventListener('DOMContentLoaded', route);
-  pane.addEventListener('close', () => {
-    if (!pane.open && path.test(location.hash))
-      try {
-        history.replaceState(history.state, '', '#love');
-      } catch {}
-  });
-  window.JMPlay = { promo, strip };
+  window.JMPlay = { promo, strip, list, show };
 })();

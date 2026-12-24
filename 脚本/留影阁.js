@@ -82,12 +82,6 @@
     teardown = () => {},
     last = 'films',
     returnEl;
-  const setHash = (key) => {
-    const url = location.href.split('#')[0] + (key ? '#' + key : '');
-    try {
-      window.history.replaceState(window.history.state, '', url);
-    } catch {}
-  };
   function cleanup() {
     teardown();
     teardown = () => {};
@@ -100,7 +94,7 @@
     active = '';
     cleanup();
     if (box.open) box.close();
-    if (paths.test(location.hash)) setHash(tab === 8 ? 'arts' : tab === 3 ? 'map' : '');
+    window.JMNav?.closed('cinema');
     if (hide === 'opening') write(saved, true);
     if (returnEl?.isConnected) returnEl.focus({ preventScroll: true });
     returnEl = null;
@@ -117,7 +111,8 @@
       left +
       '<span>' +
       subtitle +
-      '</span></div><button class="jmExit" data-film-exit>' +
+      '</span></div>' + (active === 'opening' ? '' : '<button class="jmLink" data-share-route>分享</button>') +
+      '<button class="jmExit" data-film-exit>' +
       skip +
       '　×</button></div>'
     );
@@ -129,9 +124,9 @@
       const id = 'movie-' + (i + 1);
       return button(
         id,
-        '<span class="jmCover"><img src="素材/剧照' +
-          (i + 1) +
-          '.jpg" alt=""><small>' +
+        '<span class="jmCover"><img loading="lazy" decoding="async" src="' +
+          esc(jmAsset('素材/剧照' + (i + 1) + '.jpg')) +
+          '" alt=""><small>' +
           duration(m.seconds) +
           '</small>' +
           (watched.has(id) ? '<i>已观</i>' : '') +
@@ -151,9 +146,9 @@
       .map((song, i) =>
         button(
           'mv-' + (i + 1),
-          '<img src="素材/曲绘' +
-            (i + 1) +
-            '.jpg" loading="lazy" alt=""><span><small>琴歌　·　双版</small><b>' +
+          '<img src="' +
+            esc(jmAsset('素材/曲绘' + (i + 1) + '.jpg')) +
+            '" loading="lazy" alt=""><span><small>琴歌　·　双版</small><b>' +
             esc(song.name) +
             '</b></span>',
           'class="jmMovie jmMovieMV"'
@@ -194,7 +189,7 @@
     const title = intro ? '开卷序章 · 纯乐' : mv ? song.name : '第' + hanNumber(idx + 1) + '回　' + story.title;
     const tall = intro && matchMedia('(max-aspect-ratio: 4/5)').matches;
     const canvasMode = tall || mv;
-    const file = intro ? '素材/序章.mp4' : mv ? song.takes[ver].file : story.file;
+    const file = jmAsset(intro ? '素材/序章.mp4' : mv ? song.takes[ver].file : story.file);
     const next = mv
       ? 'mv-' + (((idx + 1) % archive.songs.length) + 1)
       : intro
@@ -205,7 +200,7 @@
     stage.preload = 'metadata';
     stage.setAttribute('playsinline', '');
     stage.playsInline = true;
-    if (!canvasMode) stage.poster = intro ? '素材/剧照0.jpg' : '素材/剧照' + n + '.jpg';
+    if (!canvasMode) stage.poster = jmAsset(intro ? '素材/剧照0.jpg' : '素材/剧照' + n + '.jpg');
     stage.defaultMuted = boot;
     stage.muted = boot;
     stage.volume = 0.92;
@@ -468,7 +463,8 @@
       box.removeEventListener('keydown', keyboard);
       render = null;
     };
-    stage.src = file;
+    // 窄屏只在首次静音开卷时用轻量片源。手动重映、下载始终保留原版。
+    stage.src = intro && boot && matchMedia('(max-width: 800px)').matches ? jmAsset('素材/序章轻量.mp4') : file;
     sync();
     screen.focus({ preventScroll: true });
     if (boot || fromClick) play();
@@ -492,7 +488,8 @@
     if (active === 'opening') write(saved, true);
     if (active.startsWith('movie-') || active.startsWith('mv-')) last = active;
     if (key === 'opening') write(saved, true);
-    if (!boot) setHash(key);
+    if (!boot && !other[key]) window.JMNav?.go(key, 'cinema');
+    if (other[key] && key !== 'gallery') window.JMNav?.go(key, key);
     stopAudio();
     if (pane.open) closePane();
     active = key;
@@ -510,10 +507,6 @@
       enter(b.dataset.stage, true);
     }
   });
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('button[data-tab],a.brand'))
-      setHash({ 3: 'map', 5: 'trial', 6: 'rank', 7: 'love', 8: 'arts' }[tab] || '');
-  });
   box.addEventListener('keydown', (e) => e.stopPropagation());
   box.addEventListener('cancel', (e) => {
     e.preventDefault();
@@ -525,31 +518,19 @@
   document.addEventListener('jm:end', (e) => {
     if (active === e.detail && !document.getElementById(panels[e.detail])?.open) {
       active = '';
-      if (location.hash === '#' + e.detail) setHash(tab === 8 ? 'arts' : tab === 3 ? 'map' : '');
+      if (e.detail !== 'gallery') window.JMNav?.closed(e.detail);
     }
   });
-  function hash() {
-    const key = location.hash.slice(1);
-    if (key === 'home' && tab !== 0) switchTab(0);
-    if (paths.test(key)) {
-      if (active !== key) enter(key);
-    } else {
-      releaseOthers(key);
+  window.JMStage = {
+    open: enter,
+    matches: key => paths.test(key),
+    clear() {
+      releaseOthers('');
       active = '';
       returnEl = null;
     }
-  }
-  window.addEventListener(
-    'hashchange',
-    (e) => {
-      if (e.newURL !== location.href) return;
-      if (pane.open && !/^#(?:quotes|drama(?:-\d+)?|river[1-5]|member-[0-9]+)$/.test(location.hash)) closePane();
-      hash();
-    },
-    true
-  );
-  if (location.hash) hash();
-  else if (!read(saved, false) && !document.documentElement.classList.contains('still') && !document.hidden) {
+  };
+  if (!location.hash && !read(saved, false) && !document.documentElement.classList.contains('still') && !document.hidden) {
     // 只在首次从卷首进站时静音开卷，直达功能和减弱动态模式均可绕过。
     enter('opening', false, true);
   }

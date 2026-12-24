@@ -2700,7 +2700,9 @@ const people = [
   "poem": "鹭岛潮生月满堂/金珠万斛入行囊/人人候着财神赏/财神偏学小狗汪",
   "chant": "先把新名挂上墙/再夸小狗有修养/倘嫌末句难开口/且让金珠替我响",
   "portrait": "头像/51542735-portrait.png",
-  "scene": "头像/51542735-scene.png"
+  "scene": "头像/51542735-scene.png",
+  "portraitThumb": "预览/51542735-portrait.webp",
+  "sceneThumb": "预览/51542735-scene.webp"
  }
 ];
 const archive = {
@@ -6332,7 +6334,8 @@ const archive = {
       "0-90"
      ]
     }
-   ]
+   ],
+   "preview": "预览/啸月台.webp"
   },
   {
    "place": "留灯渡",
@@ -6390,7 +6393,8 @@ const archive = {
       "3-1018"
      ]
     }
-   ]
+   ],
+   "preview": "预览/留灯渡.webp"
   },
   {
    "place": "子墨楼",
@@ -6441,7 +6445,8 @@ const archive = {
       "4-366"
      ]
     }
-   ]
+   ],
+   "preview": "预览/子墨楼.webp"
   },
   {
    "place": "倾云阙",
@@ -6504,7 +6509,8 @@ const archive = {
       "17-116984"
      ]
     }
-   ]
+   ],
+   "preview": "预览/倾云阙.webp"
   },
   {
    "place": "栖铃汀",
@@ -6565,7 +6571,8 @@ const archive = {
       "12-861"
      ]
     }
-   ]
+   ],
+   "preview": "素材/同游/13.webp"
   }
  ],
  "outings": [
@@ -9051,7 +9058,8 @@ const archive = {
    "key": "play-1-20261014172007",
    "plate": 1,
    "image": "同游/英梓1.webp",
-   "original": "同游/英梓1.png"
+   "original": "同游/英梓1.png",
+   "mini": "预览/戏目-英梓1.webp"
   },
   {
    "seat": 1,
@@ -9119,7 +9127,8 @@ const archive = {
    "key": "play-1-20261029233414",
    "plate": 1,
    "image": "同游/英梓2.webp",
-   "original": "同游/英梓2.png"
+   "original": "同游/英梓2.png",
+   "mini": "预览/戏目-英梓2.webp"
   },
   {
    "seat": 1,
@@ -9187,7 +9196,8 @@ const archive = {
    "key": "play-1-20261125235219",
    "plate": 1,
    "image": "同游/英梓3.webp",
-   "original": "同游/英梓3.png"
+   "original": "同游/英梓3.png",
+   "mini": "预览/戏目-英梓3.webp"
   },
   {
    "seat": 1,
@@ -9255,7 +9265,8 @@ const archive = {
    "key": "play-1-20261218180226",
    "plate": 1,
    "image": "同游/英梓4.webp",
-   "original": "同游/英梓4.png"
+   "original": "同游/英梓4.png",
+   "mini": "预览/戏目-英梓4.webp"
   },
   {
    "seat": 1,
@@ -9322,7 +9333,8 @@ const archive = {
    },
    "key": "play-1-20261221165543",
    "plate": 1,
-   "image": "同游/01.webp"
+   "image": "同游/01.webp",
+   "mini": "预览/戏目-01.webp"
   },
   {
    "seat": 5,
@@ -9368,7 +9380,8 @@ const archive = {
    },
    "key": "play-5-20260830002810",
    "plate": 5,
-   "image": "同游/05.webp"
+   "image": "同游/05.webp",
+   "mini": "预览/戏目-05.webp"
   },
   {
    "seat": 5,
@@ -9421,7 +9434,9 @@ const archive = {
    },
    "key": "play-5-20261015031428",
    "plate": 5,
-   "image": "子墨楼.png"
+   "image": "子墨楼.png",
+   "preview": "预览/子墨楼.webp",
+   "mini": "预览/戏目-子墨楼.webp"
   },
   {
    "seat": 6,
@@ -9488,7 +9503,8 @@ const archive = {
    },
    "key": "play-6-20261121030235",
    "plate": 6,
-   "image": "同游/06.webp"
+   "image": "同游/06.webp",
+   "mini": "预览/戏目-06.webp"
   },
   {
    "seat": 7,
@@ -9555,7 +9571,9 @@ const archive = {
    },
    "key": "play-7-20261125214423",
    "plate": 7,
-   "image": "倾云阙.png"
+   "image": "倾云阙.png",
+   "preview": "预览/倾云阙.webp",
+   "mini": "预览/戏目-倾云阙.webp"
   },
   {
    "seat": 6,
@@ -9608,7 +9626,8 @@ const archive = {
    },
    "key": "play-6-20261220165941",
    "plate": 6,
-   "image": "同游/06.webp"
+   "image": "同游/06.webp",
+   "mini": "预览/戏目-06.webp"
   },
   {
    "seat": 7,
@@ -9661,7 +9680,8 @@ const archive = {
    },
    "key": "play-7-20261216183820",
    "plate": 7,
-   "image": "同游/07.webp"
+   "image": "同游/07.webp",
+   "mini": "预览/戏目-07.webp"
   },
   {
    "seat": 4,
@@ -9728,7 +9748,8 @@ const archive = {
    },
    "key": "play-4-20261101041700",
    "plate": 4,
-   "image": "同游/04.webp"
+   "image": "同游/04.webp",
+   "mini": "预览/戏目-04.webp"
   },
   {
    "seat": 4,
@@ -9788,7 +9809,9 @@ const archive = {
    },
    "key": "play-4-20261107221627",
    "plate": 4,
-   "image": "留灯渡.png"
+   "image": "留灯渡.png",
+   "preview": "预览/留灯渡.webp",
+   "mini": "预览/戏目-留灯渡.webp"
   },
   {
    "seat": 4,
@@ -9841,7 +9864,8 @@ const archive = {
    },
    "key": "play-4-20261025123330",
    "plate": 4,
-   "image": "同游/04.webp"
+   "image": "同游/04.webp",
+   "mini": "预览/戏目-04.webp"
   },
   {
    "seat": 13,
@@ -9887,7 +9911,8 @@ const archive = {
    },
    "key": "play-13-20261208211127",
    "plate": 13,
-   "image": "同游/13.webp"
+   "image": "同游/13.webp",
+   "mini": "预览/戏目-栖铃汀.webp"
   },
   {
    "seat": 1,
@@ -9962,7 +9987,8 @@ const archive = {
    "key": "play-1-20261221143843",
    "plate": 1,
    "image": "白发台.webp",
-   "original": "白发台.png"
+   "original": "白发台.png",
+   "mini": "预览/戏目-白发台.webp"
   }
  ],
  "songs": [

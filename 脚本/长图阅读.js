@@ -95,7 +95,7 @@
     el('#jmReadName').textContent = item.name;
     el('.jrCount').textContent = i + 1 + ' / ' + list.length;
     button('prev').disabled = button('next').disabled = list.length < 2;
-    el('.jrOpen').href = el('.jrSave').href = item.file;
+    el('.jrOpen').href = el('.jrSave').href = jmAsset(item.file);
     el('.jrSave').download = item.file.split('/').pop();
 
     note.hidden = false;
@@ -104,13 +104,6 @@
     discard();
     const img = new Image();
     image = img;
-    img.style.width = sizes[step] + '%';
-    img.style.width = sizes[step] + '%';
-    img.style.width = sizes[step] + '%';
-    img.style.width = sizes[step] + '%';
-    img.style.width = sizes[step] + '%';
-    img.style.width = sizes[step] + '%';
-    img.style.width = sizes[step] + '%';
     img.style.width = sizes[step] + '%';
     img.alt = item.name;
     img.hidden = true;
@@ -131,7 +124,8 @@
     if (!dlg.open) dlg.showModal();
     if (!document.activeElement?.closest('.jrFlip')) view.focus({ preventScroll: true });
     controls();
-    img.src = item.file;
+    img.src = jmAsset(item.file);
+    window.JMNav?.go('scroll-' + (index + 1), 'reader');
   }
   function turn(offset) {
     const total = archive.artworks.length;
@@ -143,6 +137,7 @@
     discard();
     if (origin?.isConnected) origin.focus({ preventScroll: true });
     origin = null;
+    window.JMNav?.closed('reader');
   });
   dlg.addEventListener('click', (e) => {
     e.stopPropagation();

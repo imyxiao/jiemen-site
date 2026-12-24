@@ -306,9 +306,40 @@
   const dlg = document.createElement('dialog');
   dlg.id = 'jmSim';
   dlg.setAttribute('aria-label', '杰学模拟器');
+  const tower = archive.heroines.find((s) => s.place === '啸月台')?.preview || '素材/啸月台.png';
+  dlg.style.setProperty('--tower', 'url("' + new URL(jmAsset(tower), document.baseURI).href + '")');
   document.body.append(dlg);
   const history = [];
   let turn = 0;
+  // 回目进度与成就分开，重开一局不抹掉旧勋章。turn 用于区分揭晓中与已翻页。
+  const progressKey = 'jiemen.sim.progress.v1';
+  const edition = progressVersion(chapters.map((c) => c.choices.map(([label, , points, , id]) => [label, points, id])));
+  let progressSaved = true;
+  try {
+    const raw = localStorage.getItem(progressKey);
+    const old = raw && raw.length < 1024 && JSON.parse(raw);
+    if (
+      old?.edition === edition &&
+      Array.isArray(old.ids) && old.ids.length <= chapters.length &&
+      Number.isInteger(old.turn) && old.turn >= 0 &&
+      (old.ids.length === old.turn || old.ids.length === old.turn + 1) &&
+      old.ids.every((id, i) => Number.isInteger(id) && id >= 0 && id < chapters[i].choices.length)
+    ) {
+      history.push(...old.ids);
+      turn = old.turn;
+    }
+  } catch {
+    progressSaved = false;
+  }
+  function saveProgress() {
+    try {
+      if (history.length) localStorage.setItem(progressKey, JSON.stringify({ edition, turn, ids: history }));
+      else localStorage.removeItem(progressKey);
+      progressSaved = true;
+    } catch {
+      progressSaved = false;
+    }
+  }
   const entries = () => history.map((n, i) => chapters[i].choices[n]);
   const scores = () => {
     const choices = entries();
@@ -454,7 +485,7 @@
                  .join('')}</div></div>`
            )
            .join('')}
-         <p class="jsmHint">${saved ? '仅在本机记下成就与最高分。' : '当前浏览器不保存记录，离开页面后清零。'}</p>
+         <p class="jsmHint">${saved ? '成就与最高分记在本机，重开仍在。' : '未能保存成就与最高分。'}</p>
        </details>
        <details><summary>回顾这${cn[chapters.length - 1]}折</summary>
          ${entries()
@@ -473,6 +504,10 @@
       scene = chapters[turn],
       choice = done ? null : scene.choices[history[turn]];
     const panel = done ? finale() : choice ? response(scene, choice) : question(scene);
+    const restart = !done && history.length
+      ? `<div class="jsmBody"><details><summary>${progressSaved ? '本局已存于本机' : '本局仅在本页保留'} · 重新开始</summary>
+          <button data-sim-retry>清空本局，从第一折重来 ${icon('arrow')}</button></details></div>`
+      : '';
     const foot = done
       ? `<button data-sim-retry>再入山门</button><button class="jsmAction" data-sim-save>下载战绩海报</button>`
       : choice
@@ -480,7 +515,7 @@
         : '';
     dlg.innerHTML = `<div class="jsmTop"><strong>${icon('cast')}杰学模拟器</strong><span>${done ? '修行结算' : `第${cn[turn]}折 / 共${cn[chapters.length - 1]}折`}</span><button data-sim-close aria-label="关闭杰学模拟器">${icon('cross')}</button></div>
       <div class="jsmTrack" aria-hidden="true"><i style="width:${(100 * history.length) / chapters.length}%"></i></div>
-      <div class="jsmPage">${panel}</div>
+      <div class="jsmPage">${panel}${restart}</div>
       ${foot ? `<div class="jsmFoot">${foot}</div>` : ''}`;
     dlg.querySelector('h2').focus({ preventScroll: true });
   }
@@ -499,6 +534,7 @@
       turn++;
       if (turn === chapters.length) graduate();
     } else return;
+    saveProgress();
     draw();
   });
   dlg.addEventListener('keydown', (e) => {
