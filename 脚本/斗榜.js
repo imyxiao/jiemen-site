@@ -160,7 +160,7 @@
     tucked = false,
     stored = true;
   // 只保存本局的榜号和席次，读回时重新关联原榜。原笺或名次变了就不套用旧答案。
-  const key = 'jiemen.rank.v1';
+  const progress = progressSlot('jiemen.rank.v1');
   const edition = progressVersion(boards.map((b) => [b.title, b.ranked.map((row) => row.refs)]));
   function save() {
     const round = game || paused;
@@ -173,17 +173,12 @@
         picks: picks.map((row, i) => choices[i].indexOf(row))
       };
     }
-    try {
-      localStorage.setItem(key, JSON.stringify(data));
-      stored = true;
-    } catch {
-      stored = false;
-    }
+    stored = progress.save(data);
   }
-  function restore() {
-    const raw = localStorage.getItem(key);
-    if (!raw || raw.length > 4096) return;
-    const data = JSON.parse(raw);
+  function restore(data) {
+    current = seat = 0;
+    game = paused = null;
+    tucked = false;
     const index = (i, n) => Number.isInteger(i) && i >= 0 && i < n;
     const distinct = (ids, n) => Array.isArray(ids) && ids.length <= n &&
       new Set(ids).size === ids.length && ids.every((i) => index(i, n));
@@ -212,11 +207,6 @@
     current = data.current;
     seat = data.seat;
     tucked = data.tucked === true;
-  }
-  try {
-    restore();
-  } catch {
-    // 本机禁存或旧进度损坏时仍可照常开擂。
   }
   function portraits(row) {
     return `<span class="dbFaces" aria-hidden="true">${row.members.map((p) => pic(p.i)).join('')}</span>`;
@@ -283,6 +273,7 @@
     box.className = 'jmDouBang';
     box.setAttribute('aria-label', '风云擂台');
     root.prepend(box);
+    progress.sync(restore);
     let folded = filter !== 0 || tucked;
     function draw(target) {
       if (target) save();
@@ -311,6 +302,12 @@
       const b = e.target.closest('button');
       if (!b) return;
       const d = b.dataset;
+      if (Object.keys(d).some((key) => key.startsWith('db')) && progress.sync(restore)) {
+        folded = tucked;
+        draw();
+        toast('另一页已更新擂台，请从新进度继续');
+        return;
+      }
       if ('dbFold' in d) {
         folded = tucked = true;
         draw('[data-db-expand]');

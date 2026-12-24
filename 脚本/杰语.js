@@ -69,7 +69,7 @@
       esc(act.name) +
       '</h3><p>' +
       esc(act.body) +
-      '</p></article><div class="jmOriginal"><h4>当日原笺</h4>' +
+      '</p></article><div class="jmOriginal"><h4>本折原笺</h4>' +
       q
         .map((v) => '<div class="jmEvidence"><small>' + author(v.p) + '</small>' + quote(v, true) + '</div>')
         .join('') +

@@ -202,7 +202,6 @@
   const titles = ['春风堂主', '铁面掌刑使', '满山封官使'];
   const slot = 'court.v1';
   const picks = new Map();
-  const past = JMFun.load(slot, {});
   const valid = (v) => Number.isInteger(v) && v >= 0 && v < types.length;
   for (const [i, file] of docket.entries()) {
     file.n = i + 1;
@@ -210,7 +209,12 @@
     file.name = file.seat === 4 ? '徐哥' : people[file.seat].title;
     file.proof = file.refs.split(' ').map(getRef);
     file.art = archive.outings.find((a) => a.id === file.plate);
-    if (valid(past?.[file.n])) picks.set(file.n, past[file.n]);
+  }
+  // 十二案各自落印。别页新判的案子也要并入本次判卷。
+  function readPicks() {
+    const past = JMFun.load(slot, {});
+    picks.clear();
+    for (const { n } of docket) if (valid(past?.[n])) picks.set(n, past[n]);
   }
   let stored = true;
   function heading() {
@@ -233,6 +237,7 @@
   const art = (file) =>
     '<img loading="lazy" decoding="async" alt="" src="' + esc(jmAsset('素材/' + file.art.thumb)) + '">';
   function list() {
+    readPicks();
     const all = picks.size === docket.length;
     return (
       '<section class="jmPlay jmCourt"><div class="jcMast">' +
@@ -314,7 +319,7 @@
   }
   function evidence(file) {
     return (
-      '<section class="jcNotes" aria-label="当日原笺"><div class="jcMin">' +
+      '<section class="jcNotes" aria-label="本案原笺"><div class="jcMin">' +
       author(people[file.seat]) +
       '<span>本人弹幕 · 原笺 ' +
       file.proof.length +
@@ -355,7 +360,7 @@
     openPane(
       '<article class="jmPlay jmCourt" data-jc-open="' +
         file.n +
-        '">' +
+        '" data-jc-prior="' + (last ?? '') + '">' +
         banner(file) +
         evidence(file) +
         (valid(last)
@@ -465,6 +470,7 @@
     const match = /^court-([1-9]\d?)(?:-([123]))?$/.exec(key);
     const file = match && docket[Number(match[1]) - 1];
     if (!file) return false;
+    readPicks();
     if (match[2]) verdict(file, +match[2] - 1, false);
     else hear(file, false);
     return true;
@@ -585,6 +591,7 @@
     const b = e.target.closest('button');
     if (!root || !b) return;
     const d = b.dataset;
+    readPicks();
     if ('jcFile' in d) {
       const file = docket[+d.jcFile - 1];
       const replace = !!root.dataset.jcOpen;
@@ -604,6 +611,12 @@
     if ('jcReveal' in d) reveal(root, file, b);
     if ('jcView' in d) verdict(file, +d.jcView, true);
     if ('jcPick' in d && valid(+d.jcPick)) {
+      const latest = picks.get(file.n);
+      if (valid(latest) && String(latest) !== root.dataset.jcPrior) {
+        verdict(file, latest, true);
+        toast('另一页已判此案。若要改判，请再升堂');
+        return;
+      }
       picks.set(file.n, +d.jcPick);
       stored = JMFun.save(slot, Object.fromEntries(picks));
       verdict(file, +d.jcPick, true, true);

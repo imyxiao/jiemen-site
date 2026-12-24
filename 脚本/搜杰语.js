@@ -67,10 +67,14 @@
   const items = owner.tags.filter(isMaster).map((q) => catalog.get(q));
   const byId = new Map(items.map((row) => [row.id, row]));
   const saved = new Set();
-  try {
-    const keys = JSON.parse(localStorage.getItem(key));
-    if (Array.isArray(keys)) keys.filter((k) => byId.has(k)).forEach((k) => saved.add(k));
-  } catch {}
+  const favorites = progressSlot(key);
+  function readFavorites() {
+    return favorites.sync((keys) => {
+      saved.clear();
+      if (Array.isArray(keys)) keys.filter((k) => byId.has(k)).forEach((k) => saved.add(k));
+    });
+  }
+  readFavorites();
   function search(text, mode = 'all', room = '', day = '') {
     const terms = jmTerms(text);
     return items
@@ -101,20 +105,24 @@
     button.setAttribute('aria-pressed', String(saved.has(id)));
     button.title = saved.has(id) ? '取消收藏这句杰语' : '收藏这句杰语到本机';
   }
+  function reflectFavorites() {
+    archiveBar.querySelector('[data-jq-open="saved"] span').textContent = saved.size;
+    for (const b of grid.querySelectorAll('[data-jq-keep]')) markFavorite(b, b.dataset.jqKeep);
+    inner.querySelector('.jqDesk')?.dispatchEvent(new Event('jm:favorites'));
+  }
   function toggleFavorite(id) {
     if (!byId.has(id)) return;
-    if (saved.has(id)) saved.delete(id);
-    else saved.add(id);
-    try {
-      localStorage.setItem(key, JSON.stringify([...saved]));
-      toast(saved.has(id) ? '已收藏到本机' : '已取消收藏');
-    } catch {
-      toast('本机未开放存储，收藏仅本次有效');
-    }
-    archiveBar.querySelector('[data-jq-open="saved"] span').textContent = saved.size;
-    for (const b of grid.querySelectorAll('[data-jq-keep]'))
-      if (b.dataset.jqKeep === id) markFavorite(b, id);
+    const adding = !saved.has(id);
+    readFavorites();
+    if (adding) saved.add(id);
+    else saved.delete(id);
+    if (favorites.save([...saved])) toast(adding ? '已收藏到本机' : '已取消收藏');
+    else toast('本机未开放存储，收藏仅本次有效');
+    reflectFavorites();
   }
+  window.addEventListener('storage', (event) => {
+    if ((event.key === key || event.key === null) && readFavorites()) reflectFavorites();
+  });
   function share(q) {
     const id = refs.get(q);
     return id && byId.has(id)
@@ -358,6 +366,16 @@
         <button data-jq-tab="all">翻阅全部</button><button data-jq-tab="ten">镇宗十句</button></div>`;
       inner.scrollTop = 0;
     }
+    desk.addEventListener('jm:favorites', () => {
+      if (mode === 'saved') {
+        const y = inner.scrollTop;
+        refresh();
+        inner.scrollTop = y;
+      } else {
+        desk.querySelector('[data-jq-tab="saved"]').textContent = `收藏 ${saved.size}`;
+        for (const b of list.querySelectorAll('[data-jq-star]')) markFavorite(b, b.closest('.jqCard').dataset.jqId);
+      }
+    });
     desk.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (e.isComposing) return;
@@ -393,18 +411,12 @@
         const id = article.dataset.jqId;
         if ('jqCopy' in d) copyLine(byId.get(id).q.m, b);
         if ('jqStar' in d) {
+          const pos = Array.from(list.children).indexOf(article);
           toggleFavorite(id);
           if (mode === 'saved') {
-            const y = inner.scrollTop;
-            const pos = Array.from(list.children).indexOf(article);
-            refresh();
-            inner.scrollTop = y;
             const following = list.children[pos] || list.lastElementChild;
             (following.querySelector('[data-jq-star]') || following.querySelector('button') || input)
               .focus({ preventScroll: true });
-          } else {
-            markFavorite(b, id);
-            desk.querySelector('[data-jq-tab="saved"]').textContent = `收藏 ${saved.size}`;
           }
         }
         if ('jqLinks' in d) {

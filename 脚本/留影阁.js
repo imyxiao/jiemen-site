@@ -167,7 +167,7 @@
       '</div>' +
       '<div class="jmShelfLabel" id="jmMV"><h3>琴歌映画</h3><span>三首 · 六版</span></div><div class="jmReels jmMVs">' +
       mv +
-      '</div><p class="jmNote">动画人物与对白为宗门戏作。各回片下，另附当日原笺。</p></div>';
+      '</div><p class="jmNote">动画人物与对白为宗门戏作。各回片下，另附原笺。</p></div>';
     s('a[href="#jmMV"]').onclick = (e) => {
       e.preventDefault();
       s('#jmMV').scrollIntoView({ block: 'start' });
@@ -207,7 +207,7 @@
     const hidden = (s) => (s ? ' hidden' : '');
     box.classList.add(intro ? 'jmOpening' : 'jmMoviePane');
     const below = story
-      ? '<details class="jmProof"><summary>当日原笺 · ' +
+      ? '<details class="jmProof"><summary>本回原笺 · ' +
         story.refs.length +
         ' 条　<span>查看时间与出处</span></summary>' +
         story.refs
@@ -249,7 +249,8 @@
       '<button class="jmCenter"' +
       hidden(fromClick || boot) +
       '>▶　播放</button><div class="jmSubtle" hidden></div>' +
-      '<div class="jmControls"><input type="range" min="0" value="0" max="100" step="0.1" disabled aria-label="播放位置"><div><button data-f-play>播放</button><time>00:00</time><button data-f-unmute></button><button data-f-wide>全屏</button></div></div></div>' +
+      '<div class="jmControls"><input type="range" min="0" value="0" max="100" step="0.1" disabled aria-label="播放位置"><div><button data-f-play>播放</button><time>00:00</time><button data-f-unmute></button><button data-f-wide>全屏</button></div></div>' +
+      (intro ? '' : '<p class="jmTurnHint">横屏观看，字幕更清楚</p>') + '</div>' +
       (intro
         ? ''
         : '<div class="jmFilmSwitch">' +
@@ -410,14 +411,16 @@
     wide.onclick = async () => {
       if (document.fullscreenElement === projector) await document.exitFullscreen().catch(() => {});
       else if (projector.classList.contains('useAll')) projector.classList.remove('useAll');
-      else if (projector.requestFullscreen) {
+      else {
         try {
-          await projector.requestFullscreen();
+          if (projector.requestFullscreen) await projector.requestFullscreen();
+          else if (!canvasMode && stage.webkitEnterFullscreen && stage.webkitSupportsFullscreen !== false) {
+            await stage.webkitEnterFullscreen();
+          } else projector.classList.add('useAll');
         } catch {
           projector.classList.add('useAll');
         }
-      } else if (stage.webkitEnterFullscreen && !canvasMode) stage.webkitEnterFullscreen();
-      else projector.classList.add('useAll');
+      }
       screen.focus({ preventScroll: true });
       fit();
     };

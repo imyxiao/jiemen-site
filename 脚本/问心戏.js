@@ -14,12 +14,18 @@
     '<img alt="" loading="lazy" decoding="async" width="1536" height="1024" src="' +
     esc(jmAsset((small && a.mini) || a.preview || '素材/' + a.image)) +
     '">';
-  const key = 'jie.v2.quizplay';
+  const progress = progressSlot('jie.v2.quizplay');
   let solved = {};
-  try {
-    const old = JSON.parse(localStorage.getItem(key));
-    if (old && typeof old === 'object') solved = old;
-  } catch {}
+  function syncSolved() {
+    return progress.sync((old) => {
+      solved = {};
+      for (const a of scenes) {
+        const choice = old?.[a.key];
+        if (Number.isInteger(choice) && choice >= 0 && choice < 3) solved[a.key] = choice;
+      }
+    });
+  }
+  syncSolved();
   const done = (a) => Number.isInteger(solved[a.key]) && solved[a.key] >= 0 && solved[a.key] < 3;
   const score = () => scenes.filter((a) => solved[a.key] === 0).length;
   const played = () => scenes.filter(done).length;
@@ -35,7 +41,7 @@
       img(scenes[0]) +
       '</span><div><small>问心小戏　·　' +
       hanNumber(scenes.length) +
-      '折</small><b>下一句，他敢这么说？</b><em>' +
+      '折</small><b>这一句，他真敢说？</b><em>' +
       (played() ? notice() : '三签择一，猜原话，读肖评。') +
       '</em></div><i>' +
       icon('arrow') +
@@ -50,7 +56,7 @@
     const same = scenes.filter((a) => a.room === room);
     if (!same.length) return '';
     const seats = [...new Set(same.map((a) => a.seat))];
-    return '<div class="jgRelated"><small>问心小戏 · 猜他下句</small>' +
+    return '<div class="jgRelated"><small>问心小戏 · 猜他原话</small>' +
       seats.map((seat) => {
         const tales = same.filter((a) => a.seat === seat);
         const scene = tales.find((a) => !done(a)) || tales[0];
@@ -65,9 +71,10 @@
       n === undefined ? 'drama' : 'drama-' + (n + 1));
   }
   function list(replace = false) {
+    syncSolved();
     const next = scenes.findIndex((a) => !done(a));
     put(
-      '<small>问情谱　·　灯下听书</small><h2>下一句，他敢这么说？</h2><p>画里藏着半句话。三签里只有一签是当日原话，另外两签是肖某添的乱。</p>' +
+      '<small>问情谱　·　灯下听书</small><h2>这一句，他真敢说？</h2><p>画里藏着半句话。三签里只有一签是当日原话，另外两签是肖某添的乱。</p>' +
         total() +
         '<div class="jdFoot">' +
         (next >= 0
@@ -100,6 +107,7 @@
     );
   }
   function show(n, replace = false) {
+    syncSolved();
     const a = scenes[n];
     if (!a) return;
     const answered = done(a),
@@ -160,7 +168,7 @@
     const body = answered
       ? '<div class="jdStory">' +
         a.story.map((x) => '<p>' + esc(x) + '</p>').join('') +
-        '</div><h3>当日原笺</h3>' +
+        '</div><h3>本折原笺</h3>' +
         a.quotes.map(q).join('') +
         total() +
         '<div class="jdFoot">' +
@@ -182,9 +190,7 @@
     );
   }
   function save() {
-    try {
-      localStorage.setItem(key, JSON.stringify(solved));
-    } catch {}
+    if (!progress.save(solved)) toast('本页可继续作答，刷新后可能丢失进度');
     document.querySelectorAll('.jdPromo').forEach((el) => (el.outerHTML = promo()));
   }
   document.addEventListener('click', (e) => {
@@ -202,10 +208,20 @@
     if ('dpChoose' in d) {
       const n = +b.closest('[data-dp-id]').dataset.dpId,
         a = scenes[n];
-      if (!a || done(a)) return;
+      if (!a) return;
+      syncSolved();
+      if (done(a)) {
+        show(n, true);
+        return;
+      }
       solved[a.key] = +d.dpChoose;
       save();
       show(n, true);
+    }
+    if (('dpWrong' in d || 'dpReset' in d) && syncSolved()) {
+      list(true);
+      toast('另一页已更新成绩，请核对后再操作');
+      return;
     }
     if ('dpWrong' in d) {
       const wrong = scenes.filter((a) => done(a) && solved[a.key] !== 0);

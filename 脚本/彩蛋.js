@@ -116,7 +116,7 @@
       desc.append(
         el('b', '', item.title),
         el('span', '', item.hint),
-        el('small', '', item.p.title + '　·　访 ' + item.prop + ' ↗')
+        el('small', '', item.p.title + ' · 访 ' + item.prop + '\u00a0↗')
       );
       b.append(el('span', 'jmEggStamp', unlocked ? item.seal : '？'), desc);
       b.setAttribute('aria-label', (unlocked ? '已得印，' : '未得印，') + item.title + '。' + item.hint + '访' + item.prop);

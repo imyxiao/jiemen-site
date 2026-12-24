@@ -290,17 +290,14 @@
   ];
   const cn = '一二三四五六七八九十';
   const badges = chapters.flatMap((c) => c.choices.map((o) => o[5]).filter(Boolean));
-  const recordKey = 'jiemen.sim.v1';
-  let record = { best: 0, medals: [] };
+  const awards = progressSlot('jiemen.sim.v1');
+  const record = { best: 0, medals: [] };
   let saved = true;
-  try {
-    const old = JSON.parse(localStorage.getItem(recordKey));
-    if (old && Array.isArray(old.medals)) {
-      record.medals = badges.filter((b) => old.medals.includes(b));
-      record.best = Math.min(100, Math.max(0, Number(old.best) || 0));
-    }
-  } catch {
-    saved = false;
+  function readAwards() {
+    awards.sync((old) => {
+      record.medals = Array.isArray(old?.medals) ? badges.filter((b) => old.medals.includes(b)) : [];
+      record.best = Number.isFinite(old?.best) ? Math.min(100, Math.max(0, old.best)) : 0;
+    });
   }
 
   const dlg = document.createElement('dialog');
@@ -312,12 +309,11 @@
   const history = [];
   let turn = 0;
   // 回目进度与成就分开，重开一局不抹掉旧勋章。turn 用于区分揭晓中与已翻页。
-  const progressKey = 'jiemen.sim.progress.v1';
+  const progress = progressSlot('jiemen.sim.progress.v1');
   const edition = progressVersion(chapters.map((c) => c.choices.map(([label, , points, , id]) => [label, points, id])));
   let progressSaved = true;
-  try {
-    const raw = localStorage.getItem(progressKey);
-    const old = raw && raw.length < 1024 && JSON.parse(raw);
+  function restore(old) {
+    turn = history.length = 0;
     if (
       old?.edition === edition &&
       Array.isArray(old.ids) && old.ids.length <= chapters.length &&
@@ -328,17 +324,9 @@
       history.push(...old.ids);
       turn = old.turn;
     }
-  } catch {
-    progressSaved = false;
   }
   function saveProgress() {
-    try {
-      if (history.length) localStorage.setItem(progressKey, JSON.stringify({ edition, turn, ids: history }));
-      else localStorage.removeItem(progressKey);
-      progressSaved = true;
-    } catch {
-      progressSaved = false;
-    }
+    progressSaved = progress.save(history.length ? { edition, turn, ids: history } : null);
   }
   const entries = () => history.map((n, i) => chapters[i].choices[n]);
   const scores = () => {
@@ -352,14 +340,10 @@
       .map((c) => c[5])
       .filter(Boolean);
   function graduate() {
+    readAwards();
     record.best = Math.max(scores()[5], record.best);
     record.medals = [...new Set([...record.medals, ...earned()])];
-    try {
-      localStorage.setItem(recordKey, JSON.stringify(record));
-      saved = true;
-    } catch {
-      saved = false;
-    }
+    saved = awards.save(record);
   }
   function verdict([heart, mouth, cloak, loyal, dignity, level]) {
     if (level >= 97) return ['一代杰帝', '此后山门不必再刻碑，拓下你的弹幕便是。'];
@@ -526,6 +510,16 @@
     const d = button.dataset;
     if ('simClose' in d) return dlg.close();
     if ('simSave' in d) return exportPoster(button);
+    if (progress.sync(restore)) {
+      readAwards();
+      draw();
+      const notice = document.createElement('p');
+      notice.className = 'jsmHint';
+      notice.setAttribute('role', 'status');
+      notice.textContent = '另一页已更新本局，请从新进度继续。';
+      dlg.querySelector('.jsmPage').prepend(notice);
+      return;
+    }
     if ('simRetry' in d) {
       turn = history.length = 0;
     } else if ('simChoice' in d && turn === history.length) {
@@ -546,6 +540,8 @@
   window.JMSim = {
     open() {
       if (dlg.open) return;
+      progress.sync(restore);
+      readAwards();
       draw();
       dlg.showModal();
       dlg.querySelector('h2').focus({ preventScroll: true });

@@ -134,6 +134,7 @@
   margin-top: auto;
   font: var(--small)/1.6 var(--sans);
   color: #a5d8c8;
+  text-wrap: balance;
 }
 .jmEggSave {
   display: block;

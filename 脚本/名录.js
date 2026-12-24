@@ -726,30 +726,31 @@ const fates = [
 function realmFor(id) {
   return fates.find((f) => f.ids.includes(id));
 }
+// 与天机命簿同口径。日期取本人的全期首末发言日，不能用首次到访该房的日期作分母起点。
+function fateTally(id, room) {
+  const data = window.JMStats;
+  const row = data?.periods?.all?.rows.find((r) => r.i === id);
+  if (!room || !row?.total) return '';
+  const dates = Object.keys(data.days[id] || {}).filter((d) => data.days[id][d] > 0).sort();
+  if (!dates.length) return '';
+  const first = dates[0], last = dates.at(-1);
+  const compact = first.slice(0, 4) === last.slice(0, 4);
+  const date = (day) => day.slice(compact ? 5 : 0).replaceAll('-', '.');
+  const count = row.rooms.find(([rid]) => rid === room)?.[1] ?? 0;
+  const percent = 100 * count / row.total;
+  const ratio = percent > 0 && percent < 0.1 ? '不足 0.1%' : percent.toFixed(1) + '%';
+  return (
+    '<div class="tally"><div>' + author(people[id]) +
+    '<span title="' + esc(first + ' 至 ' + last) + '">' + esc(date(first) + ' — ' + date(last)) + '</span></div><b>' +
+    count.toLocaleString('zh-CN') + ' <small>/ ' + row.total.toLocaleString('zh-CN') +
+    ' 条</small></b><strong>' + ratio + '</strong><div class="measure"><i style="width:' +
+    percent + '%"></i></div></div>'
+  );
+}
 function affection(i) {
   const f = fates[i];
-  const stats = f.ids
-    .map((id) => people[id].tally)
-    .filter((a) => a?.length === 4)
-    .map(
-      ([count, total, day, end], j) =>
-        '<div class="tally"><div>' +
-        author(people[f.ids[j]]) +
-        '<span>' +
-        day +
-        ' — ' +
-        esc(end) +
-        '</span></div><b>' +
-        count.toLocaleString('zh-CN') +
-        ' <small>/ ' +
-        total.toLocaleString('zh-CN') +
-        ' 条</small></b><strong>' +
-        ((100 * count) / total).toFixed(1) +
-        '%</strong><div class="measure"><i style="width:' +
-        (count * 100) / total +
-        '%"></i></div></div>'
-    )
-    .join('');
+  const room = archive.heroines.find((s) => s.place === f.peak)?.room;
+  const stats = f.ids.map((id) => fateTally(id, room)).join('');
   return (
     '<article class="judge river">' +
     window.riverChapter(i) +
@@ -772,7 +773,7 @@ function affection(i) {
     f.end +
     '</p>' +
     (stats
-      ? '<div class="where">' + f.peak + '　·　此境留笺 / 各处合计</div><div class="reckon">' + stats + '</div>'
+      ? '<div class="where">' + f.peak + '　·　此房留笺 / 本人全期收录</div><div class="reckon">' + stats + '</div>'
       : '') +
     '<details><summary>展读旧笺 · ' +
     f.refs.length +
@@ -1845,6 +1846,42 @@ const thresholds = [0, 5, 10, 15, 19, 23, 25];
 const grade = (s) => badges[thresholds.filter((n) => s >= n).length - 1];
 const quickRanks = ['水牛渡迷路客', '门前听雨客', '小卖部跑堂', '啸月台值夜使', '藏经阁执笔人', '一盏茶宗师'];
 const letters = '甲乙丙丁';
+// 各玩法保存最近一次实际读写的内容。旧标签页先接回新进度，禁用存储时仍可在本页继续。
+function progressSlot(key) {
+  let last;
+  return {
+    sync(apply) {
+      let text;
+      try {
+        text = localStorage.getItem(key);
+      } catch {
+        return false;
+      }
+      if (text === last) return false;
+      last = text;
+      let data = null;
+      try {
+        if (text && text.length <= 65536) data = JSON.parse(text);
+      } catch {
+        // 只忽略本项的损坏记录。
+      }
+      apply(data);
+      return true;
+    },
+    save(value) {
+      const text = value == null ? null : JSON.stringify(value);
+      try {
+        if (text === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, text);
+        last = text;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+  };
+}
+
 const trialSlots = ['entry', 'deep', 'draw'];
 const trialStore = 'jiemen.trial.v1.';
 const trialSaved = new Map();
@@ -1999,30 +2036,32 @@ function unpackTrial(raw, slot, nested = false) {
   paper.sequence = sequence;
   return paper;
 }
+const trialRecords = new Map(trialSlots.map((slot) => [slot, progressSlot(trialStore + slot)]));
+function syncTrial(slot) {
+  return trialRecords.get(slot)?.sync((saved) => {
+    trialSaved.delete(slot);
+    if (saved?.edition !== trialEdition) return;
+    try {
+      trialSaved.set(slot, unpackTrial(saved.paper, slot));
+    } catch {
+      // 单卷损坏时仍可读取另外两卷。
+    }
+  });
+}
 function saveTrial() {
   const slot = exam?.previous?.mode || exam?.mode;
   if (exam) trialSaved.set(slot, exam);
   try {
     if (exam) {
-      localStorage.setItem(trialStore + slot, JSON.stringify({ edition: trialEdition, paper: packTrial(exam) }));
-      localStorage.setItem(trialStore + 'active', slot);
-      trialLocal = true;
+      trialLocal = trialRecords.get(slot).save({ edition: trialEdition, paper: packTrial(exam) });
+      if (trialLocal) localStorage.setItem(trialStore + 'active', slot);
     } else localStorage.removeItem(trialStore + 'active');
   } catch {
     trialLocal = false;
   }
 }
 try {
-  for (const slot of trialSlots) {
-    const text = localStorage.getItem(trialStore + slot);
-    if (!text || text.length > 8192) continue;
-    try {
-      const saved = JSON.parse(text);
-      if (saved.edition === trialEdition) trialSaved.set(slot, unpackTrial(saved.paper, slot));
-    } catch {
-      // 单卷损坏时仍可读取另外两卷，下次重开该卷即覆盖。
-    }
-  }
+  trialSlots.forEach(syncTrial);
   exam = trialSaved.get(localStorage.getItem(trialStore + 'active')) || null;
 } catch {
   trialLocal = false;
@@ -2049,6 +2088,7 @@ function trialName() {
 }
 function trialHome() {
   function cover(slot, action, level, description) {
+    syncTrial(slot);
     const paper = trialSaved.get(slot);
     const title = trialNames[slot];
     if (paper) {
@@ -2273,6 +2313,14 @@ function trialShare(button) {
 }
 function trialClick(button) {
   const d = button.dataset;
+  const slot = 'start' in d ? 'entry' : 'deep' in d ? 'deep' : 'drawPaper' in d ? 'draw' :
+    d.resume || exam?.previous?.mode || exam?.mode;
+  if (slot && syncTrial(slot)) {
+    exam = trialSaved.get(slot) || null;
+    quiz();
+    toast('另一页已更新此卷，请从新进度继续');
+    return;
+  }
   if ('start' in d || 'deep' in d || 'drawPaper' in d) {
     exam = gateStart(0, 'deep' in d ? 'deep' : 'drawPaper' in d ? 'draw' : 'entry');
   } else if ('resume' in d && trialSaved.has(d.resume)) {
@@ -2933,7 +2981,7 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest('input, select, [contenteditable], dialog')) return;
   if (!$('.toolbar').hidden && !$('#finder').hidden && e.key === '/' && !e.metaKey && !e.ctrlKey) {
     e.preventDefault();
-    $('#shelf').scrollIntoView();
+    field.scrollIntoView({ block: 'center', behavior: 'instant' });
     field.focus({ preventScroll: true });
   }
 });

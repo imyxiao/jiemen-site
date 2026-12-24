@@ -205,6 +205,7 @@
   const key = (index, ending = 0) => 'romance-' + (index + 1) + (ending ? '-' + ending : '');
   const marks = ['壹', '贰', '叁', '肆', '伍'];
   const slot = 'romance';
+  const checkpoints = new WeakMap();
   let transient = false;
 
   function read() {
@@ -364,6 +365,7 @@
     openPane('<div class="jmPlay jmRomance">' + content +
       '<p class="rxNote">' + (transient ? '本次断点只在本页保留，刷新后将消失。' : '进度只存于本机。') +
       '　各折据旧笺戏作，人物际遇皆属演义。</p></div>', '情缘番外', replace, route);
+    if (index >= 0) checkpoints.set(inner.querySelector('[data-rx-volume]'), saves[index]);
   }
 
   function open(route = slot) {
@@ -395,8 +397,16 @@
     if (!el) return;
     const i = +el.dataset.rxVolume - 1;
     if ('rxResume' in d) return draw(i, 0, true);
+    if (!('rxChoice' in d || 'rxUndo' in d || 'rxRestart' in d)) return;
     const book = books[i], path = el.dataset.rxPath;
     const saves = read(), state = saves[i];
+    // 赏卷时所见结局并非本机断点。只比对打开此卷时的进度，不影响同时在读的别卷。
+    const previous = checkpoints.get(el);
+    if (previous && (state.path !== previous.path || state.seen.join() !== previous.seen.join())) {
+      draw(i, 0, true, saves);
+      toast('另一页已更新本卷，已接上最新一折');
+      return;
+    }
     let ending = 0;
     if ('rxChoice' in d) {
       const next = path + d.rxChoice;

@@ -361,9 +361,27 @@ dialog.jmCinema {
   padding: 0;
   margin: 0;
   width: 100%;
-  height: 18px;
+  height: 32px;
   cursor: pointer;
   accent-color: #f9cb83;
+}
+.jmTurnHint {
+  display: none;
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  .jmMoviePane .jmTurnHint {
+    display: block;
+    flex: none;
+    width: 100%;
+    background: #0a1519;
+    padding: 0 8px 7px;
+    text-align: center;
+    font: var(--small)/1.5 var(--sans);
+    color: #b4ccc5;
+  }
+  .jmMoviePane .jmProjector:not(:fullscreen, .useAll) .jmCenter {
+    top: 32%;
+  }
 }
 .jmControls [data-f-unmute] {
   margin-left: auto;
@@ -610,7 +628,7 @@ dialog.jmCinema {
 @media (max-height: 520px) and (orientation: landscape) {
   .jmScreen video,
   .jmScreen canvas {
-    max-height: 62dvh;
+    max-height: min(62dvh, 94dvh - 110px);
   }
   .jmFilmTop {
     padding-block: 0;
@@ -626,7 +644,7 @@ dialog.jmCinema {
 }
 
 .jmProjector:is(:fullscreen, .useAll) .jmScreen :is(canvas, video) {
-  max-height: calc(100dvh - 86px);
+  max-height: calc(100dvh - 98px);
 }
 .jmProjector:is(:fullscreen, .useAll) .jmScreen {
   display: flex;
@@ -651,7 +669,7 @@ dialog.jmCinema {
     padding-top: 2px;
   }
   .jmOpening .jmScreen video {
-    max-height: calc(100dvh - 94px);
+    max-height: calc(100dvh - 132px);
   }
   .jmOpening .jmControls {
     padding-block: 0;

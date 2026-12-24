@@ -241,6 +241,15 @@
     const b = e.target.closest('.jmMirror button');
     if (!b || b.disabled) return;
     const d = b.dataset;
+    if (!('mrPick' in d || 'mrTo' in d || 'mrNew' in d || 'mrFinish' in d || 'mrReturn' in d)) return;
+    // 旧页的选择不能代答新题，也不能清掉另一页刚改好的签文。
+    const previous = answers, position = cursor;
+    read();
+    if (answers !== previous || cursor !== position) {
+      show(true);
+      toast('另一页已更新答卷，已为你接上进度');
+      return;
+    }
     if ('mrPick' in d) {
       if (cursor >= count || !letters[+d.mrPick]) return;
       answers = answers.slice(0, cursor) + letters[+d.mrPick] + answers.slice(cursor + 1);
