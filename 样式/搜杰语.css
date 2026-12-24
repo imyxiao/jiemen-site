@@ -1,0 +1,344 @@
+/* 首卷的短搜栏与经典语录独立检索。 */
+#jqPortal {
+  display: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 28px;
+  align-items: center;
+  margin: 18px 0 0;
+  padding: 13px 18px;
+  border-radius: 8px;
+  border: 1px solid #c891504f;
+  background: linear-gradient(105deg, #25332d, #10292a 60%, #0e2426);
+}
+body:is([data-page='0'], [data-page='2']) #jqPortal {
+  display: grid;
+}
+.jqLead,
+.jqLead a,
+.jqButtons,
+.jqPills,
+.jqFilter,
+.jqMeta,
+.jqLinks:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.jqLead {
+  gap: 22px;
+}
+.jqLead a {
+  min-height: 40px;
+  color: #f5d49d;
+  white-space: nowrap;
+}
+.jqLead strong {
+  font: 700 21px/1.3 var(--serif);
+  letter-spacing: 0.06em;
+}
+.jqLead small,
+.jqPeek small,
+.jqMeta,
+.jqTotal {
+  color: #b9cfca;
+  font-size: var(--small);
+}
+.jqLead .jqTen {
+  font-size: 15px;
+  gap: 3px;
+}
+.jqSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 13px;
+  border-radius: 6px;
+  background: #081a1ce8;
+  border: 1px solid #aba47482;
+  color: var(--gold);
+}
+.jqSearch:focus-within {
+  border-color: #f0c887;
+}
+.jqSearch input {
+  font-size: 16px;
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  color: #fff1cf;
+  outline: none;
+  appearance: none;
+}
+.jqSearch input::placeholder {
+  color: #a5bbb7;
+}
+.jqSearch button {
+  min-height: 42px;
+  margin: 2px;
+  padding-inline: 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #262017;
+  background: linear-gradient(#f3d59e, #cfac6e);
+}
+.jqSearch button:hover {
+  color: #141309;
+  background: #ffe1aa;
+}
+.jqPeek {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+}
+.jqPeek button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+}
+.jqPeek span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 18px var(--kai);
+}
+.jqPeek .jqMore {
+  justify-content: center;
+  color: var(--gold);
+  border: none;
+}
+#panel:has(.jqDesk) {
+  width: 800px;
+  height: 92vh;
+  height: 92dvh;
+}
+#panel:has(.jqDesk) #inner {
+  flex: 1;
+  scroll-padding-top: 76px;
+}
+.jqDesk {
+  padding: 0 24px 25px;
+}
+.jqSticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 14px 0 9px;
+  background: #0d2022;
+}
+.jqSticky button {
+  color: var(--gold);
+  background: #233936;
+}
+.jqPills,
+.jqMeta,
+.jqLinks,
+.jqButtons {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.jqPills button,
+.jqVoid button,
+.jqLinks button {
+  min-height: 38px;
+  font-size: var(--small);
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid #64888473;
+  color: #e8e8d7;
+}
+.jqPills button:is(:hover, [aria-pressed='true']),
+.jqVoid button:hover,
+.jqLinks button:hover {
+  color: #ffdeaa;
+  background: #493a27;
+  border-color: #d3a66b;
+}
+.jqFilter {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.jqFilter select {
+  min-width: 0;
+  border: 1px solid #557571;
+  background: #112a2a;
+  min-height: 39px;
+  border-radius: 5px;
+  padding: 3px 8px;
+  color: #f0e6d1;
+  font-size: 16px;
+}
+.jqTotal {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.jqCard {
+  padding: 18px 0 12px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.jqMeta strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+.jqMeta time {
+  font-variant-numeric: tabular-nums;
+}
+.jqCard blockquote {
+  font: var(--quote)/1.7 var(--kai);
+  color: #fff2d6;
+  margin: 7px 0;
+  white-space: pre-wrap;
+}
+.jqCard mark,
+.jqPeek mark {
+  background: #775022aa;
+  color: #ffe4a5;
+  border-radius: 2px;
+}
+.jqReview summary {
+  cursor: pointer;
+  font-size: var(--small);
+  color: #d2b887;
+  padding: 7px 0;
+}
+.jqReview p {
+  padding: 3px 0 7px 13px;
+  border-left: 2px solid #b48648b0;
+  color: #ccded9;
+  font-size: var(--body);
+  line-height: 1.75;
+}
+.jqButtons {
+  gap: 6px 20px;
+}
+.jqButtons button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--small);
+  color: #cee2dc;
+}
+.jqButtons [data-jq-copy],
+.jqButtons button:hover,
+.jqButtons button[aria-pressed='true'] {
+  color: #f2cc8e;
+}
+.jqButtons [aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.jqLinks:not([hidden]) {
+  margin: 0 0 9px;
+}
+.jqLinks button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.jqVoid {
+  padding: 35px 12px;
+  text-align: center;
+}
+.jqVoid strong {
+  font: 600 21px var(--serif);
+  color: var(--gold);
+}
+.jqVoid p {
+  margin: 12px 0;
+  color: #c5d8d5;
+}
+.jqVoid button {
+  margin: 5px;
+}
+@media (max-width: 790px) {
+  #jqPortal {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 9px 12px 12px;
+    gap: 6px;
+    margin: 11px 0 5px;
+  }
+  .jqLead {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .jqLead strong {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+  .jqLead .jqTen {
+    font-size: 14px;
+  }
+  .jqSearch {
+    padding-left: 9px;
+    gap: 6px;
+  }
+  .jqSearch button {
+    padding-inline: 11px;
+    font-size: 14px;
+  }
+  .jqSearch input::placeholder {
+    font-size: 14px;
+  }
+  .jqDesk {
+    padding: 0 13px 20px;
+  }
+  .jqSticky {
+    padding: 9px 0;
+  }
+  .jqPills {
+    gap: 6px;
+  }
+  .jqPills button {
+    font-size: 14px;
+    min-height: 36px;
+    padding: 4px 9px;
+  }
+  .jqFilter {
+    gap: 6px;
+    padding: 10px 0;
+  }
+  .jqFilter select {
+    flex: 1;
+    padding-inline: 3px;
+  }
+  .jqButtons {
+    gap: 4px 14px;
+  }
+  .jqButtons button {
+    gap: 3px;
+    font-size: 14px;
+  }
+  .jqButtons svg {
+    width: 16px;
+    height: 16px;
+  }
+  .jqCard {
+    padding: 14px 0 7px;
+  }
+  #panel:has(.jqDesk) {
+    height: 97dvh;
+  }
+}
+@media (max-width: 370px) {
+  .jqLead small {
+    font-size: 12px;
+  }
+  .jqLead .jqTen svg,
+  .jqButtons [data-jq-links] svg {
+    display: none;
+  }
+  .jqFilter {
+    flex-wrap: wrap;
+  }
+  .jqFilter select {
+    min-width: 108px;
+  }
+  .jqButtons {
+    gap: 4px 10px;
+  }
+}

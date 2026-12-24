@@ -1,0 +1,242 @@
+/* 人物小传内的横卷。立绘与画布分层，原画不参与动画。 */
+.jmCast {
+  --cast-edge: min(40%, 208px);
+  --cast-ink: #8bd8d1;
+  --cast-sky: #123a3f;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff1d4;
+  background: #071516;
+  border-bottom: 1px solid #e8bf7b42;
+}
+.jmCastView {
+  position: relative;
+  height: clamp(178px, 35vw, 220px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 21%, var(--cast-sky), transparent 61%),
+    linear-gradient(175deg, #071114, #0b1b20 57%, #060e12);
+}
+.jmCastView::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 79%, #0005);
+  box-shadow: inset 0 0 26px #0710127a;
+}
+.jmCastPortrait {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  aspect-ratio: 1;
+  mask-image: linear-gradient(90deg, black 62%, #000d 73%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, black 62%, #000d 73%, transparent);
+}
+.jmCastPortrait .painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+}
+.jmCastScribe {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--cast-edge);
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  font: bold clamp(26px, 7vw, 33px)/1.17 var(--kai);
+  letter-spacing: 0.07em;
+  color: #eee2bf;
+  writing-mode: vertical-rl;
+  text-shadow: 0 0 18px #ffd77155;
+  background: radial-gradient(ellipse, #1535368c, transparent 70%);
+}
+.jmCastScribe::before,
+.jmCastScribe::after {
+  content: '';
+  height: 70%;
+  margin: 0 14px;
+  width: 1px;
+  background: linear-gradient(transparent, #bca772, transparent);
+}
+.jmCastArt {
+  position: absolute;
+  left: var(--cast-edge);
+  right: 0;
+  top: 1px;
+  bottom: 66px;
+}
+.jmCastArt canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.jmCastVerse {
+  position: absolute;
+  z-index: 1;
+  bottom: 11px;
+  left: var(--cast-edge);
+  right: 0;
+  text-align: center;
+  font: 600 clamp(17px, 3vw, 21px)/1.34 var(--kai);
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  color: #fff1d3;
+  text-shadow: 0 2px 6px #000;
+}
+.jmCastVerse span {
+  display: block;
+}
+.jmCastVerse span + span {
+  color: var(--cast-ink);
+}
+.jmCastDeck {
+  border-top: 1px solid #d9bb7b4d;
+  position: relative;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(105deg, #152523, #0d1a1b);
+  padding: 0 11px 0 19px;
+  min-height: 45px;
+}
+.jmCastDeck::before {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  content: '';
+  background: linear-gradient(to right, #906235, #f1bc69, var(--cast-ink));
+  transform: scaleX(var(--cast-progress, 0));
+  transform-origin: left;
+}
+.jmCastBar {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.jmCastDeck button {
+  color: #f8e4c1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 42px;
+  min-width: 44px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font: 500 14px/1.2 var(--sans);
+  white-space: nowrap;
+}
+.jmCastDeck button[aria-pressed='false'] {
+  color: #bfcbca;
+}
+.jmCastDeck button:last-child {
+  color: var(--cast-ink);
+}
+.jmCastDeck button:focus-visible,
+.jmCastDeck button:hover {
+  background: #ffffff12;
+}
+.jmCastDeck svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jmCastTitle {
+  min-width: 0;
+  color: #f4d39b;
+  font: 600 15px/1.4 var(--serif);
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+.jmCastTitle small {
+  font: 500 13px var(--serif);
+  color: #bad0c6;
+  letter-spacing: 0.05em;
+  margin-right: 12px;
+}
+.jmCastTitle small::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: #efcb8b;
+  transform: rotate(45deg);
+  margin-left: 13px;
+  vertical-align: middle;
+}
+@media (max-width: 560px) {
+  .jmCast {
+    --cast-edge: 40%;
+  }
+  .jmCastTitle small {
+    display: none;
+  }
+  .jmCastView {
+    height: clamp(158px, 46vw, 194px);
+  }
+  .jmCastArt {
+    bottom: 56px;
+  }
+  .jmCastVerse {
+    bottom: 8px;
+  }
+  .jmCastDeck {
+    padding: 0 5px 0 11px;
+  }
+  .jmCastBar {
+    gap: 0;
+  }
+  .jmCastDeck button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .jmCastTitle {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 355px) {
+  .jmCastTitle {
+    font-size: 13px;
+  }
+  .jmCastDeck button {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .jmCastVerse {
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .jmCast {
+    --cast-edge: 126px;
+  }
+  .jmCastView {
+    height: 131px;
+  }
+  .jmCastScribe {
+    font-size: 23px;
+  }
+  .jmCastVerse {
+    bottom: 6px;
+    font-size: 16px;
+  }
+  .jmCastArt {
+    bottom: 47px;
+  }
+}

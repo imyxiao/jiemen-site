@@ -1,0 +1,206 @@
+/* 山门流光。静止状态直接沿用原画，不留遮罩或装饰层。 */
+@media (prefers-reduced-motion: no-preference) {
+  /* 云过山腰，远近两层各走一向，不移动山、月、殿宇。 */
+  :root:not(.still) .hero .sky::before,
+  :root:not(.still) .hero #sparks::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    left: 29%;
+    width: 79%;
+    height: 31%;
+    bottom: 9%;
+    background:
+      radial-gradient(ellipse 27% 12% at 49% 41%, #f9f1d86e, transparent),
+      radial-gradient(ellipse 19% 21% at 31% 53%, #c7ddd957, transparent),
+      radial-gradient(ellipse 29% 13% at 70% 65%, #e0eee05c, transparent),
+      radial-gradient(ellipse 44% 21% at 42% 63%, #8fbcb75e, transparent);
+    animation: jm-river-mist 22s ease-in-out -6s infinite alternate;
+  }
+  :root:not(.still) .hero #sparks::before {
+    bottom: 49%;
+    left: 36%;
+    width: 62%;
+    height: 24%;
+    background:
+      radial-gradient(ellipse 34% 8% at 38% 48%, #f6eac668, transparent),
+      radial-gradient(ellipse 23% 15% at 49% 40%, #edebd750, transparent),
+      radial-gradient(ellipse 22% 7% at 64% 36%, #fff5dc60, transparent);
+    animation: jm-river-mist 32s ease-in-out -23s infinite alternate-reverse;
+  }
+  @keyframes jm-river-mist {
+    0% { transform: translate3d(-19%, 3%, 0); opacity: 0.24; }
+    47% { opacity: 0.76; }
+    100% { transform: translate3d(17%, -9%, 0); opacity: 0.38; }
+  }
+
+  /* 题签先展，笔锋沿字面掠过，朱印略迟一拍。 */
+  :root:not(.still) .hero .wire {
+    transform-origin: left;
+    animation: jm-wire 480ms ease-out backwards;
+  }
+  :root:not(.still) .hero .intro h1 {
+    animation: jm-inscription 720ms cubic-bezier(.22, .58, .28, 1) backwards;
+  }
+  :root:not(.still) .hero .intro h1 small {
+    animation: jm-imprint 340ms cubic-bezier(.3, .68, .38, 1) 510ms backwards;
+  }
+  :root:not(.still) .hero .intro p {
+    animation: jm-verse 520ms ease-out 190ms backwards;
+  }
+  @keyframes jm-wire {
+    from { transform: scaleX(.05); }
+  }
+  @keyframes jm-inscription {
+    from {
+      clip-path: polygon(-12% -38%, 1% -38%, -5% 32%, 0 28%, -7% 77%, -3% 74%, -13% 137%, -12% 137%);
+    }
+    to {
+      clip-path: polygon(-12% -38%, 129% -38%, 123% 32%, 128% 28%, 121% 77%, 125% 74%, 115% 137%, -12% 137%);
+    }
+  }
+  @keyframes jm-imprint {
+    from { opacity: 0; transform: rotate(11deg) scale(1.5); }
+    53% { opacity: 1; transform: rotate(3deg) scale(.92); }
+    to { transform: rotate(4deg); }
+  }
+  @keyframes jm-verse {
+    from { transform: translateY(5px); opacity: .64; }
+  }
+
+  /* 签面金箔在字下，入场只亮一次。 */
+  :root:not(.still) .hero #draw {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+  }
+  :root:not(.still) .hero #draw::before,
+  :root:not(.still) .hero #draw::after,
+  :root:not(.still) .gallery .card .paint::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -30%;
+    left: 0;
+    width: 42%;
+    height: 160%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fffcda40 37%, #fff8cebd 49%, #fff8d650 53%, transparent);
+    transform: translateX(-180%) skewX(-23deg);
+    opacity: 0;
+  }
+  :root:not(.still) .hero #draw::before {
+    animation: jm-gilt 1050ms 820ms ease-in-out;
+  }
+  @keyframes jm-gilt {
+    0% { transform: translateX(-180%) skewX(-23deg); opacity: 0; }
+    26%, 73% { opacity: .88; }
+    100% { transform: translateX(332%) skewX(-23deg); opacity: 0; }
+  }
+  :root:not(.still) .hero .heroBtns button:active {
+    transform: translateY(1px) scale(.985);
+    transition-duration: 90ms;
+  }
+  :root:not(.still) .gallery .card:active .painting {
+    transform: scale(1.025);
+    transition-duration: 110ms;
+  }
+
+  /* 窄屏月色靠上，水雾让开正文。 */
+  @media (max-width: 640px) {
+    :root:not(.still) .hero .sky::before {
+      left: 9%;
+      bottom: 43%;
+      width: 106%;
+      height: 23%;
+    }
+    :root:not(.still) .hero #sparks::before {
+      bottom: 69%;
+      left: 22%;
+      width: 95%;
+      height: 16%;
+    }
+  }
+
+  /* 只在精确指针上启用悬停，避免触摸翻页后残留亮边。 */
+  @media (hover: hover) and (pointer: fine) {
+    :root:not(.still) .hero #draw:is(:hover, :focus-visible)::after {
+      animation: jm-sword 680ms ease-out;
+    }
+    :root:not(.still) .hero #draw .ico:last-child,
+    :root:not(.still) .hero #photo .ico,
+    :root:not(.still) .gallery .card .scrollRank {
+      transition: transform 350ms cubic-bezier(.2, .7, .2, 1);
+    }
+    :root:not(.still) .hero #draw:is(:hover, :focus-visible) .ico:last-child {
+      transform: translateX(3px);
+    }
+    :root:not(.still) .hero #photo:is(:hover, :focus-visible) .ico {
+      transform: translateY(-2px) scale(1.1);
+    }
+    :root:not(.still) .gallery .card .paint::before {
+      background: linear-gradient(90deg, transparent, #ffedcc17 47%, #fff2d146 49%, #fff6d21a 50%, transparent 74%);
+    }
+    :root:not(.still) .gallery .card:is(:hover, :focus-visible) .paint::before {
+      animation: jm-sword 830ms cubic-bezier(.27, .56, .38, 1);
+    }
+    @keyframes jm-sword {
+      0% { transform: translateX(-175%) skewX(-24deg); opacity: 0; }
+      24%, 63% { opacity: 1; }
+      100% { transform: translateX(325%) skewX(-24deg); opacity: 0; }
+    }
+    :root:not(.still) .gallery .card .painting {
+      transform-origin: 50% 38%;
+      transition: transform 780ms cubic-bezier(.2, .75, .24, 1);
+    }
+    :root:not(.still) .gallery .card:is(:hover, :focus-visible) .painting {
+      transform: scale(1.055);
+    }
+    :root:not(.still) .gallery .card:is(:hover, :focus-visible) .scrollRank {
+      transform: translateY(3px);
+    }
+    :root:not(.still) .gallery .card .real::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      pointer-events: none;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-block-color: var(--tone);
+      opacity: 0;
+      transform: rotate(-42deg) scale(.86);
+      transition: transform .53s ease-out, opacity .28s ease-out;
+    }
+    :root:not(.still) .gallery .card:is(:hover, :focus-visible) .real::after {
+      opacity: .95;
+      transform: rotate(38deg) scale(1);
+    }
+    :root:not(.still) .gallery .card .line {
+      position: relative;
+    }
+    :root:not(.still) .gallery .card .line::before {
+      content: '';
+      pointer-events: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--tone), transparent);
+      transition: transform .48s cubic-bezier(.23, .72, .25, 1);
+    }
+    :root:not(.still) .gallery .card:is(:hover, :focus-visible) .line::before {
+      transform: scaleX(1);
+    }
+    :root:not(.still) .gallery .card:hover .line .ico:first-child {
+      transform: none;
+    }
+  }
+  :root:not(.still) body:has(dialog[open]) .hero .sky::before,
+  :root:not(.still) body:has(dialog[open]) .hero #sparks::before,
+  :root:not(.still) body:has(dialog[open]) .hero #sparks i {
+    animation-play-state: paused;
+  }
+}

@@ -1,0 +1,420 @@
+// 同游图的画面是演义，时间轴只取编录时逐句核过的原笺。
+(() => {
+  const plates = archive.outings || [];
+  const findPlate = (id) => plates.find((a) => a.id === Number(id));
+  const peopleAt = (a) => people[a.seat - 1];
+  const nick = (a) => peopleAt(a)?.title || '';
+  const hostWord = (a) =>
+    [
+      a.host,
+      a.current,
+      a.alias,
+      a.place,
+      a.room,
+      {
+        12899567: '狼王 英子 zyz英梓',
+        9088841: '大鹅 叫我好姑娘吧 大鹅uvuv',
+        11518380: '文文 251 鼠鼠 易惜文O',
+        8727436: '歪嘴 一姐 暖妹QWQ 暖子 二维码',
+        12512098: '羊羊ou 美羊羊 听澜峰',
+        9046690: '宝姐',
+        9314167: '牛姐'
+      }[a.room]
+    ].join(' ');
+  const stamp = (a) => String(a.id).padStart(2, '0');
+  const roomCount = (rows) => new Set(rows.map((a) => a.room)).size;
+  const phrase = (a) => a.host + ' · ' + a.place;
+  const photo = (a, full = false) =>
+    '<img src="素材/' +
+    esc(full ? a.art : a.thumb) +
+    '" alt="' +
+    esc(nick(a) + '与' + a.host + ' · ' + a.title) +
+    '" width="1536" height="1024" ' +
+    (full ? 'fetchpriority="high"' : 'loading="lazy"') +
+    ' decoding="async">';
+  const quoteList = (a) => a.quotes.map((x) => x['发言']).join(' ');
+  const archiveText = (a) =>
+    norm(
+      [
+        peopleAt(a).words,
+        hostWord(a),
+        a.title,
+        a.rhyme,
+        a.story.join(' '),
+        quoteList(a),
+        ...a.related.map((c) => c.title + ' ' + quoteList(c))
+      ].join(' ')
+    ).replaceAll(' ', '');
+  const texts = new Map(plates.map((a) => [a, archiveText(a)]));
+  const hosts = [...new Map(plates.map((a) => [a.room, a])).values()];
+  const detailUrl = (id) => 'painting-' + id;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'jmGallery';
+  dialog.setAttribute('aria-label', '同游图');
+  document.body.append(dialog);
+  let origin = null,
+    viewId = 0,
+    state,
+    fromPanel = false;
+  const sel = (q) => dialog.querySelector(q);
+  const ownerButton = (a, short = false) =>
+    '<button data-plate="' +
+    a.id +
+    '" class="jgMini">' +
+    (short ? '' : photo(a)) +
+    '<span><small>' +
+    esc(a.place) +
+    ' · ' +
+    esc(a.host) +
+    '</small><b>' +
+    esc(a.title) +
+    ' →</b></span></button>';
+  const promo = () =>
+    '<button class="jgPromo" data-stage="gallery"><span><small>同游图　·　' +
+    roomCount(plates) +
+    ' 境</small><b>随人入画，循笺看戏</b></span><span class="jgFan">' +
+    [1, 13, 5].map((i) => photo(findPlate(i))).join('') +
+    '</span><span>展卷 →</span></button>';
+  function strip(i, short = false) {
+    const items = plates.filter((a) => a.seat === i + 1);
+    if (short && items.length > 1)
+      return (
+        '<details class="jgMapList"><summary>此峰同游 · ' +
+        hanNumber(items.length) +
+        '幅</summary><section class="jgStrip jgPlace">' +
+        items.map((a) => ownerButton(a, true)).join('') +
+        '</section></details>'
+      );
+    return items.length
+      ? '<section class="jgStrip' +
+          (short ? ' jgPlace' : '') +
+          '">' +
+          (short ? '' : '<h3>同游图　·　' + hanNumber(items.length) + '幅</h3>') +
+          items.map((a) => ownerButton(a, short)).join('') +
+          '</section>'
+      : '';
+  }
+  function byRoom(room) {
+    const items = plates.filter((a) => a.room === room);
+    return items.length
+      ? '<div class="jgRelated"><small>此境同游</small>' +
+          items
+            .map((a) => '<button data-plate="' + a.id + '">' + esc(nick(a)) + ' · ' + esc(a.title) + ' ↗</button>')
+            .join('') +
+          '</div>'
+      : '';
+  }
+  const head = (isList) =>
+    '<div class="jgBar">' +
+    (isList ? '<strong>同游图</strong>' : '<button data-jg="list">‹ 画目</button>') +
+    '<span>' +
+    (isList
+      ? roomCount(plates) + ' 境　·　' + plates.length + ' 幅'
+      : esc(findPlate(viewId).place) + '　／　卷 ' + stamp(findPlate(viewId))) +
+    '</span><button data-jg="exit" aria-label="关闭同游图">收卷　×</button></div>';
+  function timeline(rows) {
+    return (
+      '<ol class="jgTime">' +
+      rows
+        .map(
+          (x) =>
+            '<li><div><b>' +
+            esc(nick(x)) +
+            '</b><time>' +
+            esc(x['时间'].slice(5)) +
+            '</time><small>' +
+            esc(x['房间']) +
+            '</small></div><blockquote>' +
+            esc(x['发言']) +
+            '</blockquote></li>'
+        )
+        .join('') +
+      '</ol>'
+    );
+  }
+  function result() {
+    const words = norm(state.q).split(' ').filter(Boolean);
+    return plates.filter(
+      (a) =>
+        (!state.host || a.room === state.host) &&
+        (!state.seat || a.seat === +state.seat) &&
+        words.every((k) => texts.get(a).includes(k))
+    );
+  }
+  function renderRows() {
+    const rows = result();
+    const covers =
+      state.mode === 'places'
+        ? [
+            ...new Map(
+              rows
+                .slice()
+                .reverse()
+                .map((a) => [a.room, a])
+            ).values()
+          ].sort((a, b) => a.id - b.id)
+        : rows;
+    sel('.jgCount').textContent = roomCount(rows) + ' 境 · ' + rows.length + ' 幅';
+    sel('.jgGrid').innerHTML =
+      covers
+        .map((a) => {
+          const isHost = state.mode === 'places',
+            n = rows.filter((r) => r.room === a.room).length;
+          return (
+            '<button class="jgCard" ' +
+            (isHost ? 'data-jg-room="' + a.room + '"' : 'data-plate="' + a.id + '"') +
+            '>' +
+            photo(a) +
+            '<span><small>' +
+            (isHost ? esc(a.alias) + '　·　' + n + ' 幅' : stamp(a) + '　' + esc(nick(a)) + ' × ' + esc(a.host)) +
+            '</small><b>' +
+            esc(isHost ? phrase(a) : a.title) +
+            '</b><i>↗</i></span></button>'
+          );
+        })
+        .join('') || '<div class="jgEmpty">未寻到这幅画。<button data-jg="reset">重看全卷</button></div>';
+  }
+  function list(keep = false) {
+    const last = viewId;
+    viewId = 0;
+    if (!fromPanel) address('gallery');
+    dialog.innerHTML =
+      head(true) +
+      '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>一纸同游</h2><p>山门' +
+      hanNumber(people.length) +
+      '席，笑谈落满笺。点画读故事，翻到笺上看当日原话。</p></div><div class="jgFind"><div>' +
+      ['按画卷', '按女君']
+        .map(
+          (k, i) =>
+            '<button data-jg-mode="' +
+            (i ? 'places' : 'plates') +
+            '" aria-pressed="' +
+            (state.mode === (i ? 'places' : 'plates')) +
+            '">' +
+            k +
+            '</button>'
+        )
+        .join('') +
+      '</div><label><span>⌕</span><input type="search" placeholder="搜人名、山头、原话或梗" aria-label="搜同游图" autocomplete="off"></label><select aria-label="选择门人" data-jg-seat><option value="">各峰门人</option>' +
+      people.map((p) => '<option value="' + (p.i + 1) + '">' + esc(p.title) + '</option>').join('') +
+      '</select><select aria-label="选择女君" data-jg-host><option value="">各境女君</option>' +
+      hosts.map((a) => '<option value="' + a.room + '">' + esc(phrase(a)) + '</option>').join('') +
+      '</select></div><div class="jgTip"><span class="jgCount" aria-live="polite"></span><button data-jg="reset">重看全卷</button></div><div class="jgGrid"></div><p class="jgNote">取公开封面与旧画入绘。对望、动作及情节为宗门演义，所列弹幕保留原字与房名。</p></div>';
+    const input = sel('input');
+    input.value = state.q;
+    sel('[data-jg-seat]').value = state.seat;
+    sel('[data-jg-host]').value = state.host;
+    input.oninput = () => {
+      state.q = input.value;
+      renderRows();
+    };
+    sel('[data-jg-seat]').onchange = (e) => {
+      state.seat = e.target.value;
+      renderRows();
+    };
+    sel('[data-jg-host]').onchange = (e) => {
+      state.host = e.target.value;
+      renderRows();
+    };
+    renderRows();
+    const stage = sel('.jgBody');
+    stage.scrollTop = keep ? state.y : 0;
+    const focus = sel('[data-plate="' + last + '"]') || stage;
+    focus.focus({ preventScroll: true });
+    if (
+      focus !== stage &&
+      keep &&
+      (focus.getBoundingClientRect().top < stage.getBoundingClientRect().top ||
+        focus.getBoundingClientRect().bottom > stage.getBoundingClientRect().bottom)
+    )
+      focus.scrollIntoView({ block: 'nearest' });
+  }
+  const refs = (rows) =>
+    '<div class="jgProof"><h3>弹幕原笺 <small>共 ' + rows.length + ' 句</small></h3>' + timeline(rows) + '</div>';
+  function show(id) {
+    const a = findPlate(id);
+    if (!a) return;
+    if (!viewId && sel('.jgBody')) state.y = sel('.jgBody').scrollTop;
+    viewId = a.id;
+    if (!fromPanel) address(detailUrl(viewId));
+    const rows = result(),
+      idx = rows.indexOf(a);
+    const nav =
+      rows.length > 1 && idx >= 0
+        ? '<button data-jg="prev">← 上幅</button><small>' +
+          (idx + 1) +
+          ' / ' +
+          rows.length +
+          '</small><button data-jg="next">下幅 →</button>'
+        : '<button data-jg="reset">看全卷 →</button>';
+    const file = '素材/' + esc(a.art);
+    dialog.innerHTML =
+      head(false) +
+      '<div class="jgBody" tabindex="-1"><div class="jgDetail"><div class="jgLeft"><a class="jgImage" href="' +
+      file +
+      '" target="_blank" rel="noopener">' +
+      photo(a, true) +
+      '</a><div class="jgSave"><a href="' +
+      file +
+      '" target="_blank" rel="noopener">看原画 ↗</a><a href="' +
+      file +
+      '" download="' +
+      esc(nick(a) + '与' + a.host + '_' + a.title) +
+      '.png">存原图 ↓</a>' +
+      (a.room === '8727436' ? '<button data-gate>放大方印</button>' : '') +
+      (a.quotes.length ? '<button data-jg="jump">看原话 ↓</button>' : '') +
+      '</div><nav>' +
+      nav +
+      '</nav></div><article><small>宗门演义　·　' +
+      esc(nick(a)) +
+      ' × ' +
+      esc(a.host) +
+      '</small><h2>' +
+      esc(a.title) +
+      '</h2><h4>' +
+      esc(a.rhyme) +
+      '</h4>' +
+      a.story.map((s) => '<p>' + esc(s) + '</p>').join('') +
+      '<div class="jgHost"><b>' +
+      esc(a.place) +
+      ' · ' +
+      esc(a.alias) +
+      '</b><a href="https://www.douyu.com/' +
+      a.room +
+      '" target="_blank" rel="noopener noreferrer">' +
+      esc(a.current || a.host) +
+      ' ↗</a></div><p class="jgNote">画面和故事为演义。' +
+      (a.quotes.length ? '下列为门人发言，按各自房间和时间排录。' : '肖哥只执笔，不收录本人的弹幕。') +
+      '</p>' +
+      (a.quotes.length ? refs(a.quotes) : '') +
+      a.related
+        .map(
+          (c) =>
+            '<details class="jgExtra"><summary>同门接话 · ' +
+            esc(c.title) +
+            '</summary><p>' +
+            esc(c.story) +
+            '</p>' +
+            timeline(c.quotes) +
+            '</details>'
+        )
+        .join('') +
+      '<div class="jgMore"><button data-jg="more-seat">循人看画 · ' +
+      esc(nick(a)) +
+      '</button><button data-jg="more-room">再访' +
+      esc(a.place) +
+      '</button><button data-jg="list">回画目</button></div></article></div></div>';
+    sel('.jgBody').focus({ preventScroll: true });
+  }
+  function address(key) {
+    try {
+      history.replaceState(history.state, '', location.href.split('#')[0] + (key ? '#' + key : ''));
+    } catch {}
+  }
+  function reset() {
+    state = { mode: 'plates', q: '', seat: '', host: '', y: 0 };
+  }
+  function start(id = 0, inPanel = false) {
+    if (!dialog.open) {
+      origin = document.activeElement;
+      fromPanel = inPanel;
+      reset();
+      dialog.showModal();
+    }
+    if (id && findPlate(id)) show(id);
+    else list();
+  }
+  function turn(delta) {
+    const rows = result(),
+      n = rows.findIndex((a) => a.id === viewId);
+    if (n >= 0 && rows.length > 1) show(rows[(n + delta + rows.length) % rows.length].id);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-plate]');
+    if (!b || dialog.contains(b)) return;
+    start(+b.dataset.plate, pane.open);
+  });
+  dialog.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const b = e.target.closest('button');
+    if (e.target === dialog) {
+      dialog.close();
+      return;
+    }
+    if (!b) return;
+    const d = b.dataset,
+      a = findPlate(viewId);
+    if (d.plate) return show(d.plate);
+    if (d.jgMode) {
+      state.mode = d.jgMode;
+      return list();
+    }
+    if (d.jgRoom) {
+      state.host = d.jgRoom;
+      state.mode = 'plates';
+      return list();
+    }
+    switch (d.jg) {
+      case 'prev':
+        turn(-1);
+        break;
+      case 'next':
+        turn(1);
+        break;
+      case 'list':
+        list(true);
+        break;
+      case 'exit':
+        dialog.close();
+        break;
+      case 'jump':
+        sel('.jgProof')?.scrollIntoView({ block: 'start' });
+        break;
+      case 'more-seat':
+        reset();
+        state.seat = String(a.seat);
+        list();
+        break;
+      case 'more-room':
+        reset();
+        state.host = a.room;
+        list();
+        break;
+      case 'reset':
+        reset();
+        list();
+        break;
+    }
+  });
+  dialog.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (!viewId || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      turn(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    if (!fromPanel && /^#(gallery|painting-\d+)$/.test(location.hash))
+      address({ 3: 'map', 5: 'trial', 7: 'love', 8: 'arts' }[tab] || '');
+    if (origin?.isConnected && !document.querySelector('dialog[open]:not(#panel)'))
+      origin.focus({ preventScroll: true });
+    dialog.replaceChildren();
+    viewId = 0;
+    origin = null;
+    fromPanel = false;
+    document.dispatchEvent(new CustomEvent('jm:end', { detail: 'gallery' }));
+  });
+  window.JMArt = {
+    open: start,
+    promo,
+    strip,
+    byRoom,
+    words: (i) =>
+      plates
+        .filter((a) => a.seat === i + 1)
+        .map((a) => hostWord(a) + ' ' + a.title)
+        .join(' ')
+  };
+})();

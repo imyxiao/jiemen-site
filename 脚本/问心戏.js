@@ -1,0 +1,223 @@
+// 戏题只考上下文。揭晓后才列出原话和时辰，答错可在卷末重温。
+(() => {
+  const scenes = archive.drama;
+  const path = /^#drama(?:-(\d+))?$/;
+  const roomNames = {
+    12899567: '杰哥与英梓',
+    11518380: '徐哥与文文',
+    8727436: '暖妹与两堂',
+    9088841: '烟皇与大鹅',
+    12512098: '羊羊与锦鳞',
+    182102: '白毛坐堂'
+  };
+  const names = (a) => (a.room === '8727436' ? (a.seat === 6 ? '阿绿与暖妹' : 'CS哥与暖妹') : roomNames[a.room]);
+  const img = (a) => '<img alt="" loading="lazy" width="1536" height="1024" src="素材/' + esc(a.image) + '">';
+  const key = 'jie.v2.quizplay';
+  let solved = {};
+  try {
+    const old = JSON.parse(localStorage.getItem(key));
+    if (old && typeof old === 'object') solved = old;
+  } catch {}
+  const done = (a) => Number.isInteger(solved[a.key]) && solved[a.key] >= 0 && solved[a.key] < 3;
+  const score = () => scenes.filter((a) => solved[a.key] === 0).length;
+  const played = () => scenes.filter(done).length;
+  const badge = () =>
+    ['山下听风客', '堂前掌灯人', '执卷知音', '肖评亲传', '祖师肚里那条虫'][
+      Math.floor((score() / scenes.length) * 4)
+    ];
+  const notice = () =>
+    played() === scenes.length ? '封号 · ' + badge() : '已阅 ' + played() + ' / ' + scenes.length + ' 折';
+  function promo() {
+    return (
+      '<button class="jdPromo" data-dp-list><span>' +
+      img(scenes[0]) +
+      '</span><div><small>问心小戏　·　' +
+      hanNumber(scenes.length) +
+      '折</small><b>下一句，他敢这么说？</b><em>猜原话，读肖评。' +
+      (played() ? notice() : '读过上文，且猜下句。') +
+      '</em></div><i>' +
+      icon('arrow') +
+      '</i></button>'
+    );
+  }
+  function strip(i) {
+    const idx = scenes.findIndex((a) => a.seat === i + 1);
+    return idx < 0 ? '' : '<button data-dp="' + idx + '">问心小戏 · ' + esc(names(scenes[idx])) + ' ↗</button>';
+  }
+  const total = () =>
+    '<div class="jdScore"><span>' + notice() + '</span><strong>猜中 ' + score() + ' 折</strong></div>';
+  function put(content, replace) {
+    focusId = -1;
+    openPane('<section class="jdTheatre">' + content + '</section>', '问心小戏', replace);
+  }
+  function list(replace = false) {
+    const next = scenes.findIndex((a) => !done(a));
+    put(
+      '<small>问情谱　·　灯下听书</small><h2>下一句，他敢这么说？</h2><p>画里藏着半句话。三签里只有一签是当日原话，另外两签是肖某添的乱。</p>' +
+        total() +
+        '<div class="jdFoot">' +
+        (next >= 0
+          ? '<button data-dp="' + next + '">' + (played() ? '续上一折' : '开第一折') + ' →</button>'
+          : '') +
+        (played() > score() ? '<button data-dp-wrong>温习失手处</button>' : '') +
+        (played() ? '<button data-dp-reset>重开此卷</button>' : '') +
+        '</div>' +
+        '<div class="jdMenu">' +
+        scenes
+          .map(
+            (a, n) =>
+              '<button data-dp="' +
+              n +
+              '">' +
+              img(a) +
+              '<span><small>' +
+              numeral(n) +
+              ' · ' +
+              esc(names(a)) +
+              '</small><b>' +
+              esc(a.title) +
+              '</b></span><i>' +
+              (done(a) ? (solved[a.key] ? '错' : '中') : '›') +
+              '</i></button>'
+          )
+          .join('') +
+        '</div>',
+      replace
+    );
+  }
+  function show(n, replace = false) {
+    const a = scenes[n];
+    if (!a) return;
+    const answered = done(a),
+      line = a.quotes[a.quiz.at],
+      choices = [line['发言'], ...a.quiz.wrong];
+    const prev = a.quotes.slice(0, a.quiz.at);
+    const q = (x) =>
+      '<div class="jdQuote"><small>' +
+      esc(people[x.seat - 1].title) +
+      ' · ' +
+      esc(x['房间']) +
+      ' · ' +
+      esc(x['时间'].slice(5)) +
+      '</small><blockquote>' +
+      esc(x['发言']) +
+      '</blockquote></div>';
+    const src =
+      (a.room === '8727436' ? '<button data-gate>放大方印</button>' : '') +
+      (a.original ? '<a href="素材/' + esc(a.original) + '" target="_blank" rel="noopener">看原画 ↗</a>' : '') +
+      (a.room === '182102'
+        ? '<a href="https://www.douyu.com/182102" target="_blank" rel="noopener noreferrer">国民大舅哥 ↗</a>'
+        : '<button data-plate="' + a.plate + '">翻同游图 ↗</button>');
+    let next = scenes.findIndex((s, i) => i > n && !done(s));
+    if (next < 0) next = scenes.findIndex((s) => !done(s));
+    const answers = answered
+      ? '<div class="jdReveal" aria-live="polite"><small>' +
+        (solved[a.key] ? '失手了 · 原笺在此' : '正中 · 果然是本门中人') +
+        '</small><blockquote>' +
+        esc(line['发言']) +
+        '</blockquote><p><b>肖哥点评　</b>' +
+        esc(a.quiz.answer) +
+        '</p></div>'
+      : '<div class="jdChoices">' +
+        shuffle([0, 1, 2])
+          .map(
+            (k, i) =>
+              '<button data-dp-choose="' + k + '"><i>' + '甲乙丙'[i] + '</i>' + esc(choices[k]) + '</button>'
+          )
+          .join('') +
+        '</div>';
+    const text =
+      '<div class="jdFoot"><button data-dp-list>‹ 全卷</button><small>第' +
+      numeral(n) +
+      '折　·　' +
+      esc(names(a)) +
+      '</small></div><div class="jdPanel">' +
+      img(a) +
+      '<div><small>' +
+      (answered ? '宗门演义' : '猜原话') +
+      '</small><h2>' +
+      esc(answered ? a.title : '且听上回') +
+      '</h2><p>' +
+      esc(answered ? a.rhyme : a.quiz.ask) +
+      '</p></div></div>';
+    const body = answered
+      ? '<div class="jdStory">' +
+        a.story.map((x) => '<p>' + esc(x) + '</p>').join('') +
+        '</div><h3>当日原笺</h3>' +
+        a.quotes.map(q).join('') +
+        total() +
+        '<div class="jdFoot">' +
+        src +
+        '<button data-dp-list>回看全卷</button>' +
+        (next < 0 ? '' : '<button data-dp="' + next + '">再猜一折 →</button>') +
+        '</div>'
+      : '';
+    put(
+      '<article data-dp-id="' +
+        n +
+        '">' +
+        text +
+        (!answered && prev.length ? '<div class="jdBefore">' + prev.slice(-2).map(q).join('') + '</div>' : '') +
+        answers +
+        body +
+        '</article>',
+      replace
+    );
+  }
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(solved));
+    } catch {}
+    document.querySelectorAll('.jdPromo').forEach((el) => (el.outerHTML = promo()));
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = b.dataset,
+      live = !!b.closest('.jdTheatre');
+    if ('dpList' in d) list(live);
+    if ('dp' in d) show(+d.dp, live);
+    if ('dpChoose' in d) {
+      const n = +b.closest('[data-dp-id]').dataset.dpId,
+        a = scenes[n];
+      if (!a || done(a)) return;
+      solved[a.key] = +d.dpChoose;
+      save();
+      show(n, true);
+    }
+    if ('dpWrong' in d) {
+      const wrong = scenes.filter((a) => done(a) && solved[a.key] !== 0);
+      if (wrong.length) {
+        wrong.forEach((a) => delete solved[a.key]);
+        save();
+        show(scenes.indexOf(wrong[0]), true);
+      }
+    }
+    if ('dpReset' in d) {
+      if (!b.hasAttribute('data-ready')) {
+        b.dataset.ready = '1';
+        b.textContent = '确认清除此卷成绩';
+        return;
+      }
+      solved = {};
+      save();
+      list(true);
+    }
+  });
+  function route() {
+    const m = location.hash.match(path);
+    if (!m) return;
+    switchTab(7);
+    if (m[1] && scenes[Number(m[1]) - 1]) show(Number(m[1]) - 1, true);
+    else list(true);
+  }
+  addEventListener('hashchange', route);
+  document.addEventListener('DOMContentLoaded', route);
+  pane.addEventListener('close', () => {
+    if (!pane.open && path.test(location.hash))
+      try {
+        history.replaceState(history.state, '', '#love');
+      } catch {}
+  });
+  window.JMPlay = { promo, strip };
+})();

@@ -1,0 +1,659 @@
+#jmStageLinks {
+  display: none;
+  margin-top: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: linear-gradient(100deg, #132a2a, #142c2c 54%, #122627);
+  border-block: 1px solid #97794e77;
+  border-radius: 4px;
+}
+body[data-page='0'] #jmStageLinks {
+  display: grid;
+}
+#jmStageLinks button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.35vw, 22px);
+  padding: 15px 8px;
+  color: #efd6a3;
+  text-align: left;
+  min-width: 0;
+}
+#jmStageLinks button:not(:first-child):before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 57%;
+  width: 1px;
+  background: #cda86b52;
+}
+#jmStageLinks button:hover {
+  background-color: #bf9b5724;
+}
+#jmStageLinks button > i {
+  color: #ffe7ae88;
+  font-size: 20px;
+}
+#jmStageLinks .ico {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.42;
+}
+#jmStageLinks b,
+.jmShelfLabel h3 {
+  display: block;
+  font: 600 19px/1.52 var(--serif);
+  letter-spacing: 0.09em;
+}
+#jmStageLinks small {
+  display: block;
+  color: #afc6bf;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.jmPrologue {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ffe4b7;
+  letter-spacing: 0.12em;
+  font: 600 15px var(--serif);
+  background: #051923ba;
+  border: 1px solid #f8d19388;
+  padding: 9px 16px 9px 10px;
+  border-radius: 34px;
+}
+.jmPrologue i {
+  display: grid;
+  place-items: center;
+  color: #f5ce86;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #e0bd78aa;
+  font: normal 11px sans-serif;
+  border-radius: 50%;
+  padding-left: 2px;
+}
+.jmPrologue:hover {
+  background: #1b3d3e;
+  border-color: #fff1bb;
+}
+dialog.jmCinema {
+  width: min(1150px, 96vw);
+  height: fit-content;
+  max-width: 100vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border: 1px solid #c7a9769e;
+  background: #07191d;
+  color: #ffedca;
+  box-shadow: 0 30px 128px #000c;
+  animation: none;
+}
+.jmCinema::backdrop {
+  background: #030b0eee;
+}
+.jmCinema button,
+.jmCinema a,
+.jmStageLinks button {
+  cursor: pointer;
+}
+.jmFilmTop,
+.jmFilmTop > div,
+.jmShelfLabel,
+.jmFilmSwitch,
+.jmBill,
+.jmControls > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.jmFilmTop {
+  padding: 10px 18px;
+  flex: none;
+  justify-content: space-between;
+  border-bottom: 1px solid #dbc58644;
+  min-height: 56px;
+}
+.jmFilmTop b {
+  font: 600 23px var(--serif);
+  letter-spacing: 0.17em;
+}
+.jmFilmTop span {
+  font: 600 17px/1.4 var(--serif);
+  color: #ede2cd;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.jmFilmTop > div {
+  min-width: 0;
+}
+.jmFilmTop button,
+.jmControls button,
+.jmShelfLabel a,
+.jmFilmSwitch > * {
+  color: var(--gold);
+  min-height: 36px;
+  flex: none;
+  padding: 3px 7px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.jmFilmBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scrollbar-color: #8b754e #0d2122;
+}
+.jmHall .jmFilmBody {
+  padding: 18px 24px 22px;
+}
+.jmBill {
+  background:
+    linear-gradient(85deg, #031421d9, #07192361),
+    var(--art) center 26% / cover;
+  min-height: 174px;
+  justify-content: space-between;
+  padding: 24px clamp(15px, 4.5vw, 64px);
+  border: 1px solid #efce8766;
+  border-radius: 8px;
+  text-shadow: 0 2px 8px #000d;
+}
+.jmBill small {
+  font: 600 15px var(--serif);
+  color: #efd597;
+  letter-spacing: 0.24em;
+}
+.jmBill h2 {
+  font: 600 clamp(24px, 3vw, 38px) var(--kai);
+  margin: 7px 0;
+}
+.jmBill p {
+  font: 17px/1.7 var(--kai);
+}
+.jmBill button,
+.jmCenter {
+  border: 1px solid #f2cb86;
+  border-radius: 6px 2px;
+  background: #082027cf;
+  color: #ffdd9b;
+  padding: 10px 16px;
+  font: 600 17px var(--serif);
+}
+.jmShelfLabel {
+  margin: 17px 0 13px;
+  min-height: 36px;
+}
+.jmShelfLabel a {
+  margin-left: auto;
+}
+.jmShelfLabel span,
+.jmNote {
+  font: 14px/1.5 var(--serif);
+  color: #b0c8c1;
+}
+.jmNote {
+  padding: 12px 14px;
+  text-align: center;
+}
+.jmReels {
+  display: grid;
+  gap: 18px 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.jmMovie {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid #b79b6b52;
+  background: #102629;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.jmMovie:hover,
+.jmMovie:focus-visible {
+  border-color: var(--gold);
+  background: #193536;
+}
+.jmCover {
+  display: block;
+  width: 100%;
+  position: relative;
+}
+.jmMovie img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.jmCover small,
+.jmCover i {
+  position: absolute;
+  bottom: 7px;
+  right: 8px;
+  background: #03151ee6;
+  color: #ffe9bf;
+  border-radius: 4px;
+  font: 13px/1.6 sans-serif;
+  padding: 0 7px;
+}
+.jmCover i {
+  right: auto;
+  left: 8px;
+  color: #a4ded2;
+}
+.jmMovieText,
+.jmMovieMV > span {
+  display: grid;
+  gap: 3px;
+  padding: 3px 13px 13px;
+  font: 15px/1.54 var(--serif);
+  color: #bfd1c9;
+  text-wrap: pretty;
+}
+.jmMovie b {
+  color: #ffe5af;
+  font-size: 19px;
+}
+.jmMovieText small,
+.jmMovieMV small {
+  color: #dec494;
+  font-size: 14px;
+}
+.jmProjector {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #f6e9ce;
+  background: #000609;
+}
+.jmScreen {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.jmScreen:focus {
+  outline: none;
+}
+.jmScreen video,
+.jmScreen canvas {
+  display: block;
+  max-height: calc(94vh - 262px);
+  max-height: max(165px, 94dvh - 262px);
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.jmScreen.jmTall canvas {
+  aspect-ratio: 5/8;
+}
+.jmFilmSwitch {
+  padding: 9px 20px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.jmFilmSwitch button,
+.jmFilmSwitch a,
+.jmMvLink {
+  border: 1px solid #e2bd7455;
+  color: #f7d59a;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 13px;
+  border-radius: 4px;
+  background: #1a3334;
+}
+.jmFilmSwitch button:last-child {
+  margin-left: auto;
+}
+.jmFilmSwitch button[aria-pressed='true'] {
+  background: #fad497;
+  color: #342310;
+}
+.jmProof {
+  margin: 0 20px 12px;
+  color: #dbd8c9;
+  border-top: 1px solid #ecbb6338;
+}
+.jmProof summary {
+  padding: 12px 0;
+  color: #f5deb2;
+  cursor: pointer;
+}
+.jmProof summary span {
+  font-size: 14px;
+  color: #a7bfb9;
+}
+.jmProof small {
+  color: #b4ccc5;
+}
+.jmProof article {
+  margin: 0 0 13px;
+  padding: 12px 16px 11px;
+  background: #142b2e;
+}
+.jmProof blockquote {
+  white-space: pre-wrap;
+  font: 600 18px/1.55 var(--kai);
+  color: #fff0c8;
+  margin-top: 5px;
+}
+.jmControls {
+  display: grid;
+  padding: 10px 17px 8px;
+  gap: 3px;
+  align-items: center;
+  width: 100%;
+  background: #0a1519f2;
+  font-size: 15px;
+}
+.jmControls input {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #f9cb83;
+}
+.jmControls [data-f-unmute] {
+  margin-left: auto;
+}
+.jmControls time {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.jmCenter,
+.jmSubtle {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.jmSubtle {
+  top: 66%;
+  padding: 7px;
+  background: #011012ed;
+}
+.jmCinema.jmOpening,
+.jmCinema:has(.useAll) {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  border: none;
+  border-radius: 0;
+  background: #020910;
+}
+.jmOpening .jmFilmTop {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: linear-gradient(#020911cf, transparent);
+  border: none;
+}
+.jmOpening .jmExit,
+.jmOpening .jmFilmTop span {
+  background: #04151ca1;
+  border-radius: 4px;
+  padding: 4px 14px;
+}
+.jmOpening .jmExit {
+  border: 1px solid #e8c78f91;
+}
+.jmOpening .jmFilmBody,
+.jmOpening .jmProjector,
+.jmProjector:fullscreen,
+.jmProjector.useAll {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.jmProjector.useAll {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+}
+.jmOpening .jmScreen :is(canvas, video),
+.jmProjector:is(:fullscreen, .useAll) .jmScreen :is(canvas, video) {
+  max-height: 100vh;
+  max-height: 100dvh;
+}
+.jmOpening .jmControls,
+.jmProjector:is(:fullscreen, .useAll) .jmControls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  background: linear-gradient(transparent, #041019e8 40%);
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  transition: opacity 0.3s;
+}
+.jmRest .jmProjector:is(:fullscreen, .useAll) .jmControls,
+.jmOpening.jmRest .jmControls {
+  opacity: 0;
+}
+.jmProjector .jmControls:has(:focus-visible) {
+  opacity: 1 !important;
+}
+.jmOpening .jmControls [data-f-wide] {
+  display: none;
+}
+.jmOpening .jmControls [data-f-unmute][aria-pressed='false'] {
+  border: 1px solid #f1d396;
+  padding-inline: 14px;
+  border-radius: 5px;
+}
+.jmMvLink {
+  align-self: stretch;
+  margin: 6px 0;
+  font: 600 16px/1.3 var(--serif);
+}
+@media (max-width: 930px) {
+  #jmStageLinks button {
+    gap: 8px;
+  }
+  #jmStageLinks .ico {
+    width: 21px;
+  }
+  #jmStageLinks b {
+    font-size: 16px;
+  }
+  #jmStageLinks small {
+    font-size: 12px;
+  }
+  #jmStageLinks button > i {
+    display: none;
+  }
+  .jmReels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .jmPrologue {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+    font-size: 13px;
+    gap: 6px;
+    padding: 5px 11px 5px 7px;
+  }
+  #jmStageLinks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 10px;
+  }
+  #jmStageLinks button {
+    gap: 3px;
+    flex-direction: column;
+    padding: 10px 0;
+  }
+  #jmStageLinks button small {
+    display: none;
+  }
+  #jmStageLinks button b {
+    font-size: clamp(12px, 3.55vw, 16px);
+    letter-spacing: 0;
+  }
+  #jmStageLinks button:nth-child(4) b {
+    letter-spacing: -0.05em;
+  }
+  .jmFilmTop {
+    gap: 6px;
+    padding: 6px 8px;
+    min-height: 46px;
+  }
+  .jmFilmTop > div {
+    gap: 5px;
+  }
+  .jmFilmTop span {
+    font-size: 15px;
+  }
+  .jmFilmTop b {
+    font-size: 20px;
+    padding-left: 6px;
+  }
+  .jmHall .jmFilmTop span {
+    display: none;
+  }
+  .jmHall .jmFilmBody {
+    padding: 11px;
+  }
+  .jmBill {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    min-height: 130px;
+    padding: 14px;
+  }
+  .jmBill p {
+    font-size: 15px;
+  }
+  .jmBill button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .jmReels {
+    gap: 10px;
+  }
+  .jmMovie {
+    gap: 2px;
+  }
+  .jmMovieText,
+  .jmMovieMV > span {
+    padding: 6px 8px 10px;
+    gap: 1px;
+  }
+  .jmMovie b {
+    font-size: 16px;
+  }
+  .jmMovieText > span {
+    display: none;
+  }
+  .jmMovieText small {
+    font-size: 12px;
+  }
+  .jmShelfLabel {
+    margin: 8px 0;
+  }
+  .jmControls {
+    padding: 4px 8px;
+  }
+  .jmControls > div {
+    gap: 4px;
+  }
+  .jmControls time {
+    font-size: 13px;
+  }
+  .jmFilmSwitch {
+    padding: 10px 9px;
+    font-size: 14px;
+  }
+  .jmFilmSwitch button,
+  .jmFilmSwitch a {
+    padding: 4px 8px;
+  }
+  .jmProof {
+    margin: 0 10px 8px;
+  }
+  .jmProof summary {
+    font-size: 15px;
+  }
+  .jmProof summary span {
+    font-size: 13px;
+  }
+  .jmProof article {
+    padding: 9px 11px;
+  }
+  .jmProof blockquote {
+    font-size: 16px;
+  }
+  .jmShelfLabel h3 {
+    font-size: 17px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .jmScreen video,
+  .jmScreen canvas {
+    max-height: 62dvh;
+  }
+  .jmFilmTop {
+    padding-block: 0;
+    min-height: 32px;
+  }
+  .jmControls {
+    padding-block: 2px;
+    gap: 0;
+  }
+  .jmControls button {
+    min-height: 30px;
+  }
+}
+
+.jmProjector:is(:fullscreen, .useAll) .jmScreen :is(canvas, video) {
+  max-height: calc(100dvh - 86px);
+}
+.jmProjector:is(:fullscreen, .useAll) .jmScreen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+}
+.jmProjector:is(:fullscreen, .useAll) .jmControls {
+  position: relative;
+  opacity: 1;
+  background: #041019;
+}
+.jmOpening .jmScreen video {
+  max-height: max(150px, 100dvh - 130px);
+}
+.jmOpening .jmControls {
+  padding: 5px 14px max(8px, env(safe-area-inset-bottom));
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .jmOpening .jmFilmTop {
+    padding-top: 2px;
+  }
+  .jmOpening .jmScreen video {
+    max-height: calc(100dvh - 94px);
+  }
+  .jmOpening .jmControls {
+    padding-block: 0;
+  }
+}

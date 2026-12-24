@@ -1,0 +1,278 @@
+.jmTaleBanner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  border: 1px solid #cdb07875;
+  text-align: left;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 60% 0%, #284039, #0c1e1d);
+  align-items: center;
+  margin: 0 0 42px;
+  border-radius: 10px;
+}
+.jmTaleBanner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mask-image: linear-gradient(to right, #000 84%, transparent);
+  transition: transform 0.6s;
+}
+.jmTaleBanner > span {
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  position: relative;
+}
+.jmTaleBanner strong {
+  font: 600 clamp(21px, 2.6vw, 32px)/1.42 var(--serif);
+  color: #ffe7b8;
+}
+.jmTaleBanner small,
+.jmScroll small {
+  font:
+    500 14px/1.6 'PingFang SC',
+    sans-serif;
+  color: #b0d5c5;
+}
+.jmTaleBanner em {
+  font: 16px var(--serif);
+  color: var(--gold);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.jmTaleBanner:hover img {
+  transform: scale(1.04);
+}
+.jmHeroine a,
+.jmHeroine img {
+  width: 100%;
+  display: block;
+  position: relative;
+  height: auto;
+}
+.jmHeroine a span {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  background: #0b191fdd;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  padding: 6px 13px;
+  border-radius: 28px;
+  font-size: 14px;
+}
+.jmHeroine > div,
+.jmPage,
+.jmScroll > section {
+  padding: 16px clamp(14px, 4vw, 32px);
+}
+.jmHeroine h2 {
+  font: 600 1.72rem/1.5 var(--serif);
+  margin: 5px 0;
+}
+.jmHeroine p {
+  color: var(--gold);
+  font: 1.3rem/1.7 var(--kai);
+  margin: 4px 0 10px;
+}
+.jmPaginator,
+.jmDest,
+.jmCompanions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.jmDest {
+  margin-bottom: 12px;
+}
+.jmDest button,
+.jmPaginator button,
+.jmPage nav button,
+.jmRoom {
+  display: inline-flex;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.96rem;
+  color: var(--gold);
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddb98260;
+  background: #cdb4860c;
+}
+.jmPaginator button {
+  flex: auto;
+}
+.jmPaginator button[aria-pressed='true'],
+.jmPage nav button:hover,
+.jmDest button:hover {
+  background: #ecc58d;
+  color: #151c1a;
+}
+.jmPage article {
+  margin: 24px 0 10px;
+}
+.jmPage h3 {
+  font: 600 1.45rem/1.5 var(--serif);
+  color: var(--gold);
+  margin: 6px 0;
+}
+.jmPage article p {
+  font: 1.22rem/1.95 var(--serif);
+  color: var(--paper);
+}
+.jmPage nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0 0;
+}
+.jmPage nav button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.jmPage nav small {
+  white-space: nowrap;
+}
+.jmOriginal h4 {
+  font-size: 1.08rem;
+  color: #b3e0d0;
+  margin: 20px 0 10px;
+  letter-spacing: 0.12em;
+}
+.jmEvidence {
+  border-top: 1px solid var(--line);
+  padding: 10px 0 0;
+}
+.jmEvidence .verse {
+  margin: 7px 0 12px;
+}
+.jmEcho {
+  background: #14302d;
+  padding: 12px 18px;
+  border-left: 2px solid #779688;
+}
+.jmEcho p {
+  margin: 6px 0;
+  font: 1.12rem var(--serif);
+}
+.jmCompanions {
+  margin: 10px 0 18px;
+}
+html:not(.still) .jmPage article {
+  animation: jmReadIn 0.34s ease-out both;
+}
+@keyframes jmReadIn {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+html.still .jmTaleBanner:hover img {
+  transform: none;
+}
+@media (max-width: 675px) {
+  .jmTaleBanner {
+    display: block;
+    margin-bottom: 25px;
+  }
+  .jmTaleBanner img {
+    mask-image: none;
+  }
+  .jmTaleBanner > span {
+    gap: 6px;
+    padding: 14px;
+  }
+  .jmPage nav button {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+  .jmPage nav small {
+    display: none;
+  }
+  .jmPaginator {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jmPaginator button {
+    padding: 5px;
+    font-size: 14px;
+  }
+  .jmHeroine h2 {
+    font-size: 1.38rem;
+  }
+  .jmHeroine p {
+    font-size: 1.1rem;
+  }
+  .jmPage {
+    padding-top: 4px;
+  }
+  .jmScroll .jmEvidence .meta {
+    white-space: normal;
+  }
+}
+.family .jmFamilyRow {
+  padding: 12px 14px 4px;
+}
+.family .jmFamilyRow h3,
+.family > h3 {
+  color: var(--gold);
+  font: 600 1.1rem var(--serif);
+  text-align: center;
+  margin: 12px 0;
+}
+.family .jmFamilyRow .seats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.family .jmFamilyRow .seats b {
+  font-size: 0.86rem;
+  color: var(--muted);
+  width: 100%;
+  text-align: center;
+  padding: 0;
+}
+.family .jmFamilyRow .seats button {
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  gap: 7px;
+  width: 92px;
+  min-height: 105px;
+  white-space: normal;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.family .jmFamilyRow .painting {
+  display: block;
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+}
+@media (max-width: 520px) {
+  .family .jmFamilyRow .seats button {
+    width: 28%;
+    padding: 2px;
+    min-height: 85px;
+    font-size: 13px;
+  }
+  .family .jmFamilyRow .painting {
+    width: 55px;
+    height: 55px;
+  }
+}
