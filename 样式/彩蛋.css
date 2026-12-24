@@ -380,14 +380,28 @@
   height: 19px;
   border-radius: 100% 0;
 }
+.jmCastDeck .jmEggAction[data-egg='sweep'] {
+  color: #ffe698;
+  background: linear-gradient(120deg, #7f470b80, #c17f1729);
+  box-shadow: inset 0 0 0 1px #eeb755a1;
+}
 .jmEggBroom {
   position: absolute;
-  width: 78px;
-  height: 190px;
+  width: clamp(106px, 17vw, 164px);
+  height: auto;
   left: 0;
-  top: 30%;
-  clip-path: polygon(44% 0, 56% 0, 56% 62%, 66% 64%, 100% 98%, 50% 100%, 0 98%, 34% 64%, 44% 62%);
-  background: linear-gradient(#ac6b36 63%, #ae3728 63% 68%, #ffd47c 68% 71%, #ae3728 71% 74%, #e5af5a 74%);
+  top: 26%;
+  filter: drop-shadow(0 3px 2px #55330687) drop-shadow(0 0 12px #ffc841aa);
+}
+@media (max-width: 370px) {
+  .jmCastDeck .jmEggAction[data-egg='sweep'] {
+    padding-inline: 4px;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .jmCastDeck .jmEggAction[data-egg='sweep']::before {
+    display: none;
+  }
 }
 [data-fx='ink'] i {
   width: 40vmax;
@@ -493,10 +507,10 @@
 }
 @keyframes jmEggBroom {
   0% {
-    transform: translate(-100px, -20vh) rotate(45deg);
+    transform: translate(-180%, -20vh) rotate(45deg);
   }
   55% {
-    transform: translate(48vw, 23vh) rotate(28deg);
+    transform: translate(calc(50vw - 50%), 10vh) rotate(28deg);
   }
   100% {
     transform: translate(110vw, -21vh) rotate(55deg);

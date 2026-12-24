@@ -23,7 +23,7 @@
     1509183: ['compass', '雾锁千峰路未开', '罗盘一转高德来', '#dbedaa', '#394b34'],
     1489865: ['kitchen', '帚扫炊烟笼盖跳', '侯爷未至八戒叫', '#ffdcaa', '#604134'],
     1220511: ['paper', '一纸乘风过石桥', '先锋当日最能逃', '#b5edff', '#265579'],
-    21679303: ['broom', '神兵出匣照八荒', '金光散尽帚登堂', '#ffe896', '#574529'],
+    21679303: ['broom', '十五灵石换金装', '一帚归来扫两廊', '#ffe896', '#574529'],
     51542735: ['rich', '金珠万斛滚成行', '财神开口三声汪', '#ffe198', '#20467e']
   };
   const scenes = new WeakMap(),
@@ -52,6 +52,51 @@
     cinnabar = '#ee6545';
   const paths = new Map();
   const duration = 4.2;
+  // 司尘道人的新帚，登场与机缘簿共用。膳堂那柄闻风扫帚仍由雪绒执掌。
+  function gildedBroom(c) {
+    c.save();
+    c.lineCap = c.lineJoin = 'round';
+    function metal(width) {
+      const g = c.createLinearGradient(-width, 0, width, 0);
+      for (const [stop, color] of [[0,'#a6550f'],[0.16,'#ffd14e'],[0.31,'#fff9b6'],[0.52,'#ffcf33'],[0.78,'#d3810c'],[1,'#ffdf6a']]) {
+        g.addColorStop(stop, color);
+      }
+      return g;
+    }
+    function draw(shape, fill, edge = '#fff0a2', width = 0.9) {
+      if (!paths.has(shape)) paths.set(shape, new Path2D(shape));
+      const outline = paths.get(shape);
+      if (fill) {
+        c.fillStyle = fill;
+        c.fill(outline);
+      }
+      c.strokeStyle = edge;
+      c.lineWidth = width;
+      c.stroke(outline);
+    }
+    const handle = metal(3), cuff = metal(10);
+    draw('M-2.5 -48H2.5V7H-2.5Z', handle);
+    draw('M0 -58L5 -52 0 -46 -5 -52Z', cuff);
+    draw('M0 -55L2 -52 0 -49 -2 -52Z', '#197669');
+    draw('M-4 -45H4V-42H-4ZM-4 -20H4V-17H-4Z', '#d78b17');
+    draw('M-4 -36L4 -33M-4 -31L4 -28M-4 -26L4 -23', null, '#9a5016', 1.5);
+    draw('M-7 1Q-8 24 -27 44Q-3 56 27 44Q9 22 7 1Z', metal(27), '#ffe381', 1.6);
+    for (let i = -6; i <= 6; i++) {
+      c.beginPath();
+      c.moveTo(i * 1.2, 8);
+      c.quadraticCurveTo(i * 1.95, 30, i * 4, 49 - 0.13 * i * i);
+      c.lineWidth = i % 2 ? 0.95 : 1.25;
+      c.strokeStyle = i % 2 ? '#c17608' : '#fff394';
+      c.stroke();
+    }
+    draw('M-10 -3Q0 -6 10 -3L12 10Q0 15 -12 10Z', cuff);
+    draw('M-11 0Q0 3 11 0L12 6Q0 10 -12 6Z', '#a22a16');
+    draw('M0 -3L6 4 0 11 -6 4Z', '#12786c', '#fff0b0', 1.6);
+    draw('M-13 16Q0 21 13 16M-15 20Q0 26 15 20', null, '#a35a0d', 1.6);
+    draw('M9 3Q26 1 23 13T32 25M10 4Q17 8 16 16T21 32', null, '#f3653e', 2.8);
+    draw('M-1 -50L0 -59 1 -51 7 -50 1 -49 0 -43 -1 -49 -6 -50Z', '#fffdd8', '#fff8be', 0.4);
+    c.restore();
+  }
   function picture(canvas, kind, tint) {
     const c = canvas.getContext('2d');
     const turn = (x, y, angle, size, paint) => {
@@ -543,9 +588,16 @@
       }
       shine(0, 0, 47 + sin(t * 4) * 10);
       alpha(1 - v, () => turn(0, 2, -0.4, 1.1, blade));
-      if (v) turn(0, -4, 0.32 + 0.2 * (1 - v), v, broom);
+      if (v) {
+        for (let i = 0; i < 15; i++) {
+          const phase = (i * tau) / 15 + t * 0.24;
+          glint(65 * cos(phase), 48 * sin(phase), v * (0.53 + 0.29 * sin(i + 6 * t)), '#ffdf69');
+        }
+        turn(6, 2, 0.47 + 0.25 * (1 - v), 1.05 * v, () => gildedBroom(c));
+        glint(31, -45, 0.82 + 0.3 * sin(t * 5));
+      }
       burst(0, 0, (t - 1.58) * 1.48, gold);
-      turn(-32, 28, 0, v, () => {
+      turn(-53, 15, -0.14, v * 0.8, () => {
         path('M-9 0V-7A9 9 0 0 1 9 -7V0', null, gold, 4);
         path('M-14 -1H14V18H-14Z', '#d59943', white, 1.7);
         disk(0, 7, 3, night);
@@ -1050,6 +1102,16 @@
   document.addEventListener('play', () => end(active), true);
   window.addEventListener('pagehide', () => end(active));
   window.JMEntrance = {
+    goldenProp() {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'jmEggBroom';
+      canvas.width = 200;
+      canvas.height = 300;
+      const c = canvas.getContext('2d');
+      c.setTransform(2.5, 0, 0, 2.5, 100, 158);
+      gildedBroom(c);
+      return canvas;
+    },
     play(index) {
       if (!Number.isInteger(index) || !cast[people[index]?.uid]) return false;
       if (!panel.open || focusId !== index || !info.querySelector(':scope > .profile')) profile(index);

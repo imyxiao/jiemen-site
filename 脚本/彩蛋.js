@@ -15,7 +15,7 @@
     ['seal', '5941343', '印', '一印护身', '房管印', '借烟皇的房管印一用，看看印文。', 1],
     ['vow', '142202974', '愧', '问剑问心', '相思剑', '轻叩温华的佩剑，听他最难藏的那句话。', 1],
     ['letter', '1264107', '正', '一尺正音', '戒尺', '请 CS哥举尺，看看小写的名号如何过堂。', 1],
-    ['sweep', '21679303', '扫', '神兵出库', '扫帚', '向塞克斯借把扫帚，看看落叶答不答应。', 1],
+    ['sweep', '21679303', '扫', '神兵出库', '鎏金净尘帚', '点一下塞克斯的金扫帚，看看十五枚灵石换来了什么。', 1],
     ['ink', '1873302', '墨', '执笔无名', '墨笔', '点一点肖哥卷首的道号，为修史之人留白。', 1]
   ]
     .map(([id, uid, seal, title, prop, hint, steps]) => ({
@@ -304,7 +304,7 @@
       seal: '此印仅供防封',
       vow: '“倘若我问心有愧呢”',
       letter: letter ? '首字当大写，原笺仍在' : '戒尺归匣，原字归位',
-      sweep: '庭前一叶不留',
+      sweep: '职位不变，扫地范围翻倍！',
       ink: '此人不入史册',
       cloak: cloak ? '杰哥隐身了，且往啸月台寻他' : '一角红巾归山门'
     };
@@ -353,7 +353,7 @@
         piece.style.setProperty('--es', 0.55 + Math.random() * 0.7);
         cloud.append(piece);
       }
-      if (egg.id === 'sweep') cloud.append(el('b', 'jmEggBroom'));
+      if (egg.id === 'sweep') cloud.append(window.JMEntrance.goldenProp());
     }
     const toast = el('div', 'jmEggToast');
     toast.append(

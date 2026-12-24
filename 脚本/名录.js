@@ -91,7 +91,7 @@ for (const p of people) {
       ...p.old,
       p.i === 6 ? '麻将哥 cs 哥' : '',
       p.i === 12 ? '1 哥 一哥' : '',
-      p.i === 16 ? '扫把管理员 扫地僧 扫帚 看管扫帚' : '',
+      p.i === 16 ? '扫把管理员 扫地僧 扫帚 看管扫帚 封尘金锁 金扫把 金扫帚 黄金扫把 黄金扫帚 十五灵石' : '',
       p.i === 4 ? '徐哥 徐凤年' : '',
       p.abode,
       p.i === 2 ? '执笔人 记录者 传播者' : '',
@@ -945,7 +945,7 @@ function chart() {
       .map(([name, ids]) => '<section><h3>' + name + '</h3>' + ids.map(branch).join('') + '</section>')
       .join('') +
     '</div></section>' +
-    '<aside class="freehall"><small>惊雷峰　·　别院</small><h2>逍遥阁</h2><p>牛汁哥立阁规，入座但求一笑。塞克斯听罢，唯恐冷场，将门槛扫得锃亮。首位来客才迈左脚，便听见阁里一声「小心滑铲」。</p><div>阁主 ' +
+    '<aside class="freehall"><small>惊雷峰　·　别院</small><h2>逍遥阁</h2><p>牛汁哥立阁规，入座但求一笑。自打塞克斯领了鎏金净尘帚，东院扫完还得扫西院。阁主问他何故不笑。他说，阁规写得明白，入座才笑。您倒是让我坐下呀。</p><div>阁主 ' +
     author(people[8]) +
     '　掌帚 ' +
     author(people[16]) +
