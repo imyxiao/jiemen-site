@@ -157,7 +157,7 @@
       .join('');
     box.innerHTML =
       top('<b>留影阁</b>', '一语出无名，万山皆有声。') +
-      '<div class="jmFilmBody"><div class="jmBill"><div><small>杰门群英录　·　贰卷</small><h2>杰哥起了个头，满山都在学</h2><p>十段小戏和三首歌，挑一段看看。</p></div>' +
+      '<div class="jmFilmBody"><div class="jmBill"><div><small>杰门群英录　·　贰卷</small><h2>一人寄书，满山学字</h2><p>十回小戏，三首歌。看完戏，往下翻翻当时的弹幕。</p></div>' +
       button('opening', '▶　开卷序章 · 纯乐　0:15') +
       '</div>' +
       '<div class="jmShelfLabel"><h3>宗门小戏</h3><span>已观 ' +

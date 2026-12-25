@@ -88,7 +88,7 @@
     if (duets[key]) return duets[key];
     let punch;
     if (!a.total || !b.total) punch = '这段时间有人没发言，裁判先喝口茶。';
-    else if (!met.count) punch = '两个人没在同一天去过同一间房，倒是辛苦了送战书的。';
+    else if (!met.count) punch = '两人各摆一座擂，送信的先跑断了腿。';
     else if (a.rooms[0]?.[0] && a.rooms[0][0] === b.rooms[0]?.[0])
       punch = '绕了半天江湖，常坐的竟是同一张茶桌。';
     else if (a.active === b.active) punch = '出勤簿上分不出高下，掌门只好查字迹。';

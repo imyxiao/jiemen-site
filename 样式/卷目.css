@@ -492,11 +492,7 @@ body > header .mast {
   border: none;
   min-height: 46px;
 }
-@media (max-width: 860px) {
-  .chapterHead .wrap:has(.jmRelated) #partNote {
-    display: none;
-  }
-}
+/* 小屏上，题句放在篇名与入口下方，整句读完。 */
 @media (max-width: 580px) {
   .jmRelated button {
     font-size: 14px;
@@ -509,7 +505,8 @@ body > header .mast {
   .chapterHead #part {
     font-size: 13px;
   }
-  body[data-page='2'] #part {
+  body[data-page='2'] #part,
+  .chapterHead .wrap:has(.jmRelated) #part {
     writing-mode: horizontal-tb;
     letter-spacing: 1px;
     padding: 7px 5px;
@@ -521,8 +518,19 @@ body > header .mast {
     max-width: none;
     text-wrap: balance;
   }
-  body[data-page='2'] .chapterHead #partNote {
-    display: none;
+  body[data-page='2'] .chapterHead .wrap,
+  .chapterHead .wrap:has(.jmRelated) {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-block: 10px;
+  }
+  body[data-page='2'] .chapterHead #partNote,
+  .chapterHead .wrap:has(.jmRelated) #partNote {
+    order: 1;
+    flex: 0 0 100%;
+    border-left: 0;
+    padding-left: 0;
+    letter-spacing: .08em;
   }
   body[data-page='2'] #filters button,
   body[data-page='4'] #filters button {
@@ -531,13 +539,7 @@ body > header .mast {
   }
 }
 @media (max-width: 410px) {
-  .chapterHead .wrap:has(.jmRelated) {
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    padding-block: 10px;
-  }
   .chapterHead .wrap:has(.jmRelated) #part {
-    writing-mode: horizontal-tb;
     letter-spacing: 0;
     padding: 6px 4px;
   }

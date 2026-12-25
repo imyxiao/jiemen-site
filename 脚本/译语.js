@@ -246,7 +246,7 @@
     '<button type="button" data-jt-' + attr + '="' + i + '">' + label + '</button>').join('');
   function markup() {
     return '<section class="jmPlay jmTranslate" aria-label="杰语翻译器">' +
-      '<div class="jtTop"><strong>一句话，两种读法</strong><div role="group" aria-label="翻译方向">' +
+      '<div class="jtTop"><strong>一笺两读</strong><div role="group" aria-label="翻译方向">' +
       buttons(['人话 → 杰语', '杰语 → 人话'], 'mode') + '</div></div>' +
       '<div class="jtTools"><select aria-label="挑选例句"></select>' +
       '<button type="button" data-jt-random>抽一句</button><button type="button" data-jt-clear>自己写</button></div>' +

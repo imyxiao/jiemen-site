@@ -187,7 +187,7 @@
     address('gallery');
     dialog.innerHTML =
       head(true) +
-      '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>同游图</h2><p>选主播或门人找画。点开一幅，能看到故事和当时的弹幕。</p></div><div class="jgFind"><div>' +
+      '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>一纸同游</h2><p>选主播或门人找画。点开一幅，能看到故事和当时的弹幕。</p></div><div class="jgFind"><div>' +
       ['按插画', '按主播']
         .map(
           (k, i) =>

@@ -6,7 +6,7 @@
   const books = [
     {
       title: '今夜不留名', cast: '杰哥与英子', plate: 1, emblem: '月', color: '#edbd85',
-      hook: '杰哥想匿名送咖啡。人能隐身，尾巴呢？',
+      hook: '一杯咖啡，两种落款。人能隐身，尾巴能不能？',
       steps: {
         '': fork('牛姐借你一支笔', 1,
           '牛姐刚把咖啡装好，单子又响了。还是杰哥，还是给英子。牛姐犯了难，这两条消息隔了三十三秒，到底是催上一杯，还是再来一杯？|先送一杯上啸月台吧。轮到你写杯套，杰哥从帘后伸出一只手。掌心两样东西，没一样肯写自己的名字。',
@@ -267,7 +267,7 @@
     const all = sum === total;
     return `<header class="rxPreface">
       <div><small>五境异闻　·　宗门演义</small>
-      <h2>故事往哪儿走，你来选</h2></div>
+      <h2>一念两途，落笔成缘</h2></div>
       <button data-rx-ledger class="rxCount"><b>${sum} <small>/ ${total}</small></b>${all ? '全部集齐' : '看结局册'} ↓</button>
       <p>挑一对人，替他们拿个主意。换个选法，就能读到另一个结局。每段故事下方都能翻看当时的弹幕。</p>
     </header>

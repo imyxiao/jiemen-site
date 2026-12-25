@@ -176,7 +176,7 @@
       title(
         d,
         '肆版　／　本期杰语',
-        '这期有哪些好句子？',
+        '原话落纸，朱笔随行',
         '红字为楼中点评。弹幕保留原字、时间与房间，点人名可看命簿。'
       ) +
       `<div class="nwTools"><input type="search" data-news-query placeholder="搜原话、别称、房间、朱批" aria-label="查找邸报原话"><select aria-label="查找范围" data-news-range><option value="pick">本期精选 · ${d.quotes.length}</option><option value="all">本期全部引文</option><option value="ever">历期全部引文</option></select></div><div class="nwLinesList">${lineList(d, '', 'pick')}</div>`
