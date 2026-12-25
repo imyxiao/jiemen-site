@@ -490,6 +490,10 @@ body.hasNews #shelf {
 }
 .nwAside small {
   display: block;
+  color: var(--jade);
+}
+.nwAside p {
+  margin: 8px 0 12px;
 }
 .nwCap,
 .nwNext,

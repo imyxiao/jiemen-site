@@ -6,13 +6,13 @@
 /* 离线字库只含本站中文和全角标点，英文、数字与表情沿用系统字形。 */
 @font-face {
   font-family: JMSerif;
-  src: url('../素材/字库/serif/zh.woff2?v=dce9834fb7dd') format('woff2');
+  src: url('../素材/字库/serif/zh.woff2?v=2ae736ed057c') format('woff2');
   font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
   font-family: JMKai;
-  src: url('../素材/字库/kai/zh.woff2?v=891d05785517') format('woff2');
+  src: url('../素材/字库/kai/zh.woff2?v=6842c17c98b8') format('woff2');
   font-weight: 400;
   font-display: swap;
 }

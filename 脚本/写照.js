@@ -66,7 +66,7 @@
       link(key, img(file) + `<span><b>${title}</b><small>${esc(subtitle)}</small></span>` + icon('arrow'), 'inkGate');
     node.innerHTML = teaser('portraits', cast[0].thumb, '门人写照', '看 ' + cast.length + ' 幅写照，读画中人的原话') +
       teaser('folios', paintings[0].mini, '镜中人', '观微手记 · 从英梓那副纸牌说起') +
-      '<div class="jrDoors">' + link('threads', '<b>从头读</b> 咖啡、橘子与一只猫' + icon('arrow'), 'inkOutside') +
+      '<div class="jrDoors"><button type="button" id="draw" class="inkOutside"><b>抽一支杰签</b>今日学谁说话？' + icon('arrow') + '</button>' +
       link('parallel', '<b>山外对读</b> 查猪与杰哥，谁听谁的？' + icon('arrow'), 'inkOutside') + '</div>' + news();
   }
   function teaser(person) {

@@ -69,13 +69,13 @@
   }
 
   /* 签面金箔在字下，入场只亮一次。 */
-  :root:not(.still) .hero #draw {
+  :root:not(.still) .hero .ornate {
     isolation: isolate;
     position: relative;
     overflow: hidden;
   }
-  :root:not(.still) .hero #draw::before,
-  :root:not(.still) .hero #draw::after,
+  :root:not(.still) .hero .ornate::before,
+  :root:not(.still) .hero .ornate::after,
   :root:not(.still) .gallery .card .paint::before {
     content: '';
     position: absolute;
@@ -89,7 +89,7 @@
     transform: translateX(-180%) skewX(-23deg);
     opacity: 0;
   }
-  :root:not(.still) .hero #draw::before {
+  :root:not(.still) .hero .ornate::before {
     animation: jm-gilt 1050ms 820ms ease-in-out;
   }
   @keyframes jm-gilt {
@@ -124,15 +124,15 @@
 
   /* 只在精确指针上启用悬停，避免触摸翻页后残留亮边。 */
   @media (hover: hover) and (pointer: fine) {
-    :root:not(.still) .hero #draw:is(:hover, :focus-visible)::after {
+    :root:not(.still) .hero .ornate:is(:hover, :focus-visible)::after {
       animation: jm-sword 680ms ease-out;
     }
-    :root:not(.still) .hero #draw .ico:last-child,
+    :root:not(.still) .hero .ornate .ico:last-child,
     :root:not(.still) .hero #photo .ico,
     :root:not(.still) .gallery .card .scrollRank {
       transition: transform 350ms cubic-bezier(.2, .7, .2, 1);
     }
-    :root:not(.still) .hero #draw:is(:hover, :focus-visible) .ico:last-child {
+    :root:not(.still) .hero .ornate:is(:hover, :focus-visible) .ico:last-child {
       transform: translateX(3px);
     }
     :root:not(.still) .hero #photo:is(:hover, :focus-visible) .ico {

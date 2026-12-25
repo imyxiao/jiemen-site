@@ -268,6 +268,16 @@
   function reset() {
     topicFilter.value = roomFilter.value = dateFilter.value = '';
   }
+  // 选录与故事共用出处索引。补出的原话单独显示，不改签号、收藏和精选计数。
+  function findInStories(scope, page = 0) {
+    if (scope > 2 || !field.value.trim()) return '';
+    const topic = topics.find(([name]) => name === topicFilter.value)?.[1];
+    return JMRead.search(field.value, page, q =>
+      !q.gift && (scope === 0 || (scope === 1 ? q.i === 0 : q.i > 0)) &&
+      (!topic || topic.test(q.text)) && (!roomFilter.value || roomFilter.value === q.room) &&
+      (!dateFilter.value || q.time.startsWith(dateFilter.value))
+    );
+  }
   function report(scope, total, count) {
     // 同一个原笺编号可在全阁和杰哥专卷互相收藏，其他门人的引句不混入。
     for (const link of grid.querySelectorAll('.say .jqShare')) {
@@ -285,8 +295,11 @@
     field.placeholder = scope === 1 ? '搜杰哥原话、房间或日期' : '搜原话、别称、房间或日期';
     field.setAttribute('aria-label', '搜索' + label);
     const status = document.getElementById('results');
+    const stories = !count && active ? findInStories(scope) : '';
+    if (stories) grid.innerHTML = '<section class="jqPassages">' + stories + '</section>';
+    const result = count ? '找到 ' + count + ' 则' : stories ? '另见下方故事原笺' : '未找到相关语录';
     status.innerHTML =
-      `<span>${label} ${total} 则${active ? ' · ' + (count ? '找到 ' + count + ' 则' : '未找到相关语录') : ''}</span>` +
+      `<span>${label} ${total} 则${active ? ' · ' + result : ''}</span>` +
       (active ? '<button data-reset>清除筛选</button>' : '');
     if (scope && active && !count) {
       const terms = jmTerms(field.value);
@@ -298,6 +311,15 @@
     if (e.target.closest('[data-jq-widen]')) $('#filters [data-filter="0"]')?.click();
   });
   grid.addEventListener('click', (e) => {
+    const page = e.target.closest('.jqPassages [data-read-page]');
+    if (page) {
+      const box = page.closest('.jqPassages');
+      box.innerHTML = findInStories(filter, Number(page.dataset.readPage));
+      const heading = box.querySelector('summary');
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start'});
+      return;
+    }
     const b = e.target.closest('[data-jq-keep]');
     if (b) toggleFavorite(b.dataset.jqKeep);
   });

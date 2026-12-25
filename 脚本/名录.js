@@ -1052,28 +1052,29 @@ function openRecord(i) {
   openPane('<div class="excerpt">' + story(stories[i], true) + '</div>', '传功实录', false, 'record-' + (i + 1));
 }
 function story(s, full = false) {
-  const rooms = new Set(s.parts.map((x) => x.r)),
-    days = new Set(s.parts.map((x) => x.t.slice(5, 10))),
+  const refs = JMRead.library().docs.get('record-' + (s.i + 1)).refs;
+  const rooms = new Set(refs.map(x => x.room)),
+    days = new Set(refs.map(x => x.time.slice(5, 10))),
     multi = rooms.size > 1 || days.size > 1;
   return (
     '<article class="entry" data-story="' + s.i + '"><div class="num">卷' +
     numeral(s.i) +
     '　·　' +
-    (multi ? (days.size > 1 ? '几日旧事' : '同日两地') : esc(s.parts[0].t.slice(5, 10) + '　' + s.parts[0].r)) +
+    (multi ? (days.size > 1 ? '几日旧事' : '同日两地') : esc(refs[0].time.slice(5, 10) + '　' + refs[0].room)) +
     '</div><h2>' +
     esc(s.title) +
     '</h2><p>' +
     esc(s.text) +
-    '</p><details class="jrAlso jrRecord"' + (full || field.value.trim() ? ' open' : '') + '><summary>当时的原话 · ' + s.parts.length + '</summary>' +
-    s.parts
+    '</p><details class="jrAlso jrRecord"' + (full || field.value.trim() ? ' open' : '') + '><summary>当时的原话 · ' + refs.length + '</summary>' +
+    refs
       .map(
         (z) =>
           '<div class="group">' +
-          author(z.p) +
+          (people[z.i] ? author(people[z.i]) : esc(z.guest)) +
           '<time>' +
-          esc(multi ? z.r + '　' + z.t.slice(5) : z.t.slice(11)) +
+          esc(multi ? z.room + '　' + z.time.slice(5) : z.time.slice(11)) +
           '</time><p>' +
-          esc(z.m) +
+          esc(z.text) +
           '</p></div>'
       )
       .join('') +
@@ -1206,7 +1207,7 @@ function render() {
             lessonFor(x.i)?.title
           ].join(' ')
         : tab === 1
-          ? [x.title, x.text, ...x.parts.map(text)].join(' ')
+          ? [x.title, x.text, ...JMRead.library().docs.get('record-' + (x.i + 1)).refs.map(q => q.search)].join(' ')
           : tab === 2
             ? [text(x), x.gloss?.term, x.gloss?.note].join(' ')
             : [x.name, x.desc, x.back, x.chant, x.chant?.replaceAll('/', ''), ...x.pages.map(text)].join(' ')

@@ -165,6 +165,12 @@
 .jdPanel > div {
   padding: 15px 0;
 }
+.jdTheatre .jdPortrait {
+  object-position: 50% 26%;
+}
+.jdPanel .jdPortrait {
+  max-height: 248px;
+}
 .jdPanel p {
   margin: 0;
 }

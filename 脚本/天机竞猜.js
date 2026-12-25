@@ -6,32 +6,30 @@
   const nick = (i) => people[i].title;
   const eligible = data.rows.map((r) => r.i);
   const questions = {
-    journey: '自称「第一深情」的道友，竟在 {n} 房里留过话。是哪位云游高人？',
-    heart: '有位门人把 {n} 的传音都留在同一间房里。谁是归心榜榜首？',
-    volume: '谁一人便留下 {n} 传音，叫观微抄秃了三支笔？',
-    days: '勤修榜上，谁有整整 {n} 留下过传音，比其他门人都多？',
-    burst: '单日留下 {n} 传音。谁让藏经阁一夜多装订了一册？',
-    night: '只算每日零点到清晨六点前，累计竟有 {n} 传音。谁领夜行榜？',
-    brief: '传音惜字如金，平均每条仅 {n}。这位最省笔墨的门人是谁？',
-    gold: '谁有 {n} 原话入选语录阁，够弟子们抄满一本讲义？'
+    journey: '云游榜首的鞋底都磨薄了。谁在 {n}房里留过话，走的地方最多？',
+    heart: '有位门人，{n} 的传音都留在同一间房。归心榜头名是谁？',
+    volume: '观微抄秃了三支笔。谁一个人就留下了 {n}传音，位居万言榜首？',
+    days: '翻遍历书，有 {n}都能找到这位门人的笔迹。谁留过话的日子最多？',
+    burst: '一天就写了 {n}传音，够藏经阁单订一册。谁创下了这个纪录？',
+    night: '从零点到清晨六点前，谁留下的传音最多，合计有 {n}？',
+    brief: '平均每条传音只写 {n}。哪位门人最省笔墨？',
+    gold: '有 {n}原话入选语录阁，够弟子们抄满一本讲义。谁是金句榜头名？'
   };
-  function add(ask, answer, proof, line, link, preferred = [], summit) {
-    if (eligible.includes(answer)) pool.push({ ask, answer, proof, line, link, preferred, summit });
+  function add(ask, answer, proof, line, { link, preferred = [], summit, word } = {}) {
+    if (eligible.includes(answer)) pool.push({ ask, answer, proof, line, link, preferred, summit, word });
   }
   for (const b of boards) {
     const [win, second] = ranking(b);
     if (!win || !second || win.rank === second.rank) continue;
-    let ask = questions[b.id].replace('{n}', win.value);
-    if (b.id === 'journey' && win.i !== 1) ask = '谁在 ' + win.value + ' 房里留过话，走的地方最多？';
+    const ask = questions[b.id].replace('{n}', win.value);
     const detail =
-      b.id === 'burst' ? win.row.day + ' · ' : b.id === 'heart' ? room(win.row.rooms[0][0]) + ' · ' : '';
+      b.id === 'burst' ? win.row.day + ' · ' : b.id === 'heart' ? room(win.row.rooms.find(([id]) => id)[0]) + ' · ' : '';
     add(
       ask,
       win.i,
       `${b.title}第一　${detail}${win.value}。次席${nick(second.i)}，${second.value}。`,
       JMTian.honor(win.i).comment,
-      b.id === 'volume' ? 'ledger' : 'ledger-' + b.id,
-      b.id === 'journey' ? [0, 1, 3, 4] : []
+      { link: b.id === 'volume' ? 'ledger' : 'ledger-' + b.id, preferred: b.id === 'journey' ? [0, 1, 3, 4] : [] }
     );
   }
   for (const [id, line] of [
@@ -47,33 +45,38 @@
     if (!s?.cast[0] || s.cast[0].count === s.cast[1]?.count) continue;
     const win = s.cast[0];
     add(
-      `${s.name}，谁在这里留下的传音最多，一人就有 ${fmt(win.count)} 条？`,
+      `在${s.name}这里，谁留下的传音最多，一人就有 ${fmt(win.count)} 条？`,
       win.i,
       `${s.name} · ${s.cast.length} 位门人共 ${fmt(s.total)} 条，${nick(win.i)}居首。`,
       line,
-      'peaks',
-      [],
-      id
+      { link: 'peaks', summit: id }
     );
   }
   for (const word of ['咖啡', '主人', '杰哥', '隐身', '晚安', '汪汪']) {
     const rows = data.rows
       .map((r) => ({ i: r.i, n: r.words.find((w) => w[0] === word)?.[1] || 0 }))
       .sort((a, b) => b.n - a.n);
-    const [first, second] = rows;
+    const [first, second, third, fourth] = rows;
     if (!first.n || first.n === second.n) continue;
+    const close = third?.n > 0 && first.n - second.n === 1 && second.n - third.n === 1 && third.n !== fourth?.n;
+    const scores = rows.slice(0, 3).filter((r) => r.n).map((r) => nick(r.i) + ' ' + fmt(r.n) + ' 条');
+    const lead = first.n - second.n;
+    const ask = close
+      ? `${word === '咖啡' ? '牛姐翻账' : '观微点数'}，前三名一位比一位少一条。谁提「${word}」最多？`
+      : `提到「${word}」的传音，谁写得最多，足有 ${fmt(first.n)} 条？`;
     add(
-      `谁最爱说「${word}」，在 ${first.n} 条传音里都提到了它？`,
+      ask,
       first.i,
-      `每条只算一次。${nick(first.i)}有 ${first.n} 条，${nick(second.i)}有 ${second.n} 条。`,
+      `${scores.join('，')}。${second.n ? '头名领先 ' + fmt(lead) + ' 条。' : ''}同一条里提几遍都只算一次。`,
       {
-        咖啡: '账房特意叮嘱，这是提过咖啡的次数。照此单结账，牛姐明日就能开分号。',
+        咖啡: '牛姐听完，默默把算盘收了。提一回，可不算点一杯。',
         主人: '门下本该尊称祖师。一翻旧卷，礼数竟比师徒还周全。',
         杰哥: '祖师已答过一回，怎奈山中回音太长。',
         隐身: '此法最忌开口。每解释一句，身形就清楚一分。',
         晚安: '山中晚安有两解。一是要睡了，二是且看谁先回。',
         汪汪: '阁里原先只收人言，后来祖师亲自改了章程。'
-      }[word]
+      }[word],
+      { word }
     );
   }
   const [a, b, n, id, days] = data.pairs[0] || [];
@@ -83,8 +86,7 @@
       b,
       `有 ${days} 天，两人都在${room(id)}那儿留过话。同日同游几间便记几次，未必同时在场。`,
       '两人各走各的路，山门口卖鞋的倒以为他们约好了。',
-      'peaks-pairs',
-      eligible.filter((x) => x !== a)
+      { link: 'peaks-pairs', preferred: eligible.filter((x) => x !== a) }
     );
   }
   function paper(date, round) {
@@ -194,7 +196,8 @@
           ? `<div class="tjAnswer" tabindex="-1" role="status"><strong>${hit(k) ? '料事如神' : '失之毫厘'}</strong><h3>${esc(nick(q.answer))}</h3>
        <p>${esc(q.proof)}</p><p><b>观微朱批　</b>${esc(q.line)}</p><div>
        <button class="tjBtn primary" data-tj-next>${k === 4 ? '领称号' : '下一问'} ${icon('arrow')}</button>
-       <button class="tjBtn" data-ming="${q.answer}">看命簿</button>${q.link ? `<button class="tjBtn"  ${q.summit ? 'data-tj-room="' + q.summit + '"' : 'data-tj-go="' + q.link + '"'}>查原榜</button>` : ''}</div></div>`
+       <button class="tjBtn" data-ming="${q.answer}">看命簿</button>${q.link ? `<button class="tjBtn" ${q.summit ? 'data-tj-room="' + q.summit + '"' : 'data-tj-go="' + q.link + '"'}>查原榜</button>` : ''}
+       ${q.word === '咖啡' ? '<button class="tjBtn" data-fun="court-1">审审那杯没留名的咖啡 ↗</button>' : ''}</div></div>`
           : ''
       }`
           : result()

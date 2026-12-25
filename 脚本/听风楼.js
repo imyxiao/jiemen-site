@@ -12,7 +12,7 @@
     ['moves', '道心异动'],
     ['quotes', '本期杰语'],
     ['tales', '宗门奇闻'],
-    ['quiz', '本期竞猜'],
+    ['quiz', '本期五问'],
     ['book', '往期邸报']
   ];
   const byId = (i) => people[i].title;
@@ -134,12 +134,15 @@
       <div class="nwWitnessTitle">当日原笺 <small>共 ${a.quotes.length} 则</small><button data-replay>逐条重看 ↻</button></div>
       <div class="nwLines">${shared ? a.quotes.map(([i, t, rid, txt]) => `<div><time title="${esc(byId(i) + ' · ' + room(rid))}">${t.slice(11)}</time><p>${esc(txt)}</p></div>`).join('') : a.quotes.map(detail).join('')}</div>
       <div class="nwInfo" ${shared ? '' : 'hidden'}>${esc(byId(a.quotes[0][0]))}　·　${esc(room(a.quotes[0][2]))}　·　${a.quotes[0][1].slice(0, 10)}</div>
-      ${d.no === 1 ? '<button class="nwParen" data-paren aria-expanded="false">替祖师合上右括号 <strong>）</strong></button><p class="nwAside" hidden>「辛苦了 主人（试探）」<br>观微批曰　句子倒是圆了。可惜这一合，连尾巴也夹在里头了。<small>楼中戏作，原笺仍少半边。</small></p>' : ''}
+      ${d.no === 1 ? `<button class="nwParen" data-paren aria-expanded="false">替祖师合上右括号 <strong>）</strong></button>
+        <div class="nwAside" hidden>「辛苦了 主人（试探）」<small>楼中戏作，原笺仍少半边。</small>
+        <p>观微批曰　句子倒是圆了。可惜这一合，把尾巴夹在了里头。门外还等着听三声呢。</p>
+        <button class="nwPrimary" data-fun="romance-1">到番外替杰哥拿个主意 ↗</button></div>` : ''}
     </div></div></div>
    <div class="nwInBrief">
     ${go(d, 'rank', `<small>全宗传音　·　较前期 ${num(d.total - d.prev)}</small><b>${fmt(d.total)} 条</b><span>翻阅 ${d.rows.length} 席修为 →</span>`)}
     ${go(d, 'moves', `<small>道心异动　·　${d.omens.length} 则</small><b>${d.omens.length ? esc(byId(d.omens[0].i)) + ' · ' + esc(d.omens[0].title) : '此间风平浪静'}</b><span>谁又去了别家山头 →</span>`)}
-    ${go(d, 'quiz', `<small>天机竞猜　·　本期五问</small><b>${d.no === 1 ? '谁在子夜先开口？' : '可识故人笔迹？'}</b><span>先猜再看原话 →</span>`)}
+    ${go(d, 'quiz', `<small>听风楼　·　本期五问</small><b>${d.no === 1 ? '暖妹席上，谁先开口？' : '可识故人笔迹？'}</b><span>先猜，再对原笺 →</span>`)}
    </div>
    ${eyebrow('本期连载　／　点插画读故事')}
    <div class="nwGallery">${d.stories.map((a, i) => go(d, 'tales', `<img loading="lazy" alt="" src="${esc(jmAsset('素材/' + artFor(d, i).thumb))}"><small>${esc(a.series)}</small><b>${esc(a.title)}</b>`, 'nwTile', i)).join('')}</div>
@@ -269,7 +272,7 @@
         reveal = state.choices.length > k;
       const saved = !save || JMFun.save(id, state);
       holder.innerHTML =
-        `<div class="nwCap">${eyebrow(no(d) + '　／　五问揭榜')}<b>答中 ${score} / ${questions.length}</b></div>
+        `<div class="nwCap">${eyebrow(no(d) + '　／　本期五问')}<b>答中 ${score} / ${questions.length}</b></div>
     <div class="nwSteps">${questions.map((a, j) => `<span class="${j < state.choices.length ? (correct(j) ? 'win' : 'lose') : j === k ? 'now' : ''}">${j < state.choices.length ? (correct(j) ? '中' : '失') : hanNumber(j + 1)}</span>`).join('')}</div>` +
         (q
           ? `<h2>${esc(q.ask)}</h2><div class="nwOptions">${q.options.map((text, j) => `<button data-nw-answer="${j}" ${reveal ? 'disabled' : ''} class="${reveal && j === q.answer ? 'win' : reveal && j === state.choices[k] ? 'lose' : ''}"><b>${'甲乙丙丁'[j]}</b>${esc(text)}${!reveal ? '' : q.answer === j ? '　✓' : state.choices[k] === j ? '　×' : ''}</button>`).join('')}</div>

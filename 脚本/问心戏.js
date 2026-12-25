@@ -1,4 +1,4 @@
-// 戏题只考上下文。揭晓后才列出原话和时辰，答错可在卷末重温。
+// 题前只给上文。若画中有谜底，先用同席门人的小像，揭晓后再展画。
 (() => {
   const scenes = archive.drama;
   const roomNames = {
@@ -16,10 +16,6 @@
     if (a.room === '12869858') return people[a.seat - 1].title + '与小冉';
     return roomNames[a.room] || people[a.seat - 1].title + '与' + a.quotes[0]['房间'];
   };
-  const img = (a, small = false) =>
-    '<img alt="" loading="lazy" decoding="async" width="1536" height="1024" src="' +
-    esc(jmAsset((small && a.mini) || a.preview || '素材/' + a.image)) +
-    '">';
   const progress = progressSlot('jie.v2.quizplay');
   let solved = {};
   function syncSolved() {
@@ -33,6 +29,15 @@
   }
   syncSolved();
   const done = (a) => Number.isInteger(solved[a.key]) && solved[a.key] >= 0 && solved[a.key] < 3;
+  function img(a, small = false) {
+    const seat = !done(a) && a.quiz.portraitSeat;
+    const person = seat && people[seat - 1];
+    const source = person
+      ? archive.portraits.find((row) => row.uid === person.uid)?.thumb || person.face
+      : (small && a.mini) || a.preview || '素材/' + a.image;
+    return '<img alt="" loading="lazy" decoding="async" width="1536" height="1024"' +
+      (person ? ' class="jdPortrait"' : '') + ' src="' + esc(jmAsset(source)) + '">';
+  }
   const score = () => scenes.filter((a) => solved[a.key] === 0).length;
   const played = () => scenes.filter(done).length;
   const badge = () =>
@@ -80,7 +85,7 @@
     syncSolved();
     const next = scenes.findIndex((a) => !done(a));
     put(
-      '<small>问情谱　·　灯下听书</small><h2>这一句，他真敢说？</h2><p>读到紧要处，先替他说一句。三句里，一句出自原笺，两句是观微添的戏。选完再揭晓。</p>' +
+      '<small>问情谱　·　灯下听书</small><h2>这一句，他真敢说？</h2><p>话说到一半，且停一停。三句里，两句是观微添的戏。挑出他当时说的那一句，再看下文。</p>' +
         total() +
         '<div class="jdFoot">' +
         (next >= 0
@@ -112,14 +117,14 @@
       replace
     );
   }
-  function show(n, replace = false) {
+  function show(n, replace = false, justPicked = false) {
     syncSolved();
     const a = scenes[n];
     if (!a) return;
     const answered = done(a),
       line = a.quotes[a.quiz.at],
       choices = [line['发言'], ...a.quiz.wrong];
-    const prev = a.quotes.slice(0, a.quiz.at);
+    const prev = a.quotes.slice(Math.max(0, a.quiz.at - (a.quiz.before ?? 2)), a.quiz.at);
     const q = (x) =>
       '<div class="jdQuote"><small>' +
       esc(people[x.seat - 1].title) +
@@ -139,13 +144,14 @@
         : '<button data-plate="' + a.plate + '">翻同游图 ↗</button>');
     let next = scenes.findIndex((s, i) => i > n && !done(s));
     if (next < 0) next = scenes.findIndex((s) => !done(s));
+    // 进度只记选项序号，演义会修订。重读旧卷时不拿新句子冒充上回的选择。
     const answers = answered
       ? '<div class="jdReveal" aria-live="polite"><small>' +
         (solved[a.key] ? '猜错了 · 他的原话是' : '猜中了 · 果然是自己人') +
         '</small><blockquote>' +
         esc(line['发言']) +
         '</blockquote>' +
-        (solved[a.key] ? '<div class="jdPicked">你选的这句出自演义　' + esc(choices[solved[a.key]]) + '</div>' : '') +
+        (solved[a.key] && justPicked ? '<div class="jdPicked">你选的这句出自演义　' + esc(choices[solved[a.key]]) + '</div>' : '') +
         '<p><b>观微批曰　</b>' +
         esc(a.quiz.answer) +
         '</p></div>'
@@ -167,7 +173,7 @@
       '<div><small>' +
       (answered ? '宗门演义' : '猜原话') +
       '</small><h2>' +
-      esc(answered ? a.title : '当时发生了什么') +
+      esc(a.title) +
       '</h2><p>' +
       esc(answered ? a.rhyme : a.quiz.ask) +
       '</p></div></div>';
@@ -188,7 +194,7 @@
         n +
         '">' +
         text +
-        (!answered && prev.length ? '<div class="jdBefore">' + prev.slice(-2).map(q).join('') + '</div>' : '') +
+        (!answered && prev.length ? '<div class="jdBefore">' + prev.map(q).join('') + '</div>' : '') +
         answers +
         body +
         '</article>',
@@ -222,7 +228,7 @@
       }
       solved[a.key] = +d.dpChoose;
       save();
-      show(n, true);
+      show(n, true, true);
     }
     if (('dpWrong' in d || 'dpReset' in d) && syncSolved()) {
       list(true);

@@ -61,3 +61,36 @@
 .jrLine > div:first-child button { text-decoration:underline; text-underline-offset:4px; text-decoration-color:#d4b37a66; }
 .jrRecord .group p { white-space:pre-wrap; }
 .jrFurther:empty { display:none; }
+.jqPassages {
+  grid-column:1/-1;
+  width:min(100%,820px);
+  margin:0 auto;
+  padding:0 clamp(14px,3vw,28px) 10px;
+  border:1px solid var(--line);
+  background:linear-gradient(120deg,#162c2b,#0c2122);
+  border-radius:10px;
+}
+.jqPassages summary { font:600 18px/1.7 var(--serif); color:#fedda4; scroll-margin-top:calc(var(--header) + 16px); }
+.jqPassages .jrLine { padding-block:16px; }
+.jqPassages .jrLine .jrLinks { margin-top:5px; padding-bottom:0; }
+.jqPassages .jrLine .jrLinks button { min-height:36px; padding-inline:10px; }
+.jqPassages .jrPages { border-top:1px solid var(--line); }
+.large .jqPassages summary { font-size:21px; }
+.jrQuestion button {
+  color:#ffdda2;
+  background:#cda25814;
+  border:1px solid #d5ae6d6e;
+  border-radius:7px;
+  text-align:left;
+  padding:8px 14px;
+  font:600 1em/1.65 var(--serif);
+}
+.jrQuestion button:hover { background:#cda25827; }
+.jrBook .jrEnding {
+  color:#ffedce;
+  padding:14px 0 14px 14px;
+  margin:14px 0 4px;
+  border-left:2px solid #d5ae6d99;
+  font:17px/1.9 var(--serif);
+}
+.large .jrBook .jrEnding { font-size:21px; }
