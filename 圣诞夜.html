@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>阿雅和查理斯 · 圣诞夜</title>
+</head>
+<body>
+  <a href="./christmas-night.html?v=55bfdf6a0c75">打开圣诞夜专题</a>
+  <script>
+    const target = new URL(document.querySelector('a').href);
+    const query = new URLSearchParams(location.search);
+    if (target.searchParams.has('v')) query.set('v', target.searchParams.get('v'));
+    target.search = query;
+    target.hash = location.hash;
+    location.replace(target.href);
+  </script>
+</body>
+</html>
