@@ -84,7 +84,8 @@
       }
       return mark(key, layer, [], sameList);
     }
-    if ((key === 'gallery' || key === 'films') && here.trail[here.trail.length - 1] === key) return retreat(key, layer);
+    if ((key === 'films' || (key === 'gallery' && here.layer === 'painting')) && here.trail.at(-1) === key)
+      return retreat(key, layer);
     if (layer !== 'panel' && layer === here.layer && here.key !== 'films') replace = true;
     const trail = replace && here.layer === layer ? here.trail : [...here.trail, here.key];
     mark(key, layer, trail, replace && here.layer === layer);
@@ -148,6 +149,19 @@
   pane.addEventListener('close', () => {
     if (!pane.open) closed('panel');
   });
+  // 同游图有独立弹层并截断冒泡。换栏先收起旧目录，返回仍交给原有的行卷记录。
+  document.addEventListener('click', e => {
+    const link = e.target.closest('.jaNav a');
+    if (!link || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    const key = link.hash.slice(1);
+    if (key === here.key) return;
+    if (pane.open) closePane();
+    if ($('#jmGallery').open) JMStage.clear();
+    // 从目录跳入画目时，收卷应回目录；明确点列传则直接回问情谱。
+    if (key === 'love' && tab === 7 && !here.trail.includes('directory')) return;
+    JMNav.visit(key);
+  }, true);
   function read(key) {
     const [name, value, page] = key.split('-');
     const i = Number(value) - 1;
@@ -208,7 +222,7 @@
     }
   }
   function background(key) {
-    if (/^(parallel|river|letter|drama|romance|folio)/.test(key)) return 7;
+    if (/^(parallel|river|letter|drama|romance|folio|gallery$|painting-)/.test(key)) return 7;
     if (/^(court|mirror)/.test(key)) return 5;
     if (/^translate/.test(key)) return 2;
     if (/^(record|night)/.test(key)) return 1;

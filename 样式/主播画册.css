@@ -1,4 +1,4 @@
-/* 问情谱、人物小传共用的七幅新画入口。 */
+/* 问情谱与人物小传共用的镜中人入口。 */
 .jaMirrors {
   display: flex;
   align-items: center;
@@ -6,13 +6,16 @@
   gap: 7px;
 }
 .jaIndex > .jaMirrors {
-  grid-template-columns: auto repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 7px;
 }
 .jmTogether .jaMirrors {
   margin-bottom: 14px;
 }
-.jaMirrors span {
+.jaMirrors [data-ink-route] {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   text-align: center;
   color: var(--gold);
   font: 600 1rem/1.4 var(--serif);
@@ -45,6 +48,16 @@
   border-color: #d9b77d;
   background: #21504b;
 }
+/* 竖画保留完整构图，手机上给画下的翻页和读故事按钮留出空间。 */
+.jaFull[data-vertical] {
+  aspect-ratio: 2/3;
+  max-height: min(62vh, 680px);
+  max-height: min(62svh, 680px);
+}
+.jaFull[data-vertical] img {
+  height: 100%;
+  aspect-ratio: auto;
+}
 .jaPhotos button span {
   position: absolute;
   top: 2px;
@@ -76,7 +89,7 @@
 }
 @media (max-width: 880px) {
   .jaIndex > .jaMirrors {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
   }
 }
@@ -96,8 +109,62 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+.jaIndex .jaMirrors a {
+  flex-direction: column;
+  padding: 0 0 4px;
+  gap: 3px;
+  overflow: hidden;
+}
+.jaIndex .jaMirrors img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-position: 50% 34%;
+}
 @media (max-width: 360px) {
-  .jaIndex .jaMirrors img {
-    display: none;
-  }
+  .jaIndex .jaMirrors a { font-size: 14px; }
+}
+.jaIndex > .jaFeatured:has(a:only-child) {
+  width: min(100%, 870px);
+  justify-self: center;
+}
+.jaIndex > .jaFeatured {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 8px;
+}
+.jaFeatured a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 16px;
+  border-block: 1px solid var(--line);
+  text-decoration: none;
+  color: #ffe7b8;
+  font: 600 18px/1.55 var(--serif);
+}
+.jaFeatured a:is(:hover, :focus-visible) {
+  background: #21504b;
+}
+.jaFeatured img {
+  width: clamp(92px, 30%, 150px);
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  object-position: center 33%;
+  border-radius: 5px;
+}
+.jaFeatured small {
+  display: block;
+  color: #b0d5c5;
+  font: 14px/1.6 var(--sans);
+}
+.jaFeatured .ico {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.large .jaFeatured a { font-size: 20px; }
+.large .jaFeatured small { font-size: 16px; }
+@media (max-width: 480px) {
+  .jaFeatured a { gap: 9px; padding-right: 4px; font-size: 16px; }
+  .jaFeatured .ico { display: none; }
 }

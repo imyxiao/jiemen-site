@@ -171,7 +171,7 @@
       doc.after = after;
     }
     for (const a of archive.folios)
-      register(a.route, '镜中人', a.title, a.quotes.map(q => ({...q, i:uidIndex.get(q.uid)})), [], [a.room]).words =
+      register(a.route, '镜中人', a.title, a.quotes.map(q => ({...q, i:uidIndex.get(q.uid)})), [], [a.room, ...(a.otherRooms || [])]).words =
         [a.id, a.head, a.lead, a.caption, ...a.paragraphs].join(' ');
     archive.heroines.forEach((a, i) => a.stages.forEach((act, j) =>
       register('river' + (i + 1) + (j ? '-' + (j + 1) : ''), a.place, act.name,

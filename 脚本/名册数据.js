@@ -8285,7 +8285,8 @@ const archive = {
     "小冉xoxo"
    ],
    "preview": "素材/同游/42.webp",
-   "mini": "预览/戏目-42-原画.webp"
+   "mini": "预览/戏目-42-原画.webp",
+   "keeperMini": "预览/山中客-12869858.webp"
   },
   {
    "place": "麦浪坡",
@@ -8431,7 +8432,8 @@ const archive = {
     "叫我小田大王吧"
    ],
    "preview": "素材/同游/41.webp",
-   "mini": "预览/戏目-41-原画.webp"
+   "mini": "预览/戏目-41-原画.webp",
+   "keeperMini": "预览/山中客-12846805.webp"
   },
   {
    "place": "水牛渡",
@@ -8953,7 +8955,8 @@ const archive = {
     "苏阿灿户外"
    ],
    "preview": "素材/同游/40.webp",
-   "mini": "预览/戏目-40-原画.webp"
+   "mini": "预览/戏目-40-原画.webp",
+   "keeperMini": "预览/山中客-3903192.webp"
   },
   {
    "place": "听铃斋",
@@ -16614,11 +16617,15 @@ const archive = {
    "route": "folio-1",
    "art": "镜中人/英梓.webp",
    "preview": "素材/镜中人/英梓.webp",
-   "mini": "素材/镜中人/英梓-小.webp"
+   "mini": "素材/镜中人/英梓-小.webp",
+   "albumMini": "预览/镜中人-英梓.webp"
   },
   {
    "id": "牛姐",
    "room": "12899567",
+   "otherRooms": [
+    "9314167"
+   ],
    "head": "牛姐、英梓与杰哥",
    "title": "第二杯，多放一个「又」",
    "caption": "昨日一点朱砂，今日两点。牛姐把单子一举，杰哥只好埋头接着写。",
@@ -16658,11 +16665,15 @@ const archive = {
    "route": "folio-2",
    "art": "镜中人/牛姐.webp",
    "preview": "素材/镜中人/牛姐.webp",
-   "mini": "素材/镜中人/牛姐-小.webp"
+   "mini": "素材/镜中人/牛姐-小.webp",
+   "albumMini": "预览/镜中人-牛姐.webp"
   },
   {
    "id": "共读",
    "room": "12899567",
+   "otherRooms": [
+    "12157371"
+   ],
    "head": "迪士尼、英梓与杰哥",
    "title": "这一页，劳烦往回翻",
    "caption": "书在迪士尼手里，英梓凑近了些。书里那位倒想趁乱抽走这一页。",
@@ -16708,7 +16719,8 @@ const archive = {
    "route": "folio-3",
    "art": "镜中人/共读.webp",
    "preview": "素材/镜中人/共读.webp",
-   "mini": "素材/镜中人/共读-小.webp"
+   "mini": "素材/镜中人/共读-小.webp",
+   "albumMini": "预览/镜中人-共读.webp"
   },
   {
    "id": "文文",
@@ -16746,7 +16758,8 @@ const archive = {
    "route": "folio-4",
    "art": "镜中人/文文.webp",
    "preview": "素材/镜中人/文文.webp",
-   "mini": "素材/镜中人/文文-小.webp"
+   "mini": "素材/镜中人/文文-小.webp",
+   "albumMini": "预览/镜中人-文文.webp"
   },
   {
    "id": "暖妹",
@@ -16784,7 +16797,8 @@ const archive = {
    "route": "folio-5",
    "art": "镜中人/暖妹.webp",
    "preview": "素材/镜中人/暖妹.webp",
-   "mini": "素材/镜中人/暖妹-小.webp"
+   "mini": "素材/镜中人/暖妹-小.webp",
+   "albumMini": "预览/镜中人-暖妹.webp"
   },
   {
    "id": "大鹅",
@@ -16840,7 +16854,8 @@ const archive = {
    "route": "folio-6",
    "art": "镜中人/大鹅.webp",
    "preview": "素材/镜中人/大鹅.webp",
-   "mini": "素材/镜中人/大鹅-小.webp"
+   "mini": "素材/镜中人/大鹅-小.webp",
+   "albumMini": "预览/镜中人-大鹅.webp"
   },
   {
    "id": "羊羊",
@@ -16896,7 +16911,8 @@ const archive = {
    "route": "folio-7",
    "art": "镜中人/羊羊.webp",
    "preview": "素材/镜中人/羊羊.webp",
-   "mini": "素材/镜中人/羊羊-小.webp"
+   "mini": "素材/镜中人/羊羊-小.webp",
+   "albumMini": "预览/镜中人-羊羊.webp"
   }
  ],
  "sourceTimes": {

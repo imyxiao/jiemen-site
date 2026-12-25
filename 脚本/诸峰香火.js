@@ -94,17 +94,12 @@
     12846805: ['麦浪坡 · 小田', '麦穗低头笑，风过又一行。', '小田给常客留了本签到簿。起初，苏州哥问老祖是谁，后来专挑帅宝的名字喊。只有那位被点到的，回回画三个圈。小田推了推眼镜，把簿子转过去，请他补个落款。好嘛，又是三个圈。'],
     12869858: ['枕月亭 · 小冉', '月落帘钩静，猫来枕上温。', '小冉的亭子里，进门得交两样东西。名字交给隐灾哥参详，枕头交给柜上收好。后来有一位客人既要改名，又想在枕上团成一团。小冉给他留了个靠窗的座。铜铃才响，窗边一人一猫，同时回了头。']
   };
-  const keeperAlt = {
-    3903192: '苏阿灿戴黑框眼镜，披青甲，在七星营前提灯',
-    12846805: '小田的眼镜旁别着粉格小夹，一只小狗从她手里的书中探头',
-    12869858: '小冉鬓边系着白色蝴蝶结，拈起铜铃逗怀里的橘猫'
-  };
   function hostPage(id) {
     if (!keepers[id]) return '';
     const [title, verse, story] = keepers[id];
-    const path = '素材/山中客/' + id;
-    return `<section class="jpKeeper"><a target="_blank" rel="noopener" href="${esc(jmAsset(path + '-原画.webp'))}">
-      <img alt="${esc(keeperAlt[id] || title)}" src="${esc(jmAsset(path + '.webp'))}"><span>看原画 ↗</span></a>
+    const portrait = JMPortraitBook.keepers.get(id);
+    return `<section class="jpKeeper"><a target="_blank" rel="noopener" href="${esc(jmAsset('素材/' + portrait.art))}">
+      <img alt="${esc(portrait.caption)}" src="${esc(jmAsset(portrait.preview))}"><span>看原画 ↗</span></a>
       <div><small>山中主人 · 观微演义</small><h3>${esc(title)}</h3><b>${esc(verse)}</b><p>${esc(story)}</p></div></section>`;
   }
   function picturePages(id) {

@@ -40,14 +40,10 @@
     ],
     [
       '故事',
-      '故事与情缘',
+      '故事与实录',
       [
         ['threads', '从头读', '选一桩趣事，顺着读完', '串读 咖啡 橘子 充电宝 小茉莉'],
-        ['love', '问情谱', hanNumber(archive.heroines.length) + '处人家，挑一处听故事', '女主播 女君列传 画册'],
-        ['folios', '镜中人', '画中旧事 · 观微手记', '观微 观微手记 新画 新图 插画 狼王 文文 牛姐 迪士尼 羊羊 暖妹 大鹅 英梓 徐哥 纸牌 咖啡'],
         ['parallel', '山外对读 · 查猪与杰哥', '两幅长图，对读两家心事', '查猪 查理斯 阿雅 Chalice 杰哥 英梓 爱惨了还是窒息'],
-        ['romance', '情缘番外', '五段故事由你选', '互动 结局'],
-        ['drama', '问心小戏', hanNumber(archive.drama.length) + '折戏，猜哪句是真', '互动 对话 下一句 弹幕 ' + archive.drama.map(t => t.title).join(' ')],
         ['records', '传功实录', hanNumber(stories.length) + '回门中旧事', '故事 回目 ' + stories.map(t => t.title).join(' ')],
         ['night-1', '五更外传', '从一盏咖啡读起', '故事 初更'],
         ['draw', '抽一支杰签', '看签文与出处', '抽签']
@@ -64,7 +60,6 @@
           hanNumber(archive.songs.length) + '首歌，' + hanNumber(archive.songs.reduce((n,s) => n + s.takes.length,0)) + '个版本',
           '音乐 歌曲 试听 下载 ' + archive.songs.map((s) => s.name).join(' ')
         ],
-        ['gallery', '同游图', hanNumber(archive.outings.length) + '幅画，幅幅有原笺', '画册 图片 相册 合影 ' + archive.outings.map(t => t.title).join(' ')],
         [
           'artwork',
           '长图画卷',
@@ -76,15 +71,18 @@
       ]
     ],
     [
-      '列传',
-      '问情列传',
-      archive.heroines.map((s, i) => [
-        'river' + (i + 1),
-        s.name || s.who.split(' · ')[0],
-        s.place + ' · ' + window.JMAlbums.count(i) + ' 幅',
-        [s.who, s.title, s.lead, fates[i]?.aliases, ...s.cast.map((id) => people[id].title), '女主播 插画 插图 画册 故事 原图 图片'].join(' '),
-        s.preview
-      ])
+      '问情',
+      '问情谱',
+      [
+        ...JMAlbums.sections.map(([key, title, note, , words]) => [key, title, note, words]),
+        ...archive.heroines.map((s, i) => [
+          'river' + (i + 1),
+          JMAlbums.host(i),
+          s.place + ' · ' + JMAlbums.count(i) + ' 幅',
+          [s.who, s.title, s.lead, JMAlbums.keywords(i), fates[i]?.aliases, ...s.cast.map((id) => people[id].title), '女主播 插画 插图 画册 故事 原图 图片'].join(' '),
+          s.mini || s.preview
+        ])
+      ]
     ],
     [
       '天机',

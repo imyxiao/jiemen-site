@@ -27,13 +27,18 @@
       { plate: a.id, title: a.title, seat: a.seat, label: a.label });
     plates.filter(a => !a.issue && !a.supplement).forEach(addPlate);
     // 旧画序号已用于分享链接。新画只在各册末尾追加，不按题名重排。
+    const addMirror = a => add(a.art, a.preview, a.albumMini || a.mini, a.title, { mirror: a });
     for (const a of mirrors) {
       if (a.room !== s.room) continue;
       mirrorRoutes.set(a.id, '#' + riverKey(i, 0, rows.size));
-      add(a.art, a.preview, a.mini, a.title, { mirror: a });
+      addMirror(a);
     }
-    // 邸报专绘接在首批镜中人之后，旧链接仍指向旧画。
     plates.filter(a => a.issue || a.supplement).forEach(addPlate);
+    // 合画另入同画主播的卷，保留手记的原始去处。只挂明确标注的房间，原笺提及不算入画。
+    mirrors.filter(a => a.otherRooms?.includes(s.room)).forEach(addMirror);
+    const keeper = JMPortraitBook.keepers.get(s.room);
+    if (keeper) add(keeper.art, '素材/' + keeper.art, s.keeperMini || keeper.preview, keeper.place + ' · ' + keeper.name, { keeper });
+    archive.outings.filter(a => a.otherRooms?.includes(s.room)).forEach(addPlate);
     return [...rows.values()];
   });
   const host = (i) =>
@@ -54,17 +59,51 @@
       <strong>${esc(s.title)}</strong><em>${esc(s.lead || openers[i])}</em>
       <span class="jaRead">读${hanNumber(s.stages.length)}折故事 →</span></button>`;
   }
-  function newPaintings(list) {
-    if (!list.length) return '';
-    const links = list.map((a) =>
-      `<a data-ja-link href="${esc(mirrorLink(a.id))}" title="${esc(a.title)}" aria-label="看新画，${esc(a.id + ' · ' + a.title)}">
-        <img width="60" height="40" src="${esc(jmAsset(a.mini))}" alt="" loading="lazy">${esc(a.id)}</a>`
-    );
-    return `<div class="jaMirrors" role="group" aria-label="镜中人新画"><span>新画</span>${links.join('')}</div>`;
+  function portraitLinks(i) {
+    const all = i === undefined;
+    const links = [];
+    albums.forEach((pics, book) => {
+      if (!all && book !== i) return;
+      pics.forEach((item, n) => {
+        const { mirror, keeper } = item;
+        if (!mirror && !keeper) return;
+        // 总览中一画只出现一次，合画用同画主播的名字，进她自己的卷。
+        if (all && mirror && (mirror.otherRooms?.[0] || mirror.room) !== stories[book].room) return;
+        const label = mirror ? '镜中人 · ' + mirror.head : '山中主人 · ' + keeper.name;
+        const title = all ? esc(host(book)) : `<span><small>${esc(label)}</small>${esc(item.title)}</span>${icon('arrow')}`;
+        links.push(`<a data-ja-link href="#${riverKey(book, 0, n)}" title="${esc(item.title)}"
+          aria-label="${esc(host(book) + ' · ' + label + ' · ' + item.title)}">
+          <img src="${esc(jmAsset(item.mini))}" alt="" width="120" height="80" decoding="async">${title}</a>`);
+      });
+    });
+    return links.length ? `<div class="${all ? 'jaMirrors' : 'jaFeatured'}" aria-label="主播画像" role="group">${links.join('')}</div>` : '';
+  }
+  // 五栏沿用原有地址。各栏只在目录显示导航，读正文或答题时给内容留出空间。
+  const sections = [
+    ['love', '问情列传', '按主播读故事', '读故事', '女主播 女君列传 画册'],
+    ['folios', '镜中人', '看画像读手记', '读手记',
+      '观微 观微手记 新画 新图 插画 主播画像 狼王 迪姐 纸牌 咖啡 ' +
+      mirrors.map(a => a.head + ' ' + a.title).join(' ') + ' ' +
+      [...JMPortraitBook.keepers.values()].map(a => a.name).join(' ')],
+    ['gallery', '同游图', '回看名场面', '看画', '画册 图片 相册 合影 ' + archive.outings.map(t => t.title).join(' ')],
+    ['drama', '问心小戏', '猜当时的原话', '猜原话', '互动 对话 下一句 弹幕 ' + archive.drama.map(t => t.title).join(' ')],
+    ['romance', '情缘番外', '替他们选结局', '选结局', '互动 故事']
+  ];
+  function navigation(active) {
+    return '<div class="jaNav" role="navigation" aria-label="问情谱">' +
+      sections.map(([key, title, note, short]) =>
+        `<a href="#${key}"${key === active ? ' aria-current="page"' : ''}>
+          <b>${title}</b><small>${note}</small><span>${short}</span></a>`
+      ).join('') + '</div>';
   }
   window.JMAlbums = {
+    sections, navigation,
     count: (i) => albums[i]?.length || 0,
     mirrorLink,
+    host,
+    keywords: i => albums[i].map(a =>
+      a.mirror ? '镜中人 ' + a.mirror.head + ' ' + a.title : a.keeper ? '山中主人 主播画像' : a.title
+    ).join(' '),
     link: (i, art) =>
       riverKey(
         i,
@@ -77,32 +116,34 @@
     index: (selected) => {
       const rack = selected ? affection(selected - 1) :
         '<div class="jaStories">' + stories.map((s, i) => shortcut(i)).join('') + '</div>';
-      return `<section class="jaIndex"><h2>${selected ? esc(host(selected - 1)) + '这一卷' : '问情列传'}</h2>
-        <button type="button" data-stage="gallery" data-host-list>看全部同游图 →</button>
-        ${rack}${newPaintings(mirrors)}</section>`;
+      return `<section class="jaIndex"><h2>${selected ? esc(host(selected - 1)) + '这一卷' : '主播画像'}</h2>
+        <button type="button" data-stage="gallery" data-host-list>按山头找画 →</button>
+        ${portraitLinks(selected ? selected - 1 : undefined)}${rack}</section>`;
     }
   };
   function caption(i, n) {
     const item = albums[i][n];
     const who = item.seat ? people[item.seat - 1]?.title : '';
-    const label = item.mirror ? '镜中人 · ' + item.mirror.id : item.label || (who ? who + '与' : '') + host(i);
+    const label = item.mirror ? '镜中人 · ' + item.mirror.head : item.keeper ? '山中主人' : item.label || (who ? who + '与' : '') + host(i);
+    const text = (item.mirror || item.keeper)?.caption;
     const original = esc(jmAsset('素材/' + item.art));
     const ext = item.art.split('.').pop();
     return `<div class="jaLabel"><small>${esc(label)}　·　${n + 1} / ${albums[i].length}</small><b>${esc(item.title)}</b></div>
       <div class="jaActions">
       ${item.mirror ? `<a data-ja-link href="#${esc(item.mirror.route)}">读画中事</a>` : ''}
+      ${item.keeper ? `<a data-ja-link href="#peak-${item.keeper.room}">读山中小志</a>` : ''}
       ${item.plate ? '<button data-plate="' + item.plate + '">这幅画的故事</button>' : ''}
       ${item.play ? '<button data-dp="' + (item.play - 1) + '">猜这句原话</button>' : ''}
       <a href="${original}" target="_blank" rel="noopener">看原图 ↗</a>
       <a href="${original}" download="${esc(label + '_' + item.title + '.' + ext)}">保存原图 ↓</a></div>
-      ${item.mirror?.caption ? `<p class="jaCaption">${esc(item.mirror.caption)}</p>` : ''}`;
+      ${text ? `<p class="jaCaption">${esc(text)}</p>` : ''}`;
   }
   function album(i, n) {
     const pics = albums[i],
       item = pics[n];
     return `<section class="jaAlbum" data-art-current="${n}" aria-label="${esc(host(i))}的插画">
       <div class="jaMain">
-        <a class="jaFull" href="${esc(jmAsset('素材/' + item.art))}" target="_blank" rel="noopener">
+        <a class="jaFull"${item.keeper ? ' data-vertical' : ''} href="${esc(jmAsset('素材/' + item.art))}" target="_blank" rel="noopener">
           <img src="${esc(jmAsset(item.preview))}" width="1536" height="1024" alt="${esc(item.title)}" fetchpriority="high">
         </a>
         ${pics.length > 1 ? '<button data-art-turn="-1" aria-label="上一幅插画">‹</button><button data-art-turn="1" aria-label="下一幅插画">›</button>' : ''}
@@ -111,7 +152,7 @@
       <div class="jaPhotos" role="group" aria-label="选择插画">${pics
         .map(
           (a, j) =>
-            `<button data-art-index="${j}" title="${esc(a.title)}" aria-label="第 ${j + 1} 幅，${a.mirror ? '新画，' : ''}${esc(a.title)}" aria-pressed="${j === n}"><img src="${esc(jmAsset(a.mini))}" alt="" width="240" height="160" loading="lazy">${a.mirror ? '<span aria-hidden="true">新</span>' : ''}</button>`
+            `<button data-art-index="${j}" title="${esc(a.title)}" aria-label="第 ${j + 1} 幅，${a.mirror ? '镜中人，' : a.keeper ? '山中主人，' : ''}${esc(a.title)}" aria-pressed="${j === n}"><img src="${esc(jmAsset(a.mini))}" alt="" width="240" height="160" loading="lazy">${a.mirror || a.keeper ? `<span aria-hidden="true">${a.mirror ? '镜' : '像'}</span>` : ''}</button>`
         )
         .join('')}</div>
       <div class="jaInfo" aria-live="polite">${caption(i, n)}</div>
@@ -125,8 +166,10 @@
     if (+box.dataset.artCurrent === n) return;
     const item = pics[n];
     box.dataset.artCurrent = n;
-    box.querySelector('.jaFull').href = jmAsset('素材/' + item.art);
-    const main = box.querySelector('.jaFull img');
+    const full = box.querySelector('.jaFull');
+    full.href = jmAsset('素材/' + item.art);
+    full.toggleAttribute('data-vertical', !!item.keeper);
+    const main = full.querySelector('img');
     main.alt = item.title;
     main.src = jmAsset(item.preview);
     box.querySelectorAll('[data-art-index]').forEach((b, j) => b.setAttribute('aria-pressed', String(j === n)));
@@ -208,6 +251,15 @@
       '</em></span></button>'
     );
   };
+  function relatedMirrors(rooms) {
+    const list = mirrors.filter(a => rooms.has(a.room) || a.otherRooms?.some(id => rooms.has(id)));
+    if (!list.length) return '';
+    const links = list.map(a =>
+      `<a data-ja-link href="${esc(mirrorLink(a.id))}" title="${esc(a.title)}" aria-label="镜中人，${esc(a.head + ' · ' + a.title)}">
+        <img width="60" height="40" src="${esc(jmAsset(a.mini))}" alt="" loading="lazy">${esc(a.id)}</a>`
+    );
+    return `<div class="jaMirrors" role="group" aria-label="镜中人"><button data-ink-route="folios">镜中人</button>${links.join('')}</div>`;
+  }
   window.fateLinks = (p) => {
     const rooms = new Set(stories.filter((s) => s.cast.includes(p.i)).map((s) => s.room));
     for (const a of archive.outings) if (a.seat === p.i + 1 || a.companions?.includes(p.i + 1)) rooms.add(a.room);
@@ -226,7 +278,7 @@
       links.join('') +
       window.JMPlay.strip(p.i) +
       '</div>' +
-      newPaintings(mirrors.filter((a) => rooms.has(a.room)))
+      relatedMirrors(rooms)
     );
   };
   function frame(i, n) {
@@ -350,7 +402,8 @@
       const box = b.closest('.jaAlbum');
       selectArt(box, 'artIndex' in d ? +d.artIndex : +box.dataset.artCurrent + +d.artTurn);
     }
-    if ('artRead' in d) {
+    if ('river' in d) openTale(+d.river, 'continue' in d);
+    if ('artRead' in d || 'storyStart' in d) {
       const act = inner.querySelector('#riverAct');
       alignAct(act);
       act.focus({ preventScroll: true });
@@ -359,7 +412,6 @@
       inner.scrollTop = 0;
       inner.querySelector('.jaPhotos [aria-pressed=true]').focus({ preventScroll: true });
     }
-    if ('river' in d) openTale(+d.river, 'continue' in d);
     if ('scenePage' in d) {
       const root = b.closest('[data-river-open]'),
         slot = root.querySelector('#riverAct');

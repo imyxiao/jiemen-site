@@ -78,7 +78,7 @@
     '<div class="jdScore"><span>' + notice() + '</span><strong>猜中 ' + score() + ' 折</strong></div>';
   function put(content, replace, n) {
     focusId = -1;
-    openPane('<section class="jdTheatre">' + content + '</section>', '问心小戏', replace,
+    openPane((n === undefined ? JMAlbums.navigation('drama') : '') + '<section class="jdTheatre">' + content + '</section>', '问心小戏', replace,
       n === undefined ? 'drama' : 'drama-' + (n + 1));
   }
   function list(replace = false) {

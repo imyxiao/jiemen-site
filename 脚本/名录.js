@@ -774,7 +774,7 @@ function affection(i) {
       .join('') +
     '<div><small>问情谱　·　第' +
     numeral(i) +
-    '折　·　' +
+    '卷　·　' +
     f.lady +
     '</small><h3>' +
     f.peak +
@@ -783,7 +783,7 @@ function affection(i) {
     '</div></div></div><p>' +
     esc(f.note) +
     '</p>' + (f.end ? '<p class="note">' + esc(f.end) + '</p>' : '') +
-    '<div class="refs"><button data-river="' + i + '">读《' + esc(tale.title) + '》 · 共' +
+    '<div class="refs"><button data-story-start data-river="' + i + '">读《' + esc(tale.title) + '》 · 共' +
     hanNumber(tale.stages.length) + '折 →</button></div>' +
     (stats
       ? '<div class="where">' + f.peak + '　·　此处发言 / 本人全部发言</div><div class="reckon">' + stats + '</div>'
@@ -931,14 +931,10 @@ function letterBook(i, replaceCurrent = false) {
 function feeling() {
   const tags = ['全部', ...fates.map(x => x.lady.split(' · ').pop())];
   return (
-    '<div class="passes" aria-label="选一处读故事">' +
+    JMAlbums.navigation('love') +
+    '<div class="passes" role="group" aria-label="选主播读列传">' +
     tags.map((x,k) => '<button data-fate="' + k + '" aria-pressed="' + (filter === k) + '">' + esc(x) + '</button>').join('') +
     '</div>' + window.JMAlbums.index(filter) +
-    '<button class="jmAsideTale" data-fun="romance"><b>替他们回一句</b>五篇互动番外，结局由你选。' + icon('arrow') + '</button>' +
-    window.JMPlay.promo() + window.JMArt.promo() +
-    window.JMPortraitBook.promo() +
-    window.JMPortraitBook.guestBook() +
-    window.JMPortraitBook.news() +
     (filter ? '' : letterMenu([3, 4, 5, 6]))
   );
 }
@@ -1248,7 +1244,7 @@ const summaries = [
   '十卷杰学，从一句原话读起',
   '三卷六十问，先来一盏茶',
   '哪儿最热闹，谁又爱结伴夜游',
-  '选名字看谁来过，点画听故事。原话照录，故事由观微添笔。',
+  '选主播读列传，点画像看大图。',
   '听一首曲，翻一幅画'
 ];
 function switchTab(n, scroll = true, section = 'rank') {
@@ -2562,7 +2558,7 @@ document.addEventListener('click', (e) => {
     else state[7] = { f: +d.fate, q: '' };
     switchTab(7, false);
     const target = $('.passes');
-    target.scrollIntoView({ block: 'start' });
+    grid.querySelector('.jaNav').scrollIntoView({ block: 'start' });
     target.querySelector('button[aria-pressed=true],button[data-letter]')?.focus({ preventScroll: true });
   }
   if ('letter' in d) letterBook(+d.letter, !!b.closest('.switch'));

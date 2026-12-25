@@ -839,6 +839,8 @@ body:has(dialog[open]) #toTop {
   }
 }
 
+/* 五个栏目排在主播之前，二列和三列布局都让画像另起一行。 */
+.jmSections [data-dest='love'] { grid-column: span 2; }
 /* 单独翻列传时，给同框的两人都留足画面。 */
 .jmDirectory:has([data-kind='5'][aria-pressed='true']) .jmSections {
   grid-template-columns: minmax(0, 1fr);

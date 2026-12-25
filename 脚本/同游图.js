@@ -193,7 +193,8 @@
     address('gallery');
     dialog.innerHTML =
       head(true) +
-      '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>一纸同游</h2><p>选一处山水，或寻一位门人。点开画，便能读故事、看原话。</p></div><div class="jgFind"><div>' +
+      '<div class="jgBody" tabindex="-1">' + JMAlbums.navigation('gallery') +
+      '<div class="jgIntro"><h2>一纸同游</h2><p>选一处山水，或寻一位门人。点开画，便能读故事、看原话。</p></div><div class="jgFind"><div>' +
       ['按插画', '按山头']
         .map(
           (k, i) =>
@@ -293,7 +294,10 @@
           '</small><button data-jg="next">下幅 →</button>'
         : '<button data-jg="reset">看全卷 →</button>';
     const file = esc(jmAsset('素材/' + a.art));
-    const river = archive.heroines.findIndex(h => h.room === a.room);
+    // 合画可从两卷进入，优先回到当前筛选或下层正在看的画册。
+    const book = document.querySelector('#panel[open] [data-river-open]')?.dataset.riverOpen;
+    const room = state.host || archive.heroines[book]?.room;
+    const river = archive.heroines.findIndex(h => h.room === (includesRoom(a, room) ? room : a.room));
     dialog.innerHTML =
       head(false) +
       '<div class="jgBody" tabindex="-1"><div class="jgDetail"><div class="jgLeft"><a class="jgImage" href="' +
@@ -313,7 +317,7 @@
       nav +
       '</nav>' +
       (river < 0 ? '' : '<a class="jgAlbum" href="#' + JMAlbums.link(river, a.art) + '">打开' +
-        esc(a.host) + '的画册 · 共 ' + JMAlbums.count(river) + ' 幅 →</a>') +
+        esc(JMAlbums.host(river)) + '的画册 · 共 ' + JMAlbums.count(river) + ' 幅 →</a>') +
       '</div><article><small>宗门演义　·　' +
       esc(a.label || nick(a) + ' × ' + a.host) +
       '</small><h2>' +

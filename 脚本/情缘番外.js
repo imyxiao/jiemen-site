@@ -362,7 +362,7 @@
     const content = index < 0 ? catalog(saves) : page(index, ending, saves[index]);
     const route = index < 0 ? slot : key(index, ending);
     focusId = -1;
-    openPane('<div class="jmPlay jmRomance">' + content +
+    openPane((index < 0 ? JMAlbums.navigation('romance') : '') + '<div class="jmPlay jmRomance">' + content +
       '<p class="rxNote">' + (transient ? '这次进度只保存在当前页面，刷新后会重来。' : '进度只存于本机。') +
       '　原笺照录，故事为演义。</p></div>', '情缘番外', replace, route);
     if (index >= 0) checkpoints.set(inner.querySelector('[data-rx-volume]'), saves[index]);

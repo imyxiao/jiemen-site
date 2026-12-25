@@ -1,87 +1,49 @@
-/* 问情谱的三处入口在列传下方并列。 */
-#content.fates > .folio {
-  padding: 8px 0 18px;
-}
-#content.fates > :is(.jmAsideTale,.jdPromo,.jgPromo) {
-  margin: 0 0 10px;
-  min-height: 84px;
-}
-#content.fates > .jmAsideTale {
+/* 问情谱五栏。沿用天机阁的卷签与金色选中线，窄屏缩短提示，五栏同屏。 */
+.jaNav {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 22px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  background: #0a201f;
+  container-type: inline-size;
+}
+.jaNav a {
+  position: relative;
+  display: grid;
+  justify-items: center;
   align-content: center;
-  text-align: left;
-  text-wrap: balance;
-  padding: 10px 14px;
-  gap: 6px;
+  gap: 3px;
+  min-height: 64px;
+  padding: 9px 0;
+  text-decoration: none;
+  color: #f2e6ce;
 }
-#content.fates > .jmAsideTale b {
-  grid-area: 1/1;
-  line-height: 1.45;
+.jaNav a:is([aria-current], :hover, :focus-visible) {
+  background: linear-gradient(0deg, #d2ac5f22, transparent);
+  box-shadow: inset 0 -2px var(--gold);
+  color: #ffdc97;
 }
-#content.fates > .jmAsideTale .ico {
-  grid-area: 1/2/3/3;
+.jaNav a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.jaNav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #ffe2a6;
 }
-#content.fates > .passes {
-  margin-top: 8px;
+.jaNav b { font: 600 1.12rem/1.4 var(--serif); }
+.jaNav :is(small, span) { font: 14px/1.4 var(--sans); color: #b5d2c6; }
+.jaNav span { display: none; }
+@container (max-width: 550px) {
+  .jaNav a { min-height: 55px; padding-block: 7px; gap: 1px; }
+  .jaNav b { font-size: min(16px, 4.42cqw); }
+  .jaNav a + a { border-left: 1px solid #accbbb24; }
+  .jaNav small { display: none; }
+  .jaNav span { display: block; font-size: min(14px, 4.25cqw); }
 }
-@media (min-width: 760px) {
-  #content.fates {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);
-    gap: 0 14px;
-  }
-  #content.fates > :not(.jmAsideTale,.jdPromo,.jgPromo) {
-    grid-column: 1/-1;
-  }
-  #content.fates > :is(.jmAsideTale,.jdPromo,.jgPromo) {
-    min-height: 116px;
-    padding-inline: 18px;
-    gap: 8px;
-  }
-  #content.fates > :is(.jmAsideTale,.jdPromo,.jgPromo) b {
-    font-size: clamp(17px,1.6vw,22px);
-    text-wrap: balance;
-  }
-  #content.fates > .jdPromo {
-    grid-template-columns: 29% minmax(0,1fr) 22px;
-    padding-left: 0;
-  }
-  #content.fates .jdPromo > span {
-    min-height: 114px;
-  }
-  #content.fates .jdPromo img {
-    object-position: 28% 42%;
-  }
-  #content.fates .jgFan {
-    width: 28%;
-  }
-  #content.fates .jgFan img {
-    width: 70%;
-    top: 33px;
-  }
-  #content.fates .jgFan img:nth-child(2) {
-    top: 25px;
-  }
-  #content.fates .jgPromo > span:last-child em {
-    display: none;
-  }
-}
-@media (min-width: 760px) and (max-width: 1120px) {
-  #content.fates {
-    grid-template-columns: minmax(0,1.08fr) minmax(0,1.1fr) minmax(0,1fr);
-  }
-  #content.fates > :is(.jmAsideTale,.jdPromo,.jgPromo) {
-    padding-inline: 12px;
-  }
-  #content.fates > .jdPromo {
-    grid-template-columns: minmax(0,1fr) 22px;
-  }
-  #content.fates .jdPromo > span,
-  #content.fates .jgFan {
-    display: none;
-  }
-}
+#content.fates > .jaNav { margin-bottom: 12px; }
+.jgBody > .jaNav { margin-bottom: 18px; }
 .jmTaleBanner {
   width: 100%;
   display: grid;
@@ -805,7 +767,9 @@
   #content.fates .passes { grid-template-columns:repeat(7,minmax(0,1fr)); }
 }
 @media(max-width:620px) {
-  #content.fates .passes { grid-template-columns:repeat(5,minmax(0,1fr));gap:0 4px; }
+  #content.fates > .jaNav { margin-bottom: 6px; }
+  #content.fates .passes { grid-template-columns:repeat(5,minmax(0,1fr));gap:0 4px; margin-bottom:6px; }
+  #content.fates .jaIndex { row-gap: 6px; }
   #content.fates .passes button { font-size:clamp(15px,4.4vw,17px); min-height:40px; }
   .jaIndex > .jaStories { grid-template-columns:minmax(0,1fr);gap:12px; }
   .jaStories [data-river] {

@@ -22,11 +22,20 @@
       return row ? '<button data-plate="' + id + '">' + img('素材/' + row.thumb, '', true) +
         '<span><small>' + by + '</small><b>' + esc(row.title) + '</b></span></button>' : '';
     }).join('') + '</section>';
+  // 镜中人、山头小志和问情画册共用画像与原画地址。
+  const keepers = new Map([
+    ['12869858', '小冉鬓边系着白色蝴蝶结，拈起铜铃逗怀里的橘猫'],
+    ['12846805', '小田的眼镜旁别着粉格小夹，一只小狗从她手里的书中探头'],
+    ['3903192', '苏阿灿戴黑框眼镜，披青甲，在七星营前提灯']
+  ].map(([room, caption]) => {
+    const { name, place } = archive.heroines.find(s => s.room === room);
+    const path = '山中客/' + room;
+    return [room, { room, name, place, caption, art: path + '-原画.webp', preview: '素材/' + path + '.webp' }];
+  }));
   function guestBook() {
-    return '<div class="inkHosts">' +
-      [['12869858', '枕月亭', '小冉'], ['12846805', '麦浪坡', '小田'], ['3903192', '七星营', '苏阿灿']].map(([id, place, keeper]) =>
-        '<button data-peak-book="' + id + '">' + img('素材/山中客/' + id + '.webp', '', true) +
-        '<span><small>' + place + '</small><b>' + keeper + ' →</b></span></button>').join('') + '</div>';
+    return '<div class="inkHosts">' + [...keepers.values()].map(a =>
+      '<button data-peak-book="' + a.room + '">' + img(a.preview, '', true) +
+      '<span><small>' + esc(a.place) + '</small><b>' + esc(a.name) + ' →</b></span></button>').join('') + '</div>';
   }
   function trails(i, compact = false) {
     const row = window.JMStats?.periods.all.rows.find(r => r.i === i);
@@ -65,7 +74,7 @@
     const teaser = (key, file, title, subtitle) =>
       link(key, img(file) + `<span><b>${title}</b><small>${esc(subtitle)}</small></span>` + icon('arrow'), 'inkGate');
     node.innerHTML = teaser('portraits', cast[0].thumb, '门人写照', '看 ' + cast.length + ' 幅写照，读画中人的原话') +
-      teaser('folios', paintings[0].mini, '镜中人', '观微手记 · 从英梓那副纸牌说起') +
+      teaser('love', paintings[0].albumMini || paintings[0].mini, '问情谱', '看主播列传与镜中人，猜原话、选结局') +
       '<div class="jrDoors"><button type="button" id="draw" class="inkOutside"><b>抽一支杰签</b>今日学谁说话？' + icon('arrow') + '</button>' +
       link('parallel', '<b>山外对读</b> 查猪与杰哥，谁听谁的？' + icon('arrow'), 'inkOutside') + '</div>' + news();
   }
@@ -87,9 +96,9 @@
     img(t.mini, '', true) + `<span><small>${esc(t.head)}</small><b>${esc(t.title)}</b></span>`, 'inkPrint');
   const shelf = (list) => `<div class="inkPrints">${list.map(card).join('')}</div>`;
   function cover(art) {
-    return `<section class="inkPage inkBook"><small>杰门画藏　/　${art ? '观微手记' : '群英列像'}</small>
+    return (art ? JMAlbums.navigation('folios') : '') + `<section class="inkPage inkBook"><small>${art ? '问情谱　/　观微手记' : '杰门画藏　/　群英列像'}</small>
       <h2>${art ? '镜中人' : '门人写照'}</h2>
-      <p>${art ? '一幅画，一场戏。观微借旧影起稿，从原笺里拣几句话，给画里人添点心事。先看画，再翻手记，瞧瞧哪一笔有来历。' : '观微峰上见过不少隐身客。藏得住脸，藏不住说话的习惯。挑一幅画，看看哪句话让他露了馅。'}</p>
+      <p>${art ? '点一幅小像，读山中小志。翻开下方的横画，看观微手记，找画里的原话。' : '观微峰上见过不少隐身客。藏得住脸，藏不住说话的习惯。挑一幅画，看看哪句话让他露了馅。'}</p>
       ${art ? guestBook() + shelf(paintings) : `<div class="inkWall">${cast.map((r, i) => link(handle(r),
         img(r.thumb, '', i > 5) + `<span>${label(i)}　${esc(name(r.uid))}</span><small>${esc(r.title)}</small>`
       )).join('')}</div>`}
@@ -135,6 +144,10 @@
       ${t.quotes.map(q => quote(q, q.uid)).join('')}
       <div class="inkLinks">${peopleInStory.map(uid => link('portrait-' + uid, '看' + esc(name(uid)) + '写照')).join('')}
         ${link(album, '去画册看原图')}
+        ${(t.otherRooms || []).map(room => {
+          const book = archive.heroines.findIndex(s => s.room === room);
+          return link(JMAlbums.link(book, t.art), '看' + esc(JMAlbums.host(book)) + '的画册');
+        }).join('')}
         ${t.id === '牛姐' || t.id === '英梓' ? '<button data-plate="39">续篇 · 一杯咖啡，两本账</button>' + link('parallel', '山外对读 · 查猪与杰哥') : ''}</div>
       ${nextUp(paintings, i, t => t.route, 'folios', '全部手记')}</article>`;
   }
@@ -155,7 +168,6 @@
     const button = e.target.closest('button[data-ink-route]');
     if (button) JMNav.visit(button.dataset.inkRoute);
   });
-  window.JMPortraitBook = { doors, teaser, open, trails, news, guestBook, promo: () => link('folios',
-    '<b>镜中人 · 观微手记</b> 循着原笺，读懂画里事。' + icon('arrow'), 'jmAsideTale') + link('parallel', '<b>山外对读</b> 查猪与杰哥，谁听谁的？' + icon('arrow'), 'jmAsideTale') };
+  window.JMPortraitBook = { doors, teaser, open, trails, keepers };
   doors(tab === 0);
 })();
