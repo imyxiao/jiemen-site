@@ -99,8 +99,7 @@ body:has(#jmGallery[open]) {
 .jgIntro h2,
 .jgDetail h2 {
   font:
-    normal clamp(32px, 3.2vw, 48px)/1.26 brush,
-    var(--kai);
+    normal clamp(32px, 3.2vw, 48px)/1.26 var(--kai);
   color: #f8d996;
   letter-spacing: 0.04em;
 }
@@ -190,6 +189,11 @@ body:has(#jmGallery[open]) {
   width: 100%;
   height: auto;
   aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.jgImage img {
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 .jgCard:hover,
 .jgMini:hover {
@@ -209,8 +213,7 @@ body:has(#jmGallery[open]) {
   display: block;
   color: #a9c8c2;
   font:
-    14px/1.55 system-ui,
-    sans-serif;
+    14px/1.55 var(--sans);
 }
 .jgCard b,
 .jgMini b {
@@ -302,8 +305,7 @@ body:has(#jmGallery[open]) {
 .jgBody .jgNote {
   color: #a8bdb7;
   font:
-    14px/1.7 system-ui,
-    sans-serif;
+    14px/1.7 var(--sans);
   margin: 14px 0;
 }
 .jgGrid + .jgNote {
@@ -341,8 +343,7 @@ body:has(#jmGallery[open]) {
 .jgTime li div {
   flex-wrap: wrap;
   font:
-    13px/1.5 system-ui,
-    sans-serif;
+    13px/1.5 var(--sans);
   gap: 3px 10px;
   color: #abc1b9;
 }
@@ -355,8 +356,7 @@ body:has(#jmGallery[open]) {
 }
 .jgTime blockquote {
   font:
-    16px/1.75 system-ui,
-    sans-serif;
+    16px/1.75 var(--sans);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin-top: 4px;
@@ -652,8 +652,7 @@ body:has(#jmGallery[open]) {
 #jmGate h2 {
   color: #f8d596;
   font:
-    normal clamp(22px, 5vw, 33px)/1.55 brush,
-    var(--kai);
+    normal clamp(22px, 5vw, 33px)/1.55 var(--kai);
   margin: 6px 0 12px;
 }
 #jmGate small {

@@ -48,16 +48,16 @@
     8727436: '传功堂说自己来得早，戒律堂说自己走得晚。暖妹问谁来关门，二位齐说，门别关。',
     12899567: '山上只写「某个人」，山下只送啸月台。快马不识字，倒认得路。',
     9088841: '焚香谷的炉火烧了半宿，来添炭的人没等到，倒等到谷主从留灯渡捎来的晚安。',
-    11518380: '徐哥说自己只是来文文这儿看戏的。到了月底，我想问他收茶钱，文文却提醒我，先把人家上台唱戏的钱结了。',
+    11518380: '徐哥说来子墨楼只为看戏。月底茶博士来收茶钱，文文拦住他，先把人家上台唱戏的钱结了。',
     12512098: '锦鳞道人说，铃响便搬家。守门童子从此不敢在廊下挂风铃。',
-    182102: '罡哥刚进大舅哥的直播间，就找我商量一件事。今天这页记录，能不能别寄给暖妹？',
-    9046690: '小畅替宝姐守灶，牛汁哥替逍遥阁听戏。炉上茶才响，两本新戏已开张。'
+    182102: '罡哥才到白发台，就往观微峰捎了封急信。今日这页，能不能别寄给暖妹？',
+    9046690: '小畅替宝姐守灶，牛汁哥替逍遥阁听戏。壶里的水还没开，两出新戏都唱到第二折了。'
   };
   function modes(mode) {
     return `<div class="tjMode" role="group" aria-label="诸峰榜目">${[
-      ['', '香火榜', '按弹幕量'],
+      ['', '香火榜', '按传音数'],
       ['crowd', '人气榜', '按门人数'],
-      ['pairs', '同日同游', '谁常碰面']
+      ['pairs', '同日同游', '按同游次数']
     ]
       .map(
         ([key, title, note]) =>
@@ -72,8 +72,8 @@
   function pairRows(root, period, remember) {
     const pairs = JMStats.periods[period].pairs;
     let page = remember.page || 0;
-    root.innerHTML = `<div class="tjPairHead"><p>两人同一天在同一房间都发过弹幕，记一次。一天同游三间，记三次。<br>仅看日期和房间，不能据此判断两人同时在线或互相接话。</p>
-   <label>看谁的同行榜<select class="tjChoice"><option value="">全部门人</option>${JMStats.periods[period].rows.map((r) => `<option value="${r.i}">${esc(getName(r.i))}</option>`).join('')}</select></label></div>
+    root.innerHTML = `<div class="tjPairHead"><p>两人同一天在同一间房都留过话，便算同游一次。同日同游三间，记三次。<br>这里只看日期和房间。两人未必同时在场，也未必彼此搭过话。</p>
+   <label>看谁的同游榜<select class="tjChoice"><option value="">全部门人</option>${JMStats.periods[period].rows.map((r) => `<option value="${r.i}">${esc(getName(r.i))}</option>`).join('')}</select></label></div>
    <div class="tjPairList"></div>`;
     const box = root.querySelector('.tjPairList'),
       select = root.querySelector('select');
@@ -91,7 +91,7 @@
       <small>最常同游　${esc(room(id))} · ${count} 天</small>
       <button class="tjBtn" data-pair="${a},${b}">比一比</button></div>`
           )
-          .join('') || '<p>本月尚无同行记录。</p>'
+          .join('') || '<p>这段日子尚无同游记录。</p>'
       }</div>${pager(view.length, page)}`;
     }
     paint();
@@ -116,10 +116,10 @@
     const title = place(id) || '山外来客';
     return `<div class="tjPeakHero" ${art ? `style="--tjPic:url('${esc(new URL(jmAsset(art), document.baseURI).href)}')"` : ''}>
     <small>${esc(title)}　／　${cast.length} 位门人</small><h2>${esc(room(id))}</h2>
-    <strong>${fmt(total)} <small>条弹幕</small></strong>${tale(id)}
+    <strong>${fmt(total)} <small>条传音</small></strong>${tale(id)}
    </div><div class="tjPeakCopy">
     ${remarks[id] ? `<p><b>观微批曰</b>${esc(remarks[id])}</p>` : ''}
-    <p>${regulars.length ? `有 <b>${regulars.length}</b> 位门人在此发言最多，含并列。` : '此地有客过，尚非诸位首选。'}</p>
+    <p>${regulars.length ? `有 <b>${regulars.length}</b> 位门人把最多的传音留在此处，含并列。` : '这里有人来过，各人传音最多的地方却都在别处。'}</p>
     <div class="tjSegment" aria-hidden="true">${cast.map(({ count }, i) => `<span style="width:${(count / total) * 100}%;--swatch:${i % 5}"></span>`).join('')}</div>
     <div class="tjCensus">${cast.map(({ i, count }) => `<button data-ming="${i}"><span>${portrait(i)}${esc(getName(i))}</span><b>${fmt(count)} 条</b><em>${count > 0 && count * 1000 < total ? '&lt;0.1%' : percent(count / total)}</em></button>`).join('')}</div>
    </div>`;
@@ -142,7 +142,7 @@
     let page = 0,
       selected = sites[0];
     host.innerHTML = `<div class="tjSearchHead"><strong>${sites.length} 间房有记录</strong>
-   <label>${icon('search')}<input type="search" autocomplete="off" aria-label="查找房间或门人" placeholder="搜主播、山门或门人"></label></div>
+   <label>${icon('search')}<input type="search" autocomplete="off" aria-label="查找房间或门人" placeholder="搜房名、山门或门人"></label></div>
    <div class="tjSites"><section class="tjRidge"></section><section class="tjPeakDetail" tabindex="-1" aria-label="房间详情"></section></div>`;
     const box = host.querySelector('.tjRidge'),
       input = host.querySelector('input'),

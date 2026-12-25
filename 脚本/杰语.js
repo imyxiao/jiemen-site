@@ -23,15 +23,17 @@
         add(art, a.preview || '素材/' + a.image, a.mini, a.title, { play: i + 1, seat: a.seat });
       }
     });
-    for (const a of plates) {
-      add(a.art, '素材/' + a.thumb, a.mini, a.title, { plate: a.id, title: a.title, seat: a.seat });
-    }
+    const addPlate = a => add(a.art, '素材/' + a.thumb, a.mini, a.title,
+      { plate: a.id, title: a.title, seat: a.seat, label: a.label });
+    plates.filter(a => !a.issue).forEach(addPlate);
     // 旧画序号已用于分享链接。新画只在各册末尾追加，不按题名重排。
     for (const a of mirrors) {
       if (a.room !== s.room) continue;
       mirrorRoutes.set(a.id, '#' + riverKey(i, 0, rows.size));
       add(a.art, a.preview, a.mini, a.title, { mirror: a });
     }
+    // 邸报专绘接在首批镜中人之后，旧链接仍指向旧画。
+    plates.filter(a => a.issue).forEach(addPlate);
     return [...rows.values()];
   });
   const host = (i) =>
@@ -63,20 +65,20 @@
         )
       ),
     index:
-      () => `<section class="jaIndex"><h2>主播画册</h2><button type="button" data-stage="gallery" data-host-list>全部主播 · ${new Set(archive.outings.map((a) => a.room)).size} 位 →</button>
+      () => `<section class="jaIndex"><h2>五境画册</h2><button type="button" data-stage="gallery" data-host-list>全部山头 · ${new Set(archive.outings.map((a) => a.room)).size} 处 →</button>
       <div>${stories.map((s, i) => shortcut(i)).join('')}</div>${newPaintings(mirrors)}</section>`
   };
   function caption(i, n) {
     const item = albums[i][n];
     const who = item.seat ? people[item.seat - 1]?.title : '';
-    const label = item.mirror ? '镜中人 · ' + item.mirror.id : (who ? who + '与' : '') + host(i);
+    const label = item.mirror ? '镜中人 · ' + item.mirror.id : item.label || (who ? who + '与' : '') + host(i);
     const original = esc(jmAsset('素材/' + item.art));
     const ext = item.art.split('.').pop();
     return `<div class="jaLabel"><small>${esc(label)}　·　${n + 1} / ${albums[i].length}</small><b>${esc(item.title)}</b></div>
       <div class="jaActions">
       ${item.mirror ? `<a data-ja-link href="#${esc(item.mirror.route)}">读画中事</a>` : ''}
       ${item.plate ? '<button data-plate="' + item.plate + '">这幅画的故事</button>' : ''}
-      ${item.play ? '<button data-dp="' + (item.play - 1) + '">猜这句弹幕</button>' : ''}
+      ${item.play ? '<button data-dp="' + (item.play - 1) + '">猜这句原话</button>' : ''}
       <a href="${original}" target="_blank" rel="noopener">看原图 ↗</a>
       <a href="${original}" download="${esc(label + '_' + item.title + '.' + ext)}">保存原图 ↓</a></div>
       ${item.mirror?.caption ? `<p class="jaCaption">${esc(item.mirror.caption)}</p>` : ''}`;
@@ -244,7 +246,7 @@
       esc(act.name) +
       '</h3><p>' +
       act.body.split(/\n+/).map(esc).join('</p><p>') +
-      '</p></article><div class="jmOriginal"><h4>这一段的弹幕原话</h4>' +
+      '</p></article><div class="jmOriginal"><h4>本折原笺</h4>' +
       q
         .map((v) => '<div class="jmEvidence"><small>' + author(v.p) + '</small>' + quote(v, true) + '</div>')
         .join('') +
@@ -284,7 +286,7 @@
         esc(s.title) +
         '</h2><p>' +
         esc(s.rhyme) +
-        '</p><small>故事和插画是想象的。每一折后面，都能看到当时的弹幕。</small>' +
+        '</p><small>画中人与事，容观微添几笔。每折末尾附上原笺，任君对读。</small>' +
         (s.room === '8727436' ? '<button data-gate>放大方印 · 此路通何处？</button>' : '') +
         '</div></div>' +
         frame(i, page) +

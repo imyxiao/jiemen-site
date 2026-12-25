@@ -7,7 +7,7 @@
   const room = (id) => String(JMTian.room(String(id)) || JMStats.rooms[id] || id);
   const pairKey = (a, b) => (a < b ? a + '/' + b : b + '/' + a);
   const lines = {
-    0: '杰哥披上隐身衣，特来公屏知会一声',
+    0: '杰哥披上隐身衣，特意敲锣知会一声',
     1: '罡哥五色幡一挥，五道分身抢着认领第一深情',
     3: '烟皇添了半炉香，怕风吹冷渡头那盏灯',
     4: '温华抱剑立在楼前，连剑穗都快垂成一个问号',
@@ -31,7 +31,7 @@
       '二人争执三日，未分高下。暖妹登堂，只说了一句「今天不播」，二人同时闭关。'
     ],
     '0/1': [
-      '祖师一念起，副座五身忙。',
+      '祖师才动念，五影已争先。',
       '杰哥只说了半句想念，罡哥五道分身已各接一句。族长听完沉吟半晌，悄悄把其中两句抄走了。'
     ],
     '0/5': [
@@ -39,7 +39,7 @@
       '杰哥写了个开头便去等晚霞。待他回来，阿绿的弟子连这处留白都讲到了第三层。'
     ],
     '0/6': [
-      '一人教人低头，一人偏要抬头。',
+      '一人低头递帖，一字抬头过关。',
       '杰哥低头递上新经。CS哥一尺拦住，旁的都好商量，Jered 头一个字母得先站起来。'
     ],
     '0/9': [
@@ -47,7 +47,7 @@
       '杰哥教小畅用心听。小畅依言吹哨三声，山下没听见，祖师倒隔着三道山门应了。'
     ],
     '0/11': [
-      '一卷才题字，三更又响铃。',
+      '一卷还无字，三更又响铃。',
       '杰哥把无字天书递给半梦道人，原想躲过今夜一课。半梦翻到背面，问这处留白明日几时讲。'
     ],
     '0/17': [
@@ -56,11 +56,11 @@
     ],
     '3/4': [
       '炉中留一炷，楼下立三更。',
-      '烟皇怕灯灭，温华怕楼空。守夜的更夫收了梆子，这两位若都回去了，再来叫我。'
+      '烟皇怕灯灭，温华怕楼空。守夜的更夫收了梆子，交代道「这两位若都回去了，再来叫我」。'
     ],
     '5/17': [
       '令箭飞得快，算盘追得紧。',
-      '阿绿在倾云阙前连发三令，苏少从袖中摸出金算盘。传功堂这才想起，令旗包邮，讲义到付。'
+      '阿绿在倾云阙前连发四令，苏少拨了四颗算珠。堂主问算什么，苏少递来一张单子。传令的马，草料钱得另算。'
     ],
     '6/17': [
       '戒尺量字，算盘量银。',
@@ -93,9 +93,9 @@
       punch = '绕了半天江湖，常坐的竟是同一张茶桌。';
     else if (a.active === b.active) punch = '出勤簿上分不出高下，掌门只好查字迹。';
     else if ((a.active - b.active) * (a.total - b.total) < 0)
-      punch = '一位来得勤，一位话多。我这做记录的，能不能领两份工钱？';
-    else if (a.day && a.day === b.day) punch = '两位赶在同一天开讲，苦了执笔郎。';
-    else if (a.night + b.night > (a.total + b.total) / 4) punch = '两位夜里都忙，判官先告个瞌睡假。';
+      punch = '一位来得勤，一位说得多。观微讨了双份笔墨钱。';
+    else if (a.day && a.day === b.day) punch = '两位赶在同一天开讲，观微只得左右开弓。';
+    else if (a.night + b.night > (a.total + b.total) / 4) punch = '夜话占了四分之一还多，判官先告个瞌睡假。';
     else
       punch = [
         '这场没伤刀剑，倒是写秃了三支笔。',
@@ -140,13 +140,13 @@
     const pair = sheet.pairs.find(([x, y]) => pairKey(x, y) === pairKey(left, right));
     const met = { count: pair?.[2] || 0, room: pair?.[3] ? room(pair[3]) : '', days: pair?.[4] || 0 };
     const metrics = [
-      ['弹幕条数', (s) => s.total],
+      ['传音总数', (s) => s.total],
       ['发言天数', (s) => s.active],
       ['到访房间', (s) => s.rooms.length],
       ['单日最多', (s) => s.peak],
       ['凌晨发言', (s) => s.night],
-      ['每条字数', (s) => (s.total ? s.chars / s.total : null)],
-      ['首房占比', (s) => (s.total && s.rooms[0] ? (100 * s.rooms[0][1]) / s.total : null)]
+      ['平均字数', (s) => (s.total ? s.chars / s.total : null)],
+      ['常驻占比', (s) => (s.total && s.rooms[0] ? (100 * s.rooms[0][1]) / s.total : null)]
     ].map(([label, read], i) => {
       const values = sides.map(read);
       const max = Math.max(...values, 1);
@@ -206,10 +206,10 @@
       verdict
     } = data;
     const note = !met.count
-      ? '本期未记同日同房。'
+      ? '这段日子，未见同游记录。'
       : met.room && met.days
-        ? `${esc(met.room)}房里最常相逢 · 共 ${fmt(met.days)} 天`
-        : '这几天，他俩都在这里发过弹幕。';
+        ? `最常同游　${esc(met.room)} · ${fmt(met.days)} 天`
+        : '同日同游，未必同时到访。';
     const homePair = a.i === east && b.i === west;
     const panel = document.createElement('section');
     panel.className = 'jmDuel';
@@ -219,19 +219,19 @@
         <button class="duSeal" data-duel-swap aria-label="调换左右两席" title="调换左右两席">${emblem}<b>斗</b><span>⇄</span></button>
       </div>
       <div class="duToolbar">
-        <h2>${JMTian.periodName(period)} · 两人共 ${fmt(a.total + b.total)} 条</h2>
+        <h2>${JMTian.periodName(period)} · 两人共 ${fmt(a.total + b.total)} 条传音</h2>
         <div class="duCommands"><button class="tjBtn" data-duel-lot>另抽两人</button><button class="tjBtn primary" data-duel-png>下载对决海报</button></div>
       </div>
       <div role="status" class="duStatus"></div>
       <div class="duRuling"><div><span>观微批曰</span>宗门戏作</div><p><strong>${esc(verdict[0])}</strong>${esc(verdict[1])}</p></div>
       <div class="duFacts">
-        <div class="duMeet"><h3>同日同房 <b>${fmt(met.count)}</b> 次</h3><span>${note}</span></div>
-        <p>同一天在同一房间各有发言，计一次。同日不同房分别计，未必同时在场。</p>
+        <div class="duMeet"><h3>同日同游 <b>${fmt(met.count)}</b> 次</h3><span>${note}</span></div>
+        <p>两人同一天在同一间房都留过话，记一次同游。同日同游几间便记几次，未必同时在场。</p>
         <div class="duTable" aria-label="${esc(a.name)}和${esc(b.name)}的发言对比">
           <h3><span>${esc(a.name)}</span>七项对读<span>${esc(b.name)}</span></h3>
           ${metrics.map(statsLine).join('')}
         </div>
-        <p>凌晨取 0 至 5 时。每条字数取平均，不计空白。首房占比为发言最多的一个房间所占条数比例。横条只在同一项内比较。</p>
+        <p>每条发言记作一次传音。凌晨从零点算到六点前。平均字数不计空格和换行。常驻占比看发言最多的那一间占本人总数的几成。横条只比同一项。</p>
         <h3 class="duSub">常去房间 <small>各取发言最多的三间 · 单位为条</small></h3>
         <div class="duRooms">${rooms(a)}${rooms(b)}</div>
         <div class="duAgain"><button class="tjBtn" data-duel-lot>另抽两人</button>${homePair ? '' : '<button class="tjBtn" data-duel-home>回看阿绿与CS哥</button>'}
@@ -444,8 +444,8 @@
     write(sentence.slice(split).join(''), 600, 977, 36, '#f1e3c8', 'center', serif, 997);
     c.fillStyle = '#07191da8';
     c.fillRect(78, 1032, 1044, 545);
-    const meet = met.count && met.room ? ` · ${met.room}房最多，${fmt(met.days)} 天` : '';
-    write(`同日同房 ${fmt(met.count)} 次${meet}`, 600, 1084, 37, gold, 'center', serif, 965, 600);
+    const meet = met.count && met.room ? ` · ${met.room}最多，${fmt(met.days)} 天` : '';
+    write(`同日同游 ${fmt(met.count)} 次${meet}`, 600, 1084, 37, gold, 'center', serif, 965, 600);
     write('同一天在同一房间各有发言计一次，未必同时在场', 600, 1134, 27, grey);
     line(117, 1174, 1083, 1174);
     metrics.forEach((m, i) => {
@@ -459,7 +459,7 @@
         line(start, y, start + run * m.lengths[k], y, tones[k], 9);
       });
     });
-    banner(1624, '常去房间 · 弹幕条数', 207);
+    banner(1624, '常去房间 · 传音总数', 207);
     line(600, 1674, 600, 1795);
     sides.forEach((s, k) => {
       const x = k ? 659 : 121;
@@ -471,7 +471,7 @@
       });
     });
     line(100, 1822, 1100, 1822);
-    write('据收录弹幕汇总 · 凌晨为北京时间 0 至 5 时 · 首房按条数占比', 600, 1863, 27, grey);
+    write('一条发言算一次传音 · 凌晨为北京时间零点到六点前', 600, 1863, 27, grey);
     return canvas.toDataURL('image/png');
   }
 

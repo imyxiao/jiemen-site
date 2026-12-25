@@ -20,7 +20,7 @@ body[data-page='2'] #nwSayings {
   border-radius: 9px 3px;
   color: #fff1cc;
   background:
-    linear-gradient(95deg, #402118f5, #552a20e8 42%, #26322cc9 80%),
+    linear-gradient(95deg, #153737, #164240f0 42%, #162c29ad 80%),
     var(--art) 70% 60% / cover;
   text-align: left;
 }
@@ -130,18 +130,18 @@ body.hasNews #shelf {
   min-width: 0;
 }
 .nwSheet {
-  --ink: #243636;
-  --jade: #164744;
-  --vermilion: #993f2f;
-  --nwLine: #7b563d47;
-  --nwMuted: #5f6459;
-  --nwPaper: #faf4e3;
-  background-color: #f6efdc;
-  background-image:
-    radial-gradient(ellipse at 12% 12%, #ffffff70, transparent 48%),
-    repeating-linear-gradient(87deg, transparent 0 4px, #8b5e2910 5px, transparent 6px),
-    repeating-linear-gradient(1deg, #99632607 0 1px, transparent 1px 4px);
-  border-radius: 4px;
+  --jade: #a4dfcd;
+  --vermilion: #ffa78a;
+  --nwLine: #bdc7ac47;
+  --nwMuted: #b1c8c1;
+  --nwPaper: #132f30;
+  --nwCard: #183a3a;
+  background:
+    radial-gradient(ellipse at 12% 0%, #2d605034, transparent 44%),
+    linear-gradient(115deg, #102829, #0a1e21 80%);
+  background-color: #0d2325;
+  border: 1px solid var(--nwLine);
+  border-radius: 8px;
   color: var(--ink);
   font: 1.1rem/1.8 var(--serif);
   position: relative;
@@ -165,11 +165,11 @@ body.hasNews #shelf {
   cursor: default;
 }
 .nwSheet :focus-visible {
-  outline: 3px solid #bd641c;
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 .nwSheet :where(button:hover:not(:disabled)) {
-  color: #9e3e26;
+  color: var(--gold);
 }
 .nwSheet :is(input, select) {
   max-width: 100%;
@@ -177,15 +177,15 @@ body.hasNews #shelf {
   min-height: 44px;
   border: 1px solid #8c765b91;
   border-radius: 5px;
-  background: #fffcf2;
-  color: #224541;
+  background: var(--nwPaper);
+  color: var(--ink);
   padding: 7px 10px;
   font: 500 max(16px, 1rem)/1.5 var(--sans, sans-serif);
 }
 .nwSheet small,
 .nwInfo {
   font: 400 max(14px, 0.9rem)/1.65 var(--sans, sans-serif);
-  color: #606457;
+  color: var(--nwMuted);
 }
 .nwSheet img {
   display: block;
@@ -203,7 +203,7 @@ body.hasNews #shelf {
     linear-gradient(90deg, #102b2de8, #102b2de6 36%, #102b2d6e 72%, #132a2d66),
     var(--art) right 53% / cover;
   border: 1px solid #ffffff38;
-  border-radius: 4px 4px 0 0;
+  border-radius: 7px 7px 0 0;
 }
 .nwHead:before {
   content: '';
@@ -288,7 +288,7 @@ body.hasNews #shelf {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   padding: 0 2%;
-  background: #e9dfc7;
+  background: var(--nwPaper);
   border-bottom: 3px double #8d7758;
 }
 .nwTabs button {
@@ -296,16 +296,17 @@ body.hasNews #shelf {
   min-height: 54px;
   font: 600 1.08rem/1.35 var(--serif);
   letter-spacing: 0.05em;
-  color: #2a4641;
+  color: var(--ink);
 }
 .nwTabs button[aria-pressed='true'] {
-  background: #913927;
+  background: #a34431;
   color: #fff1cf;
+  box-shadow: inset 0 -2px #efbf84;
 }
 .nwTabs button[aria-pressed='false']:hover,
 .nwSerial button[aria-pressed='false']:hover {
-  background: #36270912;
-  color: #9c371e;
+  background: #edb98324;
+  color: var(--gold);
 }
 .nwInside {
   padding: clamp(18px, 3vw, 40px) 4%;
@@ -336,7 +337,7 @@ body.hasNews #shelf {
   gap: 12px;
 }
 .nwEye {
-  color: #903b29;
+  color: var(--vermilion);
   font: 600 1rem/1.6 var(--serif);
   letter-spacing: 0.12em;
 }
@@ -344,7 +345,7 @@ body.hasNews #shelf {
   content: '';
   width: 8px;
   height: 8px;
-  background: #a0422c;
+  background: var(--vermilion);
   transform: rotate(45deg);
   flex: none;
 }
@@ -358,7 +359,7 @@ body.hasNews #shelf {
 .nwInside h2 {
   font: 700 clamp(28px, 2.5vw, 42px)/1.42 var(--serif);
   margin: 14px 0 8px;
-  color: #163d38;
+  color: var(--gold);
   letter-spacing: 0.035em;
   text-wrap: balance;
 }
@@ -367,7 +368,7 @@ body.hasNews #shelf {
 }
 .nwCredit {
   font: 500 0.94rem/1.7 var(--sans, sans-serif);
-  color: #626459;
+  color: var(--nwMuted);
   margin: 0 0 18px;
 }
 .nwCredit i {
@@ -388,15 +389,18 @@ body.hasNews #shelf {
   padding: 17px 2px 6px;
   margin-top: 14px !important;
   align-items: start;
-  border-top: 1px dashed #a75b463e;
-  color: #883827;
+  border-top: 1px dashed #ffa78a80;
+  color: var(--vermilion);
   font: 600 1.08rem/1.85 var(--kai);
 }
 .nwInk b {
+  flex: none;
+  line-height: 1.35;
+  padding: 3px;
   font-size: 14px;
-  color: #9b3c28;
+  color: var(--vermilion);
   background: transparent;
-  outline: 1px solid #9b3c28;
+  outline: 1px solid var(--vermilion);
   outline-offset: 1px;
   margin: 3px;
 }
@@ -407,11 +411,11 @@ body.hasNews #shelf {
   overflow: hidden;
   border-radius: 4px;
   box-shadow: 0 0 0 1px #83614352;
-  background: #e6d6ae;
+  background: var(--nwPaper);
 }
 .nwPrint img {
   width: 100%;
-  aspect-ratio: 1.96;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: 50% 34%;
 }
@@ -437,7 +441,7 @@ body.hasNews #shelf {
   text-decoration: underline;
   text-underline-offset: 4px;
   font: 600 0.96rem var(--serif);
-  color: #86402c;
+  color: var(--vermilion);
 }
 .nwLines > div:not(.nwWitness) {
   display: flex;
@@ -450,12 +454,12 @@ body.hasNews #shelf {
 .nwLines time,
 .nwWitness time {
   font: 500 0.91rem/1.6 var(--sans, sans-serif);
-  color: #695738;
+  color: var(--gold);
 }
 .nwLines p,
 .nwWitness q {
   white-space: pre-wrap;
-  color: #17423d;
+  color: var(--jade);
   font: 600 1.04rem/1.7 var(--serif);
 }
 .nwProbe .nwInfo {
@@ -467,9 +471,9 @@ body.hasNews #shelf {
   padding: 9px;
   min-height: 44px;
   border-radius: 3px;
-  border: 1px solid #96392380;
-  background: #f4ddbc90;
-  color: #923a25;
+  border: 1px solid #ffa78a80;
+  background: #edb98324;
+  color: var(--vermilion);
   font: 600 1.02rem/1.5 var(--serif);
 }
 .nwParen strong {
@@ -479,7 +483,7 @@ body.hasNews #shelf {
   padding: 2px 0 2px 4px;
 }
 .nwAside {
-  color: #843b2c;
+  color: var(--vermilion);
   text-align: center;
   padding: 12px 5px;
   font: 600 1.06rem/1.7 var(--kai);
@@ -504,16 +508,16 @@ body.hasNews #shelf {
 }
 .nwFoot {
   padding: 12px 4%;
-  background: #e9dfc5;
+  background: var(--nwPaper);
   font: 500 0.93rem/1.65 var(--serif);
-  color: #67593e;
+  color: var(--nwMuted);
 }
 .nwSection {
   margin-bottom: 20px;
 }
 .nwSection p {
   font: 500 1rem/1.78 var(--serif);
-  color: #555c4c;
+  color: var(--nwMuted);
 }
 .nwPerson {
   font-weight: 600;
@@ -554,7 +558,7 @@ body.hasNews #shelf {
 .nwInBrief {
   margin-block: 30px;
   padding: 17px 0;
-  border-block: 3px double #89795688;
+  border-block: 3px double var(--nwLine);
   gap: 0;
 }
 .nwInBrief button {
@@ -562,7 +566,7 @@ body.hasNews #shelf {
   gap: 3px;
   text-align: left;
   padding: 4px 9%;
-  color: #18453d;
+  color: var(--jade);
 }
 .nwInBrief button + button {
   border-left: 1px solid var(--nwLine);
@@ -571,12 +575,12 @@ body.hasNews #shelf {
   font-size: 1.32rem;
 }
 .nwInBrief span {
-  color: #893d2a;
+  color: var(--vermilion);
   font-size: 1rem;
 }
 .nwMoves section,
 .nwLinesList article {
-  background: #fffaf05e;
+  background: var(--nwCard);
   border: 1px solid var(--nwLine);
   padding: 20px;
   border-radius: 3px;
@@ -589,7 +593,7 @@ body.hasNews #shelf {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  color: #923f2b;
+  color: var(--vermilion);
 }
 .nwMoves section > p,
 .nwLinesList article > p {
@@ -628,7 +632,7 @@ body.hasNews #shelf {
   margin-bottom: 8px;
 }
 .nwTile small {
-  color: #874331;
+  color: var(--vermilion);
 }
 .nwTile b {
   display: block;
@@ -638,14 +642,14 @@ body.hasNews #shelf {
   justify-content: center;
   gap: 32px;
   margin: 38px auto 8px;
-  color: #163f3d;
+  color: var(--jade);
   font: 600 1.12rem/1.8 var(--kai);
 }
 .nwColophon .nwTower {
-  color: #875635;
+  color: var(--gold);
 }
 .nwColophon b {
-  color: #8d3827;
+  color: var(--vermilion);
 }
 .nwSerial {
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -654,14 +658,14 @@ body.hasNews #shelf {
 }
 .nwSerial button {
   border: 1px solid var(--nwLine);
-  background: #fffffc52;
+  background: var(--nwCard);
   font: 600 1rem/1.35 var(--serif);
   padding: 10px 4px;
   min-height: 44px;
-  color: #143c3a;
+  color: var(--ink);
 }
 .nwSerial button[aria-pressed='true'] {
-  background: #194641;
+  background: #28615b;
   color: #f6e7c8;
 }
 .nwTale .nwEye {
@@ -904,7 +908,7 @@ body.hasNews #shelf {
     aspect-ratio: 1.4;
   }
   .nwPrint img {
-    aspect-ratio: 1.6;
+    aspect-ratio: 16 / 9;
   }
   .nwSerial {
     gap: 5px;
@@ -989,5 +993,68 @@ body.hasNews #shelf {
   .nwCap .nwEye:before {
     width: 6px;
     height: 6px;
+  }
+}
+
+.nwMenu {
+  display: none;
+}
+@media (max-width: 760px) {
+  .hasNews #tjGate .nwMenu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    color: var(--muted);
+    min-height: 40px;
+    padding: 4px 8px;
+    font: 500 var(--small)/1.5 var(--sans);
+  }
+  .nwMenu::after {
+    content: '展开 ＋';
+    color: var(--gold);
+  }
+  .nwMenu[aria-expanded='true']::after {
+    content: '收起 −';
+  }
+  .hasNews #tjGate .nwMenu[aria-expanded='false'] + .tjNav {
+    display: none;
+  }
+  .hasNews .nwSheet {
+    margin-top: 2px;
+  }
+  .nwLead > article,
+  .nwTale > article {
+    padding: 0;
+  }
+}
+
+/* 小屏将题图放在题名和正文之间，原笺仍按时刻连读。 */
+@media (max-width: 800px) {
+  .nwLead,
+  .nwTale {
+    gap: 0;
+  }
+  .nwLead > article,
+  .nwLead > .nwRight,
+  .nwTale > article,
+  .nwTale > section {
+    display: contents;
+  }
+  .nwLead .nwPrint,
+  .nwTale .nwPrint {
+    order: 1;
+    margin: 2px 0 16px;
+  }
+  .nwLead :is(.nwProse, .nwInk),
+  .nwTale :is(.nwProse, .nwInk) {
+    order: 2;
+  }
+  .nwProbe,
+  .nwTale > section > :not(.nwPrint) {
+    order: 3;
+  }
+  .nwProbe {
+    margin-top: 8px;
   }
 }

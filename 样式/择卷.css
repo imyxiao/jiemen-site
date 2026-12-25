@@ -15,11 +15,6 @@ body select:not([size], [multiple], [data-duel-side]) {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-body .nwSheet select:not([size], [multiple]) {
-  color-scheme: light;
-  --choice-light: #8c501f;
-  --choice-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2.5 6.8 9 12.6l6.5-5.8' fill='none' stroke='%238c501f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 4 11.1 6.1 9 8.2 6.9 6.1Z' fill='%238c501f'/%3E%3C/svg%3E");
-}
 body select:not([size], [multiple], [data-duel-side]):is(:focus-visible, :hover):enabled {
   border-color: var(--choice-light);
 }

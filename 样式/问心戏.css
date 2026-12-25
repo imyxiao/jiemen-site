@@ -35,8 +35,7 @@
 .jdPromo small,
 .jdPromo em {
   font:
-    14px/1.6 system-ui,
-    sans-serif;
+    14px/1.6 var(--sans);
   color: #e7d7ba;
 }
 .jdPromo b {
@@ -63,14 +62,12 @@
 .jdTheatre em,
 .jdTheatre i {
   font:
-    14px/1.6 system-ui,
-    sans-serif;
+    14px/1.6 var(--sans);
   color: #b3ccc3;
 }
 .jdTheatre h2 {
   font:
-    normal clamp(30px, 3.4vw, 44px)/1.4 brush,
-    var(--serif);
+    normal clamp(30px, 3.4vw, 44px)/1.4 var(--kai);
   margin: 5px 0;
   color: #ffe1ac;
 }
@@ -92,8 +89,7 @@
   flex-wrap: wrap;
   margin: 5px 0 17px;
   font:
-    15px/1.6 system-ui,
-    sans-serif;
+    15px/1.6 var(--sans);
 }
 .jdFoot button,
 .jdFoot a {
@@ -190,8 +186,7 @@ article:has(.jdReveal) .jdPanel p {
   word-break: break-word;
   white-space: pre-wrap;
   font:
-    16px/1.65 system-ui,
-    sans-serif;
+    16px/1.65 var(--sans);
 }
 .jdChoices i {
   flex: none;
@@ -218,8 +213,7 @@ article:has(.jdReveal) .jdPanel p {
 .jdReveal blockquote {
   white-space: pre-wrap;
   font:
-    16px/1.8 system-ui,
-    sans-serif;
+    16px/1.8 var(--sans);
   overflow-wrap: anywhere;
 }
 .jdReveal {
@@ -240,7 +234,7 @@ article:has(.jdReveal) .jdPanel p {
   padding-top: 8px;
   border-top: 1px solid var(--line);
   color: #bcd2c8;
-  font: 15px/1.6 system-ui, sans-serif;
+  font: 15px/1.6 var(--sans);
 }
 .jdStory p {
   font: 18px/1.92 var(--serif);

@@ -6,14 +6,14 @@
   const nick = (i) => people[i].title;
   const eligible = data.rows.map((r) => r.i);
   const questions = {
-    journey: '自称斗鱼第一深情的修士，竟在 {n} 直播间留过传音。敢问这位道友是谁？',
-    heart: '翻遍满卷，此人有 {n} 的弹幕落在同一间房。谁摘了归心榜的魁首？',
-    volume: '谁一人便写下 {n} 弹幕，叫执笔人抄到换了三支笔？',
-    days: '榜上有人累计发言 {n}，几乎把山门当作了家。哪位最勤？',
-    burst: '一天留下 {n} 弹幕。谁让藏经阁一夜多装订了一册？',
-    night: '午夜至清晨六点，六个钟头里累计留下 {n} 弹幕。谁领夜行榜？',
+    journey: '自称「第一深情」的道友，竟在 {n} 房里留过话。是哪位云游高人？',
+    heart: '有位门人把 {n} 的传音都留在同一间房里。谁是归心榜榜首？',
+    volume: '谁一人便留下 {n} 传音，叫观微抄秃了三支笔？',
+    days: '勤修榜上，谁有整整 {n} 留下过传音，比其他门人都多？',
+    burst: '单日留下 {n} 传音。谁让藏经阁一夜多装订了一册？',
+    night: '只算每日零点到清晨六点前，累计竟有 {n} 传音。谁领夜行榜？',
     brief: '传音惜字如金，平均每条仅 {n}。这位最省笔墨的门人是谁？',
-    gold: '同样开口，有人进了聊天记录，有人进了课本。谁有 {n} 本人原话入选？'
+    gold: '谁有 {n} 原话入选语录阁，够弟子们抄满一本讲义？'
   };
   function add(ask, answer, proof, line, link, preferred = [], summit) {
     if (eligible.includes(answer)) pool.push({ ask, answer, proof, line, link, preferred, summit });
@@ -22,7 +22,7 @@
     const [win, second] = ranking(b);
     if (!win || !second || win.rank === second.rank) continue;
     let ask = questions[b.id].replace('{n}', win.value);
-    if (b.id === 'journey' && win.i !== 1) ask = '谁在 ' + win.value + ' 直播间留过传音，走的地方最多？';
+    if (b.id === 'journey' && win.i !== 1) ask = '谁在 ' + win.value + ' 房里留过话，走的地方最多？';
     const detail =
       b.id === 'burst' ? win.row.day + ' · ' : b.id === 'heart' ? room(win.row.rooms[0][0]) + ' · ' : '';
     add(
@@ -47,7 +47,7 @@
     if (!s?.cast[0] || s.cast[0].count === s.cast[1]?.count) continue;
     const win = s.cast[0];
     add(
-      `在${s.name}，哪位门人的弹幕最多，独占 ${fmt(win.count)} 条？`,
+      `${s.name}，谁在这里留下的传音最多，一人就有 ${fmt(win.count)} 条？`,
       win.i,
       `${s.name} · ${s.cast.length} 位门人共 ${fmt(s.total)} 条，${nick(win.i)}居首。`,
       line,
@@ -63,7 +63,7 @@
     const [first, second] = rows;
     if (!first.n || first.n === second.n) continue;
     add(
-      `谁最常把「${word}」写进弹幕，整卷共 ${first.n} 条？`,
+      `谁最爱说「${word}」，在 ${first.n} 条传音里都提到了它？`,
       first.i,
       `每条只算一次。${nick(first.i)}有 ${first.n} 条，${nick(second.i)}有 ${second.n} 条。`,
       {
@@ -79,9 +79,9 @@
   const [a, b, n, id, days] = data.pairs[0] || [];
   if (a !== undefined && n !== data.pairs[1]?.[2]) {
     add(
-      `全宗同日同房次数最多的一对，共 ${n} 次。其中一位是${nick(a)}，另一位是谁？`,
+      `同日到同一间房留过话，就算一次同游。谁与${nick(a)}同游了 ${n} 次，排在全门第一？`,
       b,
-      `两人同在${room(id)}发过弹幕的日子有 ${days} 天。同日多房分别计次，并非同时在线。`,
+      `有 ${days} 天，两人都在${room(id)}那儿留过话。同日同游几间便记几次，未必同时在场。`,
       '两人各走各的路，山门口卖鞋的倒以为他们约好了。',
       'peaks-pairs',
       eligible.filter((x) => x !== a)
@@ -159,7 +159,7 @@
     const tit = ['山门听客', '看榜学徒', '识人弟子', '听风判官', '慧眼长老', '天机神算'];
     function result() {
       return `<section class="tjFinish"><small>天机阁赐号</small><h2>${tit[score()]}</h2>
-       <p>五问答中 ${score()} 题。${score() === 5 ? '卦盘都没转，你先把人认全了。' : '错过的天机，都藏在卷下的判词里。'}</p>
+       <p>五问答中 ${score()} 题。${score() === 5 ? '卦盘都没转，你先把人认全了。' : '点开下方的题目，就知道哪一问猜岔了。'}</p>
        <button class="tjBtn primary" data-next-paper>另抽五问</button><button class="tjBtn" data-tj-go="ledger">查八榜</button></section>
        <div class="tjReview">${quiz.map((q, i) => `<details><summary>${hit(i) ? '中' : '失'}　${esc(q.ask)}</summary><p>${esc(nick(q.answer))}　·　${esc(q.proof)}</p><button class="tjBtn" data-ming="${q.answer}">看命簿</button></details>`).join('')}</div>`;
     }

@@ -258,7 +258,7 @@
   color: #b9f3d0;
   width: 22px;
   height: 24px;
-  font: 600 15px/1 sans-serif;
+  font: 600 15px/1 var(--sans);
 }
 .ordeal .paperMarks span:nth-child(5n) {
   margin-right: 8px;

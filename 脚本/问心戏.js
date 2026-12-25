@@ -42,7 +42,7 @@
       '</span><div><small>问心小戏　·　' +
       hanNumber(scenes.length) +
       '折</small><b>这一句，他真敢说？</b><em>' +
-      (played() ? notice() : '三选一，猜原话，听我讲讲缘由。') +
+      (played() ? notice() : '三句挑一句，猜他当时怎么答。') +
       '</em></div><i>' +
       icon('arrow') +
       '</i></button>'
@@ -74,7 +74,7 @@
     syncSolved();
     const next = scenes.findIndex((a) => !done(a));
     put(
-      '<small>问情谱　·　灯下听书</small><h2>这一句，他真敢说？</h2><p>看完故事，猜他当时发了哪句弹幕。三句里只有一句是真的，另外两句都是我编的。</p>' +
+      '<small>问情谱　·　灯下听书</small><h2>这一句，他真敢说？</h2><p>读到紧要处，先替他说一句。三句里，一句出自原笺，两句是观微添的戏。选完再揭晓。</p>' +
         total() +
         '<div class="jdFoot">' +
         (next >= 0
@@ -139,7 +139,7 @@
         '</small><blockquote>' +
         esc(line['发言']) +
         '</blockquote>' +
-        (solved[a.key] ? '<div class="jdPicked">你选的这句是我编的　' + esc(choices[solved[a.key]]) + '</div>' : '') +
+        (solved[a.key] ? '<div class="jdPicked">你选的这句出自演义　' + esc(choices[solved[a.key]]) + '</div>' : '') +
         '<p><b>观微批曰　</b>' +
         esc(a.quiz.answer) +
         '</p></div>'
@@ -168,7 +168,7 @@
     const body = answered
       ? '<div class="jdStory">' +
         a.story.map((x) => '<p>' + esc(x) + '</p>').join('') +
-        '</div><h3>当时的弹幕</h3>' +
+        '</div><h3>当时的原笺</h3>' +
         a.quotes.map(q).join('') +
         total() +
         '<div class="jdFoot">' +

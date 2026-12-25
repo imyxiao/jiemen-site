@@ -167,8 +167,7 @@ body[data-page='6'] .chapterHead {
 }
 body[data-page='6'] .chapterHead #partName {
   font:
-    normal clamp(2rem, 3.5vw, 3.3rem)/1.25 brush,
-    var(--kai);
+    normal clamp(2rem, 3.5vw, 3.3rem)/1.25 var(--kai);
 }
 .tjNav {
   display: grid;
@@ -390,8 +389,7 @@ body[data-page='6'] .chapterHead #partName {
 }
 .tjCrowner h2 {
   font:
-    normal clamp(31px, 2.6vw, 46px)/1.45 brush,
-    var(--kai);
+    normal clamp(31px, 2.6vw, 46px)/1.45 var(--kai);
 }
 .tjCrowner strong {
   font: 600 1.25rem var(--serif);
@@ -938,8 +936,7 @@ body[data-page='6'] .chapterHead #partName {
 }
 .tjPeakHero h2 {
   font:
-    normal clamp(25px, 2.9vw, 40px)/1.4 brush,
-    var(--kai);
+    normal clamp(25px, 2.9vw, 40px)/1.4 var(--kai);
   overflow-wrap: anywhere;
   max-width: 100%;
 }
@@ -1348,8 +1345,7 @@ body[data-page='6'] .chapterHead #partName {
 }
 .tjFinish h2 {
   font:
-    normal clamp(35px, 4vw, 56px)/1.7 brush,
-    var(--kai);
+    normal clamp(35px, 4vw, 56px)/1.7 var(--kai);
   color: #ffe0a2;
 }
 .tjFinish button {

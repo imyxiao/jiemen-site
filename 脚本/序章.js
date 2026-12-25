@@ -8,7 +8,7 @@
       K = U / 900;
     const rand = seed(1224),
       stars = Array.from({ length: 162 }, () => [rand(), rand(), rand(), rand()]);
-    const font = '"Kaiti SC","STKaiti","Songti SC",serif';
+    const font = getComputedStyle(document.documentElement).getPropertyValue('--kai').trim();
     function flight(t) {
       const k = clamp((t - 3.6) / 5.3);
       return [

@@ -4,17 +4,20 @@
     L = 66,
     R = W - L,
     span = R - L;
-  const jade = '#153f40',
-    ink = '#202f30',
-    gray = '#485e59',
-    red = '#9f372b';
-  const paper = '#f8efd8',
+  const jade = '#a4dfcd',
+    ink = '#e0ebe4',
+    gray = '#b6cbc3',
+    red = '#ffa78a',
+    stamp = '#a34431',
+    band = '#214947';
+  const paper = '#0d2325',
     ivory = '#fff6df',
-    gold = '#c79e64',
-    hair = '#bfae88';
-  const serif = '"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif';
-  const kai = '"Kaiti SC",STKaiti,KaiTi,' + serif;
-  const sans = '"PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+    gold = '#f4cf92',
+    hair = '#54716a';
+  const styles = getComputedStyle(document.documentElement);
+  const serif = styles.getPropertyValue('--serif').trim();
+  const kai = styles.getPropertyValue('--kai').trim();
+  const sans = styles.getPropertyValue('--sans').trim();
   const fmt = (n) => Number(n).toLocaleString('zh-CN');
   const change = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
   const date = (s) => s.slice(5).replace('-', '.');
@@ -28,15 +31,15 @@
     i < 16 ? '素材/画像.webp' : i === 16 ? '素材/掌帚使.webp' : people[i]?.portraitThumb || people[i]?.portrait;
   const landscape = '素材/横幅.webp';
 
-  function illustration(item) {
-    const qs = item.quotes.filter(selfQuote);
-    for (const [i, , id] of qs) {
-      const match = archive.outings.find((a) => a.seat === i + 1 && String(a.room) === String(id));
-      if (match?.thumb) return '素材/' + match.thumb;
-    }
-    const world = archive.heroines.find((a) => String(a.room) === String(qs[0]?.[2]));
-    return world?.preview;
+  // 创刊号的专绘与同游图共用画号。网页、目录和长卷使用同一幅画。
+  function artFor(issue, item) {
+    const [i, , rid] = item.quotes[0];
+    const id = issue.no === 1 && (item === issue.lead ? 37 : [1, 38, 5, 4, 16, 13][issue.stories.indexOf(item)]);
+    return archive.outings.find(a => a.id === id) ||
+      archive.outings.find(a => a.seat === i + 1 && a.room === rid) ||
+      archive.outings.find(a => a.room === rid) || archive.outings[0];
   }
+  const illustration = (issue, item) => '素材/' + artFor(issue, item).thumb;
   async function loadArt(issue) {
     const images = new Map();
     // 双击离线版时 file: 图片会污染画布，改用水墨山峦和名印，原文、排行照常排印。
@@ -44,7 +47,7 @@
     const sources = [
       landscape,
       ...issue.rows.filter((r) => eligible(r.i)).map((r) => photo(r.i)),
-      ...[issue.lead, ...issue.stories].map(illustration)
+      ...[issue.lead, ...issue.stories].map(item => illustration(issue, item))
     ];
     await Promise.all(
       [...new Set(sources.filter(Boolean))].map(
@@ -68,7 +71,7 @@
 
   function layout(c, issue, images, height) {
     const rows = issue.rows.filter((r) => eligible(r.i)).sort((a, b) => b.n - a.n || a.i - b.i);
-    const issueNo = '第' + hanNumber(issue.no) + '号';
+    const issueNo = issue.no === 1 ? '创刊号' : '第' + hanNumber(issue.no) + '期';
     const period = hanNumber(issue.dates.length) + '日';
     const font = (size, family, weight) => {
       c.font = weight + ' ' + size + 'px ' + family;
@@ -135,7 +138,7 @@
       c.save();
       c.translate(x, y);
       c.rotate(angle);
-      rect(-n / 2, -n / 2, n, n, red);
+      rect(-n / 2, -n / 2, n, n, stamp);
       frame(-n * 0.46, -n * 0.46, n * 0.92, n * 0.92, '#ffeed2', n * 0.022);
       const chars = [...s].slice(0, 4);
       if (chars.length === 4) {
@@ -198,8 +201,8 @@
         c.globalAlpha = 1;
         const fade = c.createLinearGradient(0, y, 0, y + h);
         fade.addColorStop(0, paper);
-        fade.addColorStop(0.24, '#f8efd860');
-        fade.addColorStop(0.7, '#f8efd811');
+        fade.addColorStop(0.24, '#0d232560');
+        fade.addColorStop(0.7, '#0d232511');
         fade.addColorStop(1, paper);
         rect(0, y, W, h, fade);
       }
@@ -223,14 +226,14 @@
     function ground() {
       rect(0, 0, W, height, paper);
       const shade = c.createLinearGradient(0, 0, W, 0);
-      shade.addColorStop(0, '#b77c3533');
+      shade.addColorStop(0, '#476c6020');
       shade.addColorStop(0.16, '#ecc59209');
-      shade.addColorStop(0.65, '#fffbe95c');
-      shade.addColorStop(1, '#9a612925');
+      shade.addColorStop(0.65, '#739c8408');
+      shade.addColorStop(1, '#739c8414');
       rect(0, 0, W, height, shade);
       let seed = issue.no + 17;
       const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      c.fillStyle = '#aa703516';
+      c.fillStyle = '#bbccb70a';
       for (let j = 0; j < height * 3; j++) c.fillRect(rng() * W, rng() * height, 1 + rng() * 8, 0.5 + rng());
       mountains(0, 328);
       mountains(height - 224, 224);
@@ -247,19 +250,19 @@
     }
     if (height) ground();
     rule(85, jade);
-    text('杰门山房　·　' + period + '一刊', L, 59, 26, jade, serif, 700, 410);
+    text('听风楼　·　' + period + '一刊', L, 59, 26, jade, serif, 700, 410);
     text(issue.start.replaceAll('-', '.') + ' — ' + date(issue.end), R, 59, 26, jade, sans, 600, 394, 'right');
     text(issueNo, W / 2, 59, 26, red, serif, 700, 180, 'center');
     const haze = c.createRadialGradient(W / 2, 196, 10, W / 2, 196, 435);
-    haze.addColorStop(0, '#f9f0dcee');
-    haze.addColorStop(0.72, '#f9f0dc70');
-    haze.addColorStop(1, '#f9f0dc00');
+    haze.addColorStop(0, '#0d2325ee');
+    haze.addColorStop(0.72, '#0d232570');
+    haze.addColorStop(1, '#0d232500');
     rect(43, 89, W - 86, 235, haze);
     disc(850, 173, 58, '#b8452fcd');
-    [...'杰门邸报'].forEach((ch, k) => text(ch, 292 + k * 153, 192, 142, jade, kai, 700, 148, 'center'));
+    [...'杰门邸报'].forEach((ch, k) => text(ch, 292 + k * 153, 192, 142, gold, kai, 700, 148, 'center'));
     seal('山门印信', 910, 236, 78, 0.065);
     center('山中' + period + '事　·　灯下一卷书', 291, 30, jade, serif, 630);
-    rect(33, 328, W - 66, 116, jade);
+    rect(33, 328, W - 66, 116, band);
     for (const [k, [label, value]] of [
       ['本期留笺', fmt(issue.total) + ' 条'],
       ['前期留笺', fmt(issue.prev) + ' 条'],
@@ -277,7 +280,7 @@
     function heading(title, desc) {
       y += 16;
       rule(y, jade, L, span, 3);
-      rect(L, y, 62, 66, jade);
+      rect(L, y, 62, 66, band);
       text(numeral(chapter++), L + 31, y + 33, 35, ivory, kai, 700, 50, 'center');
       text(title, L + 84, y + 35, 43, jade, serif, 700, 460);
       text(desc, R, y + 38, 27, gray, sans, 500, 427, 'right');
@@ -287,7 +290,7 @@
     function redNote(note) {
       if (!note) return;
       const first = y;
-      rect(L, y, 121, 43, red);
+      rect(L, y, 121, 43, stamp);
       text('观微朱批', L + 60, y + 22, 25, ivory, serif, 700, 111, 'center');
       y = body(note, y - 2, {
         x: L + 142,
@@ -306,7 +309,7 @@
       const [i, t, id, s] = q;
       const first = y;
       const ht = lines(s, span - 52, 35, kai, 600).length * 50 + 78;
-      rect(L, y, span, ht, '#e4e6ce');
+      rect(L, y, span, ht, '#183a3a');
       rect(L, y, 6, ht, jade);
       portrait(i, L + 40, y + 32, 46);
       text(name(i), L + 80, y + 32, 29, jade, serif, 700, 155);
@@ -330,16 +333,18 @@
         color: jade
       });
       y += 15;
-      const img = images.get(illustration(item));
+      const img = images.get(illustration(issue, item));
       const qs = item.quotes.filter(selfQuote);
       const x = lead ? L : R - 380;
       const base = y;
       const useArt = !!img || qs.length > 0;
       if (useArt) {
         c.save();
-        rect(x, y, 380, 254, '#e9ddbc');
+        rect(x, y, 380, 254, '#193835');
         if (img) {
-          c.drawImage(img, x, y, 380, 254);
+          const scale = Math.max(380 / img.width, 254 / img.height);
+          const w = 380 / scale, h = 254 / scale;
+          c.drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, x, y, 380, 254);
         } else {
           const cast = [...new Set(qs.map((q) => q[0]))].slice(0, 3);
           const d = cast.length === 1 ? 148 : 90;
@@ -374,11 +379,11 @@
       y += 19;
     }
 
-    heading('山门头条', '故事为演义　·　原笺照录');
+    heading('宗门头条', '故事为演义　·　原笺照录');
     article(issue.lead, true);
 
     heading(period + '留笺榜', '前期　' + range(issue.prevStart, issue.prevEnd));
-    rect(L, y, span, 55, jade);
+    rect(L, y, span, 55, band);
     const cols = [
       ['席', 32, 50],
       ['门人', 167, 177],
@@ -391,9 +396,9 @@
     for (const [label, x, w] of cols) text(label, L + x, y + 28, 28, ivory, serif, 700, w, 'center');
     y += 55;
     for (const [j, r] of rows.entries()) {
-      if (!(j % 2)) rect(L, y, span, 66, '#dedec582');
+      if (!(j % 2)) rect(L, y, span, 66, '#c7e6cf0c');
       const mid = y + 33;
-      if (j < 3) disc(L + 32, mid, 22, red);
+      if (j < 3) disc(L + 32, mid, 22, stamp);
       text(r.n ? r.rank || j + 1 : '—', L + 32, mid, 27, j < 3 ? ivory : gray, sans, 600, 39, 'center');
       portrait(r.i, L + 95, mid, 49);
       text(name(r.i), L + 132, mid, 30, jade, serif, 700, 128);
@@ -437,7 +442,7 @@
       }
     }
     if (issue.quotes.length) {
-      heading('名笺共赏', '弹幕原话　·　观微朱批');
+      heading('名笺共赏', '原笺照录　·　观微朱批');
       for (const { tag, q, note, context } of issue.quotes) {
         if (!selfQuote(q)) continue;
         if (context) y = body(context, y, { color: gray, size: 30, step: 45 }) + 11;
@@ -480,7 +485,7 @@
     }
     rule(y, jade, L, span, 3);
     center('杰 门 邸 报　·　' + issueNo + ' 完', y + 61, 36, jade, kai);
-    center('据收录弹幕编排　·　故事与批注皆为戏作', y + 119, 26, gray, serif);
+    center('观微真人执笔　·　原笺照录　·　故事与批注皆为戏作', y + 119, 26, gray, serif);
     return Math.ceil(y + 228);
   }
 
@@ -557,7 +562,7 @@
     document.body.append(dialog);
     dialog.showModal();
     try {
-      const art = await loadArt(issue);
+      const [art] = await Promise.all([loadArt(issue), document.fonts.ready]);
       if (!dialog.open) return;
       let blob;
       try {
@@ -584,5 +589,5 @@
       console.warn('邸报排印失败', error);
     }
   }
-  window.JMNewsPoster = { open };
+  window.JMNewsPoster = { open, artFor };
 })();

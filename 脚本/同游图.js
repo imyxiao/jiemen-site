@@ -29,7 +29,7 @@
     '<img src="' +
     esc(jmAsset((mode === 'fan' && miniatures.get(a.thumb)) || '素材/' + a.thumb)) +
     '" alt="' +
-    esc(nick(a) + '与' + a.host + ' · ' + a.title) +
+    esc((a.label || nick(a) + '与' + a.host) + ' · ' + a.title) +
     '" width="1536" height="1024" ' +
     (mode === 'detail' ? 'fetchpriority="high"' : 'loading="lazy"') +
     ' decoding="async">';
@@ -38,6 +38,7 @@
     norm(
       [
         peopleAt(a).words,
+        a.label,
         hostWord(a),
         a.title,
         a.rhyme,
@@ -72,7 +73,7 @@
   const promo = () =>
     '<button class="jgPromo" data-stage="gallery"><span><small>同游图　·　' +
     roomCount(plates) +
-    ' 位主播</small><b>按主播找画，看当时的弹幕</b></span><span class="jgFan">' +
+    ' 境</small><b>循山找画，听画中人说话</b></span><span class="jgFan">' +
     [1, 13, 5].map((i) => photo(findPlate(i), 'fan')).join('') +
     '</span><span><em>看画</em> →</span></button>';
   function strip(i, short = false) {
@@ -154,7 +155,7 @@
             ).values()
           ].sort((a, b) => a.id - b.id)
         : rows;
-    sel('.jgCount').textContent = roomCount(rows) + ' 位主播 · ' + rows.length + ' 幅';
+    sel('.jgCount').textContent = roomCount(rows) + ' 境 · ' + rows.length + ' 幅';
     const river = archive.heroines.findIndex(h => h.room === state.host);
     const album = sel('.jgAlbum');
     album.hidden = river < 0;
@@ -173,7 +174,7 @@
             '>' +
             photo(a) +
             '<span><small>' +
-            (isHost ? esc(a.alias) + '　·　同游图 ' + n + ' 幅' : stamp(a) + '　' + esc(nick(a)) + ' × ' + esc(a.host)) +
+            (isHost ? esc(a.alias) + '　·　同游图 ' + n + ' 幅' : stamp(a) + '　' + esc(a.label || nick(a) + ' × ' + a.host)) +
             '</small><b>' +
             esc(isHost ? phrase(a) : a.title) +
             '</b><i>↗</i></span></button>'
@@ -187,8 +188,8 @@
     address('gallery');
     dialog.innerHTML =
       head(true) +
-      '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>一纸同游</h2><p>选主播或门人找画。点开一幅，能看到故事和当时的弹幕。</p></div><div class="jgFind"><div>' +
-      ['按插画', '按主播']
+      '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>一纸同游</h2><p>选一处山水，或寻一位门人。点开画，便能读故事、看原话。</p></div><div class="jgFind"><div>' +
+      ['按插画', '按山头']
         .map(
           (k, i) =>
             '<button data-jg-mode="' +
@@ -202,9 +203,9 @@
         .join('') +
       '</div><label><span>⌕</span><input type="search" placeholder="搜人名、山头、原话或梗" aria-label="搜同游图" autocomplete="off"></label><select aria-label="选择门人" data-jg-seat><option value="">各峰门人</option>' +
       people.map((p) => '<option value="' + (p.i + 1) + '">' + esc(p.title) + '</option>').join('') +
-      '</select><select aria-label="选择主播" data-jg-host><option value="">全部主播</option>' +
+      '</select><select aria-label="选择山头" data-jg-host><option value="">全部山头</option>' +
       hosts.map((a) => '<option value="' + a.room + '">' + esc(a.host + '·' + a.place) + '</option>').join('') +
-      '</select></div><div class="jgTip"><span class="jgCount" aria-live="polite"></span><button data-jg="reset">清除筛选</button></div><a class="jgAlbum" hidden></a><div class="jgGrid"></div><p class="jgNote">画里的人物和情节是想象的。弹幕按原话收录，保留当时的房间名。</p></div>';
+      '</select></div><div class="jgTip"><span class="jgCount" aria-live="polite"></span><button data-jg="reset">清除筛选</button></div><a class="jgAlbum" hidden></a><div class="jgGrid"></div><p class="jgNote">画中情节是演义。原笺照录，房名也留作当时的模样。</p></div>';
     const input = sel('input');
     input.value = state.q;
     sel('[data-jg-seat]').value = state.seat;
@@ -235,7 +236,7 @@
       focus.scrollIntoView({ block: 'nearest' });
   }
   const refs = (rows) =>
-    '<div class="jgProof"><h3>弹幕原话 <small>共 ' + rows.length + ' 句</small></h3>' + timeline(rows) + '</div>';
+    '<div class="jgProof"><h3>当日原笺 <small>共 ' + rows.length + ' 句</small></h3>' + timeline(rows) + '</div>';
   function show(id) {
     const a = findPlate(id);
     if (!a) return;
@@ -265,9 +266,9 @@
       '" target="_blank" rel="noopener">看原画 ↗</a><a href="' +
       file +
       '" download="' +
-      esc(nick(a) + '与' + a.host + '_' + a.title) +
-      '.png">存原图 ↓</a>' +
-      (a.room === '8727436' ? '<button data-gate>放大方印</button>' : '') +
+      esc((a.label || nick(a) + '与' + a.host) + '_' + a.title) +
+      '.' + esc(a.art.split('.').pop()) + '">存原图 ↓</a>' +
+      (a.room === '8727436' && !a.issue ? '<button data-gate>放大方印</button>' : '') +
       (a.quotes.length ? '<button data-jg="jump">看原话 ↓</button>' : '') +
       '</div><nav class="jgTurn" aria-label="翻画">' +
       nav +
@@ -275,9 +276,7 @@
       (river < 0 ? '' : '<a class="jgAlbum" href="#' + JMAlbums.link(river, a.art) + '">打开' +
         esc(a.host) + '的画册 · 共 ' + JMAlbums.count(river) + ' 幅 →</a>') +
       '</div><article><small>宗门演义　·　' +
-      esc(nick(a)) +
-      ' × ' +
-      esc(a.host) +
+      esc(a.label || nick(a) + ' × ' + a.host) +
       '</small><h2>' +
       esc(a.title) +
       '</h2><h4>' +
@@ -293,7 +292,7 @@
       '" target="_blank" rel="noopener noreferrer">' +
       esc(a.current || a.host) +
       ' ↗</a></div><p class="jgNote">画面和故事为演义。' +
-      (a.quotes.length ? '下列为门人发言，按各自房间和时间排录。' : '轮到我自己，照例只留笔墨，不录弹幕。') +
+      (a.quotes.length ? '下列为门人发言，按各自房间和时间排录。' : '观微这一页，照例只留笔墨。') +
       '</p>' +
       (a.quotes.length ? refs(a.quotes) : '') +
       a.related
@@ -310,7 +309,7 @@
         .join('') +
       '<div class="jgMore"><button data-jg="more-seat">看他的插画 · ' +
       esc(nick(a)) +
-      '</button><button data-jg="more-room">同一主播 · ' +
+      '</button><button data-jg="more-room">同游此地 · ' +
       esc(a.place) +
       '</button><button data-jg="list">回画目</button></div>' +
       (rows.length > 1 && idx >= 0 ? '<nav class="jgTurn jgTail" aria-label="卷末翻画">' + nav + '</nav>' : '') +

@@ -489,8 +489,7 @@
   background: #0a171be6;
   color: #ffedc7;
   font:
-    32px/1 system-ui,
-    sans-serif;
+    32px/1 var(--sans);
   border: 1px solid #f6d69e88;
 }
 .jaMain [data-art-turn='-1'] {
@@ -515,7 +514,7 @@
   font: 600 1.22rem/1.45 var(--serif);
 }
 .jaBar b span {
-  font: normal 14px/1.5 sans-serif;
+  font: normal 14px/1.5 var(--sans);
   color: #b8d7cb;
   margin-left: 6px;
 }

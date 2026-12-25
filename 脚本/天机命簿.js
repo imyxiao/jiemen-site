@@ -39,8 +39,8 @@
     const avg = row.active ? Math.round(row.total / row.active) : 0;
     const length = row.total ? (row.chars / row.total).toFixed(2) : '0';
     const facts = [
-      ['弹幕总数', fmt(row.total), '条'],
-      ['活跃天数', fmt(row.active), '天'],
+      ['传音总数', fmt(row.total), '条'],
+      ['发言天数', fmt(row.active), '天'],
       ['到访房间', fmt(row.rooms.filter(([id]) => id).length), '间'],
       ['单日最高', fmt(row.peak), '条']
     ];
@@ -56,15 +56,15 @@
       <div class="mbFront">
         <div class="mbPortrait" aria-hidden="true">${pic(p.i)}</div>
         <div class="mbName"><div><h2>${esc(p.title)}</h2><strong>${esc(medal.name)}</strong></div>
-          <p>${esc(p.pos)} · 斗鱼 ID ${esc(p.n)}</p>
+          <p>${esc(p.pos)} · 昵称 ${esc(p.n)}</p>
         </div>
         <div class="mbDoors"><button class="tjBtn" data-person="${p.i}">人物小传 ↗</button>
         <button class="tjBtn primary" data-duel-with="${p.i}">入擂斗法 ${icon('arrow')}</button></div>
         <div class="mbRed"><b>观微朱批</b><p>${esc(medal.comment)}</p></div>
       </div>
       ${count}
-      <p class="mbRecord">${row.day ? `${esc(monthDate(row.day))}发的弹幕最多，` : ''}活跃日平均 <b>${fmt(avg)}</b> 条。每条平均 <b>${length}</b> 字，本站选录 <b>${fmt(row.picks)}</b> 条。</p>
-      <small class="mbDetail">全期共 ${fmt(row.chars)} 字，字数不计空白。日均只按留有弹幕的日子计算。</small>
+      <p class="mbRecord">${row.day ? `${esc(monthDate(row.day))}传音最多。` : ''}有发言的日子，平均每天 <b>${fmt(avg)}</b> 条。每条平均 <b>${length}</b> 字，语录阁选录 <b>${fmt(row.picks)}</b> 条。</p>
+      <small class="mbDetail">一条发言记作一次传音。全期共 ${fmt(row.chars)} 字，空格和换行不计。</small>
     </div>`;
   }
 
@@ -73,7 +73,7 @@
     const y = (n) => (100 - (n * 100) / max).toFixed(2);
     const path = months.map((m, k) => (k ? 'L' : 'M') + (k * 100 + 50) + ',' + y(m.total)).join(' ');
     const width = months.length * 100;
-    return `<div class="mbPlot" role="group" aria-label="各月弹幕条数，选月查看日历"><div style="--cols:${months.length}">
+    return `<div class="mbPlot" role="group" aria-label="各月传音条数，选月查看日历"><div style="--cols:${months.length}">
       <div class="mbPlotArea" aria-hidden="true"><svg viewBox="0 0 ${width} 100" preserveAspectRatio="none">
         <defs><linearGradient id="mbMist" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#78eacf" stop-opacity=".4"/><stop offset="1" stop-color="#78eacf" stop-opacity=".02"/></linearGradient></defs>
         <path d="${path} L${width - 50} 100 H50 Z" fill="url(#mbMist)"/>
@@ -97,7 +97,7 @@
     const first = start.startsWith(m.key) ? +start.slice(8) : 1;
     const last = end.startsWith(m.key) ? +end.slice(8) : m.length;
     return `<div><b>${chineseMonth(m.key)}</b> · ${first}–${last} 日</div>
-      <p>活跃 ${m.active} 天，共 ${fmt(m.total)} 条。${m.peak ? `<time datetime="${m.best}">${monthDate(m.best)}</time>最多，录得 ${fmt(m.peak)} 条。` : '本月未录得弹幕。'}</p>`;
+      <p>有 ${m.active} 天留下传音，共 ${fmt(m.total)} 条。${m.peak ? `<time datetime="${m.best}">${monthDate(m.best)}</time>最多，录得 ${fmt(m.peak)} 条。` : '本月未见传音。'}</p>`;
   }
 
   function monthData(data, i) {
@@ -117,7 +117,7 @@
 
   function dayInfo(day, n, total) {
     return `<time datetime="${day}">${monthDate(day)}</time><b>${fmt(n)} 条</b>
-      <span>${n ? '占当月 ' + pct(n, total) : '未录得弹幕'}</span>`;
+      <span>${n ? '占当月 ' + pct(n, total) : '未见传音'}</span>`;
   }
 
   function monthGrid(months, k, data, row) {
@@ -132,7 +132,7 @@
     return `<div class="mbMonthTools"><button data-mb-turn="-1" aria-label="上一月" ${!k ? 'disabled' : ''}>‹</button>
       <strong>${chineseMonth(m.key)}</strong>
       <button data-mb-turn="1" aria-label="下一月" ${k === months.length - 1 ? 'disabled' : ''}>›</button></div>
-      <div class="mbDates" role="group" aria-label="按日查阅弹幕数量">
+      <div class="mbDates" role="group" aria-label="按日查阅传音条数">
         ${[...'一二三四五六日'].map((d) => `<span>${d}</span>`).join('')}
         ${'<i aria-hidden="true"></i>'.repeat(m.offset)}${dates.join('')}
       </div>
@@ -162,7 +162,7 @@
         return `<path data-mb-arc="${k}" class="${k === top ? 'mbActive' : ''}" d="M${xy(k - 0.46, 74)} L${xy(k - 0.46, r)} A${r} ${r} 0 0 1 ${xy(k + 0.46, r)} L${xy(k + 0.46, 74)} A74 74 0 0 0 ${xy(k - 0.46, 74)} Z"/>`;
       })
       .join('');
-    return `<div class="mbClock" role="group" aria-label="点选各时辰，查看弹幕数量">
+    return `<div class="mbClock" role="group" aria-label="点选各时辰，查看传音条数">
       <svg viewBox="0 0 320 320" aria-hidden="true">
         <circle cx="160" cy="160" r="138" stroke="#dcc9935c" fill="none"/>
         <circle cx="160" cy="160" r="69" stroke="#dcba8099" fill="#0b2225"/>
@@ -177,7 +177,7 @@
         .join('')}
       <div class="mbClockInfo" role="status">${timeInfo(top, peak, row.total)}</div>
     </div>
-    <p class="mbWatchLead">${hours[top]}时发的弹幕最多。凌晨零点至六点前共 <b>${fmt(row.night)}</b> 条，占全期 ${pct(row.night, row.total)}。</p>
+    <p class="mbWatchLead">${hours[top]}时传音最多。从零点到清晨六点前共 <b>${fmt(row.night)}</b> 条，占全期 ${pct(row.night, row.total)}。</p>
     <details><summary>十二时辰明细</summary><div class="mbTimes">${row.watch
       .map((n, k) => `<div><b>${hours[k]}时</b><span>${time(k)}</span><span>${fmt(n)} 条</span></div>`)
       .join('')}</div></details>`;
@@ -222,7 +222,7 @@
     const known = row.rooms.filter(([id]) => id);
     const first = known[0];
     const hint = first
-      ? `在<b>${esc(JMTian.room(first[0]) || data.rooms[first[0]] || first[0])}</b>发的弹幕最多，占全期 ${pct(first[1], row.total)}。`
+      ? `在<b>${esc(JMTian.room(first[0]) || data.rooms[first[0]] || first[0])}</b>留下的传音最多，占全期 ${pct(first[1], row.total)}。`
       : '';
     return `<p>${hint}点房名看详情。</p>
       ${row.rooms.length > pageSize ? '<input type="search" data-mb-find aria-label="按房号、房名或别称搜索" placeholder="搜房号、房名或别称" autocomplete="off">' : ''}
@@ -272,7 +272,7 @@
     const tagged = seen.reduce((sum, item) => sum + item[3], 0);
     return (
       title('曾用名', seen.length ? '收录期内的昵称' : '名录收录') +
-      (seen.length ? '<small>按弹幕中首次出现的日期排列。各昵称的记录可能重叠，不能据此推断改名日。</small>' : '') +
+      (seen.length ? '<small>按各个名字初见于原笺的日期排列。几个名字可能同时出现，不能据此推断改名日期。</small>' : '') +
       (tagged && tagged < total ? `<small>仅列部分公开昵称，合计 ${fmt(tagged)} 条。</small>` : '') +
       (rows.length ? `<ol>${rows.slice(0, 4).join('')}</ol>${more}` : '<p>名录未记曾用名。</p>')
     );
@@ -282,16 +282,16 @@
     const picks = flags.map((f) => row.words.find(([word]) => word === f)).filter(Boolean);
     const chips = (items) => items.map(([word, n]) => `<span>${esc(word)}<b>${fmt(n)} 条</b></span>`).join('');
     return `<div class="mbWords"><div>
-      ${picks.length ? `${title('观微圈词', '挑梗 · 不论多寡')}<div class="mbChips mbMarked">${chips(picks)}</div>` : ''}
+      ${picks.length ? `${title('观微圈词', '挑几个有趣的词')}<div class="mbChips mbMarked">${chips(picks)}</div>` : ''}
       ${title('常挂嘴边', '全期口头禅')}
-      <div class="mbChips">${chips(row.words.slice(0, 8)) || '<p>候选词中暂无常用语。</p>'}</div>
+      <div class="mbChips">${chips(row.words.slice(0, 8)) || '<p>这一卷还没找到常说的词。</p>'}</div>
       ${
         row.words.length > 8
           ? `<details><summary>再看其余 ${row.words.length - 8} 个词</summary>
       <div class="mbChips" tabindex="0" aria-label="其余常用词">${chips(row.words.slice(8))}</div></details>`
           : ''
       }
-      <small class="mbDetail">从候选词中统计，每个词按含它的弹幕数计，同一句重复说只算一条。</small>
+      <small class="mbDetail">这里只数预先挑出的词。比如一条传音里说了三声「晚安」，也只算一条。</small>
     </div><div>
       ${aliases(p, row.total)}
     </div></div>`;
@@ -328,8 +328,8 @@
         .join('')}</div>
       <div class="mbBody">
         <section data-mb-section="month" tabindex="-1" class="mbCard mbMonth">
-          <div class="mbTrend">${title('月间起落', '弹幕数 · 条')}
-            <p>点折线上的月份，看每天发了多少条。</p>
+          <div class="mbTrend">${title('月间起落', '传音数 · 条')}
+            <p>点月份翻开日历，再点日期看当天的传音数。</p>
             ${trend(months, selected)}
             <div class="mbMonthly" role="status">${monthInfo(months[selected], data.start, data.end)}</div>
           </div>

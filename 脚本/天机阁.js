@@ -17,29 +17,29 @@
   const name = (i) => people[i].title;
   const greenRooms = allRows.find((r) => r.i === 5)?.rooms.filter(([id]) => id).length || 0;
   const notes = {
-    0: ['落笔成经', '杰哥写了那么多回「某个人」。真到了寄书那天，谁也没来问我，收件人写哪位。'],
-    1: ['八方问道', '罡哥说他专一。我把他去过的房间挨个看了一遍，倒也没说错，到了哪儿都是全心全意。'],
+    0: ['落笔成经', '杰哥信上只写「某个人收」。驿卒接过信，连路都没问。马已经朝啸月台去了。'],
+    1: ['八方问道', '罡哥说他专一。翻遍沿途的原笺，倒也没说错。他到了哪儿，都是全心全意。'],
     3: ['渡口掌灯', '谷主说，来留灯渡只为瞧瞧灯。大鹅挪了个位子，灯没动，谷主跟着挪了。'],
     4: ['问心剑客', '徐哥说到文文那儿只为看戏。戏台上刚换了一块匾，写着「倘若我问心有愧呢」。这下连戏名都是他起的。'],
     5: [
       '万言真君',
-      '阿绿去过' +
+      '阿绿在' +
         hanNumber(greenRooms) +
-        '个直播间。除了暖妹那儿，其余' +
+        '处留过话。除去暖妹的倾云阙，其余' +
         hanNumber(Math.max(0, greenRooms - 1)) +
-        '个，我怀疑都是手滑点进去的。'
+        '处，大约都在问同一句。去倾云阙怎么走？'
     ],
-    6: ['守阙真人', '戒律堂查出一桩错字。有人写他常来倾云阙，他提笔把「来」改作「住」。'],
-    7: ['万里传灯', '使君万里传道，烽火才过玉门关，那句暖妹天天开心，倒比人先回了中原。'],
+    6: ['守阙真人', '戒律堂查出一处错字。有人写CS哥常来倾云阙，他提笔把「常来」改作「常住」。'],
+    7: ['万里传灯', '使君万里传道，人刚过玉门关，那句「暖妹天天开心」倒先回了中原。'],
     8: ['逍遥说客', '阁主去五味斋问今日有何好菜。宝姐端来一碟瓜子，他便知今日有戏。'],
-    9: ['五味常客', '迎仙峰挂了块小牌，来客请稍候。翻过一看，背面写着，急事来五味斋找我。'],
+    9: ['五味常客', '迎仙峰挂了块小牌，正面写「来客请稍候」。翻过来，背面写「急事来五味斋找我」。'],
     10: ['一唤千金', '旁人传音按千计，首徒开口只消五声。还没唤完，师父先把钟收走了。'],
     11: ['半梦听令', '回音峰有一桩怪事，前山才说半句，后山已有人接下半句。问他醒否，答曰再催一道。'],
-    12: ['听铃过客', '1哥说，羊羊一摇铃，他就回家。我翻完发言记录，劝他在暖妹那儿也装个门铃。'],
-    13: ['六境知归', '问阿东怎么去暖妹那儿，他能指条近路。问他怎么回来，他让你打开高德。'],
+    12: ['听铃过客', '1哥说，羊羊一摇铃，他就回家。暖妹听完，在倾云阙门口也挂了一只。如今铃声一起，他先得辨一辨风向。'],
+    13: ['六境知归', '问阿东怎么去倾云阙，他能指条近路。问他怎么回来，他把罗盘递了过来。走这条路的人，鲜有问过归途的。'],
     14: ['听风辨杰', '雪绒不用辨脚步。夜风里但凡有一句「某个人」，便知祖师又没走远。'],
     15: ['飞笺散人', '纸上写的是云游四海，折起两翼放出去，头一站却认得白发台。'],
-    16: ['拂尘隐士', '阁中问掌帚使为何惜字。他指指满地弹幕，叹道，诸位少说一句，我便早歇一刻。'],
+    16: ['拂尘隐士', '有人问掌帚使为何惜字。他指了指满地飞笺，叹道「诸位少说一句，我便早歇一刻」。'],
     17: ['满勤财神', '财神出门不带历书。账房若要数日子，翻一翻苏少哪天没来，算得更快。']
   };
   function honor(i) {
@@ -49,21 +49,21 @@
   const favorite = (r) => r.rooms.find(([id]) => id);
   const countRooms = (r) => r.rooms.filter(([id]) => id).length;
   const boards = [
-    ['volume', '万言榜', '弹幕总量', '把所有房间的发言条数加起来。', (r) => r.total, '条'],
+    ['volume', '万言榜', '传音总量', '每条发言算一次传音，各处合计，传音多的排在前面。', (r) => r.total, '条'],
     [
       'heart',
       '归心榜',
       '常驻占比',
-      '在发言最多的房间里，发了自己全部弹幕的百分之几。',
+      '发言最多的那一间，占本人全部传音的几成？占比越高，排名越靠前。',
       (r) => (favorite(r)?.[1] || 0) / r.total,
       '%'
     ],
-    ['journey', '云游榜', '游历房间', '在哪些房间发过弹幕？同一房间改过名也只算一次。', countRooms, '间'],
+    ['journey', '云游榜', '游历房间', '数数各人在哪几间房留过话。同一房间改过名，也只算一间。', countRooms, '间'],
     ['days', '勤修榜', '发言天数', '同一天里，发一句还是发一千句，都算一天。', (r) => r.active, '天'],
     ['burst', '传音榜', '单日峰值', '发得最多的一天有多少条？并列时显示最早的日期。', (r) => r.peak, '条'],
-    ['night', '夜行榜', '夜半传音', '北京时间零点至清晨六点前发出的弹幕。', (r) => r.night, '条'],
-    ['brief', '惜字榜', '句均字数', '平均每条弹幕有多少字？不计空格和换行，字少的排在前面。', (r) => r.chars / r.total, '字'],
-    ['gold', '金句榜', '入选杰语', '本人有多少句入选语录阁？按发言月份统计，别人转述的另算。', (r) => r.picks, '则']
+    ['night', '夜行榜', '夜半传音', '只数北京时间零点到清晨六点前的传音。', (r) => r.night, '条'],
+    ['brief', '惜字榜', '句均字数', '每条传音平均几个字？不计空格和换行，字少的排在前面。', (r) => r.chars / r.total, '字'],
+    ['gold', '金句榜', '入选原笺', '本人有多少句原话入选语录阁？按发言月份计，不含转述。', (r) => r.picks, '则']
   ].map(([id, title, caption, detail, get, unit]) => ({ id, title, caption, detail, get, unit }));
   const value = (board, n) =>
     board.unit === '%' ? percent(n) : `${board.id === 'brief' ? n.toFixed(2) : fmt(n)} ${board.unit}`;
@@ -105,7 +105,7 @@
   const views = [
     ['gazette', '听风楼', '杰门邸报', 'news'],
     ['rank', '风云榜', '猜榜首、看原话', 'book'],
-    ['ledger', '万言簿', '八榜 · 弹幕排行', 'mount'],
+    ['ledger', '万言簿', '八榜 · 传音排行', 'mount'],
     ['duel', '同门斗法', '两人对决 · 海报', 'cross'],
     ['peaks', '诸峰香火', '房间 · 同日同游', 'crest'],
     ['guess', '天机竞猜', '每日五问', 'cast']
@@ -160,7 +160,7 @@
           : `<label class="tjMonth"><span>统计月份</span><select id="tjPeriod" aria-label="统计月份">${['all', ...S.months].map((p) => `<option value="${p}" ${p === at.period ? 'selected' : ''}>${p === 'all' ? '全部月份' : p.slice(0, 4) + '年' + Number(p.slice(5)) + '月'}</option>`).join('')}</select></label>`;
       gate.insertAdjacentHTML(
         'beforeend',
-        `<div class="tjSub"><div><strong>${viewLabel(at.view)}</strong><span>${range(at.period)} <em>${fmt(total(at.period))} 条弹幕</em></span></div>${tools}</div>`
+        `<div class="tjSub"><div><strong>${viewLabel(at.view)}</strong><span>${range(at.period)} <em>${fmt(total(at.period))} 条传音</em></span></div>${tools}</div>`
       );
     }
   }
@@ -188,9 +188,9 @@
     );
     grid.insertAdjacentHTML(
       'beforeend',
-      `<details class="tjLegend"><summary>查阅口径　·　统计到 ${S.end.replaceAll('-', '.')}</summary>
-     <p>仅计已收录的 ${seats.size} 位门人原文。我只执笔，不入此榜。按北京时间分日，同一房号合并旧称。未题名的房间只用代号区分。${unassigned ? '本期有 ' + fmt(unassigned) + ' 条缺少房号，计入弹幕总量，不计房间数和同游。' : ''}多个来源与旧档交叉核对，重复收录只计一次，同一来源内的重复发言仍按次数计算。</p>
-     <p>各站收录的时段和房间各异，首末月未必完整。没有记录的月份不参加当月排行。同分并列。题名与观微朱批均为戏作，数字只说明发言分布。</p></details>`
+      `<details class="tjLegend"><summary>榜单怎么算　·　统计到 ${S.end.replaceAll('-', '.')}</summary>
+     <p>本簿收录 ${seats.size} 位门人的发言，每条记作一次传音。观微执笔，不入此榜。日期按北京时间算，房间改名仍按原房号合计，未题名的房间用代号区分。${unassigned ? '本期有 ' + fmt(unassigned) + ' 条缺少房号，计入传音总量，不计房间数和同游。' : ''}同一条发言收进好几卷，只记一次。若当真连说三遍，照记三次。</p>
+     <p>各卷所记时段和房间不同，首尾两月未必齐全。当月没留下传音的门人不入月榜。同分并列。题名与观微朱批皆为戏作，数字只说明谁在何时何处留过多少话。</p></details>`
     );
   }
   document.addEventListener('click', (e) => {
@@ -302,7 +302,7 @@
   $('#jmStageLinks').insertAdjacentHTML(
     'afterend',
     `<section id="tjHome" aria-label="天机阁">
-  <button data-tj-go="ledger">${ring}<span><b>天机阁 <i>·</i> 万言簿</b><small>${seats.size} 位门人　${fmt(total('all'))} 条弹幕</small></span>${icon('arrow')}</button>
+  <button data-tj-go="ledger">${ring}<span><b>天机阁 <i>·</i> 万言簿</b><small>${seats.size} 位门人　${fmt(total('all'))} 条传音</small></span>${icon('arrow')}</button>
   <div><button data-tj-go="duel">同门斗法</button><button data-tj-go="peaks">诸峰香火</button><button data-tj-go="guess">每日一猜</button></div></section>`
   );
 })();

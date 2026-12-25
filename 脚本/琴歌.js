@@ -21,7 +21,7 @@
   const frac = (x) => x - floor(x);
   const lerp = (a, b, x) => a + (b - a) * x;
   const strokes = new Map();
-  const font = '"Kaiti SC",STKaiti,KaiTi,"Songti SC","Noto Serif CJK SC",serif';
+  const font = getComputedStyle(document.documentElement).getPropertyValue('--kai').trim();
   const cyan = '#bbeeff',
     light = '#ffedbe',
     amber = '#efad55',

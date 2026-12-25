@@ -5,9 +5,9 @@
       '杰语',
       '杰语与心法',
       [
-        ['quotes', '杰哥经典', '镇宗十句与点评', '肖哥 观微真人 观微批曰 名言 十大 语录'],
-        ['sayings', '语录阁', '查全门原话', '筛选 弹幕 眉批 日期 房间'],
-        ['saved', '我的收藏', '重读本机藏句', '书签 收藏夹'],
+        ['quotes', '杰哥经典', '镇宗十句与点评', '观微真人 观微批曰 名言 十大 语录'],
+        ['sayings', '语录阁', '查全门原话', '筛选 原笺 传音 弹幕 眉批 日期 房间'],
+        ['saved', '收藏的杰语', '重读本机藏句', '书签 我的收藏 收藏夹'],
         ['translate', '杰语翻译器', '一句话，四种说法', '翻译 说情话'],
         ['library', '藏经阁', '十卷秘籍与口诀', '功法'],
         ['lessons', '传灯十八课', '跟门人学杰语', '传功 手札 课目']
@@ -18,7 +18,7 @@
       '门人与山河',
       [
         ['roster', '门人名录', '查姓名与小传', '斗鱼 昵称 UID 人物 ID'],
-        ['portraits', '门人写照', '看画像，读公屏往事', '人物画册 性格 弹幕分析 原话 角色'],
+        ['portraits', '门人写照', '看画像，读门中旧事', '人物画册 性格 弹幕分析 原话 角色'],
         ['photo', '门人群像', '看合影与海报', '合照 下载'],
         ['map', '宗门图', '寻人、游山、点灯', '地图 仙境 山头'],
         ['tree', '师承架构', '看堂口与辈分', '组织 关系 树'],
@@ -42,8 +42,8 @@
       '故事',
       '故事与情缘',
       [
-        ['love', '问情谱', '按主播看插画和故事', '女主播 女君列传 画册'],
-        ['folios', '镜中人', '七幅画 · 观微手记', '观微 观微手记 新画 新图 插画 狼王 文文 牛姐 迪士尼 羊羊 暖妹 大鹅 英梓 徐哥 纸牌 咖啡'],
+        ['love', '问情谱', '随五位女君赏画读故事', '女主播 女君列传 画册'],
+        ['folios', '镜中人', '画中旧事 · 观微手记', '观微 观微手记 新画 新图 插画 狼王 文文 牛姐 迪士尼 羊羊 暖妹 大鹅 英梓 徐哥 纸牌 咖啡'],
         ['romance', '情缘番外', '五段故事由你选', '互动 结局'],
         ['drama', '问心小戏', '猜哪句是原话', '互动 对话 下一句 弹幕'],
         ['records', '传功实录', '看谁学杰哥最像', '故事 回目'],
@@ -62,7 +62,7 @@
           '三首歌，六个版本',
           '音乐 歌曲 试听 下载 ' + archive.songs.map((s) => s.name).join(' ')
         ],
-        ['gallery', '同游图', '看插画、查弹幕', '画册 图片 相册 合影'],
+        ['gallery', '同游图', '赏插画，翻原笺', '画册 图片 相册 合影'],
         [
           'artwork',
           '长图画卷',
@@ -91,16 +91,16 @@
         ['gazette', '听风楼', '新报已至 · 杰门邸报', '宗门头条 江湖奇闻 道心异动 邸报长图'],
         ['gazette-quiz', '邸报竞猜', '猜本期的五桩趣事', '听风楼 弹幕 游戏'],
         ['gazette-book', '往期邸报', '循人查旧报', '听风楼 个人动态'],
-        ['ledger','万言簿','八榜 · 弹幕量排行','统计 归心榜 夜行榜 传音榜 云游榜 金句榜 勤修榜 惜字榜'],
+        ['ledger','万言簿','八榜看门人传音','统计 归心榜 夜行榜 传音榜 云游榜 金句榜 勤修榜 惜字榜'],
         ['duel','同门斗法','任选两位比一比','PK 比较 对决 海报 阿绿 CS哥'],
-        ['peaks','诸峰香火','按房间看门人','房间 主播 足迹'],
-        ['peaks-pairs','同日同游','谁常同日同房','相逢 同框 同场'],
+        ['peaks','诸峰香火','查各处来客','房间 主播 足迹'],
+        ['peaks-pairs','同日同游','谁曾同日到访','相逢 同框 同场'],
         ['guess','天机竞猜','每日五问','游戏 每日揭榜 答题'],
         ['ming-989610','天机命簿','从杰哥起，翻遍各席','日历 时辰 个人 弹幕量']
       ]
     ]
   ];
-  const members = people.map((p) => ['member-' + p.uid, p.title, p.dao || p.pos, p.words, p.face]);
+  const members = people.map((p) => ['member-' + p.uid, p.title, p.dao && p.dao !== p.title && p.dao !== '待定' ? p.dao : p.pos, p.words, p.face]);
   const catalog = [...groups, ['', '门人小传', members]];
   function group([, name, entries], i) {
     return (
@@ -135,7 +135,7 @@
       <div class="jmIndexHead"><label>${icon('search')}<input id="jmFind" type="search" maxlength="90" autocomplete="off" aria-label="搜索全站目录" placeholder="搜功能、门人或别称"></label>
       <div role="group" aria-label="目录分类">${['全部', ...groups.map((g) => g[0])].map((name, i) => '<button data-kind="' + (i - 1) + '" aria-pressed="' + !i + '">' + name + '</button>').join('')}</div></div>
       <div class="jmSections">${catalog.map(group).join('')}</div>
-      <p role="status" hidden>未找到入口。<button data-dest="lookup">用这个词搜弹幕原话 →</button></p></div>`,
+      <p role="status" hidden>未找到入口。<button data-dest="lookup">去语录阁搜原话 →</button></p></div>`,
       '全站目录',
       false,
       'directory'

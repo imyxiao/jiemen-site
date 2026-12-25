@@ -240,7 +240,7 @@ dialog.jmCinema {
   background: #03151ee6;
   color: #ffe9bf;
   border-radius: 4px;
-  font: 13px/1.6 sans-serif;
+  font: 13px/1.6 var(--sans);
   padding: 0 7px;
 }
 .jmCover i {

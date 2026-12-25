@@ -3,7 +3,7 @@
   const shell = document.createElement('section');
   const tools = [
     ['films', '留影阁', '十回短片 · 三首琴歌', 'M3 6h18v13H3ZM9 3l3 3 3-3M10 10l5 3-5 3Z'],
-    ['gallery', '同游图', '按主播和水友找插画', 'M3 4h18v16H3ZM3 16l5-6 4 5 3-4 6 6M17 8h.01'],
+    ['gallery', '同游图', '按画中人找插画', 'M3 4h18v16H3ZM3 16l5-6 4 5 3-4 6 6M17 8h.01'],
     [
       'lineage',
       '传承大典',
@@ -157,7 +157,7 @@
       .join('');
     box.innerHTML =
       top('<b>留影阁</b>', '一语出无名，万山皆有声。') +
-      '<div class="jmFilmBody"><div class="jmBill"><div><small>杰门群英录　·　贰卷</small><h2>一人寄书，满山学字</h2><p>十回小戏，三首歌。看完戏，往下翻翻当时的弹幕。</p></div>' +
+      '<div class="jmFilmBody"><div class="jmBill"><div><small>杰门群英录　·　贰卷</small><h2>一人寄书，满山学字</h2><p>从水牛渡的一盏咖啡说起。十回小戏看罢，还有三首琴歌。</p></div>' +
       button('opening', '▶　开卷序章 · 纯乐　0:15') +
       '</div>' +
       '<div class="jmShelfLabel"><h3>宗门小戏</h3><span>已观 ' +
@@ -167,7 +167,7 @@
       '</div>' +
       '<div class="jmShelfLabel" id="jmMV"><h3>琴歌映画</h3><span>三首 · 六版</span></div><div class="jmReels jmMVs">' +
       mv +
-      '</div><p class="jmNote">动画里的故事是我编的。每段片子下面，都附了当时的弹幕。</p></div>';
+      '</div><p class="jmNote">戏里的情节由观微铺陈。各回片下附有原笺，可对照着读。</p></div>';
     s('a[href="#jmMV"]').onclick = (e) => {
       e.preventDefault();
       s('#jmMV').scrollIntoView({ block: 'start' });
@@ -207,7 +207,7 @@
     const hidden = (s) => (s ? ' hidden' : '');
     box.classList.add(intro ? 'jmOpening' : 'jmMoviePane');
     const below = story
-      ? '<details class="jmProof"><summary>弹幕原话 · ' +
+      ? '<details class="jmProof"><summary>原笺 · ' +
         story.refs.length +
         ' 条　<span>查看时间与出处</span></summary>' +
         story.refs
@@ -226,7 +226,7 @@
             );
           })
           .join('') +
-        '<small>按剧情编排，日期以弹幕为准。小戏与评语为演义。</small></details>'
+        '<small>原笺随戏中情节排列。若问先后，请看各笺落款。</small></details>'
       : mv
         ? '<p class="jmNote">两个版本用的是同一组画，镜头跟着歌走。</p>'
         : '';

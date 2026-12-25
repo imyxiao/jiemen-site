@@ -152,7 +152,7 @@
       const box = article.querySelector('textarea') || document.createElement('textarea');
       box.readOnly = true;
       box.className = 'manual';
-      box.setAttribute('aria-label', '杰哥弹幕原话');
+      box.setAttribute('aria-label', '杰哥原话');
       box.value = line;
       article.append(box);
       box.focus();

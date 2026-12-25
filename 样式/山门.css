@@ -1,6 +1,19 @@
 @font-face {
   font-family: brush;
-  src: url('../素材/brush.ttf?v=9472e95cad14') format('truetype');
+  src: url('../素材/brush.ttf?v=f5f0cc61f4d9') format('truetype');
+  font-display: swap;
+}
+/* 离线字库只含本站中文和全角标点，英文、数字与表情沿用系统字形。 */
+@font-face {
+  font-family: JMSerif;
+  src: url('../素材/字库/serif/zh.woff2?v=897e647aec7f') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: JMKai;
+  src: url('../素材/字库/kai/zh.woff2?v=061d34f7fc3e') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 :root {
@@ -10,8 +23,6 @@
   --muted: #a2b6b3;
   --line: #c0b38a38;
   --bg: #071315;
-  --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'SimSun', serif;
-  --kai: 'Kaiti SC', STKaiti, KaiTi, var(--serif);
 }
 * {
   box-sizing: border-box;
@@ -19,10 +30,6 @@
 html {
   background: var(--bg);
   color: var(--paper);
-  font:
-    15px/1.6 'PingFang SC',
-    'Microsoft YaHei',
-    sans-serif;
 }
 body,
 p,
@@ -548,9 +555,9 @@ svg {
   --panel: #102729;
   --header: 72px;
   --stick: 72px;
-  --sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
-  --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif;
-  --kai: 'Kaiti SC', 'STKaiti', 'KaiTi', var(--serif);
+  --sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans SC', system-ui, sans-serif;
+  --serif: JMSerif, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', var(--sans);
+  --kai: JMKai, 'Kaiti SC', 'STKaiti', 'KaiTi', var(--serif);
   --body: 16px;
   --quote: 19px;
   --caption: 13px;
@@ -569,6 +576,8 @@ svg {
 }
 html {
   font: var(--body)/1.7 var(--sans);
+  font-synthesis: weight;
+  line-break: strict;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--stick) + 10px);

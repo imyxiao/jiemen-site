@@ -55,7 +55,7 @@
   const prose = (a) => a.story.map((t) => `<p>${esc(t)}</p>`).join('');
   const eyebrow = (txt) => `<div class="nwEye">${esc(txt)}</div>`;
   function head(d, page) {
-    return `<div class="nwHead"><div class="nwWordmark">${newsSig}<div><h1>杰门邸报</h1><p>风过千山有迹，笺留一字成书</p></div></div>
+    return `<div class="nwHead"><div class="nwWordmark">${newsSig}<div><h1>杰门邸报</h1><p>风过千山收一语，灯明半夜又成书</p></div></div>
     <div class="nwPress"><b>听风楼刊　·　${no(d)}</b><time>${stamp(d)}</time></div>
     <button class="nwSave" data-news-poster><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载长图</button></div>
     <div class="nwTabs" role="group" aria-label="邸报栏目">${desks.map(([id, t]) => `<button data-tj-go="${url(d, id)}" aria-pressed="${(page === 'me' ? 'rank' : page) === id}">${t}</button>`).join('')}</div>`;
@@ -114,18 +114,9 @@
     );
   }
 
-  function artFor(d, k) {
-    const a = k === undefined ? d.lead : d.stories[k];
-    const [i, , rid] = a.quotes[0];
-    const manual = d.no === 1 && k !== undefined ? [1, 6, 5, 4, 16, 13][k] : null;
-    return (
-      archive.outings.find((x) => (manual ? x.id === manual : x.seat === i + 1 && x.room === rid)) ||
-      archive.outings.find((x) => x.room === rid) ||
-      archive.outings[0]
-    );
-  }
+  const artFor = (d, k) => JMNewsPoster.artFor(d, k === undefined ? d.lead : d.stories[k]);
   function painting(pic, alt) {
-    return `<button class="nwPrint" data-stage="painting-${pic.id}" aria-label="展开同游图，${esc(alt)}"><img src="${esc(jmAsset('素材/' + pic.thumb))}" alt="${esc(alt)}"><span>赏原画 ↗</span></button>`;
+    return `<button class="nwPrint" data-stage="painting-${pic.id}" aria-label="展开同游图，${esc(alt)}"><img src="${esc(jmAsset('素材/' + pic.thumb))}" alt="${esc(alt)}"><span>看图读后话 ↗</span></button>`;
   }
   function front(d) {
     const a = d.lead;
@@ -135,12 +126,12 @@
     );
     return `<div class="newsFront"><div class="nwLead">
     <article>${eyebrow('头版　／　' + placeName(a.quotes[0][2]))}<h2>${esc(a.title)}</h2>
-      <div class="nwCredit">观微真人　执笔<i></i>故事据本期弹幕改编</div>
+      <div class="nwCredit">观微真人　执笔<i></i>据本期原笺演义</div>
       <div class="nwProse">${prose(a)}</div>${ink(a.note)}
     </article>
     <div class="nwRight">${painting(artFor(d), byId(a.quotes[0][0]) + '与' + room(a.quotes[0][2]))}
     <div class="nwProbe">
-      <div class="nwWitnessTitle">弹幕原话 <small>共 ${a.quotes.length} 则</small><button data-replay>逐条重看 ↻</button></div>
+      <div class="nwWitnessTitle">当日原笺 <small>共 ${a.quotes.length} 则</small><button data-replay>逐条重看 ↻</button></div>
       <div class="nwLines">${shared ? a.quotes.map(([i, t, rid, txt]) => `<div><time title="${esc(byId(i) + ' · ' + room(rid))}">${t.slice(11)}</time><p>${esc(txt)}</p></div>`).join('') : a.quotes.map(detail).join('')}</div>
       <div class="nwInfo" ${shared ? '' : 'hidden'}>${esc(byId(a.quotes[0][0]))}　·　${esc(room(a.quotes[0][2]))}　·　${a.quotes[0][1].slice(0, 10)}</div>
       ${d.no === 1 ? '<button class="nwParen" data-paren aria-expanded="false">替祖师合上右括号 <strong>）</strong></button><p class="nwAside" hidden>「辛苦了 主人（试探）」<br>观微批曰　句子倒是圆了。可惜这一合，连尾巴也夹在里头了。<small>楼中戏作，原笺仍少半边。</small></p>' : ''}
@@ -152,11 +143,11 @@
    </div>
    ${eyebrow('本期连载　／　点插画读故事')}
    <div class="nwGallery">${d.stories.map((a, i) => go(d, 'tales', `<img loading="lazy" alt="" src="${esc(jmAsset('素材/' + artFor(d, i).thumb))}"><small>${esc(a.series)}</small><b>${esc(a.title)}</b>`, 'nwTile', i)).join('')}</div>
-   <div class="nwColophon">${seal}<div>天知，地知，你知，主播知。<br>另有一人，正在整理成诗。</div><b>听风楼主　观微真人</b></div></div>`;
+   <div class="nwColophon">${seal}<div>自道轻声人不知，<br>满山已在学新诗。</div><b>听风楼主　观微真人</b></div></div>`;
   }
   function moves(d) {
     return (
-      title(d, '叁版　／　道心异动', '风从哪座山头来', '看看这期和上期，大家常去的房间有没有变。红字是我添的几句玩笑话。') +
+      title(d, '叁版　／　道心异动', '风从哪座山头来', '两期行迹并排看，谁又换了常去的山头？朱批出自观微，博君一笑。') +
       `<div class="nwMoves">${d.omens.map(({ i, title, text, note }) => `<section><div>${person(i)}<strong>${esc(title)}</strong></div><p>${esc(text)}</p>${ink(note)}${go(d, 'me', '查两期行迹 →', 'nwArrow', i)}</section>`).join('') || '两期之间尚无可记的动向。'}</div>`
     );
   }
@@ -177,7 +168,7 @@
         d,
         '肆版　／　本期杰语',
         '原话落纸，朱笔随行',
-        '红字为楼中点评。弹幕保留原字、时间与房间，点人名可看命簿。'
+        '原笺照录，另附当时的前因后话。点人名可翻命簿。'
       ) +
       `<div class="nwTools"><input type="search" data-news-query placeholder="搜原话、别称、房间、朱批" aria-label="查找邸报原话"><select aria-label="查找范围" data-news-range><option value="pick">本期精选 · ${d.quotes.length}</option><option value="all">本期全部引文</option><option value="ever">历期全部引文</option></select></div><div class="nwLinesList">${lineList(d, '', 'pick')}</div>`
     );
@@ -211,7 +202,7 @@
     return `<div class="nwTales"><div class="nwCap">${eyebrow('伍版　／　宗门奇闻')}<span>第 ${k + 1} 折 / 共 ${d.stories.length} 折</span></div>
     <div class="nwSerial">${d.stories.map((s, j) => `<button aria-pressed="${j === k}" data-tj-go="${url(d, 'tales', j)}">${esc(s.series)}</button>`).join('')}</div>
     <div class="nwTale"><article><h2>${esc(a.title)}</h2><div class="nwCredit">${esc(a.series)}　·　宗门演义</div><div class="nwProse">${prose(a)}</div>${ink(a.note)}</article>
-      <section>${painting(pic, a.series)}${eyebrow('查看本段弹幕')}${a.quotes.map(detail).join('')}</section></div>
+      <section>${painting(pic, a.series)}${eyebrow('本折原笺')}${a.quotes.map(detail).join('')}</section></div>
     <div class="nwNext">${k ? go(d, 'tales', '← 上一折', '', k - 1) : go(d, 'front', '回头版')}${k + 1 < d.stories.length ? go(d, 'tales', '下一折　' + esc(d.stories[k + 1].series) + ' →', 'nwPrimary', k + 1) : go(d, 'quiz', '答本期五问 →', 'nwPrimary')}</div></div>`;
   }
 
@@ -237,9 +228,9 @@
     <section>${eyebrow('发言记录　／　仅列有名称的房间')}
     <div class="nwRooms"><b>房间</b><b>前期</b><b>本期</b><b>本期占比</b>${ids.map((id) => `<span>${esc(room(id))}</span><span>${fmt(before.get(id) || 0)}</span><strong>${fmt(after.get(id) || 0)}</strong><span>${pct(after.get(id) || 0, r.n)}</span>`).join('')}</div>
     ${r.n ? '' : '<p>本期未见发言，执笔人只留白，不作推断。</p>'}
-    <p class="nwInfo">前期 ${span(d.prevStart, d.prevEnd)}。占比按本人本期弹幕总数计算，未标名称的房间只计入总数。</p>
+    <p class="nwInfo">前期 ${span(d.prevStart, d.prevEnd)}。占比按本人本期传音总数计算，未标名称的房间只计入总数。</p>
     ${notes.map((o) => `<p>${esc(o.text)}</p>${ink(o.note)}`).join('')}</section>
-    <section>${eyebrow('本期引文　／　' + matches.length + ' 则')}${matches.map((x) => detail(x.q)).join('') || '<p>这期没有选到他的弹幕。</p>'}
+    <section>${eyebrow('本期引文　／　' + matches.length + ' 则')}${matches.map((x) => detail(x.q)).join('') || '<p>本期未选录他的原话。</p>'}
     ${eyebrow('历期足迹')}${past.join('')}</section>
     </div><div class="nwNext">${go(d, 'rank', '← 本期修为')}<button data-ming="${r.i}" class="nwPrimary">查看全部月份 ↗</button></div></section>`;
   }
@@ -250,7 +241,7 @@
      .sort((a, b) => a.i - b.i)
      .map((x) => go(d, 'me', face(x.i) + esc(byId(x.i)), '', x.i))
      .join('')}</div>
-   <p class="nwInfo">各期按原刊留存，后续补到的旧弹幕归入天机阁总档，旧报不会跟着改写。榜单只计已收录弹幕，我只执笔，不入榜。</p></section>`;
+   <p class="nwInfo">旧报保留定稿时的数字，后补的原笺归入天机阁。观微执笔，不入榜。</p></section>`;
   }
   function runQuiz(holder, d) {
     const id = 'gazette-' + d.no + '-' + d.end + '-1',
@@ -284,7 +275,7 @@
           ? `<h2>${esc(q.ask)}</h2><div class="nwOptions">${q.options.map((text, j) => `<button data-nw-answer="${j}" ${reveal ? 'disabled' : ''} class="${reveal && j === q.answer ? 'win' : reveal && j === state.choices[k] ? 'lose' : ''}"><b>${'甲乙丙丁'[j]}</b>${esc(text)}${!reveal ? '' : q.answer === j ? '　✓' : state.choices[k] === j ? '　×' : ''}</button>`).join('')}</div>
      ${reveal ? `<section class="nwAnswer" role="status" tabindex="-1"><h3>${correct(k) ? '料得分毫不差' : '这一局眼拙了'}　·　${esc(q.options[q.answer])}</h3><p>${esc(q.proof)}</p>${q.evidence.map(detail).join('')}${ink(q.note)}<button data-nw-next class="nwPrimary">${k + 1 === questions.length ? '领听风楼名帖' : '下一问 →'}</button></section>` : ''}`
           : `<div class="nwAward"><b>听风楼授印</b><h2>${['山外过客', '借报书生', '跑堂小厮', '听风校书', '掌灯判官', '楼主亲笔'][score]}</h2>
-      <p>${score === 5 ? '楼主把笔一搁。往后我说上句，你连下期的眉批都替我写了。' : '五桩趣事，识得' + hanNumber(score) + '桩。再翻几页，便知谁在嘴硬。'}</p><button data-nw-retry class="nwPrimary">重答五问</button></div>
+      <p>${score === 5 ? '观微把笔一搁。下期还没开印，阁下连眉批都能背了。' : '五桩趣事，识得' + hanNumber(score) + '桩。再翻几页，便知谁在嘴硬。'}</p><button data-nw-retry class="nwPrimary">重答五问</button></div>
       ${questions.map((q, j) => `<details><summary>${correct(j) ? '中' : '失'}　${esc(q.ask)}</summary><b>${esc(q.options[q.answer])}</b><p>${esc(q.proof)}</p>${q.evidence.map(detail).join('')}</details>`).join('')}`) +
         (saved ? '' : '<small>当前浏览器仅在此页保留进度。</small>');
       if (focus) {
@@ -316,6 +307,18 @@
   }
   function mount(root, key) {
     const { d, page, k } = parse(key);
+    // 小屏先读报，六个同级入口留在「天机阁分卷」内。
+    const nav = document.querySelector('#tjGate .tjNav');
+    if (nav && !nav.parentElement.querySelector('.nwMenu')) {
+      nav.id = 'nwSiblings';
+      const menu = document.createElement('button');
+      menu.className = 'nwMenu';
+      menu.setAttribute('aria-controls', nav.id);
+      menu.setAttribute('aria-expanded', 'false');
+      menu.textContent = '天机阁分卷';
+      menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+      nav.before(menu);
+    }
     const section = {
       front,
       rank: ranks,
@@ -327,7 +330,7 @@
       me: findPerson
     }[page];
     root.innerHTML = `<div class="nwSheet">${head(d, page)}<div class="nwInside">${section(d, k)}${['me', 'tales'].includes(page) ? '' : next(d, page)}</div>
-    <div class="nwFoot"><b>听风楼　·　${no(d)}</b>统计依收录弹幕，故事与朱批为戏作。<span>${stamp(d)}</span></div></div>`;
+    <div class="nwFoot"><b>听风楼　·　${no(d)}</b>原笺照录，故事与朱批皆为戏作。<span>${stamp(d)}</span></div></div>`;
     document.title = '杰门邸报 · ' + no(d) + ' · ' + (desks.find((x) => x[0] === page)?.[1] || byId(k));
     if (d === latest) {
       JMFun.save('news-read', d.end);
@@ -386,7 +389,7 @@
           matchMedia('(prefers-reduced-motion: reduce)').matches ||
           document.documentElement.classList.contains('still')
         )
-          toast('已按弹幕时间排序');
+          toast('已按原笺时间排序');
       }
       if ('paren' in b.dataset) {
         const folded = b.getAttribute('aria-expanded') === 'true';

@@ -144,7 +144,8 @@
         c.stroke();
       }
     }
-    function mark(x, y, glyph, size, color, family = 'Kaiti SC,STKaiti,Songti SC,serif') {
+    const markFont = getComputedStyle(document.documentElement).getPropertyValue('--kai').trim();
+    function mark(x, y, glyph, size, color, family = markFont) {
       c.font = 'bold ' + size + 'px ' + family;
       c.textAlign = 'center';
       c.textBaseline = 'middle';

@@ -14,9 +14,9 @@
     ['call', '16536', '唤', '五剑唤尊', '佩剑', '连点佩剑五下，帮上海张震岳喊一声师父。', 5],
     ['seal', '5941343', '印', '一印护身', '房管印', '借烟皇的房管印一用，看看印文。', 1],
     ['vow', '142202974', '愧', '问剑问心', '相思剑', '点一下温华的剑，听听他在文文那儿说过什么。', 1],
-    ['letter', '1264107', '正', '一尺正音', '戒尺', '点一下 CS哥的戒尺，找找藏在人群里的小写 j。', 1],
+    ['letter', '1264107', '正', '一尺正音', '戒尺', '点一下CS哥的戒尺，找找藏在人群里的小写 j。', 1],
     ['sweep', '21679303', '扫', '神兵出库', '鎏金净尘帚', '点一下塞克斯的金扫帚，看看十五枚灵石换来了什么。', 1],
-    ['ink', '1873302', '墨', '执笔无名', '墨笔', '点一下肖哥的道号。写了这么多人的故事，轮到他自己了。', 1]
+    ['ink', '1873302', '墨', '墨隐观微', '墨笔', '点一下观微真人的墨笔。记得下满山往事，记得下执笔人么？', 1]
   ]
     .map(([id, uid, seal, title, prop, hint, steps]) => ({
       id,
@@ -83,7 +83,7 @@
   book.innerHTML =
     '<div class="jmEggHead"><h2 id="jmEggTitle">机缘簿</h2><button type="button" aria-label="关闭机缘簿">×</button></div>' +
     '<section class="jmEggBody"><div class="jmEggLead"><div><small>暗印线索簿</small><strong></strong></div>' +
-    '<div class="jmEggTrack" aria-hidden="true"></div></div><p>点线索打开人物小传，再照提示点头像或法器。需要连点时，手别停。</p>' +
+    '<div class="jmEggTrack" aria-hidden="true"></div></div><p>点线索去读小传，照提示点头像或法器。遇上要连点的，手可别停。</p>' +
     '<div class="jmEggList"></div><div class="jmEggToggles"></div><small class="jmEggSave"></small></section>';
   document.body.append(book);
   function drawBook() {
@@ -300,12 +300,12 @@
     const words = {
       woof: '汪！　汪！　汪！',
       rich: '金阙开仓，见者有份',
-      call: '阿杰！师父该应到了',
+      call: '五声阿杰，师父应一声呀',
       seal: '此印仅供防封',
       vow: '“倘若我问心有愧呢”',
       letter: letter ? '首字当大写，原笺仍在' : '戒尺归匣，原字归位',
       sweep: '职位不变，扫地范围翻倍！',
-      ink: '此人不入史册',
+      ink: '观微隐入墨中',
       cloak: cloak ? '杰哥隐身了，且往啸月台寻他' : '一角红巾归山门'
     };
     const fx = (veil = el('div', 'jmEggFX'));
@@ -389,7 +389,7 @@
         view.classList.add('jmEggInk');
         let inscription = view.querySelector('.jmEggSecret');
         if (!inscription) {
-          inscription = el('div', 'jmEggSecret', '此人不入史册');
+          inscription = el('div', 'jmEggSecret', '观微隐入墨中');
           view.querySelector('.jmCastView').append(inscription);
         }
       }
