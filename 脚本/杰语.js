@@ -1,4 +1,4 @@
-// 五境用同一份选录。每折演义之后可展开核对原话，水友回声另列。
+// 旧卷保留原来的画号和选录。续卷取同游图作封面，原话单独核对，不另占签号。
 (() => {
   const stories = archive.heroines;
   const mirrors = window.JMMirrors || [];
@@ -13,7 +13,7 @@
       Object.assign(row, extra);
       rows.set(art, row);
     };
-    const cover = s.place + '.png';
+    const cover = s.cover || s.place + '.png';
     add(cover, s.preview || '素材/' + cover, s.mini, s.title, {});
     const plates = archive.outings.filter((a) => a.room === s.room);
     archive.drama.forEach((a, i) => {
@@ -37,12 +37,22 @@
     return [...rows.values()];
   });
   const host = (i) =>
-    archive.outings.find((a) => a.room === stories[i].room)?.host || stories[i].who.split(' · ')[0];
+    stories[i].name || archive.outings.find((a) => a.room === stories[i].room)?.host || stories[i].who.split(' · ')[0];
+  const openers = [
+    '杰哥请英子喝咖啡，回回不肯署名，回回都怕她认不出来。',
+    '大鹅出门带没带护腰，烟皇得问。烟皇自己要保住什么，得等他把官讨到手再问。',
+    '有人跟文文说，满屋子有个老公粉。知道是谁，不能说。二十秒后，他又开口了。',
+    '阿绿负责发号施令，CS 哥负责改错字。暖妹只说手疼，这堂课就换了个讲法。',
+    '1 哥本来只想跟羊羊打个招呼。等观微赶到，连五金店都快备齐了。'
+  ];
   function shortcut(i) {
     const s = stories[i];
-    return `<button data-river="${i}" aria-label="${esc(s.place + ' · ' + host(i))}，看全部 ${albums[i].length} 幅插画">
-      <img width="240" height="160" src="${esc(jmAsset(albums[i][0].mini))}" alt="" loading="lazy">
-      <b>${esc(host(i))}</b><small>${albums[i].length} 幅</small></button>`;
+    return `<button data-river="${i}" aria-haspopup="dialog">
+      <img width="240" height="160" src="${esc(jmAsset(s.mini))}" alt="" loading="lazy" decoding="async"
+        srcset="${esc(jmAsset(s.mini))} 240w, ${esc(jmAsset(s.preview))} 780w" sizes="(max-width:620px) 25vw, (max-width:940px) 46vw, min(30vw, 400px)">
+      <span><b>${esc(host(i))}</b><small>${albums[i].length} 幅</small></span>
+      <strong>${esc(s.title)}</strong><em>${esc(s.lead || openers[i])}</em>
+      <span class="jaRead">读${hanNumber(s.stages.length)}折故事 →</span></button>`;
   }
   function newPaintings(list) {
     if (!list.length) return '';
@@ -64,9 +74,13 @@
           albums[i].findIndex((a) => a.art === art)
         )
       ),
-    index:
-      () => `<section class="jaIndex"><h2>五境画册</h2><button type="button" data-stage="gallery" data-host-list>全部山头 · ${new Set(archive.outings.map((a) => a.room)).size} 处 →</button>
-      <div>${stories.map((s, i) => shortcut(i)).join('')}</div>${newPaintings(mirrors)}</section>`
+    index: (selected) => {
+      const rack = selected ? affection(selected - 1) :
+        '<div class="jaStories">' + stories.map((s, i) => shortcut(i)).join('') + '</div>';
+      return `<section class="jaIndex"><h2>${selected ? esc(host(selected - 1)) + '这一卷' : '问情列传'}</h2>
+        <button type="button" data-stage="gallery" data-host-list>看全部同游图 →</button>
+        ${rack}${newPaintings(mirrors)}</section>`;
+    }
   };
   function caption(i, n) {
     const item = albums[i][n];
@@ -181,7 +195,7 @@
       i +
       '">' +
       img(s) +
-      '<span><small>女君列传　·　' +
+      '<span><small>问情列传　·　' +
       esc(s.who) +
       '</small><strong>' +
       esc(s.title) +
@@ -218,7 +232,7 @@
   function frame(i, n) {
     const s = stories[i],
       act = s.stages[n],
-      q = act.refs.map(getRef);
+      q = act.refs?.map(getRef);
     const old = act.context
       ? '<div class="jmEcho"><small>当时的水友接话　·　' +
         esc(act.context.time.slice(5)) +
@@ -246,12 +260,13 @@
       esc(act.name) +
       '</h3><p>' +
       act.body.split(/\n+/).map(esc).join('</p><p>') +
-      '</p></article><div class="jmOriginal"><h4>本折原笺</h4>' +
-      q
+      '</p></article><details class="jmOriginal"><summary>看当时的原话 · ' +
+      (act.lines || q).length + ' 句</summary>' +
+      (act.lines ? act.lines.map(line => JMRead.original(line)).join('') : q
         .map((v) => '<div class="jmEvidence"><small>' + author(v.p) + '</small>' + quote(v, true) + '</div>')
-        .join('') +
+        .join('')) +
       old +
-      '</div>' + JMRead.more(riverKey(i,n)) + '<nav aria-label="五境翻页"><button ' +
+      '</details><nav aria-label="列传翻页"><button ' +
       (!n ? 'disabled ' : '') +
       'data-scene-page="' +
       (n - 1) +
@@ -267,7 +282,7 @@
           '" data-continue>下一卷 · ' +
           esc(stories[(i + 1) % stories.length].place) +
           ' →</button>') +
-      '</nav></div>'
+      '</nav>' + JMRead.more(riverKey(i,n)) + '</div>'
     );
   }
   function openTale(i, replace = false, page = 0, picture = 0) {
@@ -286,18 +301,20 @@
         esc(s.title) +
         '</h2><p>' +
         esc(s.rhyme) +
-        '</p><small>画中人与事，容观微添几笔。每折末尾附上原笺，任君对读。</small>' +
+        '</p><small>原话收在每折末尾。故事里添的戏，算观微的。</small>' +
         (s.room === '8727436' ? '<button data-gate>放大方印 · 此路通何处？</button>' : '') +
         '</div></div>' +
         frame(i, page) +
-        '<section class="jmTaleLinks"><button class="jmAsideTale" data-fun="romance-' +
+        '<section class="jmTaleLinks">' +
+        (s.coverId ? '<button class="jmAsideTale" data-read="peak-' + s.room + '">逛逛' + esc(s.place) + ' · 看还有谁来过 →</button>' :
+        '<button class="jmAsideTale" data-fun="romance-' +
         (i + 1) +
         '">' +
         '<span><b>' +
         esc(s.place) +
         ' · 互动番外</b>替他回一句，另写个结局</span>' +
         icon('arrow') +
-        '</button>' +
+        '</button>') +
         window.JMPlay.byRoom(s.room) +
         window.JMArt.byRoom(s.room) +
         highlights(i) +

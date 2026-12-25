@@ -40,6 +40,10 @@
   height: 100%;
   aspect-ratio: 1;
 }
+.jmCastPortrait img.painting.individual {
+  height:100%;
+  object-position:50% 18%;
+}
 .jmCastScribe {
   position: absolute;
   inset: 0 auto 0 0;

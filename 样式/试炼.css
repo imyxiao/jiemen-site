@@ -15,7 +15,7 @@
 }
 .ordeal .papers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin: 26px 0 14px;
 }
@@ -30,8 +30,8 @@
   min-width: 0;
   flex-direction: column;
   text-align: left;
-  gap: 10px;
-  padding: 23px;
+  gap: 6px;
+  padding: 18px 22px;
   color: var(--ink);
   background: linear-gradient(140deg, #244241d9, #0c2021ed);
   border: 1px solid #bb9e6c8f;
@@ -46,6 +46,13 @@
 .ordeal [data-kind='deep'] .paperFront {
   background: linear-gradient(140deg, #51342fd9, #261d1bec);
   border-color: #ce8c6d99;
+}
+.ordeal .paperChoice[data-kind='banter'] {
+  --seal: #fae3ad;
+}
+.ordeal [data-kind='banter'] .paperFront {
+  background: linear-gradient(140deg, #494029df, #261f1aed);
+  border-color: #e1bf7b99;
 }
 .ordeal .paperChoice[data-kind='draw'] {
   --seal: #a3e0cd;
@@ -127,6 +134,70 @@
 .ordeal .paperType small {
   color: #c6d8d4;
   font-size: var(--small);
+}
+.ordeal .trialCue {
+  display: grid;
+  grid-template-columns: clamp(42px, 6vw, 66px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  margin-top: 14px;
+  background: #142f2ead;
+  border-left: 2px solid var(--lamp);
+}
+.ordeal .trialCue .painting {
+  border: 1px solid #c9ac80;
+  border-radius: 50%;
+}
+.ordeal .trialCue small,
+.ordeal .trialPairs small,
+.ordeal .trialAside {
+  display: block;
+  color: #bcd7cf;
+  font: var(--small)/1.55 var(--sans);
+}
+.ordeal .trialCue blockquote {
+  margin: 4px 0 0;
+  color: #ffebc5;
+  font: var(--quote)/1.5 var(--kai);
+}
+.ordeal .trialAside {
+  margin-bottom: 5px;
+}
+.ordeal .trialPortrait {
+  position: relative;
+  flex: none;
+  width: min(27%, 175px);
+}
+.ordeal .trialPairs {
+  display: grid;
+  margin: 0 0 12px;
+  gap: 5px;
+}
+.ordeal .trialPairs span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #122829;
+  border-left: 2px solid #4f6563;
+  font-size: var(--small);
+}
+.ordeal .trialPairs em {
+  flex: none;
+  color: var(--lamp);
+  font-style: normal;
+}
+.ordeal .trialPairs .current {
+  color: #ffebc5;
+  border-color: var(--lamp);
+  background: #433728;
+}
+.ordeal .trialEvidence summary {
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: var(--small);
+  color: var(--lamp);
 }
 .ordeal .sortSlips {
   display: grid;
@@ -318,6 +389,16 @@
   }
 }
 @media (max-width: 440px) {
+  .ordeal .trialCue {
+    padding: 8px;
+    gap: 8px;
+  }
+  .ordeal .trialPortrait {
+    width: min(31%, 108px);
+  }
+  .ordeal .trialPairs span {
+    padding: 4px 8px;
+  }
   .ordeal .paperFront {
     padding: 12px;
   }

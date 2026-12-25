@@ -166,7 +166,7 @@
     album.hidden = river < 0;
     if (river >= 0) {
       album.href = '#river' + (river + 1);
-      album.textContent = '看' + hosts.find(h => h.room === state.host).host + '的全部 ' + JMAlbums.count(river) + ' 幅插画，含封面和小戏 →';
+      album.textContent = '看' + hosts.find(h => h.room === state.host).host + '的全部 ' + JMAlbums.count(river) + ' 幅插画和故事 →';
     }
     sel('.jgGrid').innerHTML =
       covers
@@ -258,7 +258,7 @@
     if (a.id === 35) links.push(route('record-14','罡哥这杯扣谁的'));
     if (a.id === 1) links.push('<button data-plate="33">起头 · 牛姐的两张单</button>');
     if ([1, 33].includes(a.id)) links.push('<button data-plate="39">续篇 · 一杯咖啡，两本账 →</button>');
-    if (a.id === 39) links.push(route('folio-2', '前情 · 多放一个「又」'), route('parallel', '山外对读 · 查猪与杰哥'));
+    if (a.id === 39) links.push(route('record-25', '前一天 · 谁送的不重要'), route('river8', '去牛姐的小卖部听下一单'), route('parallel', '山外对读 · 查猪与杰哥'));
     if ([40, 41, 45].includes(a.id)) {
       for (const next of [40, 45, 41]) if (next !== a.id)
         links.push('<button data-plate="' + next + '">再看帅宝 · ' + esc(findPlate(next).title) + '</button>');
@@ -321,7 +321,7 @@
       '</h2><h4>' +
       esc(a.rhyme) +
       '</h4>' +
-      a.story.map((s) => '<p>' + esc(s) + '</p>').join('') +
+      a.story.flatMap((s) => s.split(/\n+/)).map((s) => '<p>' + esc(s) + '</p>').join('') +
       '<div class="jgHost"><b>' +
       esc(a.place) +
       ' · ' +

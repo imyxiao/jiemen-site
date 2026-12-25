@@ -126,7 +126,7 @@ function annotation(q) {
 const stories = [
   [
     '一笔定高下',
-    '阿绿把杰哥说话的规矩拆成四道军令。前三道催得人直起身，第四道才交代要去吃药。CS哥递上五个字母，Jered。一秒后，阿绿重写了一遍题头，特地添上「严谨的」三个字。又过九秒，批语才到。「第一个要大写」。先生改卷，学生抢先一笔。',
+    "杰哥的名字前头有个 Jered。暖妹这儿，好些人跟着挂上了这块招牌。十二月二十一日，阿绿翻完旧话，嫌有人只学会了改名，说话还欠点火候。\n他当场示范。「我命令你！」停五秒。「立刻！」又停五秒。「马上！」观微都站起来了，再等四秒，军令落地，「去吃药！」\n戒律堂的 CS 哥一声没催，等他说完，递上五个字母，Jered。原来阿绿教了一堂规矩，题头的 j 却写小了。\n一秒后，阿绿已把题头换成「严谨的Jered句式」。再过八秒，堂主的批语才到，「第一个要大写」。先生还在批卷，学生先把错改了。",
     [
       [5, 0],
       [5, 1],
@@ -140,7 +140,7 @@ const stories = [
   ],
   [
     '小火龙隔海招人',
-    '小畅在大舅哥门前贴了张招人榜。隔了两秒，他自己又贴一张。再过十四秒，小火龙也来了，写的还是同一句话。观微去数今天新招来几位。墙上三张榜，墙下两个人，都是来贴榜的。',
+    "十二月二十一日下午，大舅哥门前忽然多出好几个 Jered。杰哥原以为大家只是闹着玩，走近一瞧，好家伙，真把他的名号挂到自己名字前头了。\n小畅刚跟杰哥打过包票，二十秒后就来贴招人榜。榜头特地空出四格，后头一行大字，「Jered家族大规模招人」。隔了两秒，他自己又贴一张。\n再过十四秒，远在海外的小火龙也捎来一张。字字相同，开头那四格空白却没了。想来万里传书，纸要省着用。\n观微去数今日招来几位。好大的规模。墙上三张榜，墙下两个人，都是来贴榜的。",
     [
       [9, 6],
       [7, 0]
@@ -148,7 +148,7 @@ const stories = [
   ],
   [
     '双铃同问',
-    '半梦道人在门里催族长传心法，1哥在门外求个座。十二点四十九分零三秒，里外同时响起一句「族长！面子辣么重要吗？」守门人本来预备了三道暗号，听到那个「辣」字，第二道便省了。',
+    "英梓这儿有堂课，先生不大肯讲，学生偏爱听。杰哥只要说出一句哄人开心的新鲜话，大伙儿就抄下来，管它叫宗门心法。\n十二月二十二日中午，半梦道人在门里催族长传心法。门外又来了个 1 哥，想进内门，求个旁听的座。两边眼巴巴等了一阵，先生没出声，两串铃倒一齐响了。\n十二点四十九分零三秒，两个人同时问，「族长！面子辣么重要吗？」连那个俏皮的「辣」字都落在同一处。\n守门人原备了三道暗号，第二道便省了。还问什么师承？门里门外，连催老师交功课的口音都一样。",
     [
       [11, 0],
       [12, 0],
@@ -160,7 +160,7 @@ const stories = [
   ],
   [
     '半盏茶为师',
-    '牛汁哥说「学会了」。观微去给新弟子倒杯茶的工夫，他已经在教烟皇了。茶端回来，观微临时改了口，先生请。牛汁哥还有一事要办，学员太热情，得把跟着复读的「＋1」给开了。',
+    "牛汁哥是来英梓这儿听课的。十二月二十二日，他等了十来分钟，等到杰哥谈起给人送咖啡。管它是谁送的，人家喝得开心就好。\n下午一点刚过八秒，先生讲完。十七秒后，牛汁哥说「学会了」。观微转身去给新弟子沏茶。\n烟皇听着也羡慕，才感慨了一声，要是自己有这本事就好了。十三秒后，有人点了他的名，「烟皇 好好学」。谁呀？刚才那位新弟子。\n从学会到收徒，统共五十八秒。茶端回来，观微临时改了口，先生请。新先生没空喝，正忙着替学生争取开个「+1」，往后按一下就能跟读。",
     [
       [8, 0],
       [8, 1],
@@ -169,7 +169,7 @@ const stories = [
   ],
   [
     '墙外有真经',
-    '徐哥劝杰哥，为了喜欢的人，勇敢一次也没什么。十二秒后，1哥把这句话原样发了一遍。他总说自己只配当外门弟子。也好，门里有漏听的，出门还能再听一遍。',
+    "杰哥在英梓这儿说句体贴话，转眼就有一群人跟着学。学的人越多，说的人越不好意思。十二月二十二日午后，杰哥已经在犯愁，刚才的话这么多人都瞧见了，往后还怎么见人？\n温华，就是大伙儿常喊的徐哥，出来替他壮胆。「杰哥，为了心爱的她开心勇敢一次没什么的」。\n过了十一秒，1 哥把这句一字不差地又送了一遍。倒是个好心肠，唯恐杰哥没听清。\n只是杰哥怕的，恰好就是听见的人太多。门里一个徐哥，门外一个 1 哥，里头有漏听的，出门还能再听一遍。",
     [
       [4, 3],
       [12, 2]
@@ -177,7 +177,7 @@ const stories = [
   ],
   [
     '谷主让贤',
-    '罡哥说「杰哥怎么说。这个你先舔」。十秒后，烟皇原样又发了一遍，连中间那个句号都留着。这两位倒谦让得很，谁都肯把头一份让给杰哥。',
+    "十二月二十二日夜里，大舅哥这儿有两位格外谦让的客人。一位是罡哥，一位是焚香谷的谷主烟皇。两人都觉得，碰上该说好听话、讨人欢心的时候，理当先请杰哥来。\n听听罡哥怎么请。「杰哥怎么说。这个你先舔」。这个「舔」字，是同门拿彼此打趣，笑谁最肯卖力哄人。\n十秒后，烟皇原样又来一遍。连中间那个句号都留着。前半句听着像商量，停一停再读下半句，差事已经派好了。\n杰哥后来请兄弟们别再调侃他。可惜两位让得太快，头一份都让给了同一个人。",
     [
       [1, 3],
       [3, 3]
@@ -572,7 +572,7 @@ function lecture() {
   desk.hidden = tab !== 1;
   desk.innerHTML = tab === 1 ? nightAd() : '';
   const entry = $('#lecture');
-  const id = [0, 12, 2, 7, 8, null, 4, 10, null][tab];
+  const id = [0, 12, 2, 7, 8, null, 4, null, null][tab];
   const lesson = lessonFor(id) || lessons[0];
   entry.hidden = id === null || !lesson;
   if (entry.hidden) {
@@ -730,7 +730,11 @@ const fates = [
     refs: ['yang-1', 'yang-2', 'yang-4', 'yang-5', 'yang-7', 'yang-8', 'yang-9', 'yang-14'],
     book: 8,
     scene: 4
-  }
+  },
+  ...archive.heroines.filter(s => s.coverId).map(s => ({
+    peak:s.place, lady:s.who.split(' · ').pop() + ' · ' + s.name, aliases:s.aliases.join(' '),
+    ids:s.cast, line:s.rhyme, note:s.lead, end:s.end
+  }))
 ];
 function realmFor(id) {
   return fates.find((f) => f.ids.includes(id));
@@ -742,7 +746,7 @@ function fateTally(id, room) {
   if (!room || !row?.total) return '';
   const dates = Object.keys(data.days[id] || {}).filter((d) => data.days[id][d] > 0).sort();
   if (!dates.length) return '';
-  const first = dates[0], last = dates.at(-1);
+  const first = dates[0], last = dates[dates.length-1];
   const compact = first.slice(0, 4) === last.slice(0, 4);
   const date = (day) => day.slice(compact ? 5 : 0).replaceAll('-', '.');
   const count = row.rooms.find(([rid]) => rid === room)?.[1] ?? 0;
@@ -758,7 +762,7 @@ function fateTally(id, room) {
 }
 function affection(i) {
   const f = fates[i];
-  const room = archive.heroines.find((s) => s.place === f.peak)?.room;
+  const tale = archive.heroines[i], room = tale.room;
   const stats = f.ids.map((id) => fateTally(id, room)).join('');
   return (
     '<article class="judge river">' +
@@ -777,13 +781,15 @@ function affection(i) {
     '</h3><div>' +
     f.line.split('，').join('，<wbr>') +
     '</div></div></div><p>' +
-    f.note +
-    '</p><p class="note">' +
-    f.end +
-    '</p>' +
+    esc(f.note) +
+    '</p>' + (f.end ? '<p class="note">' + esc(f.end) + '</p>' : '') +
+    '<div class="refs"><button data-river="' + i + '">读《' + esc(tale.title) + '》 · 共' +
+    hanNumber(tale.stages.length) + '折 →</button></div>' +
     (stats
       ? '<div class="where">' + f.peak + '　·　此处发言 / 本人全部发言</div><div class="reckon">' + stats + '</div>'
       : '') +
+    (tale.coverId ? '<div class="refs"><button data-read="peak-' + room + '">再听一段 · ' +
+      esc(tale.place) + '小志</button><button data-read="painting-' + tale.coverId + '">看画中另一件趣事 →</button></div>' :
     '<details><summary>看原话 · ' +
     f.refs.length +
     ' 条</summary>' +
@@ -799,7 +805,7 @@ function affection(i) {
     f.book +
     '">参《' +
     books[f.book].name +
-    '》</button></div>' +
+    '》</button></div>') +
     '<div class="refs">' +
     f.ids
       .filter((id) => lessonFor(id))
@@ -923,21 +929,16 @@ function letterBook(i, replaceCurrent = false) {
 }
 
 function feeling() {
+  const tags = ['全部', ...fates.map(x => x.lady.split(' · ').pop())];
   return (
-    window.JMAlbums.index() +
+    '<div class="passes" aria-label="选一处读故事">' +
+    tags.map((x,k) => '<button data-fate="' + k + '" aria-pressed="' + (filter === k) + '">' + esc(x) + '</button>').join('') +
+    '</div>' + window.JMAlbums.index(filter) +
+    '<button class="jmAsideTale" data-fun="romance"><b>替他们回一句</b>五篇互动番外，结局由你选。' + icon('arrow') + '</button>' +
+    window.JMPlay.promo() + window.JMArt.promo() +
     window.JMPortraitBook.promo() +
     window.JMPortraitBook.guestBook() +
     window.JMPortraitBook.news() +
-    '<button class="jmAsideTale" data-fun="romance"><b>五大情缘 · 互动番外</b> 下一句怎么接？你来选结局。' + icon('arrow') + '</button>' +
-    window.JMPlay.promo() +
-    window.JMArt.promo() +
-    '<div class="passes">' +
-    ['全部', ...fates.map((x) => x.lady.split(' · ').at(-1))]
-      .map((x, k) => '<button data-fate="' + k + '" aria-pressed="' + (filter === k) + '">' + x + '</button>')
-      .join('') +
-    '</div>' +
-    sectionTitle('', '原话归各位，故事归观微。这里只数说过多少话，不算谁与谁有缘。') +
-    fates.map((x, i) => (filter && filter !== i + 1 ? '' : affection(i))).join('') +
     (filter ? '' : letterMenu([3, 4, 5, 6]))
   );
 }
@@ -1064,7 +1065,7 @@ function story(s, full = false) {
     '</div><h2>' +
     esc(s.title) +
     '</h2><p>' +
-    esc(s.text) +
+    s.text.split(/\n+/).map(esc).join('</p><p>') +
     '</p><details class="jrAlso jrRecord"' + (full || field.value.trim() ? ' open' : '') + '><summary>当时的原话 · ' + refs.length + '</summary>' +
     refs
       .map(
@@ -1234,9 +1235,9 @@ const parts = [
   hanNumber(qs.length) + '则',
   hanNumber(people.length) + '人',
   hanNumber(books.length) + '卷',
-  '双卷',
+  '三卷',
   '掌卷',
-  hanNumber(fates.length) + '折',
+  hanNumber(fates.length) + '卷',
   '雅集'
 ];
 const summaries = [
@@ -1245,9 +1246,9 @@ const summaries = [
   '一笺原话，一笔闲评',
   '认门人、访山头，顺路看一场同游',
   '十卷杰学，从一句原话读起',
-  '两卷五十问，一盏茶试心',
+  '三卷六十问，先来一盏茶',
   '哪儿最热闹，谁又爱结伴夜游',
-  '五位女君的故事，随画一折一折读',
+  '选名字看谁来过，点画听故事。原话照录，故事由观微添笔。',
   '听一首曲，翻一幅画'
 ];
 function switchTab(n, scroll = true, section = 'rank') {
@@ -1408,34 +1409,34 @@ const gates = [
 ];
 const riddles = [
   [
-    '祖师自叹运气不佳。他把一生的好运用在了何处？',
+    '杰哥是杰门的祖师。那天他在英梓这儿说自己没运气，原来好运都用在了哪儿？',
     '遇到某个人',
     '抢头炷香',
     '替阿绿赊账',
     '改一个没人认得的名号',
     '0-223',
-    '全山都知是何人。独你若当堂点破，反要扣分。'
+    '刚说完没运气，才过二十七秒，杰哥就想起自己运气好在哪儿。问他遇见了谁，他只肯写「某个人」。'
   ],
   [
-    '「谁送的不重要」之后，祖师以何为重？',
+    '大家都在说给英梓送咖啡的事。杰哥说「谁送的不重要」，接着又说什么？',
     '开心最重要',
     '署名最重要',
     '牛姐保密最重要',
     '阿绿在场最重要',
     '0-1525',
-    '若真不在意谁送，何必连落款也替牛姐拟好？'
+    '这话讲得大方。前几天托牛姐送咖啡，杰哥连该怎么介绍送咖啡的人，都替牛姐想好了。'
   ],
   [
-    '祖师欲劝人守住本心。「你不用成为其他人」之后接哪一句？',
+    '杰哥劝英梓「你不用成为其他人」。后半句他怎么说？',
     '你只是你自己',
     '你只需成为杰门中人',
     '你先把我放出来',
     '你先成为榜一',
     '0-29',
-    '听澜峰与膳堂各交一卷，都是「做！自！己！」。连三个叹号也不肯各做各的。'
+    '杰哥劝人做自己。一周后，两位同门把这句缩成三个字，连叹号都打得一模一样。说好的做自己呢？'
   ],
   [
-    '翻转镜头，看过风景，祖师还请她看什么？',
+    '杰哥让英梓停下来，把镜头转过去。看过风景，还请她看什么？',
     '看看自己',
     '看看榜一',
     '看看右下的小狗',
@@ -1444,34 +1445,34 @@ const riddles = [
     '群山满幅，只得半分。镜头回转，另一半才入了画。'
   ],
   [
-    '「没事的」之后，祖师请谁从头再来？',
+    '英梓还在操心房间的事，杰哥劝她早点睡。「没事的」之后，他说谁可以从头再来？',
     '我们',
     '你们',
     '他们',
     '阿绿和他的账房',
     '0-413',
-    '最短的盟书，只两个字。此题戒律堂收起朱笔，准你再读一遍。'
+    '换成「你」也通顺，可那样一来，明早起身要重新上路的就只有她一个了。杰哥把自己也写了进去。'
   ],
   [
-    '祖师要往啸月台寄一盏无名咖啡，托谁转交？',
+    '杰哥想请英梓喝咖啡，又不肯留真名。他托哪位熟人转交？',
     '牛姐',
     '牛汁哥',
     '烟皇',
     '西域传道使',
     '0-308',
-    '同有一牛字，牛汁哥只管讲武。交给他，五十七秒后全山都要来听课。'
+    '牛姐守着小卖部，牛汁哥爱学杰哥说话。托错了人，英梓没等到咖啡，倒可能先听见第二个杰哥。'
   ],
   [
-    '翻开水牛渡的旧账。十二月十六日那一盏，落款写谁？',
+    '十二月十六日，杰哥托牛姐送咖啡给英梓。要是英梓问谁送的，牛姐该怎么说？',
     '昨晚惹她生气的水友',
     '昨晚睡得太早的小狗',
     '今日绝不惹她生气的人',
     '一位不愿付账的副族长',
     '0-308',
-    '别人落款留名，祖师落款留案底。'
+    '别人落款留名，祖师落款留案底。满座都能请咖啡，昨晚还惹过她生气的，能有几位？'
   ],
   [
-    '隔日再寄一盏，「惹」字之前添了哪一字？',
+    '前一天，杰哥自称「昨晚惹她生气的水友」。隔天再请英梓喝咖啡，「惹」字前添了哪个字？',
     '又',
     '未',
     '没',
@@ -1480,7 +1481,7 @@ const riddles = [
     '添「未」可以脱罪，添「又」足以认人。祖师亲手画押。'
   ],
   [
-    '祖师请她喝咖啡，盼她回请什么？',
+    '杰哥请英梓喝咖啡，当场连回礼也点好了。他盼英梓请他喝什么？',
     '奶茶',
     '拜师酒',
     '忘情水',
@@ -1489,16 +1490,16 @@ const riddles = [
     '有来有往，才好再见。若选忘情水，明日这档生意还做不做？'
   ],
   [
-    '诸人竞相效法，咖啡越送越多。祖师亲口说了哪一句？',
+    '起先，杰哥托牛姐给英梓送咖啡。后来大家也跟着送，他自己倒先纳了闷。哪句是他的原话？',
     '怎么都开始送咖啡了',
     '牛姐，给我留个雅座',
     '阿绿，此事你怎么看',
     '从今日起按杯收束脩',
     '0-1541',
-    '开山者尚不知已开了山，水牛渡倒先开了分号。'
+    '十二分钟前，杰哥还说谁送的不重要。等到送咖啡的人一多，头一个打听起来的也是他。'
   ],
   [
-    '祖师隐身出行，末了亲口报出自己身在何处？',
+    '开了隐身，本来可以悄悄来去。杰哥偏在英梓这儿报了行踪，说自己在哪儿？',
     '我在直播间',
     '我在山门外',
     '我在牛姐柜台下',
@@ -1507,7 +1508,7 @@ const riddles = [
     '形隐而声不隐。此术尚欠一味药，名曰闭口。'
   ],
   [
-    '行踪被识破，祖师怎样问？',
+    '杰哥明明开着隐身，还是叫人认了出来。他说了哪句？',
     '我隐身你都知道我在',
     '我没来你怎么也知道',
     '我隐身了你看谁呢',
@@ -1516,7 +1517,7 @@ const riddles = [
     '若真怕人认出，默默走便是。偏要停下来，细问人家是如何认得的。'
   ],
   [
-    '祖师头一遍辞行，称几度也不会冷？',
+    '十二月十九日凌晨，杰哥在英梓这儿道别，先报了个气温。他说几度也不会冷？',
     '9°',
     '0°',
     '52°',
@@ -1525,7 +1526,7 @@ const riddles = [
     '九度不冷，过门却难。掌帚使查过，阶前并无积雪。'
   ],
   [
-    '祖师两声「我走了」，前后相隔多久？',
+    '寒夜里，杰哥说完不冷就跟英梓告辞。两声「我走了」，前后相隔多久？',
     '十三秒',
     '一炷香',
     '五十七秒',
@@ -1534,7 +1535,7 @@ const riddles = [
     '前句零时四十九分五十四秒，后句零时五十分七秒。所行几步，无人作证。'
   ],
   [
-    '第二声「我走了」之前，他还不忘嘱咐什么？',
+    '杰哥深夜跟英梓道别，临走又折回来道了一回。第二声「我走了」前，还嘱咐了哪句？',
     '你慢慢跳',
     '你慢慢找',
     '你不必留',
@@ -1543,7 +1544,7 @@ const riddles = [
     '一个慢慢跳，一个慢慢走。四分三十五秒后，原处又见祖师墨迹。'
   ],
   [
-    '眼见英子长进，祖师笔下的小狗作何感想？',
+    '杰哥在英梓这儿自称小狗。那天他夸英梓长进了，小狗心里是什么滋味？',
     '很欣慰',
     '想升内门',
     '不服戒律堂',
@@ -1552,7 +1553,7 @@ const riddles = [
     '欣慰二字像极了师父看徒弟。读到最后三声，才知是谁训的谁。'
   ],
   [
-    '祖师向主人道过晚安，还须几声「汪」方能收功？',
+    '杰哥把英梓叫作主人。道过晚安，句尾还跟了几声「汪」？',
     '三声',
     '一声',
     '五声阿杰',
@@ -1561,7 +1562,7 @@ const riddles = [
     '少一声礼数未周，多一声便要惊动山门接引使。'
   ],
   [
-    '今日鱼翅到了预定额度，祖师如何许明朝？',
+    '送礼用的鱼翅，杰哥给自己定了每天的份额。今天用完了，明天怎么办？',
     '明天继续',
     '明天也没法继续了',
     '明天直接扣阿绿的',
@@ -1570,7 +1571,7 @@ const riddles = [
     '选了「也没法」的，大概读过小畅那一版。杰哥明天还有预算。'
   ],
   [
-    '祖师想改个名，把「串到极致」写在何种名号之后？',
+    '杰哥开玩笑说想换个名字，还要「串到极致」，把玩笑开到底。他想叫什么？',
     '英梓的小狗',
     '啸月堂首席',
     '倾云阙的账房',
@@ -1579,7 +1580,7 @@ const riddles = [
     '道号尚可隐姓，此名一挂，连该往哪座台上送信也省得问了。'
   ],
   [
-    '「辛苦了 主人」之后，祖师留下哪半截墨迹？',
+    '杰哥试着叫英梓一声主人，还有点拿不准。在「辛苦了 主人」后，他又敲了什么？',
     '（试探',
     '（试探）',
     '（已撤回）',
@@ -1588,7 +1589,7 @@ const riddles = [
     '右边那半弧尚在候她回话。替他补全者，罚回藏经阁重学留白。'
   ],
   [
-    '四选一 · 哪句是祖师写的风景？',
+    '十二月二十三日凌晨，杰哥劝英梓别想得太多。哪句是他的原话？',
     '想这么多 不如停下看看风景',
     '看尽山河不如看我',
     '请先停下，容我打开高德',
@@ -1597,16 +1598,16 @@ const riddles = [
     '满山传人爱教人往前冲，祖师这一回却请她停一停。'
   ],
   [
-    '四选一 · 哪句是祖师亲下的禁令？',
+    '十二月十八日深夜，杰哥在英梓这儿下了道四个字的禁令。他不许她做什么？',
     '不许叹气',
     '不许小写',
     '不许外门偷听',
     '不许再扣阿绿的',
     '0-460',
-    '四个字便够。若请阿绿代传，药童又得备好四张纸。'
+    '开口是「不许」，听着挺凶。把后面两个字读完，才知道他是怕人犯愁。'
   ],
   [
-    '四选一 · 哪道誓言出自祖师？',
+    '十二月二十日夜里，杰哥在英梓这儿放了句狠话。哪句是他亲口说的？',
     '所以以后 不会再温柔模式了',
     '明日起我便封心锁爱',
     '我发誓再不请人喝咖啡',
@@ -1624,7 +1625,7 @@ const riddles = [
     '字面上求的是解药。至于盼谁来施法，题中并未明言。'
   ],
   [
-    '终试 · 众人还在为保房发愁，哪一句才是祖师亲口相劝？',
+    '那晚，大家惦记着怎么保住房间。凌晨快两点了，杰哥怎么劝英梓？',
     '不用担心什么保房这些乱七八糟的 乖乖睡一觉吧',
     '别怕，我替你去找阿绿',
     '今夜全门陪你熬到天亮',
@@ -1633,7 +1634,7 @@ const riddles = [
     '最后一关，收起诸般笑谈。难得有人惦记的头一件事，是她今晚能不能睡个好觉。'
   ]
 ];
-// 所有引文只存原笺编号。下列三种玩法共用同一份判卷记录。
+// 引文按原笺编号查找。各卷、抽题和重练共用一套判卷记录。
 const trialRefs = {
   2: ['0-29', '12-799', '14-91'],
   7: ['0-308', '0-372'],
@@ -1696,10 +1697,10 @@ const secondBook = [
   ),
   duel(
     '补全原话',
-    '祖师在「统一翻译」四字后添了冒号。他后面写了什么？',
+    '在英梓这儿，杰哥替大家把心里话译成一句大白话。「统一翻译」后面写了什么？',
     ['姐姐 想你了', '姐姐 我走了', '姐姐 我在呢', '姐姐 卡了吗'],
     ['0-110961'],
-    '译官只写五个字，偏把「我」字省了。若问是谁在想，一抬眼，译官还在。'
+    '「姐姐」叫得清清楚楚，偏把「我」字省了。若问是谁在想，一抬眼，译官还在。'
   ),
   duel(
     '隔屏寻物',
@@ -1723,17 +1724,17 @@ const secondBook = [
 
   duel(
     '记一笔',
-    '十月十九日，祖师两次提到一分钟、四层。第二张字据写着「1个火箭」，若输了，后头怎样记？',
+    '十月十九日，杰哥跟英梓打赌，一分钟上四层。第二回写下「1个火箭」后，他说输了怎么办？',
     ['咖啡+1', '火箭+1', '钻粉+1', '主人+1'],
     ['0-107255', '0-107263'],
     '开头看是登楼，读到中间像要上天。算盘一拨，还是楼下小卖部的生意。'
   ),
   duel(
     '真迹辨伪',
-    '十月十九日晚七点过后，账房听见祖师说心疼。四句话里，哪句和原话一字不差？',
+    '杰哥跟英梓打赌，输了要加一杯咖啡。过了十几分钟，杰哥说心疼。哪句和原话一字不差？',
     ['我只心疼我的咖啡没了', '我只心疼我的火箭没了', '我只心疼我的鱼翅没了', '我只心疼我的榜一没了'],
     ['0-107295'],
-    '这句话里，头一个「我」字管心疼，第二个「我」字管咖啡。此时杯上还没写英子的名。'
+    '两个月后，杰哥忙着给英梓点咖啡。这会儿他挂心的，还是自己没喝到的那一杯。'
   ),
   duel(
     '看押注',
@@ -1744,13 +1745,13 @@ const secondBook = [
   ),
   duel(
     '断双单',
-    '十五日午后，杰哥在水牛渡连说两遍「hi牛姐 咖啡给英子一杯」。只凭这两句，能确定什么？',
+    '十二月十五日午后，杰哥在牛姐的小卖部连说两遍「hi牛姐 咖啡给英子一杯」。只凭这两句，能确定什么？',
     ['两次发言相隔三十三秒', '牛姐实收了两杯钱', '英子饮尽了两杯', '牛姐找零三十三元'],
     ['0-94', '0-95'],
     '账上可记两声催，杯中未必两份水。时辰有据，收据没有。'
   ),
   arrange(
-    '十二月二十二日，门中又闻咖啡香。把杰哥在两处说的三句话按时间排好。',
+    '十二月二十二日，杰哥一头问牛姐有没有咖啡，一头在英梓那儿聊谁请客。三句原话怎么排？',
     ['0-1473', '0-1525', '0-1541'],
     '问时怕没有，送时怕留名，回头一看，最怕满街开分店。'
   ),
@@ -1764,7 +1765,7 @@ const secondBook = [
   ),
   duel(
     '查一字',
-    '十月二十九日，祖师解释为何隐身。「因为不隐身 □翅就外流了」，缺的是哪个字？',
+    '送礼用的钱叫鱼翅。杰哥在英梓那儿解释为何隐身时，把鱼翅改了名。「因为不隐身 □翅就外流了」，缺的是哪个字？',
     ['英', '鱼', '金', '鸡'],
     ['0-110492'],
     '旁人家的鱼翅，到了祖师账上竟随了姓。若选鸡翅，请往膳堂领饭。'
@@ -1778,20 +1779,20 @@ const secondBook = [
   ),
   duel(
     '再说一遍',
-    '「不隐身了」说罢二十二秒，祖师又发一条。他这回是怎么说的？',
+    '杰哥在英梓这儿宣布「不隐身了」。过了二十二秒，他又宣布了什么？',
     ['我说 我不隐身了', '我说 我又隐身了', '我说 我从没隐身', '我说 我隐身走了'],
     ['0-786', '0-787'],
     '守门人只敢记作「现身一次，声明两回」。两回都算出勤，戒律堂不答应。'
   ),
   arrange(
-    '一夜过了子时，封笔的誓言还算不算数？把这三条按时间排好，替祖师算算。',
+    '杰哥放话说以后不再温柔。过了午夜，他又担心英梓错过风景。把这三句话按时间排好。',
     ['0-1077', '0-1203', '0-1204'],
     '十点说从此不温柔。过了三小时一分二十八秒，他又怕她错过风景。'
   ),
 
   duel(
     '隔空挂账',
-    '祖师托牛姐递咖啡，落款只留一桩旧案。罡哥学这笔法，落款之外多写了一笔，叫谁付账？',
+    '杰哥托牛姐送咖啡，自称昨晚惹英梓生气的水友。罡哥学他请暖姐，也不留真名，倒写明了让谁付账？',
     ['阿绿', '牛汁哥', '暖姐', '昨晚没睡的祖师'],
     ['0-308', '1-2998'],
     '师父隐去自己姓名，徒弟写明旁人账名。青出于蓝，账出于绿。'
@@ -1818,17 +1819,17 @@ const secondBook = [
     '先有严谨，后补规矩。若把前一张里的大写 J 圈出来，便知阿绿早已交了卷。'
   ),
   arrange(
-    '祖师、牛汁哥一前一后在啸月台写了三句。祖师讲完，到有人点名让烟皇听课，一共才七十五秒。',
+    '杰哥在英梓那儿说起送咖啡的事。不到两分钟，牛汁哥就敢教烟皇了。三句原话先后怎么排？',
     ['0-1525', '8-115', '8-116'],
-    '十八秒学会，五十七秒收徒。若当日按时辰收束脩，讲武堂怕是开不成了。'
+    '杰哥说开心最重要。不到二十秒，牛汁哥就说学会了。又过了不到一分钟，新出师的徒弟点了烟皇的名，要他好好学。'
   ),
 
   duel(
     '接下句',
-    '二十三日夜，祖师劝人「想这么多 不如停下看看风景」。十二秒后，风景还在，他又添了哪句？',
+    '十二月二十三日凌晨，杰哥劝英梓「想这么多 不如停下看看风景」。十二秒后，风景还在，他又添了哪句？',
     ['看看风景 串串你的榜一', '看看风景 想想你的榜一', '看看风景 别理你的榜一', '看看风景 换个新的榜一'],
     ['0-1736', '0-1737'],
-    '头一句好一位山水诗人，下一句好一位斗鱼水友。'
+    '头一句劝人看山水，后一句就教她逗逗榜上排第一的那位。歇口气归歇口气，榜一也别闲着。'
   ),
   duel(
     '辨口风',
@@ -1845,7 +1846,7 @@ const secondBook = [
     '两秒钟参不透宇宙，倒够安抚一个人。若选「汪汪」，还少一声。'
   ),
   arrange(
-    '十八日子夜，四句都劝人宽心。两句同说从头再来，多了「没事的」的那句，在前还是在后？',
+    '十二月十八日凌晨，英梓还惦记着保房的事。杰哥劝她早点睡。把四句劝慰按时间排好，看看他第二遍多说了什么。',
     ['0-411', '0-412', '0-413', '0-414'],
     '先教她安睡，又怕她睡不安稳。五十一秒，添了三个字，没舍得删掉「我们」。'
   ),
@@ -1858,8 +1859,105 @@ const secondBook = [
   )
 ];
 
-const trialCards = [...regularBook, ...secondBook];
-const trialNames = { entry: '入门卷', deep: '亲传卷', draw: '一盏茶', repair: '错题重练' };
+const banterGates = [
+  ['老祖是谁', '', '同席听客', 19, '从小田到文文，苏州哥和帅宝走到哪儿都能碰上。', '橘子还没寄出，瓜子已经嗑完了。'],
+  ['小冉起名记', '', '', 21, '隐灾哥替电玩哥取名，后来大家都叫他充电宝。', '']
+];
+// 开场白、备选原话和揭晓后的整段对话都取自原笺。配对题按题面给出的角色或时间判分。
+function nextLine(ask, cue, choices, refs, note) {
+  return {
+    ...duel('接下一句', ask, choices.map((k) => getRef(k).m), refs, note),
+    cue, choices
+  };
+}
+const banterBook = [
+  nextLine(
+    '凌晨三点多，苏州哥在小田这儿问了一句。九秒后，帅宝怎么答？',
+    '18-898',
+    ['19-1105', '19-20127', '19-17516', '19-20875'],
+    ['18-898', '19-1105', '18-899'],
+    '苏州哥等来第二个提问的人，先嫌人家也不知道。至于老祖是谁，两个人还在等。'
+  ),
+  {
+    ...duel(
+      '转场寻人',
+      '小田这儿，帅宝说苏州哥在画饼，自己要等到零点看哭戏。过了零点，他在哪儿又碰见苏州哥？',
+      ['文文那儿', '小田那儿', '苏阿灿那儿', '小冉那儿'],
+      ['19-17488', '19-17489', '19-17516'],
+      '说要半夜来看，听着像是不信苏州哥会兑现。零点十一分，帅宝在文文那儿喊了声苏州哥。哭戏看没看成不晓得，隔壁倒又坐到了一块儿。'
+    ),
+    cue: '19-17489'
+  },
+  {
+    ...duel(
+      '对号入座',
+      '帅宝在苏阿灿这儿把三国讲成一局游戏。刘禅守城，谢彬看诸葛亮舌战群儒，赵云怀里还有个阿斗。谁说了哪句？',
+      null,
+      ['19-7641', '19-7642', '19-7645'],
+      '刘禅问五虎将能不能复活，谢彬光顾着看诸葛亮的扇子。最忙的是赵云，每杀一人，还得腾出地方让阿斗探头报功。'
+    ),
+    pairs: ['刘禅守成都', '谢彬看辩论', '阿斗在赵云怀里'],
+    slips: ['你们都没买活吗？', '诸葛亮这个扇子是什么饰品还挺好看的', '单杀！']
+  },
+  duel(
+    '找计票人',
+    '苏州哥在糯糯那儿讲了场怪选举。拖鞋参选，橘子赢了。他怀疑是谁在计票？',
+    ['袜子', '鞋垫', '瓜子', '另一只拖鞋'],
+    ['18-18103'],
+    '旁人要查票数，苏州哥只想查清是哪只袜子。左右两只，到底谁偏心？'
+  ),
+  {
+    ...arrange(
+      '文文这儿常聊寄橘子的事。帅宝想再听一遍，连瓜子都备好了。这三句原话怎么排？',
+      ['19-20198', '19-20199', '19-20200'],
+      '先给杰团军招人，再去拿瓜子。回来就成了头一回上门的新客，连橘子都得从头讲。'
+    ),
+    cue: '19-20191'
+  },
+  {
+    ...duel(
+      '同秒接话',
+      '电玩哥想换个名字，隐灾哥给他出主意。有两回，两人在同一秒开口。隐灾哥提到下面两个名字时，电玩哥分别说了什么？',
+      null,
+      ['jm22-20261029183331', 'jm22-20261029183425'],
+      '头一回嫌羞，第二回连说两个不行。过了几分钟，隐灾哥又提了个名字，叫「小冉家的充电宝」。'
+    ),
+    pairCues: ['jm21-20261029183331', 'jm21-20261029183425'],
+    extra: ['jm21-20261029183718']
+  },
+  nextLine(
+    '在小冉这儿，电玩哥挑来挑去，改名叫了充电宝。才过十一秒，刚上任的充电宝又说了什么？',
+    'jm22-20261029184130',
+    ['jm22-20261029184141', 'jm22-20261029183431', 'jm22-20261203000838', 'jm22-20261219142634'],
+    ['jm22-20261029183829', 'jm22-20261029184130', 'jm22-20261029184141'],
+    '改名前只说「有点羞羞的」。改完倒好，连说两遍「羞死了」。'
+  ),
+  duel(
+    '诗到嘴边',
+    '充电宝在小冉这儿吟诗，「柔条纷冉冉，落叶何翩翩。」第三句忽然变成了大白话。他在夸谁？',
+    ['小冉', '隐灾哥', '杰哥', '他自己'],
+    ['jm22-20261212203128'],
+    '「还是冉子太好看了」。念第一句就把人家的名字叫了两遍，第三句索性说了实话。'
+  ),
+  nextLine(
+    '隐灾哥让小冉先把充电宝驯服，又担心他要反扑。三十九秒后，充电宝说了哪句？',
+    'jm21-20261223211038',
+    ['jm22-20261223211117', 'jm22-20261223211556', 'jm22-20261223211205', 'jm22-20261223211225'],
+    ['jm21-20261223211028', 'jm21-20261223211038', 'jm22-20261223211117', 'jm22-20261223211205', 'jm22-20261223211225'],
+    '先表白，再喵三声，最后报上名号。反扑的事且放放，小猫咪得先认主人。'
+  ),
+  {
+    ...arrange(
+      '充电宝刚在小冉这儿学完猫叫，又说要做自己。二十来分钟后，他跟隐灾哥聊起了怎么撒娇。三句话怎么排？',
+      ['jm22-20261223213614', 'jm21-20261223213642', 'jm22-20261223213724'],
+      '说好了要做自己。到头来，自己最想做的还是小冉的猫。隐灾哥猜他要蹭蹭，四十二秒后，充电宝点名要摸下巴。'
+    ),
+    cue: 'jm22-20261223211556'
+  }
+];
+const originalTrials = [...regularBook, ...secondBook];
+const trialCards = [...originalTrials, ...banterBook];
+const trialNames = { entry: '入门卷', deep: '亲传卷', banter: '同席卷', draw: '一盏茶', repair: '错题重练' };
 const badges = ['云外问津客', '松窗侍墨使', '藏经校书郎', '内门听道使', '亲传执卷使', '代掌山门', '无名道君亲临'];
 const thresholds = [0, 5, 10, 15, 19, 23, 25];
 const grade = (s) => badges[thresholds.filter((n) => s >= n).length - 1];
@@ -1901,7 +1999,7 @@ function progressSlot(key) {
   };
 }
 
-const trialSlots = ['entry', 'deep', 'draw'];
+const trialSlots = ['entry', 'deep', 'banter', 'draw'];
 const trialStore = 'jiemen.trial.v1.';
 const trialSaved = new Map();
 let exam = null;
@@ -1914,7 +2012,12 @@ function progressVersion(rows) {
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
   return (h >>> 0).toString(36);
 }
-const trialEdition = progressVersion(trialCards.map(({ refs, answers }) => [refs, answers]));
+// 同席卷只在旧五十题之后追加，版本独立，旧卷与旧的随机五问仍按原编号续答。
+const trialEdition = progressVersion(originalTrials.map(({ refs, answers }) => [refs, answers]));
+const banterEdition = progressVersion(banterBook.map(({ refs, answers, pairs, pairCues, slips }) =>
+  [refs, answers, pairs, pairCues, slips]));
+const trialVersion = (slot) => slot === 'banter' ? banterEdition : trialEdition;
+const trialStages = (mode) => mode === 'banter' ? banterGates : mode === 'deep' ? secondGates : gates;
 
 function shuffle(a) {
   a = a.slice();
@@ -1925,8 +2028,8 @@ function shuffle(a) {
   return a;
 }
 function trialRounds(mode) {
-  const offset = mode === 'deep' ? regularBook.length : 0;
-  return gates.map((_, i) => Array.from({ length: 5 }, (_, j) => offset + 5 * i + j));
+  const offset = mode === 'banter' ? originalTrials.length : mode === 'deep' ? regularBook.length : 0;
+  return trialStages(mode).map((_, i) => Array.from({ length: 5 }, (_, j) => offset + 5 * i + j));
 }
 function missedKeys(paper) {
   return paper.log.filter((m) => !m.ok && (paper.last || m.g === paper.g)).map((m) => m.k);
@@ -1949,7 +2052,7 @@ function gateStart(g = 0, mode = 'entry', previous = null) {
   }
   const order = trialCards.map((t) => {
     const ids = shuffle((t.answers || t.refs).map((_, i) => i));
-    if (!t.answers && ids.every((x, i) => x === i)) ids.push(ids.shift());
+    if (!t.answers && !t.pairs && !t.pairCues && ids.every((x, i) => x === i)) ids.push(ids.shift());
     return ids;
   });
   return trialPaper(mode, previous, rounds, g, order);
@@ -1986,9 +2089,21 @@ function trialPaper(mode, previous, rounds, g, order) {
     }
   };
 }
+function slipText(item, x) {
+  return item.slips?.[x] || getRef(item.refs[x]).m;
+}
+function trialPairs(item) {
+  return item.pairs || item.pairCues?.map((key) => getRef(key).m);
+}
+function trialSequence(paper, k, pick) {
+  const item = trialCards[k], pairs = trialPairs(item);
+  if (pairs) return pick.map((x, i) => `${pairs[i]}配「${slipText(item, x)}」`).join('，');
+  if (k >= originalTrials.length) return pick.map((x) => `「${slipText(item, x)}」`).join(' → ');
+  return pick.map((x) => letters[paper.order[k].indexOf(x)]).join(' → ');
+}
 function trialRecord(paper, k, g, pick) {
   const item = trialCards[k];
-  const given = item.answers ? item.answers[pick] : pick.map((x) => letters[paper.order[k].indexOf(x)]).join(' → ');
+  const given = item.answers ? item.answers[pick] : trialSequence(paper, k, pick);
   const ok = item.answers ? pick === 0 : pick.every((x, i) => x === i);
   return { k, g, pick, given, ok, helped: !!paper.help[k] };
 }
@@ -2021,7 +2136,8 @@ function unpackTrial(raw, slot, nested = false) {
     valid(parent.finished && ids.every((k) => misses.includes(k)));
     rounds = [ids];
   } else if (mode === 'draw') {
-    valid(ids.length === gates.length && ids.every((k, i) => Math.floor((k % regularBook.length) / 5) === i));
+    valid(ids.length === gates.length && ids.every((k, i) =>
+      k < originalTrials.length && Math.floor((k % regularBook.length) / 5) === i));
     valid(ids.some((k) => !trialCards[k].answers));
     rounds = [ids];
   } else {
@@ -2059,11 +2175,11 @@ const trialRecords = new Map(trialSlots.map((slot) => [slot, progressSlot(trialS
 function syncTrial(slot) {
   return trialRecords.get(slot)?.sync((saved) => {
     trialSaved.delete(slot);
-    if (saved?.edition !== trialEdition) return;
+    if (saved?.edition !== trialVersion(slot)) return;
     try {
       trialSaved.set(slot, unpackTrial(saved.paper, slot));
     } catch {
-      // 单卷损坏时仍可读取另外两卷。
+      // 单卷损坏时仍可读取其他卷。
     }
   });
 }
@@ -2072,7 +2188,7 @@ function saveTrial() {
   if (exam) trialSaved.set(slot, exam);
   try {
     if (exam) {
-      trialLocal = trialRecords.get(slot).save({ edition: trialEdition, paper: packTrial(exam) });
+      trialLocal = trialRecords.get(slot).save({ edition: trialVersion(slot), paper: packTrial(exam) });
       if (trialLocal) localStorage.setItem(trialStore + 'active', slot);
     } else localStorage.removeItem(trialStore + 'active');
   } catch {
@@ -2097,11 +2213,34 @@ function trialStats() {
   return { streak, best, hints };
 }
 function evidence(k) {
-  const refs = trialCards[k].refs.map(getRef);
-  return refs.map((q, i) => (refs[i - 1]?.p === q.p ? '' : author(q.p)) + quote(q, true)).join('');
+  const item = trialCards[k];
+  const keys = item.pairCues ? item.refs.flatMap((ref, i) => [item.pairCues[i], ref]) : item.refs;
+  const refs = [...new Set([item.cue, ...keys, ...(item.extra || [])].filter(Boolean))].map(getRef);
+  if (k >= originalTrials.length) refs.sort((a, b) => a.t.localeCompare(b.t));
+  const body = refs.map((q, i) => (refs[i - 1]?.p === q.p ? '' : author(q.p)) + quote(q, true)).join('');
+  return k < originalTrials.length ? body :
+    `<details class="trialEvidence"><summary>看当时的原话和时间 · ${refs.length} 句</summary>${body}</details>`;
 }
+function trialCue(item) {
+  if (!item.cue) return '';
+  const q = getRef(item.cue);
+  return `<div class="trialCue">${pic(q.p.i)}<div><small>${esc(q.p.title)} · ${esc(q.r)} · ${esc(q.t.slice(5))}</small>
+    <blockquote>${esc(q.m)}</blockquote></div></div>`;
+}
+function trialNote(item, pick) {
+  if (!item.choices || !pick) return esc(item.note);
+  const q = getRef(item.choices[pick]);
+  return `<span class="trialAside">选的这句也说过，在${esc(q.r)}，${esc(q.t.slice(5))}。</span>${esc(item.note)}`;
+}
+const banterRanks = [
+  [0, '听戏过路客', '戏散了也别急着走。去问问苏州哥，老祖到底是谁？'],
+  [4, '前排嗑瓜子', '帅宝去拿瓜子了，劳烦替他占个座。回来若说头一回见，千万忍住。'],
+  [7, '同席知音', '只听见一声喵，你就知道该挠哪儿。下回有猫来，给你留个靠窗的座。'],
+  [10, '满座百晓生', '从凌晨三点追到半夜，句句都接上了。还有一问不计分，老祖到底是谁？']
+];
 function trialName() {
   if (exam.mode === 'draw') return quickRanks[exam.score];
+  if (exam.mode === 'banter') return banterRanks.filter(([n]) => exam.score >= n).pop()[1];
   if (exam.mode === 'repair') return exam.score === exam.total ? '残卷补全' : '再看错题';
   return grade(exam.score);
 }
@@ -2126,22 +2265,25 @@ function trialHome() {
   return `<div class="seal">戒律堂监试　◇　藏经阁命题</div>
     <h2>阁下的杰学，修至第几重？</h2>
     <p>杰哥今天隐身监考。怕大家不知道，刚在门口报了个到。</p>
-    <p class="paperRules">${trialLocal ? '三份进度分开保存。重开一卷，另外两卷照样能接着答。' : '浏览器无法保存进度。可以换卷，刷新后可能要重新答。'}</p>
+    <p class="paperRules">${trialLocal ? '各卷分别保存。中途换卷，回来还能接着答。' : '浏览器无法保存进度。可以换卷，刷新后可能要重新答。'}</p>
     <div class="papers">
       ${cover('entry', 'data-start', '初阶 · 二十五问', '补全下半句，猜哪句是杰哥的原话。')}
+      ${cover('banter', 'data-banter', '接话 · 十问', '从小田问到小冉。有人要反扑，怎么先喵了一声？')}
       ${cover('deep', 'data-deep', '进阶 · 二十五问', '辨师徒，排先后。杰哥本人来也得翻旧卷。')}
-      ${cover('draw', 'data-draw-paper', '随缘 · 抽签五问', '从两卷里随机抽五题，先试试手。')}
+      ${cover('draw', 'data-draw-paper', '随缘 · 抽签五问', '从入门卷和亲传卷里抽五题，先试试手。')}
     </div>
     <div class="jpAside"><button data-fun="mirror">照心鉴 · 测测你是杰门中的谁 ${icon('arrow')}</button><button data-fun="court">杰门刑堂 · 今日你来判 ${icon('arrow')}</button></div>
     ${window.JMPlay.promo()}
     <p class="paperRules">不限时。每题可用一次提示，照常计分，成绩单会记下提示次数。答完能查原话、房间和时间。</p>
-    <details class="mistakes"><summary>查看五关题型和称号</summary>
+    <details class="mistakes"><summary>查看各卷题型和称号</summary>
     <div class="road">${gates.map(([name], i) => `<span><small>第${numeral(i)}关</small><b>${name}</b>${secondGates[i][0]}</span>`).join('')}</div>
     ${trialRanks()}</details>`;
 }
 function trialRanks() {
-  return `<p class="paperRules">两卷各有二十五题，按答对的题数发称号。「一盏茶」单独算。</p>
-    <div class="trialRanks">${badges.map((name, i) => `<span>${thresholds[i]} 题起　${name}</span>`).join('')}</div>`;
+  return `<p class="paperRules">入门卷、亲传卷各五关，每关五问。按答对的题数发称号。</p>
+    <div class="trialRanks">${badges.map((name, i) => `<span>${thresholds[i]} 题起　${name}</span>`).join('')}</div>
+    <p class="paperRules">同席卷两关十问，猜下句、配原话、排先后。「一盏茶」抽五问，另算称号。</p>
+    <div class="trialRanks">${banterRanks.map(([n, name]) => `<span>${n} 题起　${name}</span>`).join('')}</div>`;
 }
 function trialOptions(item) {
   const { key, choice, sequence } = exam,
@@ -2156,45 +2298,59 @@ function trialOptions(item) {
       })
       .join('')}</div>`;
   }
-  const count = item.refs.length;
+  const count = item.refs.length, pairs = trialPairs(item);
+  const targets = pairs ? `<div class="trialPairs" aria-live="polite">
+    <small>${done ? '你配的原话' : '照下面的顺序点选原话，再点一次可撤回。'}</small>
+    ${pairs.map((label, i) => {
+      const x = sequence[i];
+      const active = i === sequence.length;
+      const mark = x == null ? (active ? '请选' : '待选') : letters[exam.order[key].indexOf(x)];
+      return `<span class="${active ? 'current' : ''}">${i + 1}. ${esc(label)} <em>${mark}${done ? x === i ? ' ✓' : ' ×' : ''}</em></span>`;
+    }).join('')}
+    </div>` : '';
   const slips = exam.order[key]
     .map((x, i) => {
       const place = sequence.indexOf(x);
       const mark = place < 0 ? '·' : place + 1;
       const state = done ? (x === place ? 'right' : 'wrong') : x === 0 && hint ? 'litSlip' : '';
-      return `<button data-slip="${x}" class="${state}" aria-pressed="${place >= 0}" ${done ? 'disabled' : ''}><b>${letters[i]}</b><span>${esc(getRef(item.refs[x]).m)}</span><i>${mark}</i></button>`;
+      return `<button data-slip="${x}" class="${state}" aria-pressed="${place >= 0}" ${done ? 'disabled' : ''}><b>${letters[i]}</b><span>${esc(slipText(item, x))}</span><i>${mark}</i></button>`;
     })
     .join('');
   const order = sequence.map((x) => letters[exam.order[key].indexOf(x)]).join(' → ');
-  return `<div class="sortSlips">${slips}</div>
-    <div class="slipOrder"><span aria-live="polite">${order ? '所排　' + order : '由早到晚点选，再点可撤回。'}</span>
+  const prompt = pairs ? (pairs[sequence.length] ? `请给「${esc(pairs[sequence.length])}」选一句` : '已配好') :
+    order ? '所排　' + order : '由早到晚点选，再点可撤回。';
+  return `${targets}<div class="sortSlips">${slips}</div>
+    <div class="slipOrder"><span aria-live="polite">${prompt}</span>
     ${done ? '' : `<button class="ornate" data-submit-slips ${sequence.length !== count ? 'disabled' : ''}>交卷　${sequence.length} / ${count}</button>`}</div>`;
 }
 function trialAnswer(k) {
   const item = trialCards[k];
-  return item.answers ? item.answers[0] : item.refs.map((_, i) => letters[exam.order[k].indexOf(i)]).join(' → ');
+  return item.answers ? item.answers[0] : trialSequence(exam, k, item.refs.map((_, i) => i));
 }
 function trialQuestion() {
   const { g, n, key, choice, score, log, mode, round, total, last } = exam;
   const item = trialCards[key],
     done = choice !== null,
     end = n + 1 === round.length;
-  const [stage, , , , verse] = (mode === 'deep' ? secondGates : gates)[g];
-  const full = mode === 'entry' || mode === 'deep';
+  const [stage, , , , verse] = trialStages(mode)[g];
+  const full = exam.rounds.length > 1;
   const prompt = full ? `第${numeral(g)}关 · ${stage}` : trialNames[mode];
   const { streak } = trialStats();
-  const help = item.answers ? '已排除两个错误答案。' : '金框里的那条发得最早。';
+  const pairs = trialPairs(item);
+  const help = item.answers ? '已排除两个错误答案。' :
+    pairs ? `金框里的那句配「${esc(pairs[0])}」。` : '金框里的那条发得最早。';
   const next = !end ? '下一问' : !last ? '领本关令牌' : mode === 'repair' ? '看重修结果' : '揭榜授衔';
   return `<div class="wide"><b>${prompt}</b><span>第 ${n + 1} / ${round.length} 问　·　答中 ${score} 题</span></div>
     <progress aria-label="试炼进度" max="${total}" value="${log.length}"></progress>
     <div class="paperType"><span>${item.kind}</span>${full ? `<small>${verse}</small>` : ''}</div>
+    ${trialCue(item)}
     <h2 tabindex="-1">${esc(item.ask)}</h2>
     ${trialOptions(item)}
     ${
       done
         ? `<div class="feedback"><div aria-live="polite" class="explain" tabindex="-1">
       <b>${choice === 0 ? (streak > 1 ? `连中${hanNumber(streak)}问！` : '答对了！') : '差一点，再看看原话。'}　正解 · ${esc(trialAnswer(key))}</b>
-      <p>${esc(item.note)}</p></div>${evidence(key)}
+      <p>${trialNote(item, choice)}</p></div>${evidence(key)}
       <button class="ornate" data-next>${next}${icon('arrow')}</button></div>`
         : ''
     }
@@ -2204,7 +2360,7 @@ function trialQuestion() {
         ? `<span>${trialNames[mode]}　·　已答 ${log.length} / ${total}</span>`
         : exam.help[key]
           ? `<span role="status">${help}</span>`
-          : `<button data-trial-hint>借灯 · ${item.answers ? '划去两项' : '指明首句'}</button>`
+          : `<button data-trial-hint>借灯 · ${item.answers ? '划去两项' : pairs ? '提示第一对' : '指明首句'}</button>`
     }
     ${mode === 'repair' ? '<button data-papers>回原卷</button>' : ''}
     <button ${mode === 'repair' ? 'data-paper-list' : 'data-papers'}>换卷</button></div>`;
@@ -2214,8 +2370,8 @@ function trialEnd() {
   const { mode, g, round, log, last, score } = exam;
   const marks = log.filter((m) => m.g === g && m.ok).length;
   const miss = log.filter((m) => !m.ok && (last || m.g === g));
-  const full = mode === 'entry' || mode === 'deep';
-  const stages = mode === 'deep' ? secondGates : gates;
+  const full = exam.rounds.length > 1;
+  const stages = trialStages(mode);
   const [stage, , rank, portrait, , seal] = stages[g];
   const { best, hints } = trialStats();
   const perfect = marks === round.length;
@@ -2225,7 +2381,10 @@ function trialEnd() {
     : marks >= 3
       ? '衣冠已备，尚欠几分火候。令牌先挂腰间，刻名之事缓两日再议。'
       : '雪绒已替阁下借帚。司尘道人尚在验印，趁此工夫，再读两行。';
-  if (last && full) {
+  if (mode === 'banter') {
+    if (last) remark = banterRanks.find(([, title]) => title === name)[2];
+    else if (!perfect) remark = '先歇口气。下一关到小冉那儿，帮电玩哥挑个新名字。';
+  } else if (last && full) {
     remark = [
       '阿东已替阁下打开高德。沿溪直上，往有三声犬吠的地方走。',
       '准在水牛渡替人题笺。牛姐特嘱，那一个「又」字，先把笔蘸足了再添。',
@@ -2241,19 +2400,19 @@ function trialEnd() {
   if (mode === 'repair') remark = '此处只为温故，原卷得分、借灯与封号照旧。';
   const sealText = last ? (score === exam.total ? '大成' : '定品') : perfect ? '全中' : '阅毕';
   const faceId = last && score === exam.total ? 0 : marks >= round.length / 2 ? portrait : 14;
-  const figure = pic(faceId).replace('</span>', `<i aria-hidden="true" class="redSeal">${sealText}</i></span>`);
-  const again = mode === 'deep' ? 'data-deep' : mode === 'draw' ? 'data-draw-paper' : 'data-start';
+  const figure = `<span class="trialPortrait">${pic(faceId)}<i aria-hidden="true" class="redSeal">${sealText}</i></span>`;
+  const again = mode === 'deep' ? 'data-deep' : mode === 'banter' ? 'data-banter' : mode === 'draw' ? 'data-draw-paper' : 'data-start';
   const action =
     mode === 'repair'
       ? 'data-papers>回原卷'
       : last
-        ? `${again}>${full ? '再走五关' : '再抽五问'}`
+        ? `${again}>${mode === 'banter' ? '再答十问' : full ? '再走五关' : '再抽五问'}`
         : `data-proceed>下一关 · ${stages[g + 1][0]}`;
   const review = miss
     .map((m) => {
       const item = trialCards[m.k];
-      return `<article><p>${esc(item.ask)}</p><p>所答　${esc(m.given)}</p>
-      <p class="answerKey">正解　${esc(trialAnswer(m.k))}</p><p>${esc(item.note)}</p>${evidence(m.k)}</article>`;
+      return `<article>${trialCue(item)}<p>${esc(item.ask)}</p><p>所答　${esc(m.given)}</p>
+      <p class="answerKey">正解　${esc(trialAnswer(m.k))}</p><p>${trialNote(item, m.pick)}</p>${evidence(m.k)}</article>`;
     })
     .join('');
   return `<div class="final">${figure}<div>
@@ -2332,16 +2491,16 @@ function trialShare(button) {
 }
 function trialClick(button) {
   const d = button.dataset;
-  const slot = 'start' in d ? 'entry' : 'deep' in d ? 'deep' : 'drawPaper' in d ? 'draw' :
-    d.resume || exam?.previous?.mode || exam?.mode;
+  const start = 'start' in d ? 'entry' : 'deep' in d ? 'deep' : 'drawPaper' in d ? 'draw' : 'banter' in d ? 'banter' : null;
+  const slot = start || d.resume || exam?.previous?.mode || exam?.mode;
   if (slot && syncTrial(slot)) {
     exam = trialSaved.get(slot) || null;
     quiz();
     toast('另一页已更新此卷，请从新进度继续');
     return;
   }
-  if ('start' in d || 'deep' in d || 'drawPaper' in d) {
-    exam = gateStart(0, 'deep' in d ? 'deep' : 'drawPaper' in d ? 'draw' : 'entry');
+  if (start) {
+    exam = gateStart(0, start);
   } else if ('resume' in d && trialSaved.has(d.resume)) {
     exam = trialSaved.get(d.resume);
   } else if (!exam) {
@@ -2484,7 +2643,7 @@ const votes = [
     12,
     '隔墙第一',
     '未入其门先得其文',
-    '徐哥才劝完杰哥，十二秒后，1哥已经能一字不差地再劝一遍。这是他嘴里那个「学不会」的水平。',
+    '徐哥才劝完杰哥，十一秒后，1 哥已经能一字不差地再劝一遍。这是他嘴里那个「学不会」的水平。',
     '4-360',
     null
   ]

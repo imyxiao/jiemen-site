@@ -8,7 +8,7 @@
         ['quotes', '杰哥经典', '镇宗十句与点评', '观微真人 观微批曰 名言 十大 语录'],
         ['sayings', '语录阁', '搜精选和故事原笺', '筛选 原笺 传音 弹幕 眉批 日期 房间'],
         ['saved', '收藏的杰语', '重读本机藏句', '书签 我的收藏 收藏夹'],
-        ['translate', '杰语翻译器', '一句话，四种说法', '翻译 说情话'],
+        ['translate', '杰语翻译器', '换四种口吻，读原话里的弦外音', '翻译 说情话'],
         ['library', '藏经阁', hanNumber(archive.books.length) + '卷秘籍与口诀', '功法'],
         ['lessons', '传灯' + hanNumber(archive.lessons.length) + '课', '跟门人学杰语', '传功 手札 课目']
       ]
@@ -30,7 +30,7 @@
       '互动',
       '试炼与奇遇',
       [
-        ['trial', '入门试炼', '答题、续卷、重修', '考试 一盏茶'],
+        ['trial', '入门试炼', '猜下句、配原话、重练错题', '考试 一盏茶 同席卷 小田 小冉'],
         ['mirror', '照心鉴', '测你像谁', '测测你是杰门中的谁 测试 性格'],
         ['court', '杰门刑堂', '看原笺，断公案', '审案 断案'],
         ['rank', '风云榜', '猜榜首、看三榜', '擂台 排行榜'],
@@ -43,7 +43,7 @@
       '故事与情缘',
       [
         ['threads', '从头读', '选一桩趣事，顺着读完', '串读 咖啡 橘子 充电宝 小茉莉'],
-        ['love', '问情谱', '随' + hanNumber(archive.heroines.length) + '位女君赏画读故事', '女主播 女君列传 画册'],
+        ['love', '问情谱', hanNumber(archive.heroines.length) + '处人家，挑一处听故事', '女主播 女君列传 画册'],
         ['folios', '镜中人', '画中旧事 · 观微手记', '观微 观微手记 新画 新图 插画 狼王 文文 牛姐 迪士尼 羊羊 暖妹 大鹅 英梓 徐哥 纸牌 咖啡'],
         ['parallel', '山外对读 · 查猪与杰哥', '两幅长图，对读两家心事', '查猪 查理斯 阿雅 Chalice 杰哥 英梓 爱惨了还是窒息'],
         ['romance', '情缘番外', '五段故事由你选', '互动 结局'],
@@ -77,12 +77,12 @@
     ],
     [
       '列传',
-      '女君列传',
+      '问情列传',
       archive.heroines.map((s, i) => [
         'river' + (i + 1),
-        s.who.split(' · ')[0],
+        s.name || s.who.split(' · ')[0],
         s.place + ' · ' + window.JMAlbums.count(i) + ' 幅',
-        [s.who, s.title, fates[i]?.aliases, ...s.cast.map((id) => people[id].title), '女主播 插画 插图 画册 故事 原图 图片'].join(' '),
+        [s.who, s.title, s.lead, fates[i]?.aliases, ...s.cast.map((id) => people[id].title), '女主播 插画 插图 画册 故事 原图 图片'].join(' '),
         s.preview
       ])
     ],

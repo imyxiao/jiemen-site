@@ -62,9 +62,12 @@
   background-color: transparent;
   border: 0;
 }
-.jtTools option {
+.jtTools option, .jtTools optgroup {
   color: var(--paper);
   background: #132e2d;
+}
+.jtTools optgroup {
+  color: var(--gold);
 }
 .jtTools button, .jtRecord button {
   min-height: 44px;
@@ -133,6 +136,9 @@
   font: 600 var(--body) var(--serif);
   letter-spacing: .08em;
 }
+.jtStyles button:not([aria-pressed=true]):hover {
+  background: #183736;
+}
 .jtStyles button[aria-pressed=true] {
   color: #ffdfaa;
   background: linear-gradient(#413629, #343328);
@@ -193,9 +199,12 @@
   transform: rotate(7deg);
 }
 .jtInk small {
+  display: block;
+  padding-right: 36px;
   color: #824126;
   font: 600 var(--small)/1.7 var(--serif);
-  letter-spacing: .13em;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
 }
 .jtInk p, .jtSource blockquote, .jtReading blockquote {
   font: var(--quote)/1.72 var(--kai);
@@ -206,6 +215,7 @@
   margin-top: 12px;
   font-size: calc(var(--quote) + 2px);
   font-weight: 600;
+  text-wrap: pretty;
 }
 .jtInk .jtEmpty {
   color: #62513b;
@@ -247,13 +257,20 @@
   color: var(--paper);
   margin: 4px 0;
 }
+.jtSource blockquote {
+  margin-top: 0;
+  border-left: 2px solid #89d6bd8a;
+  padding-left: 12px;
+  font-family: var(--serif);
+}
 .jtReading blockquote {
   font-size: calc(var(--quote) + 3px);
 }
 .jtGloss {
   color: #bfd3cc;
   font-size: var(--small);
-  margin-top: 6px;
+  margin-top: 8px;
+  line-height: 1.65;
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.still) .jtInk:not(.jtTyping) b {
@@ -285,7 +302,7 @@
   }
   .jtTools {
     margin: 7px 0 3px;
-    gap: 10px;
+    gap: 8px;
   }
   .jtTools select {
     font-size: 16px;
@@ -295,7 +312,7 @@
     padding: 9px 11px 7px;
   }
   .jtHint {
-    font-size: 12px;
+    font-size: 13px;
   }
   .jtStyles {
     gap: 5px;
@@ -323,6 +340,10 @@
     font-size: var(--quote);
     line-height: 1.65;
     margin-top: 9px;
+  }
+  .jtInk small {
+    font-size: 14px;
+    letter-spacing: .04em;
   }
   .jtActions {
     margin: 11px 0 13px;

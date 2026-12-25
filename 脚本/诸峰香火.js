@@ -118,7 +118,7 @@
         '<span><small>' + esc(label) + '</small><b>' + esc(title) + '</b></span>' + icon('arrow') + '</button>');
     };
     archive.heroines.forEach((t, i) => {
-      if (String(t.room) === id) card('data-river="' + i + '"', '女君列传', t.title, t.preview);
+      if (String(t.room) === id) card('data-river="' + i + '"', '问情列传', t.title, t.preview);
     });
     if (['5135383','12899567','9667590'].includes(id))
       card('data-peak-route="parallel"', '山外对读', '查猪与杰哥');
@@ -133,7 +133,7 @@
     archive.drama.forEach((t, i) => {
       if (String(t.room) !== id) return;
       const related = pictures.find(a => a.id === t.plate);
-      const title = related?.title === t.title ? t.quiz.ask.split('。').filter(Boolean).at(-1) : t.title;
+      const title = related?.title === t.title ? t.quiz.ask.split('。').filter(Boolean).pop() : t.title;
       card('data-peak-route="drama-' + (i + 1) + '"', '问心小戏', title, related ? '' : t.mini);
     });
     archive.night.forEach((t, i) => {

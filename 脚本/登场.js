@@ -24,7 +24,11 @@
     1489865: ['kitchen', '帚扫炊烟笼盖跳', '侯爷未至八戒叫', '#ffdcaa', '#604134'],
     1220511: ['paper', '一纸乘风过石桥', '先锋当日最能逃', '#b5edff', '#265579'],
     21679303: ['broom', '十五灵石换金装', '一帚归来扫两廊', '#ffe896', '#574529'],
-    51542735: ['rich', '金珠万斛滚成行', '财神开口三声汪', '#ffe198', '#20467e']
+    51542735: ['rich', '金珠万斛滚成行', '财神开口三声汪', '#ffe198', '#20467e'],
+    2650126: ['dipper', '七盏星灯才点亮', '寿星一到又重来', '#a7daff', '#283e75'],
+    19835248: ['plume', '满座争听天下计', '独君打听扇何名', '#ffce79', '#5d3d29'],
+    1988007: ['gavel', '惊堂一响风雷起', '三朵梅花落案头', '#cfc2ff', '#403568'],
+    1229036: ['catBell', '三声清响铜铃暖', '满格归来一只猫', '#a1edd1', '#155650']
   };
   const scenes = new WeakMap(),
     seen = new Set();
@@ -97,7 +101,7 @@
     draw('M-1 -50L0 -59 1 -51 7 -50 1 -49 0 -43 -1 -49 -6 -50Z', '#fffdd8', '#fff8be', 0.4);
     c.restore();
   }
-  function picture(canvas, kind, tint) {
+  function picture(canvas, kind, tint, name) {
     const c = canvas.getContext('2d');
     const turn = (x, y, angle, size, paint) => {
       c.save();
@@ -634,6 +638,137 @@
         if (v > 0) turn((i - 1) * 28, 40 - 7 * pulse(v), 0.25 * (i - 1), ease(v / 0.23), paw);
       }
     }
+    // 七星道人。灯依斗柄次第点起，寿星吹灭一排，护灯的人又悄悄点了回来。
+    function dipper(t) {
+      const points = [[-68, 3],[-46, -15],[-19, -8],[6, -23],[46, -28],[56, 9],[20, 19]];
+      alpha(ease(t / 1.4), () => line([...points.flat(), ...points[3]], '#95d9ff8f', 1.4));
+      points.forEach(([x, y], j) => {
+        const age = t - .16 - j * .19;
+        const gust = t - 1.72 - (x + 68) * .004;
+        const light = ease(age / .29) * (1 - ease(gust / .18) + ease((t - 2.7 - j * .12) / .5));
+        turn(x, y, 0, ease(age / .26), () => {
+          path('M-3 6L-3 13L-8 17H8L3 13V6Z','#a66430',gold);
+          path('M-12 0Q-1 5 12 0Q8 11 0 10Q-9 10 -12 0Z','#903735',gold,1.3);
+          path('M-11 0Q0 -4 11 0Q0 4 -11 0Z','#fed491',white);
+          disk(0,0,1.5,night);
+          if (light > .02) {
+            shine(0,-7,22 * light,'#ffad43');
+            turn(0,0,.11 * sin(t * 10 + j) + .94 * pulse(gust),light,() => {
+              path('M0 0Q-10 -4 1 -20Q0 -13 5 -8Q8 -1 0 0Z','#ff9c39',gold);
+              path('M0 0Q-5 -3 1 -11Q6 -2 0 0Z',white);
+            });
+          }
+          alpha(pulse(gust - .12), () => path('M0 -3Q15 -8 4 -14T12 -24',null,white,1.5));
+        });
+      });
+      for (let i=0; i<3; i++) {
+        const k = limit((t - 1.58 - i*.11)/.86);
+        alpha(sin(pi*k), () => turn(246*k-125,-25+i*16,0,1,() =>
+          path('M-55 0Q-12 -6 22 1C50 8 37 -16 29 -8Q25 -4 32 -3',null,'#e4faff',1.7)));
+      }
+      burst(0, -12, (t-2.65)/.9, gold);
+    }
+    // 问扇道人。九翎徐展，铜钱作扇钉，橘子从扇后滚出来。
+    function plume(t) {
+      const unfold = ease((t - .34) / .98);
+      turn(0, 23, -.7*(1-unfold)+.14*sin(7*t)*pulse((t-1.26)*.28), 1, () => {
+        path('M-3 -25H3L4 25Q0 31 -4 25Z','#803728',gold,1.5);
+        for (const j of [-4,4,-3,3,-2,2,-1,1,0]) {
+          turn(0,0,j*.284*unfold,1-.044*Math.abs(j),() => {
+            path('M0 0C-4 -15 -18 -36 -10 -52L-5 -55L-9 -56Q-6 -67 1 -75Q18 -51 11 -38L6 -32L10 -34Q7 -15 0 0Z',
+              j%2 ? '#8ccac0' : '#ffedc0','#614e32',1);
+            path('M0 2Q4 -35 1 -67',null,'#906b44',1.2);
+            for(let k=0;k<4;k++) line([-8,-35-k*6,2,-26-k*6,10,-40-k*6],'#38636283',.8);
+            glint(1,-72,.52);
+          });
+        }
+        disk(0,1,8,'#b74926',gold,1.5);
+        disk(0,1,3,white);
+        line([0,9,0,20],gold,2);
+      });
+      for(let j=0;j<3;j++) {
+        const k=limit((t-1.62-j*.32)/1.22);
+        turn(60-(12+j*21)*ease(k),27+13*k-40*Math.abs(sin(tau*k))*(1-k),-k*6.12,ease(k*3),()=>{
+          disk(0,0,10,'#ed8123','#ffdd8a');
+          path('M-6 -4Q-4 -8 0 -6',null,white,1.7);
+          path('M0 -8Q2 -18 13 -15Q9 -8 0 -8Z','#68bc7d','#bedd93');
+        });
+      }
+    }
+    function kitten(t) {
+      const blink = Math.abs(t - 3.13) < .11;
+      path('M-29 -3L-28 -27Q-27 -31 -10 -17Q0 -20 10 -17Q27 -31 28 -27L29 -3Q37 24 0 24T-29 -3Z','#f6d5a1',white,1.5);
+      path('M-12 13Q-12 0 0 0T12 13Q7 21 0 21T-12 13Z',white);
+      for (const j of [-1,1]) {
+        c.save();
+        c.scale(j,1);
+        path('M15 -16L25 -24L25 -9Z','#cd7966');
+        line([16,8,35,5],'#943d31',1.2);
+        line([17,12,34,15],'#943d31',1.2);
+        if(blink) path('M7 1Q12 -4 17 1', null, night, 1.8);
+        else {disk(12,0,3.6,night);disk(11,-1,1.1,white);}
+        path('M0 7Q4 14 8 8',null,'#753f36',1.3);
+        c.restore();
+      }
+      path('M-3 4H3L0 8Z','#83382a');
+    }
+    // 隐灾哥。醒木惊雷之后，所谓的反扑只在案上留了三枚猫爪印。
+    function gavel(t) {
+      const strike = 1.18, u = limit((t - .76)/.42);
+      const jolted = pulse(t-strike) * sin(52*(t-strike));
+      alpha(pulse((t-strike)*.61), () => {
+        shine(0,0,84,tint);
+        for(const j of [-1,1]) line([j*28,-61,j*12,-39,j*21,-41,0,0],white,2.6);
+      });
+      turn(0,14 - 43*sin(pi*limit(t/1.52))*(1-u*u) - Math.abs(jolted)*6,.25*(u-1),1,()=>{
+        path('M-50 -10L-39 -20H49L41 -10Z','#ba6342',gold);
+        path('M41 -10L49 -20V3L41 11Z','#562525',gold);
+        path('M-50 -10H41V11H-50Z','#8b322a',gold,1.6);
+        line([-43,0,-24,0,-20,-4,-16,0,-20,4,-24,0],gold);
+        line([34,0,15,0,11,-4,7,0,11,4,15,0],gold);
+        mark(-4,0,'令',16,white);
+      });
+      burst(0,18,(t-strike)/.79,gold);
+      for(let j=0;j<3;j++) {
+        const v=t-1.84-j*.36;
+        if(v>0)turn((j-1)*29,41-(j%2)*6,.32*(j-1),.86*ease(v/.23),paw);
+      }
+      const rise = ease((t-2.6)/.67);
+      if (rise) turn(0, -18 + 18*(1-rise), -.15, .81*rise, () => kitten(t));
+    }
+    // 充电宝。铃响三次，点亮三格，猫刚好醒来。
+    function catBell(t) {
+      const k=ease((t-1.55)/.8);
+      turn(0,-15-(1-k)*15,.09*sin(t*6),k,() => kitten(t));
+      turn(0,-12+39*k, .49*sin(t*9)*(1-.7*k),1-.44*k,()=>{
+        line([0,-23,0,-51+23*k],cinnabar,3);
+        bell();
+      });
+      for(let j=0;j<3;j++) {
+        const v=t-.46-j*.67;
+        const x=(j-1)*14;
+        turn(x,49,0,1,()=>path('M-5 -3H5V3H-5Z',v>0?'#94f7b6':night,white));
+        if(v>0) {
+          shine(x,49,8,'#67edb1');
+          alpha(pulse(v*.86),() => disk(0,-12+39*k,16+ease(v)*40,null,gold,2));
+        }
+      }
+      for(const j of [-1,1]) {
+        const v=t-2.6-(j+1)*.22;
+        if(v>0)turn(j*45,8 - 8*pulse(v),.33*j,ease(v/.3),paw);
+      }
+    }
+    // 新席有独立分镜之前，以名印入场。补齐专属分镜后，沿用同一个 UID。
+    function seal(t) {
+      const k = ease(t / .85);
+      turn(0,-52*(1-k),.17*(1-k),k,()=>{
+        path('M-34 -34H34V34H-34Z','#a73a31',gold,2);
+        path('M-29 -29H29V29H-29Z',null,white,1.4);
+        const glyphs=Array.from(name).slice(0,4);
+        glyphs.forEach((glyph,i) => mark((i%2)*25-12.5, Math.floor(i/2)*25-12.5,glyph,21,white));
+      });
+      burst(0,0,t-.73,gold);
+    }
     const show = {
       swords,
       fans,
@@ -652,7 +787,7 @@
       kitchen,
       paper,
       broom: weapon,
-      rich
+      rich, dipper, plume, gavel, catBell, seal
     }[kind];
     let width = 0,
       height = 0,
@@ -881,6 +1016,26 @@
           noise(1.56, 1530, 0.65, 0.61);
           tone(2.36, 168, 0.26, 0.72, 82);
           break;
+        case 'dipper':
+          hits(7, (i) => noise(.16 + i*.19, 2800, .11, .18));
+          noise(1.63, 760, .94, .98);
+          strike(2.82, 812);
+          break;
+        case 'plume':
+          noise(.33, 3300, .86, .52);
+          hits(3, (i) => tone(2.24 + i*.32, 175, .15, .42, 90));
+          break;
+        case 'gavel':
+          noise(1.17, 1300, .22, .94);
+          tone(1.18, 186, .46, .8, 61);
+          hits(3, (i) => noise(1.84 + i*.36, 840, .16, .36));
+          break;
+        case 'catBell':
+          hits(3, (i) => strike(.46 + i*.67, 1250));
+          break;
+        case 'seal':
+          noise(.73, 760, .34, .59);
+          break;
         case 'rich':
           hits(8, (i) => strike(0.12 + i * 0.175, [1046, 1174, 1318, 1568][i % 4]));
           hits(3, (i) => woof(1.94 + i * 0.43, 320 + i * 42));
@@ -993,10 +1148,13 @@
     update(active);
   }
   function create(host, person) {
-    const [kind, line1, line2, tint, sky] = cast[person.uid];
+    const poem = (person.poem || '').split('/');
+    const [kind, line1, line2, tint, sky] = cast[person.uid] ||
+      ['seal', poem[0] || '门前新印初沾墨', poem[1] || '且听来人报姓名', '#ffd69c', '#185454'];
     const block = document.createElement('section');
     block.className = 'jmCast';
     block.dataset.uid = person.uid;
+    block.dataset.scene = kind;
     block.setAttribute('aria-label', person.title + ' · 登场判词');
     block.style.setProperty('--cast-ink', tint);
     block.style.setProperty('--cast-sky', sky);
@@ -1011,9 +1169,9 @@
       artwork +
       '<div class="jmCastArt" aria-hidden="true"><canvas></canvas></div>' +
       '<div class="jmCastVerse"><span>' +
-      line1 +
+      esc(line1) +
       '</span><span>' +
-      line2 +
+      esc(line2) +
       '</span></div></div>' +
       '<div class="jmCastDeck"><div class="jmCastTitle"><small>' +
       esc(person.abode) +
@@ -1035,7 +1193,7 @@
       mute: block.querySelector('[data-en=mute]'),
       motion: block.querySelector('[data-en=motion]'),
       play: block.querySelector('[data-en=play]'),
-      painter: picture(block.querySelector('canvas'), kind, tint)
+      painter: picture(block.querySelector('canvas'), kind, tint, person.dao || person.title)
     };
     s.play.onclick = () => {
       if (s.playing) end(s);
@@ -1063,7 +1221,7 @@
     active = null;
     if (!holder) return null;
     const p = people[focusId];
-    if (!p || !cast[p.uid]) return null;
+    if (!p) return null;
     const s = (active = scenes.get(holder) || create(holder, p));
     s.painter.fit();
     resize.observe(s.host.querySelector('.jmCastArt'));
@@ -1114,7 +1272,7 @@
       return canvas;
     },
     play(index) {
-      if (!Number.isInteger(index) || !cast[people[index]?.uid]) return false;
+      if (!Number.isInteger(index) || !people[index]) return false;
       if (!panel.open || focusId !== index || !info.querySelector(':scope > .profile')) profile(index);
       info.scrollTop = 0;
       const s = sync(false);
