@@ -41,10 +41,10 @@
       '故事',
       '故事与情缘',
       [
-        ['love', '问情谱', '五境情缘与旧笺', '女主播 女君列传'],
+        ['love', '问情谱', '按主播看插画和故事', '女主播 女君列传 画册'],
         ['romance', '情缘番外', '五段故事由你选', '互动 结局'],
         ['drama', '问心小戏', '猜哪句是原话', '互动 对话 下一句 弹幕'],
-        ['records', '传功实录', '同场接招与对读', '故事 回目'],
+        ['records', '传功实录', '看谁学杰哥最像', '故事 回目'],
         ['night-1', '五更外传', '从一盏咖啡读起', '故事 初更'],
         ['draw', '抽一支杰签', '看签文与出处', '抽签']
       ]
@@ -60,7 +60,7 @@
           '三首歌，六个版本',
           '音乐 歌曲 试听 下载 ' + archive.songs.map((s) => s.name).join(' ')
         ],
-        ['gallery', '同游图', '看插画、读原笺', '画册 图片 相册 合影'],
+        ['gallery', '同游图', '看插画、查弹幕', '画册 图片 相册 合影'],
         [
           'artwork',
           '长图画卷',
@@ -77,8 +77,8 @@
       archive.heroines.map((s, i) => [
         'river' + (i + 1),
         s.who.split(' · ')[0],
-        s.place,
-        [s.who, s.title, fates[i]?.aliases, ...s.cast.map((id) => people[id].title), '女主播'].join(' '),
+        s.place + ' · ' + window.JMAlbums.count(i) + ' 幅',
+        [s.who, s.title, fates[i]?.aliases, ...s.cast.map((id) => people[id].title), '女主播 插画 插图 画册 故事 原图 图片'].join(' '),
         s.preview
       ])
     ],

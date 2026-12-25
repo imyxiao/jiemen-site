@@ -6,7 +6,7 @@
   const pieces = [
     [
       '我想你了', /想[了着念]?你|想念|想见|没见到|想某个|想姐姐|想英|想她|好想|好久不见/, '0-115379',
-      '想你了。怕你笑我，只好先让鼻音替我认一半。',
+      '我想你了。怕你笑我，只好先说你嗓子不对劲。可我连你声音变了一点点都听得出来，这不也露馅了吗？',
       '你昨天那点鼻音好了没？｜没想你。我练习生出身，听见一个音没收好，得惦记一宿。',
       '我今天运气好得很。｜刚想起某个人，耳机里就有她的声音了。',
       '隐身挂了二十三个钟头。｜还差一个钟头就满一天了。想跟你说句话，全勤不要了。',
@@ -17,7 +17,7 @@
       '别硬撑了。你担心的事情明天再说，今晚先睡个好觉。',
       '晚安就说一遍啊。｜底下那句晚安是替明天的我说的。万一明天你肯早睡呢。',
       '今夜的事，明天再想。｜你只管把眼睛闭上，剩下那半场月亮我替你看。',
-      '你先下播，我也睡了。｜房里还剩一个人？那是我忘了带走的隐身。',
+      '你先下播，我也睡了。｜怎么还剩一个人？等我把今天这句晚安再听一遍，马上就走。',
       '主人晚安。｜三声汪只发两声，剩一声含着，怕你刚睡着。'
     ],
     [
@@ -63,7 +63,7 @@
     [
       '我先走了', /先走|走了|走啦|走咯|告辞|拜拜|回见|再见|明天见|回头见|撤了|溜了|下了|晚点聊/, '0-145',
       '我还想等你说一句「再坐会儿」。这场告辞，先从嘴上开始。',
-      '该走了，这回真走。｜刚又进来一下是想看看，上一个我走的时候你留没留。',
+      '该走了，这回真走。｜刚才回来了一趟，怕你喊我留下，我走太快没听见。',
       '我先走啦。｜你说了句明天见，我就把今天剩下的几个钟头都让给明天了。',
       '我下了啊，头像已经灰了。｜要是等会儿又有人回你，那就是我打字比我人走得慢。',
       '主人，我走了。｜你别喊我名字啊。门槛不高，尾巴已经在这儿绊了三回了。'
@@ -81,7 +81,7 @@
       '你要是能笑一笑，今天这场玩笑就算开对了，拿我开也行。',
       '不许叹气了。｜非得叹的话，往我这边叹。正好把我这点嘴硬吹散。',
       '今天不必非得开心。｜先把不开心那一半递给我吧。两个人抬，总归轻一点。',
-      '你要是闷，就点个隐身的串。｜名单上找不着我？等我一下，我自己出来排队。',
+      '你要是闷，就挑个隐身的逗一逗。｜名单上找不着我？等我一下，我自己出来排队。',
       '主人，我会个新把戏。｜我说我再也不学狗了，你笑了我就算赢。汪。'
     ],
     [
@@ -246,18 +246,18 @@
     '<button type="button" data-jt-' + attr + '="' + i + '">' + label + '</button>').join('');
   function markup() {
     return '<section class="jmPlay jmTranslate" aria-label="杰语翻译器">' +
-      '<div class="jtTop"><strong>一笺两读</strong><div role="group" aria-label="翻译方向">' +
+      '<div class="jtTop"><strong>一句话，两种读法</strong><div role="group" aria-label="翻译方向">' +
       buttons(['人话 → 杰语', '杰语 → 人话'], 'mode') + '</div></div>' +
       '<div class="jtTools"><select aria-label="挑选例句"></select>' +
       '<button type="button" data-jt-random>抽一句</button><button type="button" data-jt-clear>自己写</button></div>' +
       '<div class="jtWriting"><textarea rows="2" maxlength="160" aria-label="写一句心里话" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="写一句心里话，边写边译…"></textarea>' +
-      '<div class="jtHint"><span>随写随译，分享链接不含来稿</span><small></small></div></div>' +
+      '<div class="jtHint"><span>边写边译，分享时不带你的原文</span><small></small></div></div>' +
       '<div class="jtStyles" role="group" aria-label="杰语流派">' + buttons(schools.map(([name]) => name), 'style') + '</div>' +
       '<div class="jtReading" hidden><small>杰哥原话</small><blockquote></blockquote></div>' +
       '<article class="jtPaper" aria-live="polite" aria-atomic="true">' + sealArt + '<div class="jtInk"></div></article>' +
       '<div class="jtActions"><button class="jpBtn" type="button" data-jt-again></button>' +
-      '<button class="jpBtn primary" type="button" data-jt-copy>' + icon('copy') + '复制戏译</button></div>' +
-      '<div class="jtSource"><div class="jtRecord"><b></b><button type="button" data-jt-original>详读原笺 ' +
+      '<button class="jpBtn primary" type="button" data-jt-copy>' + icon('copy') + '复制译文</button></div>' +
+      '<div class="jtSource"><div class="jtRecord"><b></b><button type="button" data-jt-original>看原弹幕 ' +
       icon('arrow') + '</button></div><blockquote></blockquote><div class="jtGloss"></div></div></section>';
   }
   function open(key = 'translate') {
@@ -302,16 +302,16 @@
       again.textContent = reverse ? '下一句原话' : '换个说法';
       src.hidden = !q;
       if (!current) {
-        ink.innerHTML = '<p class="jtEmpty">等你落笔。也可先抽一句，试试四派的口气。</p>';
+        ink.innerHTML = '<p class="jtEmpty">写句心里话，或先抽一句例句，再试试四种口吻。</p>';
         return;
       }
       const [name, stamp] = schools[style];
-      const tag = reverse ? '人话解读 · 戏说' : name + ' · 拟作';
+      const tag = reverse ? '肖哥猜的意思' : name + ' · 仿写';
       ink.innerHTML = '<b aria-hidden="true">' + (reverse ? '解' : stamp) + '</b><small>' + tag + '</small><p dir="auto"></p>';
       ink.querySelector('p').textContent = current.text;
       if (!q) return;
       find('.jtReading blockquote').textContent = reverse ? q.m : '';
-      find('.jtRecord b').textContent = (reverse ? '原笺' : '灵感原笺') + ' · ' + q.r + ' · ' + q.t.slice(5, 10);
+      find('.jtRecord b').textContent = (reverse ? '杰哥原话' : '灵感来自杰哥的弹幕') + ' · ' + q.r + ' · ' + q.t.slice(5, 10);
       find('.jtSource blockquote').textContent = reverse ? '' : q.m;
       find('.jtSource blockquote').hidden = reverse;
       const note = q.gloss?.note || window.JMQuotes?.top(q)?.note;

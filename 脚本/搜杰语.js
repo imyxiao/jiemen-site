@@ -254,7 +254,7 @@
     const mode = e.target.closest('[data-jq-open]')?.dataset.jqOpen;
     if (mode) show('', undefined, mode);
   });
-  const scopes = ['全阁选录', '杰哥原话', '其他门人原话', '水友转引', '笺边眉批'];
+  const scopes = ['全阁选录', '杰哥原话', '其他门人原话', '水友转引', '肖哥点评'];
   function matches(q, terms) {
     const row = catalog.get(q);
     return (

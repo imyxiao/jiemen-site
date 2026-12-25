@@ -4,9 +4,9 @@
   const roomNames = {
     12899567: '杰哥与英梓',
     11518380: '徐哥与文文',
-    8727436: '暖妹与两堂',
+    8727436: '暖妹与阿绿、CS哥',
     9088841: '烟皇与大鹅',
-    12512098: '羊羊与锦鳞',
+    12512098: '1哥与羊羊',
     182102: '白毛坐堂'
   };
   const names = (a) => (a.room === '8727436' ? (a.seat === 6 ? '阿绿与暖妹' : 'CS哥与暖妹') : roomNames[a.room]);
@@ -42,7 +42,7 @@
       '</span><div><small>问心小戏　·　' +
       hanNumber(scenes.length) +
       '折</small><b>这一句，他真敢说？</b><em>' +
-      (played() ? notice() : '三签择一，猜原话，读肖评。') +
+      (played() ? notice() : '三选一，猜原话，看肖哥点评。') +
       '</em></div><i>' +
       icon('arrow') +
       '</i></button>'
@@ -74,14 +74,14 @@
     syncSolved();
     const next = scenes.findIndex((a) => !done(a));
     put(
-      '<small>问情谱　·　灯下听书</small><h2>这一句，他真敢说？</h2><p>画里藏着半句话。三签里只有一签是当日原话，另外两签是肖某添的乱。</p>' +
+      '<small>问情谱　·　灯下听书</small><h2>这一句，他真敢说？</h2><p>看完故事，猜他当时发了哪句弹幕。三句里只有一句是真的，另外两句都是我编的。</p>' +
         total() +
         '<div class="jdFoot">' +
         (next >= 0
-          ? '<button data-dp="' + next + '">' + (played() ? '续上一折' : '开第一折') + ' →</button>'
+          ? '<button data-dp="' + next + '">' + (played() ? '接着猜' : '猜第一题') + ' →</button>'
           : '') +
-        (played() > score() ? '<button data-dp-wrong>温习失手处</button>' : '') +
-        (played() ? '<button data-dp-reset>重开此卷</button>' : '') +
+        (played() > score() ? '<button data-dp-wrong>重看错题</button>' : '') +
+        (played() ? '<button data-dp-reset>重新答题</button>' : '') +
         '</div>' +
         '<div class="jdMenu">' +
         scenes
@@ -126,7 +126,7 @@
       '</blockquote></div>';
     const original = a.original || (a.preview && a.image);
     const src =
-      (a.room === '8727436' ? '<button data-gate>放大方印</button>' : '') +
+      (a.room === '8727436' ? '<button data-gate>放大二维码</button>' : '') +
       (original ? '<a href="' + esc(jmAsset('素材/' + original)) + '" target="_blank" rel="noopener">看原画 ↗</a>' : '') +
       (a.room === '182102'
         ? '<a href="https://www.douyu.com/182102" target="_blank" rel="noopener noreferrer">国民大舅哥 ↗</a>'
@@ -135,11 +135,11 @@
     if (next < 0) next = scenes.findIndex((s) => !done(s));
     const answers = answered
       ? '<div class="jdReveal" aria-live="polite"><small>' +
-        (solved[a.key] ? '失手了 · 原笺在此' : '正中 · 果然是本门中人') +
+        (solved[a.key] ? '猜错了 · 他的原话是' : '猜中了 · 果然是自己人') +
         '</small><blockquote>' +
         esc(line['发言']) +
         '</blockquote>' +
-        (solved[a.key] ? '<div class="jdPicked">你选的戏作　' + esc(choices[solved[a.key]]) + '</div>' : '') +
+        (solved[a.key] ? '<div class="jdPicked">你选的这句是我编的　' + esc(choices[solved[a.key]]) + '</div>' : '') +
         '<p><b>肖哥点评　</b>' +
         esc(a.quiz.answer) +
         '</p></div>'
@@ -161,19 +161,19 @@
       '<div><small>' +
       (answered ? '宗门演义' : '猜原话') +
       '</small><h2>' +
-      esc(answered ? a.title : '且听上回') +
+      esc(answered ? a.title : '当时发生了什么') +
       '</h2><p>' +
       esc(answered ? a.rhyme : a.quiz.ask) +
       '</p></div></div>';
     const body = answered
       ? '<div class="jdStory">' +
         a.story.map((x) => '<p>' + esc(x) + '</p>').join('') +
-        '</div><h3>本折原笺</h3>' +
+        '</div><h3>当时的弹幕</h3>' +
         a.quotes.map(q).join('') +
         total() +
         '<div class="jdFoot">' +
         src +
-        '<button data-dp-list>回看全卷</button>' +
+        '<button data-dp-list>返回题目列表</button>' +
         (next < 0 ? '' : '<button data-dp="' + next + '">再猜一折 →</button>') +
         '</div>'
       : '';
@@ -234,7 +234,7 @@
     if ('dpReset' in d) {
       if (!b.hasAttribute('data-ready')) {
         b.dataset.ready = '1';
-        b.textContent = '确认清除此卷成绩';
+        b.textContent = '确认清空成绩';
         return;
       }
       solved = {};

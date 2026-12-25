@@ -159,10 +159,10 @@
     if (key === 'photo') return photograph();
     if (key === 'lessons') return studyList();
     if (key === 'drama') return JMPlay.list();
-    if (/^river[1-9]\d*(?:-[1-9]\d*)?$/.test(key)) {
-      const r = +name.slice(5) - 1,
-        n = value ? i : 0;
-      if (archive.heroines[r]?.stages[n]) JMRiver(r, false, n);
+    const river = /^river([1-9]\d*)(?:-([1-9]\d*))?(?:-art([1-9]\d*))?$/.exec(key);
+    if (river) {
+      const r = +river[1] - 1, n = +(river[2] || 1) - 1, picture = +(river[3] || 1) - 1;
+      if (archive.heroines[r]?.stages[n] && picture < JMAlbums.count(r)) JMRiver(r, false, n, picture);
       return;
     }
     if (page !== undefined || !/^\d+$/.test(value)) return;

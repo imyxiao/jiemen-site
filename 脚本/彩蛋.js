@@ -8,15 +8,15 @@
   if (!root || !shelf || window.JMEgg) return;
   const storage = 'jiemen.eggs.v1';
   const seals = [
-    ['woof', '989610', '汪', '袖里藏声', '头像', '连点杰哥头像三下，听袖中何物作声。', 3],
-    ['cloak', '989610', '隐', '隐身有影', '隐身', '替杰哥隐去名册上的行踪，再往啸月台寻人。', 1],
+    ['woof', '989610', '汪', '袖里藏声', '头像', '连点杰哥头像三下，听听是谁叫了三声。', 3],
+    ['cloak', '989610', '隐', '隐身有影', '隐身', '帮杰哥在名册里隐身，再去啸月台找找他。', 1],
     ['rich', '51542735', '财', '闽海分金', '算盘', '苏少袖中有一座银库，连拨三回算盘。', 3],
-    ['call', '16536', '唤', '五剑唤尊', '佩剑', '首席大弟子前来点名，连叩佩剑五次。', 5],
+    ['call', '16536', '唤', '五剑唤尊', '佩剑', '连点佩剑五下，帮上海张震岳喊一声师父。', 5],
     ['seal', '5941343', '印', '一印护身', '房管印', '借烟皇的房管印一用，看看印文。', 1],
-    ['vow', '142202974', '愧', '问剑问心', '相思剑', '轻叩温华的佩剑，听他最难藏的那句话。', 1],
-    ['letter', '1264107', '正', '一尺正音', '戒尺', '请 CS哥举尺，看看小写的名号如何过堂。', 1],
+    ['vow', '142202974', '愧', '问剑问心', '相思剑', '点一下温华的剑，听听他在文文那儿说过什么。', 1],
+    ['letter', '1264107', '正', '一尺正音', '戒尺', '点一下 CS哥的戒尺，找找藏在人群里的小写 j。', 1],
     ['sweep', '21679303', '扫', '神兵出库', '鎏金净尘帚', '点一下塞克斯的金扫帚，看看十五枚灵石换来了什么。', 1],
-    ['ink', '1873302', '墨', '执笔无名', '墨笔', '点一点肖哥卷首的道号，为修史之人留白。', 1]
+    ['ink', '1873302', '墨', '执笔无名', '墨笔', '点一下肖哥的道号。写了这么多人的故事，轮到他自己了。', 1]
   ]
     .map(([id, uid, seal, title, prop, hint, steps]) => ({
       id,
@@ -83,7 +83,7 @@
   book.innerHTML =
     '<div class="jmEggHead"><h2 id="jmEggTitle">机缘簿</h2><button type="button" aria-label="关闭机缘簿">×</button></div>' +
     '<section class="jmEggBody"><div class="jmEggLead"><div><small>暗印线索簿</small><strong></strong></div>' +
-    '<div class="jmEggTrack" aria-hidden="true"></div></div><p>循笺访人，在小传卷首点按法器。连点须一气呵成。</p>' +
+    '<div class="jmEggTrack" aria-hidden="true"></div></div><p>点线索打开人物小传，再照提示点头像或法器。需要连点时，手别停。</p>' +
     '<div class="jmEggList"></div><div class="jmEggToggles"></div><small class="jmEggSave"></small></section>';
   document.body.append(book);
   function drawBook() {
@@ -140,7 +140,7 @@
       );
     book.querySelector('.jmEggSave').textContent = privateMode
       ? '浏览器未开放本地存储，本页仍可集印。'
-      : '所得暗印仅存此浏览器。刷新页面可还原术法。';
+      : '收集进度只存在这个浏览器里。刷新页面就能解除法术。';
   }
   function open() {
     drawBook();

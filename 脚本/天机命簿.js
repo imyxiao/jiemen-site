@@ -63,7 +63,7 @@
         <div class="mbRed"><b>肖哥朱批</b><p>${esc(medal.comment)}</p></div>
       </div>
       ${count}
-      <p class="mbRecord">${row.day ? `${esc(monthDate(row.day))}留笺最多，` : ''}活跃日平均 <b>${fmt(avg)}</b> 条。每条平均 <b>${length}</b> 字，本站选录 <b>${fmt(row.picks)}</b> 条。</p>
+      <p class="mbRecord">${row.day ? `${esc(monthDate(row.day))}发的弹幕最多，` : ''}活跃日平均 <b>${fmt(avg)}</b> 条。每条平均 <b>${length}</b> 字，本站选录 <b>${fmt(row.picks)}</b> 条。</p>
       <small class="mbDetail">全期共 ${fmt(row.chars)} 字，字数不计空白。日均只按留有弹幕的日子计算。</small>
     </div>`;
   }
@@ -177,7 +177,7 @@
         .join('')}
       <div class="mbClockInfo" role="status">${timeInfo(top, peak, row.total)}</div>
     </div>
-    <p class="mbWatchLead">${hours[top]}时留笺最多。凌晨零点至六点前共 <b>${fmt(row.night)}</b> 条，占全期 ${pct(row.night, row.total)}。</p>
+    <p class="mbWatchLead">${hours[top]}时发的弹幕最多。凌晨零点至六点前共 <b>${fmt(row.night)}</b> 条，占全期 ${pct(row.night, row.total)}。</p>
     <details><summary>十二时辰明细</summary><div class="mbTimes">${row.watch
       .map((n, k) => `<div><b>${hours[k]}时</b><span>${time(k)}</span><span>${fmt(n)} 条</span></div>`)
       .join('')}</div></details>`;
@@ -222,7 +222,7 @@
     const known = row.rooms.filter(([id]) => id);
     const first = known[0];
     const hint = first
-      ? `在<b>${esc(JMTian.room(first[0]) || data.rooms[first[0]] || first[0])}</b>留笺最多，占全期 ${pct(first[1], row.total)}。`
+      ? `在<b>${esc(JMTian.room(first[0]) || data.rooms[first[0]] || first[0])}</b>发的弹幕最多，占全期 ${pct(first[1], row.total)}。`
       : '';
     return `<p>${hint}点房名看详情。</p>
       ${row.rooms.length > pageSize ? '<input type="search" data-mb-find aria-label="按房号、房名或别称搜索" placeholder="搜房号、房名或别称" autocomplete="off">' : ''}
@@ -329,7 +329,7 @@
       <div class="mbBody">
         <section data-mb-section="month" tabindex="-1" class="mbCard mbMonth">
           <div class="mbTrend">${title('月间起落', '弹幕数 · 条')}
-            <p>点折线上的月份，翻看每日留笺。</p>
+            <p>点折线上的月份，看每天发了多少条。</p>
             ${trend(months, selected)}
             <div class="mbMonthly" role="status">${monthInfo(months[selected], data.start, data.end)}</div>
           </div>

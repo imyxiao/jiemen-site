@@ -36,7 +36,7 @@
         open();
         return;
       }
-      const a = e.target.closest('.jgImage,.jmHeroine > a');
+      const a = e.target.closest('.jgImage,.jaFull');
       if (!a || !e.detail) return;
       const img = a.querySelector('img');
       const key = img?.getAttribute('src')?.split('/').pop()?.split('.')[0];

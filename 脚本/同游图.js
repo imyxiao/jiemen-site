@@ -72,9 +72,9 @@
   const promo = () =>
     '<button class="jgPromo" data-stage="gallery"><span><small>同游图　·　' +
     roomCount(plates) +
-    ' 境</small><b>随人入画，循笺看戏</b></span><span class="jgFan">' +
+    ' 位主播</small><b>按主播找画，看当时的弹幕</b></span><span class="jgFan">' +
     [1, 13, 5].map((i) => photo(findPlate(i), 'fan')).join('') +
-    '</span><span><em>展卷</em> →</span></button>';
+    '</span><span><em>看画</em> →</span></button>';
   function strip(i, short = false) {
     const items = plates.filter((a) => a.seat === i + 1);
     if (short && items.length > 1)
@@ -154,7 +154,14 @@
             ).values()
           ].sort((a, b) => a.id - b.id)
         : rows;
-    sel('.jgCount').textContent = roomCount(rows) + ' 境 · ' + rows.length + ' 幅';
+    sel('.jgCount').textContent = roomCount(rows) + ' 位主播 · ' + rows.length + ' 幅';
+    const river = archive.heroines.findIndex(h => h.room === state.host);
+    const album = sel('.jgAlbum');
+    album.hidden = river < 0;
+    if (river >= 0) {
+      album.href = '#river' + (river + 1);
+      album.textContent = '看' + hosts.find(h => h.room === state.host).host + '的全部 ' + JMAlbums.count(river) + ' 幅插画，含封面和小戏 →';
+    }
     sel('.jgGrid').innerHTML =
       covers
         .map((a) => {
@@ -166,13 +173,13 @@
             '>' +
             photo(a) +
             '<span><small>' +
-            (isHost ? esc(a.alias) + '　·　' + n + ' 幅' : stamp(a) + '　' + esc(nick(a)) + ' × ' + esc(a.host)) +
+            (isHost ? esc(a.alias) + '　·　同游图 ' + n + ' 幅' : stamp(a) + '　' + esc(nick(a)) + ' × ' + esc(a.host)) +
             '</small><b>' +
             esc(isHost ? phrase(a) : a.title) +
             '</b><i>↗</i></span></button>'
           );
         })
-        .join('') || '<div class="jgEmpty">未寻到这幅画。<button data-jg="reset">重看全卷</button></div>';
+        .join('') || '<div class="jgEmpty">没找到这幅画。<button data-jg="reset">清除筛选</button></div>';
   }
   function list(keep = false) {
     const last = viewId;
@@ -180,10 +187,8 @@
     address('gallery');
     dialog.innerHTML =
       head(true) +
-      '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>一纸同游</h2><p>山门' +
-      hanNumber(people.length) +
-      '席，笑谈落满笺。点画读故事，翻到笺上看当日原话。</p></div><div class="jgFind"><div>' +
-      ['按画卷', '按女君']
+      '<div class="jgBody" tabindex="-1"><div class="jgIntro"><h2>同游图</h2><p>选主播或门人找画。点开一幅，能看到故事和当时的弹幕。</p></div><div class="jgFind"><div>' +
+      ['按插画', '按主播']
         .map(
           (k, i) =>
             '<button data-jg-mode="' +
@@ -197,9 +202,9 @@
         .join('') +
       '</div><label><span>⌕</span><input type="search" placeholder="搜人名、山头、原话或梗" aria-label="搜同游图" autocomplete="off"></label><select aria-label="选择门人" data-jg-seat><option value="">各峰门人</option>' +
       people.map((p) => '<option value="' + (p.i + 1) + '">' + esc(p.title) + '</option>').join('') +
-      '</select><select aria-label="选择女君" data-jg-host><option value="">各境女君</option>' +
+      '</select><select aria-label="选择主播" data-jg-host><option value="">全部主播</option>' +
       hosts.map((a) => '<option value="' + a.room + '">' + esc(a.host + '·' + a.place) + '</option>').join('') +
-      '</select></div><div class="jgTip"><span class="jgCount" aria-live="polite"></span><button data-jg="reset">重看全卷</button></div><div class="jgGrid"></div><p class="jgNote">取公开封面与旧画入绘。对望、动作及情节为宗门演义，所列弹幕保留原字与房名。</p></div>';
+      '</select></div><div class="jgTip"><span class="jgCount" aria-live="polite"></span><button data-jg="reset">清除筛选</button></div><a class="jgAlbum" hidden></a><div class="jgGrid"></div><p class="jgNote">画里的人物和情节是想象的。弹幕按原话收录，保留当时的房间名。</p></div>';
     const input = sel('input');
     input.value = state.q;
     sel('[data-jg-seat]').value = state.seat;
@@ -230,7 +235,7 @@
       focus.scrollIntoView({ block: 'nearest' });
   }
   const refs = (rows) =>
-    '<div class="jgProof"><h3>弹幕原笺 <small>共 ' + rows.length + ' 句</small></h3>' + timeline(rows) + '</div>';
+    '<div class="jgProof"><h3>弹幕原话 <small>共 ' + rows.length + ' 句</small></h3>' + timeline(rows) + '</div>';
   function show(id) {
     const a = findPlate(id);
     if (!a) return;
@@ -248,6 +253,7 @@
           '</small><button data-jg="next">下幅 →</button>'
         : '<button data-jg="reset">看全卷 →</button>';
     const file = esc(jmAsset('素材/' + a.art));
+    const river = archive.heroines.findIndex(h => h.room === a.room);
     dialog.innerHTML =
       head(false) +
       '<div class="jgBody" tabindex="-1"><div class="jgDetail"><div class="jgLeft"><a class="jgImage" href="' +
@@ -265,7 +271,10 @@
       (a.quotes.length ? '<button data-jg="jump">看原话 ↓</button>' : '') +
       '</div><nav class="jgTurn" aria-label="翻画">' +
       nav +
-      '</nav></div><article><small>宗门演义　·　' +
+      '</nav>' +
+      (river < 0 ? '' : '<a class="jgAlbum" href="#' + JMAlbums.link(river, a.art) + '">打开' +
+        esc(a.host) + '的画册 · 共 ' + JMAlbums.count(river) + ' 幅 →</a>') +
+      '</div><article><small>宗门演义　·　' +
       esc(nick(a)) +
       ' × ' +
       esc(a.host) +
@@ -299,9 +308,9 @@
             '</details>'
         )
         .join('') +
-      '<div class="jgMore"><button data-jg="more-seat">循人看画 · ' +
+      '<div class="jgMore"><button data-jg="more-seat">看他的插画 · ' +
       esc(nick(a)) +
-      '</button><button data-jg="more-room">再访' +
+      '</button><button data-jg="more-room">同一主播 · ' +
       esc(a.place) +
       '</button><button data-jg="list">回画目</button></div>' +
       (rows.length > 1 && idx >= 0 ? '<nav class="jgTurn jgTail" aria-label="卷末翻画">' + nav + '</nav>' : '') +
@@ -314,10 +323,11 @@
   function reset() {
     state = { mode: 'plates', q: '', seat: '', host: '', y: 0 };
   }
-  function start(id = 0) {
+  function start(id = 0, places = false) {
     if (!dialog.open) {
       origin = document.activeElement;
       reset();
+      if (places) state.mode = 'places';
       dialog.showModal();
     }
     if (id && findPlate(id)) show(id);

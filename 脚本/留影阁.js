@@ -3,7 +3,7 @@
   const shell = document.createElement('section');
   const tools = [
     ['films', '留影阁', '十回短片 · 三首琴歌', 'M3 6h18v13H3ZM9 3l3 3 3-3M10 10l5 3-5 3Z'],
-    ['gallery', '同游图', '门人入画 · 循笺访旧', 'M3 4h18v16H3ZM3 16l5-6 4 5 3-4 6 6M17 8h.01'],
+    ['gallery', '同游图', '按主播和水友找插画', 'M3 4h18v16H3ZM3 16l5-6 4 5 3-4 6 6M17 8h.01'],
     [
       'lineage',
       '传承大典',
@@ -62,7 +62,7 @@
   const duration = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   const paths = /^#?(opening|films|gallery|painting-\d+|movie-[1-9]\d?|mv-[1-3](?:-2)?|lineage|eggs|sim)$/;
   const other = {
-    gallery: () => JMArt.open(),
+    gallery: (places) => JMArt.open(0, places),
     lineage: () => JMLineage.open(),
     eggs: () => JMEgg.open(),
     sim: () => JMSim.open()
@@ -157,7 +157,7 @@
       .join('');
     box.innerHTML =
       top('<b>留影阁</b>', '一语出无名，万山皆有声。') +
-      '<div class="jmFilmBody"><div class="jmBill"><div><small>杰门群英录　·　贰卷</small><h2>一人寄书，满山学字</h2><p>十回小戏，一曲相随。看完戏，再来翻旧笺。</p></div>' +
+      '<div class="jmFilmBody"><div class="jmBill"><div><small>杰门群英录　·　贰卷</small><h2>杰哥起了个头，满山都在学</h2><p>十段小戏和三首歌，挑一段看看。</p></div>' +
       button('opening', '▶　开卷序章 · 纯乐　0:15') +
       '</div>' +
       '<div class="jmShelfLabel"><h3>宗门小戏</h3><span>已观 ' +
@@ -167,7 +167,7 @@
       '</div>' +
       '<div class="jmShelfLabel" id="jmMV"><h3>琴歌映画</h3><span>三首 · 六版</span></div><div class="jmReels jmMVs">' +
       mv +
-      '</div><p class="jmNote">动画人物与对白为宗门戏作。各回片下，另附原笺。</p></div>';
+      '</div><p class="jmNote">动画里的故事是我编的。每段片子下面，都附了当时的弹幕。</p></div>';
     s('a[href="#jmMV"]').onclick = (e) => {
       e.preventDefault();
       s('#jmMV').scrollIntoView({ block: 'start' });
@@ -207,7 +207,7 @@
     const hidden = (s) => (s ? ' hidden' : '');
     box.classList.add(intro ? 'jmOpening' : 'jmMoviePane');
     const below = story
-      ? '<details class="jmProof"><summary>本回原笺 · ' +
+      ? '<details class="jmProof"><summary>弹幕原话 · ' +
         story.refs.length +
         ' 条　<span>查看时间与出处</span></summary>' +
         story.refs
@@ -228,7 +228,7 @@
           .join('') +
         '<small>按剧情编排，日期以弹幕为准。小戏与肖评为演义。</small></details>'
       : mv
-        ? '<p class="jmNote">两版歌曲共用一套画卷，镜头随曲长变化。题字取意于曲中故事。</p>'
+        ? '<p class="jmNote">两个版本用的是同一组画，镜头跟着歌走。</p>'
         : '';
     const version = mv
       ? song.takes
@@ -472,7 +472,7 @@
     screen.focus({ preventScroll: true });
     if (boot || fromClick) play();
   }
-  function enter(key, click = false, boot = false) {
+  function enter(key, click = false, boot = false, places = false) {
     if (!paths.test(key) || (key.startsWith('movie-') && !JMFilms[+key.split('-')[1] - 1])) return;
     if (key.startsWith('painting-')) {
       const id = Number(key.slice(9));
@@ -497,7 +497,7 @@
     if (pane.open) closePane();
     active = key;
     releaseOthers(key);
-    if (other[key]) return other[key]();
+    if (other[key]) return other[key](places);
     cleanup();
     if (!box.open) box.showModal();
     if (key === 'films') library();
@@ -507,7 +507,7 @@
     const b = e.target.closest('[data-stage]');
     if (b) {
       e.preventDefault();
-      enter(b.dataset.stage, true);
+      enter(b.dataset.stage, true, false, b.hasAttribute('data-host-list'));
     }
   });
   box.addEventListener('keydown', (e) => e.stopPropagation());

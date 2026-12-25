@@ -41,7 +41,7 @@
     ['8727436', '倾云阙门槛磨矮三寸。修缮的银子，传功堂和戒律堂各认一半。'],
     ['9046690', '五味斋开门迎客，迎仙峰主事的比店家早到一刻。'],
     ['12512098', '山门口的铃只响了一声，锦鳞道人的行李已经收好了。'],
-    ['182102', '白发台上留笺多。问他何时归去，回头又添了一封。']
+    ['182102', '大舅哥问他什么时候走。他回了一句，发言数又多了一条。']
   ]) {
     const s = JMPeaks.compile('all').find((x) => x.id === id);
     if (!s?.cast[0] || s.cast[0].count === s.cast[1]?.count) continue;
@@ -81,7 +81,7 @@
     add(
       `全宗同日同房次数最多的一对，共 ${n} 次。其中一位是${nick(a)}，另一位是谁？`,
       b,
-      `两人同在${room(id)}留过笺的日期就有 ${days} 天。同日多房分别计次，并非同时在线。`,
+      `两人同在${room(id)}发过弹幕的日子有 ${days} 天。同日多房分别计次，并非同时在线。`,
       '两人各走各的路，山门口卖鞋的倒以为他们约好了。',
       'peaks-pairs',
       eligible.filter((x) => x !== a)
@@ -177,7 +177,7 @@
       const reminder = notice ? `<div class="tjQuizTop" role="status" data-tj-renewed>${esc(notice)}</div>` : '';
       root.innerHTML = `<div class="tjQuiz" tabindex="-1" data-day="${date}">${top}${reminder}${
         q
-          ? `<div class="tjRiddle"><small>天机第${hanNumber(k + 1)}问　·　全期旧卷</small>
+          ? `<div class="tjRiddle"><small>天机第${hanNumber(k + 1)}问　·　全部月份</small>
       <h2>${esc(q.ask)}</h2>
       <div class="tjOptions">${q.options
         .map(

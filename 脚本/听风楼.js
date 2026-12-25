@@ -135,12 +135,12 @@
     );
     return `<div class="newsFront"><div class="nwLead">
     <article>${eyebrow('头版　／　' + placeName(a.quotes[0][2]))}<h2>${esc(a.title)}</h2>
-      <div class="nwCredit">肖哥　执笔<i></i>据本期原笺演义</div>
+      <div class="nwCredit">肖哥　执笔<i></i>故事据本期弹幕改编</div>
       <div class="nwProse">${prose(a)}</div>${ink(a.note)}
     </article>
     <div class="nwRight">${painting(artFor(d), byId(a.quotes[0][0]) + '与' + room(a.quotes[0][2]))}
     <div class="nwProbe">
-      <div class="nwWitnessTitle">原笺回放 <small>共 ${a.quotes.length} 则</small><button data-replay>逐条重看 ↻</button></div>
+      <div class="nwWitnessTitle">弹幕原话 <small>共 ${a.quotes.length} 则</small><button data-replay>逐条重看 ↻</button></div>
       <div class="nwLines">${shared ? a.quotes.map(([i, t, rid, txt]) => `<div><time title="${esc(byId(i) + ' · ' + room(rid))}">${t.slice(11)}</time><p>${esc(txt)}</p></div>`).join('') : a.quotes.map(detail).join('')}</div>
       <div class="nwInfo" ${shared ? '' : 'hidden'}>${esc(byId(a.quotes[0][0]))}　·　${esc(room(a.quotes[0][2]))}　·　${a.quotes[0][1].slice(0, 10)}</div>
       ${d.no === 1 ? '<button class="nwParen" data-paren aria-expanded="false">替祖师合上右括号 <strong>）</strong></button><p class="nwAside" hidden>「辛苦了 主人（试探）」<br>肖批　句子倒是圆了。可惜这一合，连尾巴也夹在里头了。<small>楼中戏作，原笺仍少半边。</small></p>' : ''}
@@ -148,15 +148,15 @@
    <div class="nwInBrief">
     ${go(d, 'rank', `<small>全宗传音　·　较前期 ${num(d.total - d.prev)}</small><b>${fmt(d.total)} 条</b><span>翻阅 ${d.rows.length} 席修为 →</span>`)}
     ${go(d, 'moves', `<small>道心异动　·　${d.omens.length} 则</small><b>${d.omens.length ? esc(byId(d.omens[0].i)) + ' · ' + esc(d.omens[0].title) : '此间风平浪静'}</b><span>谁又去了别家山头 →</span>`)}
-    ${go(d, 'quiz', `<small>天机竞猜　·　本期五问</small><b>${d.no === 1 ? '谁在子夜先开口？' : '可识故人笔迹？'}</b><span>先猜再翻原笺 →</span>`)}
+    ${go(d, 'quiz', `<small>天机竞猜　·　本期五问</small><b>${d.no === 1 ? '谁在子夜先开口？' : '可识故人笔迹？'}</b><span>先猜再看原话 →</span>`)}
    </div>
-   ${eyebrow('本期连载　／　循画入卷')}
+   ${eyebrow('本期连载　／　点插画读故事')}
    <div class="nwGallery">${d.stories.map((a, i) => go(d, 'tales', `<img loading="lazy" alt="" src="${esc(jmAsset('素材/' + artFor(d, i).thumb))}"><small>${esc(a.series)}</small><b>${esc(a.title)}</b>`, 'nwTile', i)).join('')}</div>
    <div class="nwColophon">${seal}<div>天知，地知，你知，主播知。<br>另有一人，正在整理成诗。</div><b>听风楼主　肖哥</b></div></div>`;
   }
   function moves(d) {
     return (
-      title(d, '叁版　／　道心异动', '风从哪座山头来', '用前后两期的发言记录寻些趣事。行踪据卷，朱批戏说。') +
+      title(d, '叁版　／　道心异动', '风从哪座山头来', '看看这期和上期，大家常去的房间有没有变。红字是肖哥的玩笑话。') +
       `<div class="nwMoves">${d.omens.map(({ i, title, text, note }) => `<section><div>${person(i)}<strong>${esc(title)}</strong></div><p>${esc(text)}</p>${ink(note)}${go(d, 'me', '查两期行迹 →', 'nwArrow', i)}</section>`).join('') || '两期之间尚无可记的动向。'}</div>`
     );
   }
@@ -176,7 +176,7 @@
       title(
         d,
         '肆版　／　本期杰语',
-        '原话落纸，朱笔随行',
+        '这期有哪些好句子？',
         '红字为楼中点评。弹幕保留原字、时间与房间，点人名可看命簿。'
       ) +
       `<div class="nwTools"><input type="search" data-news-query placeholder="搜原话、别称、房间、朱批" aria-label="查找邸报原话"><select aria-label="查找范围" data-news-range><option value="pick">本期精选 · ${d.quotes.length}</option><option value="all">本期全部引文</option><option value="ever">历期全部引文</option></select></div><div class="nwLinesList">${lineList(d, '', 'pick')}</div>`
@@ -211,7 +211,7 @@
     return `<div class="nwTales"><div class="nwCap">${eyebrow('伍版　／　宗门奇闻')}<span>第 ${k + 1} 折 / 共 ${d.stories.length} 折</span></div>
     <div class="nwSerial">${d.stories.map((s, j) => `<button aria-pressed="${j === k}" data-tj-go="${url(d, 'tales', j)}">${esc(s.series)}</button>`).join('')}</div>
     <div class="nwTale"><article><h2>${esc(a.title)}</h2><div class="nwCredit">${esc(a.series)}　·　宗门演义</div><div class="nwProse">${prose(a)}</div>${ink(a.note)}</article>
-      <section>${painting(pic, a.series)}${eyebrow('翻阅本折原笺')}${a.quotes.map(detail).join('')}</section></div>
+      <section>${painting(pic, a.series)}${eyebrow('查看本段弹幕')}${a.quotes.map(detail).join('')}</section></div>
     <div class="nwNext">${k ? go(d, 'tales', '← 上一折', '', k - 1) : go(d, 'front', '回头版')}${k + 1 < d.stories.length ? go(d, 'tales', '下一折　' + esc(d.stories[k + 1].series) + ' →', 'nwPrimary', k + 1) : go(d, 'quiz', '答本期五问 →', 'nwPrimary')}</div></div>`;
   }
 
@@ -234,14 +234,14 @@
     return `<section class="nwPersonal"><div class="nwOrder">${person(k)}<select aria-label="查其他门人" data-nw-member>${d.rows.map((x) => `<option value="${x.i}" ${x.i === k ? 'selected' : ''}>${esc(byId(x.i))}</option>`).join('')}</select></div>
     <div class="nwStats"><div><b>${fmt(r.n)}</b>本期传音</div><div><b>${num(r.n - r.prev)}</b>比前期</div><div><b>${r.rank ? '第 ' + r.rank + ' 名' : '未入榜'}</b>全宗位次</div><div><b>${r.night}</b>凌晨传音</div></div>${graph(d, r)}
     <div class="nwGrid">
-    <section>${eyebrow('房间行迹　／　仅列有题名处')}
+    <section>${eyebrow('发言记录　／　仅列有名称的房间')}
     <div class="nwRooms"><b>房间</b><b>前期</b><b>本期</b><b>本期占比</b>${ids.map((id) => `<span>${esc(room(id))}</span><span>${fmt(before.get(id) || 0)}</span><strong>${fmt(after.get(id) || 0)}</strong><span>${pct(after.get(id) || 0, r.n)}</span>`).join('')}</div>
     ${r.n ? '' : '<p>本期未见发言，执笔人只留白，不作推断。</p>'}
-    <p class="nwInfo">前期 ${span(d.prevStart, d.prevEnd)}。占比按本期全部传音计，未题名房间仅计总量。</p>
+    <p class="nwInfo">前期 ${span(d.prevStart, d.prevEnd)}。占比按本人本期弹幕总数计算，未标名称的房间只计入总数。</p>
     ${notes.map((o) => `<p>${esc(o.text)}</p>${ink(o.note)}`).join('')}</section>
-    <section>${eyebrow('本期引文　／　' + matches.length + ' 则')}${matches.map((x) => detail(x.q)).join('') || '<p>此人尚无原笺入选本期。</p>'}
+    <section>${eyebrow('本期引文　／　' + matches.length + ' 则')}${matches.map((x) => detail(x.q)).join('') || '<p>这期没有选到他的弹幕。</p>'}
     ${eyebrow('历期足迹')}${past.join('')}</section>
-    </div><div class="nwNext">${go(d, 'rank', '← 本期修为')}<button data-ming="${r.i}" class="nwPrimary">翻全期命簿 ↗</button></div></section>`;
+    </div><div class="nwNext">${go(d, 'rank', '← 本期修为')}<button data-ming="${r.i}" class="nwPrimary">查看全部月份 ↗</button></div></section>`;
   }
   function book(d) {
     return `<section class="newsBook">${title(d, '柒版　／　往期邸报', '一卷一存，留待重读', issues.length === 1 ? '创刊号已入藏。新一期刊行后，可在这里逐期翻阅。' : '共藏 ' + issues.length + ' 期，按定稿时的数字留存。')}
@@ -386,7 +386,7 @@
           matchMedia('(prefers-reduced-motion: reduce)').matches ||
           document.documentElement.classList.contains('still')
         )
-          toast('已按原笺时序列出');
+          toast('已按弹幕时间排序');
       }
       if ('paren' in b.dataset) {
         const folded = b.getAttribute('aria-expanded') === 'true';

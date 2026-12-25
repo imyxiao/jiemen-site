@@ -49,7 +49,7 @@
     [
       'court',
       '杰门刑堂',
-      '十二桩案，等你判',
+      '看完弹幕，你来断案',
       '<path d="M8 36h32l-3 5H11zM14 36v-5h20v5m-13-5v-7m6 7v-7M12 8h9l1 4-6 12-6-12zM27 8h9l2 4-6 12-6-12zM8 25l8-2 8 2q-8 10-16 0Zm16 0 8-2 8 2q-8 10-16 0ZM24 5v20m-15-13 15-4 15 4"/>'
     ],
     [
@@ -67,7 +67,7 @@
     [
       'romance',
       '情缘番外',
-      '五境重逢，这回你选',
+      '五段故事，你选结局',
       '<path d="M4 34Q24 4 44 34M5 39q19-27 38 0M10 27v-5m28 5v-5M19 27l-3 10m13-10 3 10M11 42h26M17 38h10M36 15A10 10 0 0 1 23 4a9 9 0 0 0 13 11Z"/>'
     ]
   ];
@@ -93,7 +93,7 @@
   $('#jqPortal').after(portal);
   portal.insertAdjacentHTML(
     'afterend',
-    '<button id="jmSayTranslate" data-fun="translate"><b>杰语翻译器</b>  试把心里话，译成祖师腔 ' +
+    '<button id="jmSayTranslate" data-fun="translate"><b>杰语翻译器</b>  换作杰哥，这话怎么说？ ' +
       icon('arrow') +
       '</button>'
   );

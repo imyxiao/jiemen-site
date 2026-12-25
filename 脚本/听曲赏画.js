@@ -78,7 +78,7 @@
       (s.korean ? '<span lang="ko">' + esc(s.korean) + '</span>' : '') +
       '</div><div class="songSource">' +
       byline(s) +
-      '<small>原笺</small></div>' +
+      '<small>弹幕原话</small></div>' +
       '<blockquote>' +
       esc(s.line) +
       '</blockquote><button class="jmMvLink" data-stage="mv-' +

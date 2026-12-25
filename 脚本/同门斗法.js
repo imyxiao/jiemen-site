@@ -87,13 +87,13 @@
       return ['传功堂翻出旧卷，戒律堂请来人证。', duets[key][1]];
     if (duets[key]) return duets[key];
     let punch;
-    if (!a.total || !b.total) punch = '有一边的卷宗没凑齐，先把裁判请去喝茶。';
-    else if (!met.count) punch = '二人各摆一座擂，山门跑断腿。';
+    if (!a.total || !b.total) punch = '这段时间有人没发言，裁判先喝口茶。';
+    else if (!met.count) punch = '两个人没在同一天去过同一间房，倒是辛苦了送战书的。';
     else if (a.rooms[0]?.[0] && a.rooms[0][0] === b.rooms[0]?.[0])
       punch = '绕了半天江湖，常坐的竟是同一张茶桌。';
     else if (a.active === b.active) punch = '出勤簿上分不出高下，掌门只好查字迹。';
     else if ((a.active - b.active) * (a.total - b.total) < 0)
-      punch = '一人来得勤，一人话更多。掌书记，两份工钱。';
+      punch = '一位来得勤，一位话多。我这做记录的，能不能领两份工钱？';
     else if (a.day && a.day === b.day) punch = '两位赶在同一天开讲，苦了执笔郎。';
     else if (a.night + b.night > (a.total + b.total) / 4) punch = '两位夜里都忙，判官先告个瞌睡假。';
     else
@@ -209,7 +209,7 @@
       ? '本期未记同日同房。'
       : met.room && met.days
         ? `${esc(met.room)}房里最常相逢 · 共 ${fmt(met.days)} 天`
-        : '同日同房有笺为证。';
+        : '这几天，他俩都在这里发过弹幕。';
     const homePair = a.i === east && b.i === west;
     const panel = document.createElement('section');
     panel.className = 'jmDuel';

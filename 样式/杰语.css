@@ -124,24 +124,6 @@
   gap: 10px;
   align-items: center;
 }
-.jmHeroine a,
-.jmHeroine img {
-  width: 100%;
-  display: block;
-  position: relative;
-  height: auto;
-}
-.jmHeroine a span {
-  position: absolute;
-  bottom: 12px;
-  right: 16px;
-  background: #0b191fdd;
-  border: 1px solid var(--line);
-  color: var(--gold);
-  padding: 6px 13px;
-  border-radius: 28px;
-  font-size: 14px;
-}
 .jmHeroine > div,
 .jmPage,
 .jmScroll > section {
@@ -414,5 +396,353 @@
   .family .jmFamilyRow .painting {
     width: 55px;
     height: 55px;
+  }
+}
+
+/* 从问情谱直达每位主播的完整图集。 */
+.jaIndex {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 0 0 22px;
+  gap: 12px;
+}
+.jaIndex h2 {
+  font: 600 clamp(20px, 2vw, 26px)/1.5 var(--serif);
+  color: var(--gold);
+}
+.jaIndex [data-host-list] {
+  min-height: 44px;
+  font-size: 15px;
+  color: #bde2d4;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #bde2d45c;
+}
+.jaIndex > div {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 1.4vw, 18px);
+}
+.jaIndex [data-river] {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #17332f, #102020);
+  border: 1px solid #bfab784a;
+  text-align: left;
+}
+.jaIndex [data-river]:hover {
+  border-color: var(--gold);
+}
+.jaIndex img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.68;
+  object-fit: cover;
+  grid-column: 1/-1;
+}
+.jaIndex b {
+  font: 600 1.25rem/1.4 var(--serif);
+  padding: 8px 0 9px 12px;
+}
+.jaIndex small {
+  font-size: 14px;
+  color: var(--gold);
+  padding: 0 12px 0 0;
+}
+.jmScroll > .jaAlbum {
+  padding: 0;
+  background: linear-gradient(#091619, #0d2426);
+  border-bottom: 1px solid var(--line);
+}
+.jaMain {
+  position: relative;
+}
+.jaMain img,
+.jaFull {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+}
+.jaMain img {
+  object-fit: contain;
+}
+.jaFull {
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+}
+.jaMain button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0a171be6;
+  color: #ffedc7;
+  font:
+    32px/1 system-ui,
+    sans-serif;
+  border: 1px solid #f6d69e88;
+}
+.jaMain [data-art-turn='-1'] {
+  left: 10px;
+}
+.jaMain [data-art-turn='1'] {
+  right: 10px;
+}
+.jaBar,
+.jaInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+.jaBar {
+  min-height: 54px;
+}
+.jaBar b {
+  font: 600 1.22rem/1.45 var(--serif);
+}
+.jaBar b span {
+  font: normal 14px/1.5 sans-serif;
+  color: #b8d7cb;
+  margin-left: 6px;
+}
+.jaBar button,
+.jaBack,
+.jgAlbum {
+  color: var(--gold);
+  min-height: 44px;
+  font-size: 15px;
+}
+.jaPhotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+  gap: 7px;
+  padding: 0 19px;
+}
+.jaPhotos:has(button:nth-child(7)) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.jaPhotos button {
+  display: block;
+  position: relative;
+  min-height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  max-height: 90px;
+}
+.jaPhotos button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid #fae4b842;
+}
+.jaPhotos [aria-pressed='true']::after {
+  border: 3px solid #ffcf7d;
+  box-shadow: inset 0 0 0 1px #0008;
+}
+.jaPhotos button:not([aria-pressed='true']) img {
+  opacity: 0.78;
+}
+.jaPhotos button:hover img {
+  opacity: 1;
+}
+.jaPhotos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.jaInfo {
+  padding-block: 15px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.jaLabel b {
+  display: block;
+  color: #ffdfa8;
+  font: 600 1.12rem/1.5 var(--serif);
+  overflow-wrap: anywhere;
+}
+.jaActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 310px;
+}
+.jaActions :is(a, button),
+.jgAlbum {
+  border-radius: 6px;
+  border: 1px solid #bcaa785e;
+  color: #edd39f;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 9px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+}
+.jaActions:has(:nth-child(4)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.jaActions button {
+  color: #bbdfd1;
+  background: #c0ecd70a;
+  border-color: #a1d2bf55;
+}
+.jaMain button:hover,
+.jaActions :is(a, button):hover,
+.jgAlbum:hover {
+  background: #f0cd93;
+  color: #132522;
+}
+.jgAlbum:not([hidden]) {
+  margin: 2px 0 14px;
+}
+.jgAlbum[hidden] {
+  display: none;
+}
+.jaBack {
+  display: block;
+  margin: 6px 0 0 auto;
+}
+.jmPage .jaBack + article {
+  margin-top: 4px;
+}
+.jmScroll .jmPage article p {
+  text-align: left;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.jmScroll .jmPage article p + p {
+  margin-top: 0.78em;
+}
+.jmScroll .jmPage article p:last-child:not(:first-of-type) {
+  color: #ffe5b4;
+}
+.jmScroll .jmHeroine > div {
+  padding-block: 18px 12px;
+}
+.jmScroll .jmHeroine h2 {
+  text-wrap: balance;
+}
+.jmScroll .jmHeroine + .jmPage {
+  padding-top: 8px;
+}
+.jmScroll .jmOriginal .verse blockquote {
+  line-height: 1.75;
+}
+@media (max-width: 760px) {
+  .jaIndex > div {
+    gap: 6px;
+  }
+  .jaIndex [data-river] {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    text-align: center;
+    padding-bottom: 5px;
+  }
+  .jaIndex img {
+    aspect-ratio: 1/1.05;
+    object-position: 38% 45%;
+  }
+  .jaIndex b {
+    font-size: clamp(15px, 4vw, 18px);
+    padding: 5px 0 1px;
+  }
+  .jaIndex small {
+    font-size: 13px;
+    padding: 0;
+  }
+  .jaInfo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 10px 14px;
+  }
+  .jaInfo,
+  .jaBar,
+  .jaPhotos {
+    padding-inline: 12px;
+  }
+  .jaActions {
+    max-width: none;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .jaActions :is(a, button) {
+    padding: 8px 10px;
+    flex: auto;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .jaPhotos,
+  .jaPhotos:has(button:nth-child(7)) {
+    grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+    gap: 6px;
+  }
+  .jaPhotos:has(button:nth-child(7)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .jaPhotos img {
+    min-height: 44px;
+  }
+  .jaPhotos:has(button:nth-child(8):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .jaBar b {
+    font-size: 17px;
+  }
+  .jaBar b span {
+    font-size: 13px;
+    margin-left: 3px;
+  }
+  .jaMain [data-art-turn='-1'] {
+    left: 5px;
+  }
+  .jaMain [data-art-turn='1'] {
+    right: 5px;
+  }
+  .jaMain button {
+    width: 44px;
+    height: 44px;
+    background: #081519b5;
+  }
+}
+@media (max-width: 362px) {
+  .jaPhotos:has(button:nth-child(7)) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .jaIndex {
+    gap: 8px;
+  }
+  .jaIndex [data-host-list] {
+    font-size: 14px;
+  }
+  .jaIndex > div {
+    gap: 4px;
+  }
+  .jaActions :is(a, button) {
+    padding-inline: 7px;
   }
 }
