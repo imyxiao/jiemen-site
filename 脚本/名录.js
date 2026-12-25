@@ -126,7 +126,7 @@ function annotation(q) {
 const stories = [
   [
     '一笔定高下',
-    '阿绿教大家学杰哥说话。「我命令你！」「立刻！」「马上！」观微连马都牵来了，才听见第四句「去吃药！」CS哥在旁边听完，只改了一笔。药方没动，把师父名字开头的 j 改成了大写。',
+    '阿绿把杰哥说话的规矩拆成四道军令。前三道催得人直起身，第四道才交代要去吃药。CS哥递上五个字母，Jered。一秒后，阿绿重写了一遍题头，特地添上「严谨的」三个字。又过九秒，批语才到。「第一个要大写」。先生改卷，学生抢先一笔。',
     [
       [5, 0],
       [5, 1],
@@ -140,7 +140,7 @@ const stories = [
   ],
   [
     '小火龙隔海招人',
-    '小畅在国民大舅哥门前贴了张招人告示。十六秒后，远在西域的小火龙也贴了一张，连字都没改。说是去西域传道，头一站还是大舅哥家。',
+    '小畅在大舅哥门前贴了张招人榜。隔了两秒，他自己又贴一张。再过十四秒，小火龙也来了，写的还是同一句话。观微去数今天新招来几位。墙上三张榜，墙下两个人，都是来贴榜的。',
     [
       [9, 6],
       [7, 0]
@@ -148,7 +148,7 @@ const stories = [
   ],
   [
     '双铃同问',
-    '半梦道人催杰哥传心法，1哥求杰哥收他进内门。中午十二点四十九分零三秒，两人同时发了一句「族长！面子辣么重要吗？」连「辣」字都写到了一块儿。1哥还问自己够不够格进内门。这么看，连暗号都对上了。',
+    '半梦道人在门里催族长传心法，1哥在门外求个座。十二点四十九分零三秒，里外同时响起一句「族长！面子辣么重要吗？」守门人本来预备了三道暗号，听到那个「辣」字，第二道便省了。',
     [
       [11, 0],
       [12, 0],
@@ -160,7 +160,7 @@ const stories = [
   ],
   [
     '半盏茶为师',
-    '牛汁哥说完「学会了」，不到一分钟，就开始叮嘱烟皇「好好学」。观微去给新来的弟子倒了杯茶，端回来一看，得改口叫先生了。',
+    '牛汁哥说「学会了」。观微去给新弟子倒杯茶的工夫，他已经在教烟皇了。茶端回来，观微临时改了口，先生请。牛汁哥还有一事要办，学员太热情，得把跟着复读的「＋1」给开了。',
     [
       [8, 0],
       [8, 1],
@@ -268,7 +268,7 @@ function quote(q, inside = false) {
     '<div class="qbar">' +
     qmeta(q) +
     copyBtn(q) +
-    '</div></div>'
+    '</div>' + (!inside && tab === 2 ? window.JMRead?.sameQuote(q) || '' : '') + '</div>'
   );
 }
 function hanNumber(n, formal = false) {
@@ -589,7 +589,7 @@ function lecture() {
     '课</button>';
 }
 const vows = [
-  ['玉籍留名', '入门认斗鱼 UID。烟皇换了好几个名字，名册上仍只占一行。省下的纸，够给他另写一卷曾用名。', 3, 2],
+  ['玉籍留名', '认人看名帖背后的号。烟皇换了好几个名字，名册上仍只占一行。省下的纸，够给他另写一卷曾用名。', 3, 2],
   ['听钟辨师徒', '张震岳连喊五声阿杰，算他一个人来上课。跟来的鹿另算。', 10, 0],
   ['辞山须过桥', '连说两声「走了」，仍算在席。守门人只认桥上的脚印。', 0, 15],
   ['寄盏惜寸墨', '请牛姐送咖啡，可以不署名。碰上那个「又」字，知道是谁的先别抢答。', 0, 1],
@@ -689,7 +689,7 @@ const fates = [
     ids: [3],
     aliases: '大鹅 叫我好姑娘吧',
     line: '渡口新官一袖红，求来朱印只防封。',
-    note: '烟皇问大鹅，能不能给个房管。满堂都在猜他想封谁，他却先解释了一句「不是 我不封人」。隔了二十五秒，他又补了四个字「我是防封」。',
+    note: '烟皇问大鹅，能不能给个房管。满堂都在猜他想封谁，他却先解释了一句「不是 我不封人」。又过了二十来秒，他才补上四个字「我是防封」。',
     end: '再往前翻，他还在问大鹅，护腰是不是忘了放进包里。难怪他要保住这张嘴。明天她再出门，总得有人多问一句。',
     refs: ['3-111854', '3-112035', '3-134', '3-138', '3-139'],
     book: 9,
@@ -725,8 +725,8 @@ const fates = [
     ids: [12],
     aliases: '羊羊 美羊羊 羊羊ou',
     line: '一声铃起过桥东，才出山门又入峰。',
-    note: '1 哥捎话给观微，说羊羊在哪座峰，他就去哪座峰。翻到十二月四日，果然有据。他先跟罡哥说家在江西，才过十二秒，住址就改成了「羊羊在哪我家就在哪，我决定了」。',
-    end: '观微搁了笔。这山头可怎么画？万一羊羊出门散个步，岂不得跟在后头改地图？',
+    note: '十二月四日夜里，1哥刚跟罡哥说家在江西。观微按着他说的在图上点了个圈。才过十二秒，住址就改成了「羊羊在哪我家就在哪，我决定了」。',
+    end: '观微只好搁笔。万一羊羊出门散个步，岂不得跟在后头改地图？',
     refs: ['yang-1', 'yang-2', 'yang-4', 'yang-5', 'yang-7', 'yang-8', 'yang-9', 'yang-14'],
     book: 8,
     scene: 4
@@ -1049,9 +1049,9 @@ function bookView(id, replaceCurrent = false) {
 }
 function openRecord(i) {
   focusId = -1;
-  openPane('<div class="excerpt">' + story(stories[i]) + '</div>', '传功实录', false, 'record-' + (i + 1));
+  openPane('<div class="excerpt">' + story(stories[i], true) + '</div>', '传功实录', false, 'record-' + (i + 1));
 }
-function story(s) {
+function story(s, full = false) {
   const rooms = new Set(s.parts.map((x) => x.r)),
     days = new Set(s.parts.map((x) => x.t.slice(5, 10))),
     multi = rooms.size > 1 || days.size > 1;
@@ -1059,12 +1059,12 @@ function story(s) {
     '<article class="entry" data-story="' + s.i + '"><div class="num">卷' +
     numeral(s.i) +
     '　·　' +
-    (multi ? '跨场对照' : esc(s.parts[0].t.slice(5, 10) + '　' + s.parts[0].r)) +
+    (multi ? (days.size > 1 ? '几日旧事' : '同日两地') : esc(s.parts[0].t.slice(5, 10) + '　' + s.parts[0].r)) +
     '</div><h2>' +
     esc(s.title) +
     '</h2><p>' +
     esc(s.text) +
-    '</p>' +
+    '</p><details class="jrAlso jrRecord"' + (full || field.value.trim() ? ' open' : '') + '><summary>当时的原话 · ' + s.parts.length + '</summary>' +
     s.parts
       .map(
         (z) =>
@@ -1077,7 +1077,7 @@ function story(s) {
           '</p></div>'
       )
       .join('') +
-    '</article>'
+    '</details>' + (full ? JMRead.continuation('record-' + (s.i + 1)) : '<div class="jrRelated"><button data-read="record-' + (s.i + 1) + '">读全篇与出处 →</button></div>') + '</article>'
   );
 }
 const state = tabs.map(() => ({ f: 0, q: '' }));
@@ -1240,14 +1240,14 @@ const parts = [
 ];
 const summaries = [
   '',
-  '一声起，满屏应',
+  '看谁先开口，谁又添了一笔',
   '一笺原话，一笔闲评',
-  '一人一境，万径同源',
-  '半弧未合，十卷已成',
+  '认门人、访山头，顺路看一场同游',
+  '十卷杰学，从一句原话读起',
   '两卷五十问，一盏茶试心',
-  '山中岁月无人记，一字一句皆天机',
-  '五境听潮，铃落谁家',
-  '一笺入曲，展卷闻声'
+  '哪儿最热闹，谁又爱结伴夜游',
+  '五位女君的故事，随画一折一折读',
+  '听一首曲，翻一幅画'
 ];
 function switchTab(n, scroll = true, section = 'rank') {
   if (tab === 8 && n !== 8) stopSongs();
@@ -2657,6 +2657,10 @@ function openPane(html, label, replaceCurrent = false, route = null) {
   }
   currentPane = { label, focusId, cycle, route };
   inner.innerHTML = html;
+  if (route && /^(record|book|lesson|letter|night|folio|portrait)-|^parallel$/.test(route)) {
+    const further = window.JMRead?.more(route);
+    if (further) inner.insertAdjacentHTML('beforeend', '<aside class="jrFurther">' + further + '</aside>');
+  }
   panelLabel(label);
   if (!pane.open) pane.showModal();
   inner.scrollTop = 0;
@@ -2800,6 +2804,7 @@ function profile(id, step = false) {
       (window.JMPortraitBook?.teaser(p) || '') +
       tale(p) +
       '<section class="jmTogether"><h3>与' + esc(p.title) + '同游</h3>' +
+      JMRead.more('member-' + p.uid) +
       artsLinks(p) +
       window.fateLinks(p) +
       window.JMPortraitBook.trails(id) +

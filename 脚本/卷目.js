@@ -42,6 +42,7 @@
       '故事',
       '故事与情缘',
       [
+        ['threads', '从头读', '选一桩趣事，顺着读完', '串读 咖啡 橘子 充电宝 小茉莉'],
         ['love', '问情谱', '随' + hanNumber(archive.heroines.length) + '位女君赏画读故事', '女主播 女君列传 画册'],
         ['folios', '镜中人', '画中旧事 · 观微手记', '观微 观微手记 新画 新图 插画 狼王 文文 牛姐 迪士尼 羊羊 暖妹 大鹅 英梓 徐哥 纸牌 咖啡'],
         ['parallel', '山外对读 · 查猪与杰哥', '两幅长图，对读两家心事', '查猪 查理斯 阿雅 Chalice 杰哥 英梓 爱惨了还是窒息'],
@@ -136,10 +137,11 @@
     focusId = -1;
     openPane(
       `<div class="jmDirectory">
-      <div class="jmIndexHead"><label>${icon('search')}<input id="jmFind" type="search" maxlength="90" autocomplete="off" aria-label="搜索全站目录" placeholder="搜门人、房名，或两人同游"></label>
+      <div class="jmIndexHead"><label>${icon('search')}<input id="jmFind" type="search" maxlength="90" autocomplete="off" aria-label="搜索全站目录" placeholder="搜名字、房间、故事或一句原话"></label>
       <div role="group" aria-label="目录分类">${['全部', ...shelves.map((g) => g[0])].map((name, i) => '<button data-kind="' + (i - 1) + '" aria-pressed="' + !i + '">' + name + '</button>').join('')}</div></div>
+      <div class="jrFind" hidden></div>
       <div class="jmSections">${catalog.map(group).join('')}</div>
-      <p role="status" hidden>未找到入口。<button data-dest="lookup">去语录阁搜原话 →</button></p></div>`,
+      <p role="status" hidden><span>未找到入口。</span><button data-dest="lookup">去语录阁搜原话 →</button></p></div>`,
       '全站目录',
       false,
       'directory'
@@ -176,7 +178,13 @@
         total += count;
         section.hidden = !count;
       });
-      menu.querySelector('p').hidden = !!total;
+      const results = menu.querySelector('.jrFind');
+      results.innerHTML = terms.length && (selected === -1 || groups[selected]?.[0] === '故事')
+        ? JMRead.search(search.value) : '';
+      results.hidden = !results.childElementCount;
+      const status = menu.querySelector('[role="status"]');
+      status.hidden = !!total;
+      status.querySelector('span').hidden = !results.hidden;
       inner.scrollTop = 0;
     }
     const remembered = history.state?.jm?.key === 'directory' ? history.state.directory : null;
@@ -184,9 +192,23 @@
     filterMenu(remembered?.kind ?? -1);
     if (remembered) inner.scrollTop = remembered.scroll;
     menu.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-kind],[data-dest]');
+      const page = e.target.closest('[data-read-page]');
+      if (page) {
+        const block = page.closest('details');
+        const i = Array.from(block.parentElement.children).indexOf(block);
+        const box = document.createElement('div');
+        box.innerHTML = JMRead.search(search.value, Number(page.dataset.readPage));
+        const next = box.children[i];
+        next.open = true;
+        block.replaceWith(next);
+        next.querySelector('summary').focus({preventScroll:true});
+        inner.scrollTop = 0;
+        if (i) next.scrollIntoView({block:'nearest'});
+        return;
+      }
+      const b = e.target.closest('[data-kind],[data-dest],[data-read]');
       if (!b) return;
-      if (b.dataset.dest) {
+      if (b.dataset.dest || b.dataset.read) {
         // 离开面板去主卷或画册时，和浏览器当前这条历史一起保存。分享链接不含搜索词。
         if (history.state?.jm?.key === 'directory') {
           const kind = +menu.querySelector('[data-kind][aria-pressed=true]').dataset.kind;
@@ -203,7 +225,7 @@
         if (b.dataset.dest === 'lookup') {
           closePane();
           JMQuotes.openArchive(search.value.trim());
-        } else visit(b.dataset.dest);
+        } else if (b.dataset.dest) visit(b.dataset.dest);
       } else {
         search.value = '';
         filterMenu(+b.dataset.kind);
@@ -220,7 +242,8 @@
       const first = (exact && menu.querySelector(selector + '[data-dest="' + exact[0] + '"]')) ||
         menu.querySelector(selector + '[data-most-visited]') ||
         menu.querySelector(selector + '[data-dest^="member-"]') ||
-        menu.querySelector(selector + '[data-dest^="peak-"]') || menu.querySelector(selector);
+        menu.querySelector(selector + '[data-dest^="peak-"]') || menu.querySelector(selector) ||
+        menu.querySelector('.jrFind .jrLinks [data-read]');
       first?.click();
     });
     if (matchMedia('(pointer:fine) and (min-width:760px)').matches) search.focus({ preventScroll: true });
@@ -265,12 +288,16 @@
     );
     host.querySelector('select').onchange = (e) => {
       const id = e.target.value;
-      if (id !== '') scrollToItem(grid.querySelector('[data-story="' + id + '"]'));
+      if (id !== '') {
+        const entry = grid.querySelector('[data-story="' + id + '"]');
+        entry.querySelector('details').open = true;
+        scrollToItem(entry);
+      }
       e.target.selectedIndex = 0;
     };
   }
   // 让章节内的相关入口留在同卷，选篇不清空原来筛选。
-  const nearby = { 3: [['rules', '杰门十约']], 4: [['lineage', '传承大典']], 8: [['films', '留影阁']] };
+  const nearby = { 1: [['threads', '从头读']], 7: [['threads', '从头读']], 3: [['rules', '杰门十约']], 4: [['lineage', '传承大典']], 8: [['films', '留影阁']] };
   function section(n) {
     $('.jmRelated')?.remove();
     if (!nearby[n]) return;

@@ -245,6 +245,8 @@
   function connections(a) {
     const route = (key, label) => '<button data-destination="' + esc(key) + '">' + esc(label) + ' →</button>';
     const links = [];
+    const thread = JMRead.threads.find(t => t.scenes.some(s => s.slice(3).includes('painting-' + a.id)));
+    if (thread) links.push(route(thread.key, '串读 · ' + thread.title));
     const sequence = [44, 42, 43];
     if (sequence.includes(a.id)) {
       for (const [index, id] of sequence.entries()) {
@@ -253,6 +255,8 @@
           '<button data-plate="' + id + '">' + esc(label) + '</button>');
       }
     }
+    if (a.id === 35) links.push(route('record-14','罡哥这杯扣谁的'));
+    if (a.id === 1) links.push('<button data-plate="33">起头 · 牛姐的两张单</button>');
     if ([1, 33].includes(a.id)) links.push('<button data-plate="39">续篇 · 一杯咖啡，两本账 →</button>');
     if (a.id === 39) links.push(route('folio-2', '前情 · 多放一个「又」'), route('parallel', '山外对读 · 查猪与杰哥'));
     if ([40, 41, 45].includes(a.id)) {
@@ -261,14 +265,16 @@
     }
     const play = archive.drama.findIndex(t => t.plate === a.id);
     if (play !== -1) links.push(route('drama-' + (play + 1), '猜下一句'));
+    const peopleLinks = [];
     for (const seat of [a.seat, ...(a.companions || [])]) {
       const p = people[seat - 1];
-      links.push(route('member-' + p.uid, p.title + '小传'));
+      peopleLinks.push(route('member-' + p.uid, p.title + '小传'));
     }
     for (const key of [a.room, ...(a.otherRooms || [])]) {
       if (window.JMPeaks?.has(key)) links.push(route('peak-' + key, JMTian.room(key) + '小志'));
     }
-    return '<div class="jgMore jgDest">' + links.join('') + '</div>';
+    return '<div class="jgMore jgDest">' + links.join('') + '</div>' +
+      '<details class="jrAlso"><summary>读画中人小传</summary><div class="jgMore">' + peopleLinks.join('') + '</div></details>';
   }
   function show(id) {
     const a = findPlate(id);
@@ -391,7 +397,7 @@
     if (d.plate) return show(d.plate);
     if (d.destination) {
       dialog.close();
-      JMNav.visit(d.destination);
+      if (!pane.open || currentPane?.route !== d.destination) JMNav.visit(d.destination);
       return;
     }
     if (d.jgMode) {

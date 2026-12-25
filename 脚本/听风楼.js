@@ -201,7 +201,7 @@
       pic = artFor(d, k);
     return `<div class="nwTales"><div class="nwCap">${eyebrow('伍版　／　宗门奇闻')}<span>第 ${k + 1} 折 / 共 ${d.stories.length} 折</span></div>
     <div class="nwSerial">${d.stories.map((s, j) => `<button aria-pressed="${j === k}" data-tj-go="${url(d, 'tales', j)}">${esc(s.series)}</button>`).join('')}</div>
-    <div class="nwTale"><article><h2>${esc(a.title)}</h2><div class="nwCredit">${esc(a.series)}　·　宗门演义</div><div class="nwProse">${prose(a)}</div>${ink(a.note)}</article>
+    <div class="nwTale"><article><h2>${esc(a.title)}</h2><div class="nwCredit">${esc(a.series)}　·　宗门演义</div><div class="nwProse">${prose(a)}</div>${ink(a.note)}${JMRead.more('gazette-' + d.no + '-tales-' + k)}</article>
       <section>${painting(pic, a.series)}${eyebrow('本折原笺')}${a.quotes.map(detail).join('')}</section></div>
     <div class="nwNext">${k ? go(d, 'tales', '← 上一折', '', k - 1) : go(d, 'front', '回头版')}${k + 1 < d.stories.length ? go(d, 'tales', '下一折　' + esc(d.stories[k + 1].series) + ' →', 'nwPrimary', k + 1) : go(d, 'quiz', '答本期五问 →', 'nwPrimary')}</div></div>`;
   }

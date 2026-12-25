@@ -140,6 +140,7 @@
         ${links.length ? `<button data-jq-links aria-expanded="false">心法与出处 ${icon('arrow')}</button>` : ''}
       </div>
       ${links.length ? `<div class="jqLinks" hidden>${links.join('')}</div>` : ''}
+      ${single ? JMRead.sameQuote(q) : ''}
     </article>`;
   }
   async function copyLine(line, button) {

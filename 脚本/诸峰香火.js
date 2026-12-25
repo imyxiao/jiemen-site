@@ -90,9 +90,9 @@
   const bookButton = (id, label) =>
     '<button type="button" class="tjBtn jmPeakDoor" data-peak-book="' + esc(id) + '">' + esc(label) + ' ↗</button>';
   const keepers = {
-    3903192: ['七星营 · 苏阿灿', '灯藏帐里，风从客来。', '苏阿灿的营门，迎风开，迎客也开。自打有个过生日的闯进来，他腰上便多了一把钥匙。锁门？他舍不得拦客，锁的是灯罩。'],
-    12846805: ['麦浪坡 · 小田', '一翻书页，满座露馅。', '小田爱在书上记人。苏州哥落笔有星，帅宝落笔有圈，偏有一页满纸都是小爪印。她把书朝桌上一放，谁的功课，自己来领。'],
-    12869858: ['枕月亭 · 小冉', '山月出帐，风过铃先。', '小冉的亭子里有两样东西总收不齐。一样是客人的心思，改个名字都能商量半晌。另一样是枕头，一到唱曲的时候，就有人连猫带枕头抱走了。']
+    3903192: ['七星营 · 苏阿灿', '帐前灯影小，扇底笑声长。', '苏阿灿有一条待客规矩。进帐先把寿星让到上座，离军师远些。灯灭了能再点，师父好容易借来的那几年，叫人往哪儿找零去？'],
+    12846805: ['麦浪坡 · 小田', '麦穗低头笑，风过又一行。', '小田给常客留了本签到簿。起初，苏州哥问老祖是谁，后来专挑帅宝的名字喊。只有那位被点到的，回回画三个圈。小田把簿子一转，让他把姓名填上。纸上又多了三个圈。'],
+    12869858: ['枕月亭 · 小冉', '月落帘钩静，猫来枕上温。', '小冉的亭子里，进门得交两样东西。名字交给隐灾哥参详，枕头交给柜上收好。后来有一位客人既要改名，又想在枕上团成一团。小冉只好给他留了个靠窗的座。']
   };
   function hostPage(id) {
     if (!keepers[id]) return '';
@@ -118,7 +118,7 @@
     if (['5135383','12899567','9667590'].includes(id))
       card('data-peak-route="parallel"', '山外对读', '查猪与杰哥');
     for (const f of archive.folios) {
-      if (String(f.room) === id) card('data-peak-route="' + esc(f.route) + '"', '镜中人', f.title, f.mini);
+      if (JMRead.library().docs.get(f.route).rooms.has(id)) card('data-peak-route="' + esc(f.route) + '"', '镜中人', f.title, f.mini);
     }
     const pictures = archive.outings.filter(a => String(a.room) === id || a.otherRooms?.includes(id));
     if (keepers[id]) pictures.sort((a, b) => a.quotes[0]['时间'].localeCompare(b.quotes[0]['时间']));
@@ -134,9 +134,8 @@
     archive.night.forEach((t, i) => {
       if (t.place && t.place === place(id)) card('data-peak-route="night-' + (i + 1) + '"', '五更外传', t.name);
     });
-    const named = names(id);
-    stories.forEach(({title, parts, i}) => {
-      if (parts.some(q => q.type === '本人弹幕' && named.includes(q.r)))
+    stories.forEach(({title, i}) => {
+      if (JMRead.library().docs.get('record-' + (i + 1)).rooms.has(id))
         card('data-peak-route="record-' + (i + 1) + '"', '传功实录', title);
     });
     if (!entries.length) return '';
@@ -198,7 +197,7 @@
       '<strong>' + s.cast.length + ' 位门人　·　' + fmt(s.total) + ' 条传音</strong></div></div>';
     const leaf = intro ? '<section class="jpBrush"><small>观微手记　·　演义</small>' +
       (title ? '<h3>' + esc(title) + '</h3>' : '') + '<p>' + esc(intro) + '</p></section>' : '';
-    const body = '<article class="jmPeakBook">' + head + '<div class="jpScroll">' + hostPage(id) + leaf + picturePages(id) +
+    const body = '<article class="jmPeakBook">' + head + '<div class="jpScroll">' + hostPage(id) + leaf + JMRead.peak(id) + picturePages(id) +
       visitors(s) + calendar(id) + '<p class="jpRoomAside">' + esc(JMTian.range('all')) +
       '　·　按已收原笺计，首尾两月可能不全。</p>' + onwards(s) + '</div></article>';
     focusId = -1;

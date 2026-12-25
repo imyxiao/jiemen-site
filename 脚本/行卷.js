@@ -154,6 +154,7 @@
     const p = people.find((person) => String(person.uid) === value);
     if (/^(court|translate|mirror|romance)(-|$)/.test(key)) return JMFun.open(key);
     if (/^(parallel|portraits|portrait-[0-9]+|folios|folio-[0-9]+)$/.test(key)) return JMPortraitBook.open(key);
+    if (key === 'threads' || /^thread-[a-z]+$/.test(key)) return JMRead.open(key);
     if (key === 'directory') return JMGuide.open();
     if (key === 'quotes') return JMQuotes.open();
     if (/^quote-[a-z\d-]+$/i.test(key)) return JMQuotes.open(key.slice(6));

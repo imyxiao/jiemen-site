@@ -1,0 +1,63 @@
+/* 正文只留故事。原笺与旁篇共用一层折页。 */
+.jrDoors { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.jrDoors .inkOutside { grid-column:auto; }
+.jrBook, .jrFurther { margin:auto; max-width:810px; padding:clamp(20px,4vw,42px); color:#eee4d2; overflow-wrap:anywhere; }
+.jrBook { font:18px/1.95 var(--serif); }
+.jrBook small, .jrLine time, .jrPages small { color:#a9c7be; font:14px/1.6 var(--sans,sans-serif); }
+.jrBook h2, .jrBook h3, .jrBook b { font:600 23px/1.5 var(--serif); color:#ffe2ab; text-wrap:pretty; }
+.jrBook h2 { font-size:clamp(26px,3.2vw,35px); margin:12px 0; }
+.jrBook h3 { margin:5px 0 10px; }
+.jrBook p { margin:0 0 1em; }
+.jrBook section { padding:24px 0; border-bottom:1px solid var(--line); }
+.jrTop, .jrPages { display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; }
+.jrTop button, .jrPages button, .jrRelated button { padding:8px 0; font:600 16px/1.65 var(--serif); color:#f3cc8e; text-align:left; }
+.jrTop:last-child { margin-top:20px; }
+.jrArt { display:block; width:100%; }
+.jrArt img { display:block; width:100%; max-height:300px; object-fit:cover; object-position:center 32%; border-radius:8px; }
+.jrCards { display:grid; gap:12px; }
+.jrCards button { border-radius:8px; background:#ffffff04; border:1px solid var(--line); display:flex; text-align:left; gap:18px; align-items:center; padding:12px; }
+.jrCards img { width:24%; aspect-ratio:1.4; border-radius:5px; object-fit:cover; }
+.jrCards b { display:block; margin:4px 0; font-size:20px; }
+.jrCards button > span { flex:1; min-width:0; color:#d5dcd0; font:16px/1.7 var(--serif); }
+.jrAlso { min-width:0; margin:8px 0; font:15px/1.7 var(--sans,sans-serif); color:#c0d4ce; overflow-wrap:anywhere; text-align:left; }
+.jrAlso summary { cursor:pointer; padding:8px 0; color:#a7d4c5; }
+.jrAlso summary:hover,.jrLine button:hover,.jrTop button:hover,.jrRelated button:hover { color:#ffdf9c; text-decoration:underline; }
+.jrAlso[open] summary { border-bottom:1px solid var(--line); }
+.jrLinks { display:flex; flex-wrap:wrap; gap:6px 10px; padding:7px 0; }
+.jrLinks button, .jrLine button { font:15px/1.55 var(--sans,sans-serif); text-align:left; color:#edcf9b; padding:6px 9px; border:1px solid var(--line); border-radius:6px; max-width:100%; }
+.jrLinks button:hover,.jrCards button:hover { background:#283c36; border-color:#c7a065; }
+.jrLine { padding:12px 0; }
+.jrLine + .jrLine { border-top:1px dashed var(--line); }
+.jrLine > div:first-child { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; color:#ebcc96; }
+.jrLine button { padding:4px 0; border:0; }
+.jrLine .jrLinks button { padding:3px 6px; color:#acd9cb; background:#9cd3c00e; }
+.jrLine time { margin-left:auto; }
+.jrLine blockquote { font:17px/1.85 var(--serif); color:#f2e9d5; margin:3px 0 0; white-space:pre-wrap; }
+.jrFurther { padding-block:8px 26px; }
+.jrFind { border-bottom:1px solid var(--line); margin-bottom:16px; padding-bottom:10px; }
+.jrFind summary { scroll-margin-top:145px; }
+.jrProof { margin-bottom:4px; }
+.jrAlso.jrRecord { margin-bottom:0; }
+.jrRecord .group { font-family:var(--serif); }
+.jrRelated { margin:4px 0; }
+.large :is(.jrBook, .jrLine blockquote, .jrCards button > span) { font-size:21px; }
+.large :is(.jrAlso, .jrLinks button, .jrBook small, .jrRelated button, .jrLine button, .jrLine time, .jrTop button) { font-size:17px; }
+@media (max-width:690px) {
+  .jrDoors { gap:0; grid-template-columns:1fr; }
+  .jrDoors .inkOutside { padding-block:9px; }
+  .jrDoors .inkOutside + .inkOutside { border-top:0; }
+  .jrBook, .jrFurther { padding-inline:16px; }
+  .jrBook { font-size:17px; }
+  .jrCards button { gap:12px; align-items:flex-start; padding:10px; }
+  .jrCards b { font-size:18px; }
+  .jrCards img { margin-top:4px; aspect-ratio:.82; }
+  .jrCards button > span { font-size:15px; }
+  .jrLine time { margin:0; }
+  .jrBook section { padding-block:20px; }
+}
+.jrDoors .inkOutside b { margin-right:.6em; }
+.jrVerse { color:#e2c080; padding:18px 0; text-align:center; font:20px/1.9 var(--kai,var(--serif)); text-wrap:balance; }
+.jrBook .jrLine > small { display:block; font-size:14px; }
+.jrLine > div:first-child button { text-decoration:underline; text-underline-offset:4px; text-decoration-color:#d4b37a66; }
+.jrRecord .group p { white-space:pre-wrap; }
+.jrFurther:empty { display:none; }

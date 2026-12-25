@@ -251,7 +251,7 @@
         .map((v) => '<div class="jmEvidence"><small>' + author(v.p) + '</small>' + quote(v, true) + '</div>')
         .join('') +
       old +
-      '</div><nav aria-label="五境翻页"><button ' +
+      '</div>' + JMRead.more(riverKey(i,n)) + '<nav aria-label="五境翻页"><button ' +
       (!n ? 'disabled ' : '') +
       'data-scene-page="' +
       (n - 1) +

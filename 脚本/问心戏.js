@@ -175,7 +175,7 @@
       ? '<div class="jdStory">' +
         a.story.map((x) => '<p>' + esc(x) + '</p>').join('') +
         '</div><h3>当时的原笺</h3>' +
-        a.quotes.map(q).join('') +
+        a.quotes.map(q).join('') + JMRead.more('drama-' + (n + 1)) +
         total() +
         '<div class="jdFoot">' +
         src +

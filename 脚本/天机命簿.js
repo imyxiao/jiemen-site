@@ -60,7 +60,7 @@
         </div>
         <div class="mbDoors"><button class="tjBtn" data-person="${p.i}">人物小传 ↗</button>
         <button class="tjBtn primary" data-duel-with="${p.i}">入擂斗法 ${icon('arrow')}</button></div>
-        <div class="mbRed"><b>观微朱批</b><p>${esc(medal.comment)}</p></div>
+        <div class="mbRed"><b>观微朱批</b><p>${esc(medal.comment)}</p>${JMRead.highlight('member-' + p.uid)}</div>
       </div>
       ${count}
       <p class="mbRecord">${row.day ? `${esc(monthDate(row.day))}传音最多。` : ''}有发言的日子，平均每天 <b>${fmt(avg)}</b> 条。每条平均 <b>${length}</b> 字，语录阁选录 <b>${fmt(row.picks)}</b> 条。</p>

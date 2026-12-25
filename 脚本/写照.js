@@ -45,16 +45,16 @@
     ] : []).join('');
     return `<article class="inkPage inkParallel">
       <small>山外对读　/　观微手记</small><h2>查猪与杰哥，谁听谁的？</h2>
-      <p class="inkRhyme">一箭穿林求入席，一杯隔水怕留名。</p>
-      <p>查猪没拜过杰门。观微原想把他的卷子另搁一架，谁知才搁下，就听见隔壁杰哥那卷在笑。</p>
-      <p>查猪教阿雅射箭，站哪儿，瞄哪一拨野怪，讲得明明白白。一箭能收两拨，轮到自己，却还没在桌上混着一个位子。杰哥倒好，托牛姐给英梓送杯咖啡，连怎么介绍自己都教完了，独独不许报自己的名字。</p>
+      <p class="inkRhyme">箭过双营难入座，杯行两岸未题名。</p>
+      <p>查猪没拜过杰门。他这卷，观微本来搁在书架外头。直到那天翻出杰哥的咖啡单，才发觉两张纸恰好能拼成一桌。</p>
+      <p>查猪教阿雅射箭，站哪儿，瞄哪一拨野怪，讲得明明白白。一箭能收两拨，轮到自己，还没在桌上混着一个位子。杰哥托牛姐送咖啡给英梓，连落款都教人家怎么念，偏不肯报自己的名字。</p>
       <div class="inkPrints">${sheets}</div>
       <p class="inkCaption">点画展卷，可放大细读。两张旧稿照原貌收录。</p>
       <h3>一个想上桌，一个怕落款</h3>
-      <p>若问谁听谁的，查猪想让阿雅听他的，杰哥想听英梓的。可把两个人的话都听完，又像是在等同一句。那头倘若回一声「知道了」，这头就能安静一会儿。</p>
+      <p>箭往哪儿放，查猪盼阿雅听他的。牌往哪儿摆，杰哥说他听英梓的。把这两句话摊在一处看，倒像在等同一件事。对面只消回一声「知道了」，这头就能安静一会儿。</p>
       <p>至于能安静多久，观微没敢写。才提起笔，杰哥又送了一杯。</p>
       <h3>平安夜，空椅子还在</h3>
-      <p>十二月二十四日晚十点零一分，阿雅那边有人说「爱惨了」，隔了不到一秒，又有人看得快要窒息。查猪盼的，不过是一起玩一局。那把椅子怎么就这么难坐上去？翻开第二卷，听听桌子两边各自的难处。</p>
+      <p>十二月二十四日晚十点零一分，阿雅那边有人说「爱惨了」，隔了不到一秒，又有人看得快要窒息。查猪盼的，不过是一起玩一局。那把椅子怎么就这么难坐上去？第二卷里，这桌旁的几声起哄，观微都替他留着。</p>
       <div class="inkLinks">${link('folio-2', '前一杯 · 多放一个「又」')}<button data-plate="39">下一杯 · 两本账</button>
       ${link('member-989610', '回看杰哥小传')}${link('folios', '读镜中人')}</div></article>`;
   }
@@ -66,7 +66,8 @@
       link(key, img(file) + `<span><b>${title}</b><small>${esc(subtitle)}</small></span>` + icon('arrow'), 'inkGate');
     node.innerHTML = teaser('portraits', cast[0].thumb, '门人写照', '看 ' + cast.length + ' 幅写照，读画中人的原话') +
       teaser('folios', paintings[0].mini, '镜中人', '观微手记 · 从英梓那副纸牌说起') +
-      news() + link('parallel', '<b>山外对读</b> 查猪与杰哥，谁听谁的？' + icon('arrow'), 'inkOutside');
+      '<div class="jrDoors">' + link('threads', '<b>从头读</b> 咖啡、橘子与一只猫' + icon('arrow'), 'inkOutside') +
+      link('parallel', '<b>山外对读</b> 查猪与杰哥，谁听谁的？' + icon('arrow'), 'inkOutside') + '</div>' + news();
   }
   function teaser(person) {
     const row = portrait(person.uid);
