@@ -15,7 +15,7 @@
     feedback.delete(button);
   }
   const build = $('meta[name="jm-build"]').content;
-  const url = (key) => 'https://imyxiao.github.io/jiemen-site/' + (build ? '?v=' + build : '') + '#' + key;
+  const url = (key) => 'https://jered.men/' + (build ? '?v=' + build : '') + '#' + key;
   let here,
     restoring = false,
     rendered,
