@@ -736,3 +736,7 @@ body:has(#jmGallery[open]) {
     justify-content: center;
   }
 }
+.jgGift { display:block; padding:9px 13px; border:1px solid #b69d626e; color:#f6cf88; background:#302c20; border-radius:6px; }
+.jgDest { margin-block:14px 20px; }
+.jgDest span { color:#f5d28f; padding:8px; align-self:center; }
+.jgDest button,.jgDest span { max-width:100%; overflow-wrap:anywhere; }

@@ -3,7 +3,9 @@
   const plates = archive.outings || [];
   const findPlate = (id) => plates.find((a) => a.id === Number(id));
   const peopleAt = (a) => people[a.seat - 1];
-  const nick = (a) => peopleAt(a)?.title || '';
+  const nick = (a) => a.guest || a.signature || peopleAt(a)?.title || '';
+  const includesSeat = (a, seat) => a.seat === seat || a.companions?.includes(seat);
+  const includesRoom = (a, room) => a.room === room || a.otherRooms?.includes(room);
   const hostWord = (a) =>
     [
       a.host,
@@ -39,6 +41,8 @@
       [
         peopleAt(a).words,
         a.label,
+        ...((a.events || []).map(x => [x.guest, x['房间'], x['发言'] || x['礼物']].join(' '))),
+        ...((a.companions || []).map(k => people[k - 1].words)),
         hostWord(a),
         a.title,
         a.rhyme,
@@ -77,7 +81,8 @@
     [1, 13, 5].map((i) => photo(findPlate(i), 'fan')).join('') +
     '</span><span><em>看画</em> →</span></button>';
   function strip(i, short = false) {
-    const items = plates.filter((a) => a.seat === i + 1);
+    const items = plates.filter((a) => includesSeat(a, i + 1));
+    if ([20, 21].includes(i)) items.sort((a, b) => a.quotes[0]['时间'].localeCompare(b.quotes[0]['时间']));
     if (short && items.length > 1)
       return (
         '<details class="jgMapList"><summary>此峰同游 · ' +
@@ -96,7 +101,7 @@
       : '';
   }
   function byRoom(room) {
-    const items = plates.filter((a) => a.room === room);
+    const items = plates.filter((a) => includesRoom(a, room));
     return items.length
       ? '<div class="jgRelated"><small>此境同游</small>' +
           items
@@ -125,9 +130,9 @@
             esc(x['时间'].slice(5)) +
             '</time><small>' +
             esc(x['房间']) +
-            '</small></div><blockquote>' +
-            esc(x['发言']) +
-            '</blockquote></li>'
+            '</small></div>' +
+            (x['礼物'] ? '<strong class="jgGift">礼物记录　·　' + esc(x['礼物']) + '</strong>'
+              : '<blockquote>' + esc(x['发言']) + '</blockquote>') + '</li>'
         )
         .join('') +
       '</ol>'
@@ -137,8 +142,8 @@
     const words = jmTerms(state.q);
     return plates.filter(
       (a) =>
-        (!state.host || a.room === state.host) &&
-        (!state.seat || a.seat === +state.seat) &&
+        (!state.host || includesRoom(a, state.host)) &&
+        (!state.seat || includesSeat(a, +state.seat)) &&
         jmMatches(texts.get(a), words)
     );
   }
@@ -167,7 +172,7 @@
       covers
         .map((a) => {
           const isHost = state.mode === 'places',
-            n = rows.filter((r) => r.room === a.room).length;
+            n = rows.filter((r) => includesRoom(r, a.room)).length;
           return (
             '<button class="jgCard" ' +
             (isHost ? 'data-jg-room="' + a.room + '"' : 'data-plate="' + a.id + '"') +
@@ -236,7 +241,35 @@
       focus.scrollIntoView({ block: 'nearest' });
   }
   const refs = (rows) =>
-    '<div class="jgProof"><h3>当日原笺 <small>共 ' + rows.length + ' 句</small></h3>' + timeline(rows) + '</div>';
+    '<div class="jgProof"><h3>' + (new Set(rows.map(q => q['时间'].slice(0, 10))).size > 1 ? '往日原笺' : '当日原笺') + ' <small>共 ' + rows.length + ' 句</small></h3>' + timeline(rows) + '</div>';
+  function connections(a) {
+    const route = (key, label) => '<button data-destination="' + esc(key) + '">' + esc(label) + ' →</button>';
+    const links = [];
+    const sequence = [44, 42, 43];
+    if (sequence.includes(a.id)) {
+      for (const [index, id] of sequence.entries()) {
+        const label = ['前传', '上篇', '下篇'][index] + ' · ' + findPlate(id).title;
+        links.push(a.id === id ? '<span aria-current="page">' + esc(label) + '</span>' :
+          '<button data-plate="' + id + '">' + esc(label) + '</button>');
+      }
+    }
+    if ([1, 33].includes(a.id)) links.push('<button data-plate="39">续篇 · 一杯咖啡，两本账 →</button>');
+    if (a.id === 39) links.push(route('folio-2', '前情 · 多放一个「又」'), route('parallel', '山外对读 · 查猪与杰哥'));
+    if ([40, 41, 45].includes(a.id)) {
+      for (const next of [40, 45, 41]) if (next !== a.id)
+        links.push('<button data-plate="' + next + '">再看帅宝 · ' + esc(findPlate(next).title) + '</button>');
+    }
+    const play = archive.drama.findIndex(t => t.plate === a.id);
+    if (play !== -1) links.push(route('drama-' + (play + 1), '猜下一句'));
+    for (const seat of [a.seat, ...(a.companions || [])]) {
+      const p = people[seat - 1];
+      links.push(route('member-' + p.uid, p.title + '小传'));
+    }
+    for (const key of [a.room, ...(a.otherRooms || [])]) {
+      if (window.JMPeaks?.has(key)) links.push(route('peak-' + key, JMTian.room(key) + '小志'));
+    }
+    return '<div class="jgMore jgDest">' + links.join('') + '</div>';
+  }
   function show(id) {
     const a = findPlate(id);
     if (!a) return;
@@ -292,9 +325,12 @@
       '" target="_blank" rel="noopener noreferrer">' +
       esc(a.current || a.host) +
       ' ↗</a></div><p class="jgNote">画面和故事为演义。' +
-      (a.quotes.length ? '下列为门人发言，按各自房间和时间排录。' : '观微这一页，照例只留笔墨。') +
-      '</p>' +
-      (a.quotes.length ? refs(a.quotes) : '') +
+      (a.events ? '两地原话按豆看时间排录，礼物另据 Adahn 记时。先后有据，隔山是否听见，只有当事人知道。'
+        : a.quotes.length ? '下列为门人原话，按各自房间和时间排录。' : '观微这一页，照例只留笔墨。') +
+      '</p>' + connections(a) +
+      (a.events ? '<div class="jgProof"><h3>两地对时 <small>北京时间</small></h3>' +
+        timeline([...a.events, ...a.quotes].sort((x, y) => x['时间'].localeCompare(y['时间']))) + '</div>'
+        : a.quotes.length ? refs(a.quotes) : '') +
       a.related
         .map(
           (c) =>
@@ -353,6 +389,11 @@
     const d = b.dataset,
       a = findPlate(viewId);
     if (d.plate) return show(d.plate);
+    if (d.destination) {
+      dialog.close();
+      JMNav.visit(d.destination);
+      return;
+    }
     if (d.jgMode) {
       state.mode = d.jgMode;
       return list();
@@ -419,8 +460,8 @@
     byRoom,
     words: (i) =>
       plates
-        .filter((a) => a.seat === i + 1)
-        .map((a) => hostWord(a) + ' ' + a.title)
+        .filter((a) => includesSeat(a, i + 1))
+        .map((a) => hostWord(a) + ' ' + a.title + ' ' + (a.label || ''))
         .join(' ')
   };
 })();

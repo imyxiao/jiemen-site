@@ -197,7 +197,75 @@
       ]
     }
   ];
-
+  // 续案只往后添。以 UID 查当事人，旧案号和旧判帖仍用原来的位置。
+  const more = [
+    {
+      uid: '2650126',
+      title: '橘子求译案',
+      plate: 40,
+      refs: '18-23087 18-23088 18-23089 18-23092',
+      hinge: 3,
+      brief: '子墨楼说起寄橘子，苏州哥连问两遍，又请了位通译。先生连夜赶到，带齐了各地方言的辞书。一听要译的是「橘子」，当场把书放下了。',
+      ask: '两个字，还请先生跑一趟，苏州哥冤不冤？',
+      note: '众人忙着猜送橘子有什么深意。三分四十二秒后，苏州哥给了最简单的解法。问问收橘子的人，爱不爱吃。',
+      rulings: [
+        ['准他当水果吃', '通译剥了一只，分给堂下诸位。众人齐说好甜。苏州哥举手，先生，这个「甜」也照字面解吗？'],
+        ['留堂逐瓣译完', '每吃一瓣，须交一行译文。前九行都是「甜」，第十行写了「酸」。满堂凑过来问，谁酸了？'],
+        ['封为橘案通译', '上任头一天，文文递来一筐橘子。苏州哥提笔译作「一筐橘子」。先生看罢长叹，这俸禄原来这么好挣。']
+      ]
+    },
+    {
+      uid: '19835248',
+      title: '头回来的熟客案',
+      plate: 41,
+      refs: '19-20191 19-20199 19-20200',
+      hinge: 2,
+      brief: '文文那段寄橘子的旧事，帅宝隔了两天没听，想请她重讲。苏州哥说，连自己这不常来的都听过了。帅宝去拿了把瓜子，回来便有了主意。',
+      ask: '这位客人，该请他去新客席，还是送回老座？',
+      note: '从「两天没听」到「第一次来」，只隔了八分四十七秒。难怪他要取瓜子，空着两只手，怎么好意思装生客。',
+      rulings: [
+        ['新客入座，瓜子另算', '准帅宝头回来。茶童照例问新客贵姓，他还没答，后排的苏州哥便喊，帅宝，老位子给你留着呢。'],
+        ['罚他从头讲一遍', '帅宝刚起了个头，文文端着瓜子坐到了第一排。她也说是头回来，请先生从橘子还没结果那年讲起。'],
+        ['封为迎新使', '次日山门前排起长队，熟面孔一个接一个。帅宝拱手道，诸位昨日初来，今日初来，明日也请趁早。']
+      ]
+    },
+    {
+      uid: '1988007',
+      title: '永远分身案',
+      plate: 42,
+      refs: 'jm21-20261222202508 jm21-20261222202630',
+      hinge: 1,
+      brief: '小冉席上，隐灾哥说起自己给小哈尼送过的一句「永远支持」。书记刚把这四个字刻上石碑，堂下又来了一份一模一样的碑文。',
+      ask: '一位隐灾哥，两份永远。这石碑怎么刻？',
+      note: '两件往事讲到小冉这里，前后只隔一分二十二秒。幸亏书记刻得慢，第二块石碑还来得及留出空白。',
+      rulings: [
+        ['准刻在碑的两面', '哈尼和虎姐各看一面，果然都对。两人绕到侧面，还看见一行小字，隐灾哥叮嘱刻工，替小冉留着。'],
+        ['罚他亲自扛碑', '隐灾哥肩头扛着两份永远，见了人只好点头。众人第一次见他话这么少，赶紧又抬来一块空碑备用。'],
+        ['封为长久司掌印', '从此谁来问永远有多远，他都亲自带路。从哈尼那里一路走到小虎门前，顺便拐去小冉那儿讲给她听。']
+      ]
+    },
+    {
+      uid: '1229036',
+      title: '含蓄改名案',
+      plate: 44,
+      refs: 'jm22-20261029183431 jm22-20261029183506 jm22-20261029184130 jm22-20261029184141',
+      hinge: 2,
+      brief: '充电宝那时还叫电玩哥。他想换个名字，隐灾哥和腿哥都来帮忙。写名帖的先生只问了一句，客官，你这份心思，究竟想藏几分？',
+      ask: '最后挂出「小冉家的充电宝」，算不算够含蓄？',
+      note: '从「还是含蓄点」到「太含蓄了」，用了三十五秒。从改好到害羞，只用了十一秒。先生放下笔，幸亏没等墨干才递给他。',
+      rulings: [
+        ['准用此名，算他含蓄', '小冉家的什么，毕竟没让人一眼猜中。过了些日子，门外传来三声喵。先生听罢点头，果然还藏了一手。'],
+        ['罚他当众报三遍', '头一遍报完「小冉家的」，后排已经替他喊完了。先生又试了两遍，记下判词，全堂都会背，当事人仍只会半句。'],
+        ['封为名帖司掌印', '新客来求个含蓄的名字。掌印先铺一张纸，恭恭敬敬问道，客官，您想叫人一眼看出是谁家的？']
+      ]
+    }
+  ];
+  for (const file of more) {
+    const person = people.find((p) => String(p.uid) === file.uid);
+    if (person && file.refs.split(' ').every((id) => archive.idx[id]?.[0] === person.i))
+      docket.push({ ...file, seat: person.i });
+  }
+  const size = hanNumber(docket.length);
   const types = ['开释', '留堂', '加封'];
   const titles = ['春风堂主', '铁面掌刑使', '满山封官使'];
   const slot = 'court.v1';
@@ -210,7 +278,7 @@
     file.proof = file.refs.split(' ').map(getRef);
     file.art = archive.outings.find((a) => a.id === file.plate);
   }
-  // 十二案各自落印。别页新判的案子也要并入本次判卷。
+  // 各案各自落印。别页新判的案子也要并入本次判卷。
   function readPicks() {
     const past = JMFun.load(slot, {});
     picks.clear();
@@ -242,7 +310,7 @@
     return (
       '<section class="jmPlay jmCourt"><div class="jcMast">' +
       stamp('刑堂') +
-      '<div><small>戒律堂 · 公案十二卷</small><h2>今日，你来断案</h2><p>只审嘴硬几分，不问真心几两。</p></div></div>' +
+      '<div><small>戒律堂 · 公案' + size + '卷</small><h2>今日，你来断案</h2><p>只审嘴硬几分，不问真心几两。</p></div></div>' +
       '<div class="jcStats"><span><b>' +
       heading() +
       '</b><small>已判 ' +
@@ -260,7 +328,7 @@
       icon('arrow') +
       '</button></div>' +
       (all
-        ? '<p class="jcSummary">十二案毕。' +
+        ? '<p class="jcSummary">' + size + '案毕。' +
           types
             .map((label, i) => label + ' ' + [...picks.values()].filter((x) => x === i).length + ' 案')
             .join('，') +
@@ -301,7 +369,7 @@
       )
       .join('');
   }
-  const shelfBtn = '<button class="jcShelfBtn" data-jc-index>‹ 十二案</button>';
+  const shelfBtn = '<button class="jcShelfBtn" data-jc-index>‹ ' + size + '案</button>';
   function banner(file) {
     return (
       '<div class="jcScene">' +
@@ -385,6 +453,11 @@
       inner.scrollTop += extra.getBoundingClientRect().top - inner.getBoundingClientRect().top - 16;
   }
   function related(file) {
+    if (file.uid) {
+      const scene = archive.drama.findIndex((a) => a.seat === file.seat + 1);
+      if (scene >= 0)
+        return '<button data-dp="' + scene + '">猜' + esc(file.name) + '的下一句 ↗</button>';
+    }
     const line = { 0: 1, 3: 2, 4: 3, 5: 4, 6: 4, 12: 5 }[file.seat];
     if (file.n === 1) return '<button data-fun="translate-3">替祖师写杯套 ↗</button>';
     if (line)
@@ -580,7 +653,7 @@
     return [
       '【杰门刑堂 · ' + heading() + '】',
       ...docket.map((file) => file.name + '《' + file.title + '》　' + file.rulings[picks.get(file.n)][0]),
-      '十二案毕，散堂吃饭。你来可会改判？'
+      size + '案毕，散堂吃饭。你来可会改判？'
     ].join('\n');
   }
   inner.addEventListener('jm:resume', () => {
@@ -629,5 +702,5 @@
       }
     }
   });
-  window.JMCourt = { open };
+  window.JMCourt = { open, count: docket.length };
 })();

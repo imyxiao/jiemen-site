@@ -203,7 +203,7 @@
           ? '此处以代号列入统计，隐去房名和房号。'
           : (original && name !== original ? esc(original) + ' · ' : '') + '房号 ' + esc(id);
       return `<details><summary><span>${number}</span><b>${esc(name)}</b><span>${fmt(n)} 条</span><em>${pct(n, row.total)}</em></summary>
-        <div>${detail}</div></details>
+        <div>${detail} ${window.JMPeaks?.has(id) ? `<button class="jmPeakRead" data-peak-book="${esc(id)}">读小志 →</button>` : ''}</div></details>
         <div class="mbTrack" aria-hidden="true"><i style="width:${ratio(n, row.total)}%"></i></div>`;
     });
     return `<div class="mbRoomRows">${lines.join('')}</div>
@@ -247,7 +247,11 @@
     14: '宝宝 爱你 师傅 再见',
     15: '我在 666 串子 师傅',
     16: '开心 串子 爱你 鱼翅',
-    17: '火箭 主人 改名 小狗'
+    17: '火箭 主人 改名 小狗',
+    18: '苏州 小田 杰哥 谢彬',
+    19: '杰学 瓜子 师傅 小田',
+    20: '小冉 电玩 充电宝 开庭',
+    21: '小冉 喵喵喵 主人 改名'
   };
   function aliases(p, total) {
     const names = new Map();

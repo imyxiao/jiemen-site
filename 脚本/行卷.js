@@ -153,7 +153,7 @@
     const i = Number(value) - 1;
     const p = people.find((person) => String(person.uid) === value);
     if (/^(court|translate|mirror|romance)(-|$)/.test(key)) return JMFun.open(key);
-    if (/^(portraits|portrait-[0-9]+|folios|folio-[0-9]+)$/.test(key)) return JMPortraitBook.open(key);
+    if (/^(parallel|portraits|portrait-[0-9]+|folios|folio-[0-9]+)$/.test(key)) return JMPortraitBook.open(key);
     if (key === 'directory') return JMGuide.open();
     if (key === 'quotes') return JMQuotes.open();
     if (/^quote-[a-z\d-]+$/i.test(key)) return JMQuotes.open(key.slice(6));
@@ -168,6 +168,9 @@
     }
     if (page !== undefined || !/^\d+$/.test(value)) return;
     switch (name) {
+      case 'peak':
+        if (window.JMPeaks?.has(value)) JMPeaks.open(value);
+        break;
       case 'ming':
         if (p && window.JMTian?.has(p.i)) JMMing.open(p.i);
         break;
@@ -204,13 +207,13 @@
     }
   }
   function background(key) {
-    if (/^(river|letter|drama|romance|folio)/.test(key)) return 7;
+    if (/^(parallel|river|letter|drama|romance|folio)/.test(key)) return 7;
     if (/^(court|mirror)/.test(key)) return 5;
     if (/^translate/.test(key)) return 2;
     if (/^(record|night)/.test(key)) return 1;
     if (/^(book|lesson)/.test(key)) return 4;
     if (/^omen/.test(key)) return 3;
-    if (/^ming-/.test(key)) return 6;
+    if (/^(ming|peak)-/.test(key)) return 6;
     if (/^(scroll|mv-)/.test(key)) return 8;
     return 0;
   }
@@ -227,7 +230,7 @@
     try {
       if (!gallery || !$('#jmGallery').open) JMStage.clear();
       if ($('#jmReader')?.open && !key.startsWith('scroll-')) $('#jmReader').close();
-      const section = n === 6 ? key : (saved?.section || (key.startsWith('ming-') ? 'ledger' : 'rank'));
+      const section = n === 6 ? key : (saved?.section || (key.startsWith('ming-') ? 'ledger' : key.startsWith('peak-') ? 'peaks' : 'rank'));
       if (tab !== base || (base === 6 && chapterKey(6) !== section)) switchTab(base, false, section);
       if (gallery && ($('#jmGallery').open || (pane.open && saved?.trail.includes(currentPane?.route)))) {
         JMArt.open(+key.slice(9) || 0);

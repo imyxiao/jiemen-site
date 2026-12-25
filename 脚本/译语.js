@@ -163,8 +163,40 @@
       '这句留给你一个人看吧。｜我藏了半天的那点心思，经你一念，满屋子都替我脸红。',
       '别念了，我隐身还来得及吗？｜房管说来得及。下一句他说，回放已经有人剪好了。',
       '主人，后半句别念。｜我自己汪是一回事。你替我汪，楼下三只狗都以为我出息了。'
+    ],
+    [
+      '睡不着？讲个故事给你听', /讲个故事|睡前故事|哄睡|哄你睡|睡不着|数绵羊|数羊/, '18-18103',
+      '糯糯睡着了没？等不到回答，苏州哥就讲个梦里才听得懂的故事。连袜子都得起来干活了。',
+      '没哄你睡，我在查一桩悬案。｜一只袜子去给橘子数票了。另一只呢？你翻个身看看。',
+      '给你讲个很短的故事。｜从前有个人，等到你睡着了才肯睡。后来呢？后来他悄悄把灯关了。',
+      '今晚隐身讲故事。｜你只管睡。要是梦里有双拖鞋踮着脚走过，那就是我。',
+      '数羊睡不着？换个法子。｜我去把羊赶回来，你听小狗的脚步声。慢慢走，等你先睡。'
+    ],
+    [
+      '在这儿也能讲杰学吗', /讲杰学|谈杰学|搞杰学|开讲了|传授杰学|开个班/, '19-20226',
+      '帅宝想在徐不快乐这儿也讲两句杰学。先打听一句，这堂课能讲到下课吗？',
+      '杰学？只听过一点。｜扇子借你看看。正面是目录，背面那一百八十行是随手记的。',
+      '讲杰学，先学说晚安。｜学会了就早点回去。至于舍不得走，留到明晚再讲。',
+      '先问一句，这里能讲杰学吗？｜能讲我就出来。不能讲，劳烦把帘子拉上，咱们小点声。',
+      '主人，今天借这里讲一堂杰学。｜旁的课要带书，这堂带耳朵。第一声我示范，后两声一起。'
+    ],
+    [
+      '过来坐坐，人多热闹', /人多热闹|来坐坐|聊聊天|凑个热闹|热闹点|一起聊/, 'jm21-20261225000202',
+      '在小冉这儿，隐灾哥给爱哥留了个座。平日点名像要审案，这回是想听他讲两句。',
+      '空着也是空着，过来坐吧。｜这凳子上的茶是谁倒的？反正我只换过两次热水。',
+      '来坐坐吧。｜大家笑到一半，总觉得少了点什么。刚才有人学你接了一句，这才想起来，少了你。',
+      '听说这儿没人看得到我。｜你来坐坐。那张看起来空着的凳子，麻烦往旁边挪一张。',
+      '门口那位快进来。｜我本来在凳子上给你占座。刚拍了两下，没收住爪，凳子归你，木匠归我。'
+    ],
+    [
+      '能摸摸我的下巴吗', /摸下巴|摸摸我的下巴|摸摸头|摸头|挠下巴|蹭蹭/, 'jm22-20261223213724',
+      '隐灾哥问小猫是不是想蹭蹭。充电宝想了四十二秒，跟小冉说清楚了，要摸下巴。',
+      '也没多想让你摸。｜就是下巴正好路过你的手，迷路了，又路过一回。',
+      '可以摸摸我的下巴吗？｜今天的事有点多，等你伸手这一小会儿，倒觉得整天都很好。',
+      '看不见我也没事。｜手往左一点，再往下一点。对，听见呼噜声的地方就对了。',
+      '主人，摸下巴这堂课我也报了名。｜前排那只猫说小狗不能来。我刚学会喵，麻烦再验一次。'
     ]
-  ];
+  ].filter(([, , id]) => Object.hasOwn(archive.idx, id));
 
   // 递进三式借用不同原笺的说话方式。来稿超出例句情境时，改用这些能独立接话的句式。
   const schools = [
@@ -253,7 +285,7 @@
       '<div class="jtWriting"><textarea rows="2" maxlength="160" aria-label="写一句心里话" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="写一句心里话，边写边译…"></textarea>' +
       '<div class="jtHint"><span>边写边译，分享时不带你的原文</span><small></small></div></div>' +
       '<div class="jtStyles" role="group" aria-label="杰语流派">' + buttons(schools.map(([name]) => name), 'style') + '</div>' +
-      '<div class="jtReading" hidden><small>杰哥原话</small><blockquote></blockquote></div>' +
+      '<div class="jtReading" hidden><small></small><blockquote></blockquote></div>' +
       '<article class="jtPaper" aria-live="polite" aria-atomic="true">' + sealArt + '<div class="jtInk"></div></article>' +
       '<div class="jtActions"><button class="jpBtn" type="button" data-jt-again></button>' +
       '<button class="jpBtn primary" type="button" data-jt-copy>' + icon('copy') + '复制译文</button></div>' +
@@ -310,8 +342,12 @@
       ink.innerHTML = '<b aria-hidden="true">' + (reverse ? '解' : stamp) + '</b><small>' + tag + '</small><p dir="auto"></p>';
       ink.querySelector('p').textContent = current.text;
       if (!q) return;
+      const label = q.p.title + '原话';
+      find('.jtReading small').textContent = label;
       find('.jtReading blockquote').textContent = reverse ? q.m : '';
-      find('.jtRecord b').textContent = (reverse ? '杰哥原话' : '仿自杰哥原话') + ' · ' + q.r + ' · ' + q.t.slice(5, 10);
+      find('.jtRecord b').textContent = (reverse ? '' : '仿自') + label + ' · ' + q.r + ' · ' + q.t.slice(5, 10);
+      // 搜杰语只收祖师原笺。同门的原话、时辰与批语在各自小传里。
+      find('[data-jt-original]').firstChild.textContent = q.p.i ? '访' + q.p.title + ' ' : '读原笺 ';
       find('.jtSource blockquote').textContent = reverse ? '' : q.m;
       find('.jtSource blockquote').hidden = reverse;
       const note = q.gloss?.note || window.JMQuotes?.top(q)?.note;
@@ -390,10 +426,14 @@
         render();
       } else if ('jtAgain' in d) nextTurn();
       else if ('jtCopy' in d && current) window.JMFun.copy(current.text, b);
-      else if ('jtOriginal' in d && current) window.JMQuotes.open(current.ref);
+      else if ('jtOriginal' in d && current) {
+        const q = source(current.ref);
+        if (q?.p.i) profile(q.p.i);
+        else if (q) window.JMQuotes.open(current.ref);
+      }
     });
     refreshMode();
     return true;
   }
-  window.JMTranslate = { open };
+  window.JMTranslate = { open, count: pieces.length };
 })();

@@ -21,7 +21,7 @@
 
   function byline(item) {
     const p = roster.get(item.uid);
-    return p ? author(p) : '';
+    return p ? author(p) : '<button data-ink-route="parallel">观微手记 · 山外对读 →</button>';
   }
 
   // 曲笺小印，依次为月相、足印、霜花。
@@ -92,7 +92,7 @@
 
   function artCard(item, i) {
     const p = roster.get(item.uid);
-    const save = /^长图\/[^/\\?#]+\.png$/i.test(item.file)
+    const save = /^长图\/[^/\\?#]+\.(png|jpg)$/i.test(item.file)
       ? '<a target="_blank" rel="noopener noreferrer" href="' +
         esc(jmAsset(item.file)) +
         '" download="' +
@@ -109,7 +109,8 @@
       '" aria-label="展开长卷《' +
       esc(item.name) +
       '》">' +
-      (p ? '<span class="scene">' + pic(p.i, true) + '</span>' : '') +
+      (p ? '<span class="scene">' + pic(p.i, true) + '</span>' :
+        '<img class="guestScroll" loading="lazy" src="' + esc(jmAsset(item.preview || item.file)) + '" alt="">') +
       '<small>卷' +
       numeral(i) +
       '</small><b>展卷细读 ' +

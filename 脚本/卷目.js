@@ -9,15 +9,15 @@
         ['sayings', '语录阁', '查全门原话', '筛选 原笺 传音 弹幕 眉批 日期 房间'],
         ['saved', '收藏的杰语', '重读本机藏句', '书签 我的收藏 收藏夹'],
         ['translate', '杰语翻译器', '一句话，四种说法', '翻译 说情话'],
-        ['library', '藏经阁', '十卷秘籍与口诀', '功法'],
-        ['lessons', '传灯十八课', '跟门人学杰语', '传功 手札 课目']
+        ['library', '藏经阁', hanNumber(archive.books.length) + '卷秘籍与口诀', '功法'],
+        ['lessons', '传灯' + hanNumber(archive.lessons.length) + '课', '跟门人学杰语', '传功 手札 课目']
       ]
     ],
     [
       '人物',
       '门人与山河',
       [
-        ['roster', '门人名录', '查姓名与小传', '斗鱼 昵称 UID 人物 ID'],
+        ['roster', '门人名录', '查' + hanNumber(people.length) + '位门人小传', '斗鱼 昵称 UID 人物 ID'],
         ['portraits', '门人写照', '看画像，读门中旧事', '人物画册 性格 弹幕分析 原话 角色'],
         ['photo', '门人群像', '看合影与海报', '合照 下载'],
         ['map', '宗门图', '寻人、游山、点灯', '地图 仙境 山头'],
@@ -32,7 +32,7 @@
       [
         ['trial', '入门试炼', '答题、续卷、重修', '考试 一盏茶'],
         ['mirror', '照心鉴', '测你像谁', '测测你是杰门中的谁 测试 性格'],
-        ['court', '杰门刑堂', '判十二桩案', '审案 断案'],
+        ['court', '杰门刑堂', '看原笺，断公案', '审案 断案'],
         ['rank', '风云榜', '猜榜首、看三榜', '擂台 排行榜'],
         ['sim', '杰学模拟器', '替门人接话', '模拟 弹幕'],
         ['eggs', '机缘簿', '找线索、集暗印', '彩蛋']
@@ -42,11 +42,12 @@
       '故事',
       '故事与情缘',
       [
-        ['love', '问情谱', '随五位女君赏画读故事', '女主播 女君列传 画册'],
+        ['love', '问情谱', '随' + hanNumber(archive.heroines.length) + '位女君赏画读故事', '女主播 女君列传 画册'],
         ['folios', '镜中人', '画中旧事 · 观微手记', '观微 观微手记 新画 新图 插画 狼王 文文 牛姐 迪士尼 羊羊 暖妹 大鹅 英梓 徐哥 纸牌 咖啡'],
+        ['parallel', '山外对读 · 查猪与杰哥', '两幅长图，对读两家心事', '查猪 查理斯 阿雅 Chalice 杰哥 英梓 爱惨了还是窒息'],
         ['romance', '情缘番外', '五段故事由你选', '互动 结局'],
-        ['drama', '问心小戏', '猜哪句是原话', '互动 对话 下一句 弹幕'],
-        ['records', '传功实录', '看谁学杰哥最像', '故事 回目'],
+        ['drama', '问心小戏', hanNumber(archive.drama.length) + '折戏，猜哪句是真', '互动 对话 下一句 弹幕 ' + archive.drama.map(t => t.title).join(' ')],
+        ['records', '传功实录', hanNumber(stories.length) + '回门中旧事', '故事 回目 ' + stories.map(t => t.title).join(' ')],
         ['night-1', '五更外传', '从一盏咖啡读起', '故事 初更'],
         ['draw', '抽一支杰签', '看签文与出处', '抽签']
       ]
@@ -59,10 +60,10 @@
         [
           'arts',
           '听曲赏画',
-          '三首歌，六个版本',
+          hanNumber(archive.songs.length) + '首歌，' + hanNumber(archive.songs.reduce((n,s) => n + s.takes.length,0)) + '个版本',
           '音乐 歌曲 试听 下载 ' + archive.songs.map((s) => s.name).join(' ')
         ],
-        ['gallery', '同游图', '赏插画，翻原笺', '画册 图片 相册 合影'],
+        ['gallery', '同游图', hanNumber(archive.outings.length) + '幅画，幅幅有原笺', '画册 图片 相册 合影 ' + archive.outings.map(t => t.title).join(' ')],
         [
           'artwork',
           '长图画卷',
@@ -101,7 +102,6 @@
     ]
   ];
   const members = people.map((p) => ['member-' + p.uid, p.title, p.dao && p.dao !== p.title && p.dao !== '待定' ? p.dao : p.pos, p.words, p.face]);
-  const catalog = [...groups, ['', '门人小传', members]];
   function group([, name, entries], i) {
     return (
       '<section data-index="' +
@@ -129,11 +129,15 @@
     );
   }
   function open() {
+    const peaks = window.JMPeaks?.directory() || [];
+    const shelves = [...groups, ['诸峰', '诸峰小志 · ' + peaks.length + ' 处', peaks]];
+    const catalog = [...shelves, ['', '门人小传', members]];
+    const mountain = groups.length;
     focusId = -1;
     openPane(
       `<div class="jmDirectory">
-      <div class="jmIndexHead"><label>${icon('search')}<input id="jmFind" type="search" maxlength="90" autocomplete="off" aria-label="搜索全站目录" placeholder="搜功能、门人或别称"></label>
-      <div role="group" aria-label="目录分类">${['全部', ...groups.map((g) => g[0])].map((name, i) => '<button data-kind="' + (i - 1) + '" aria-pressed="' + !i + '">' + name + '</button>').join('')}</div></div>
+      <div class="jmIndexHead"><label>${icon('search')}<input id="jmFind" type="search" maxlength="90" autocomplete="off" aria-label="搜索全站目录" placeholder="搜门人、房名，或两人同游"></label>
+      <div role="group" aria-label="目录分类">${['全部', ...shelves.map((g) => g[0])].map((name, i) => '<button data-kind="' + (i - 1) + '" aria-pressed="' + !i + '">' + name + '</button>').join('')}</div></div>
       <div class="jmSections">${catalog.map(group).join('')}</div>
       <p role="status" hidden>未找到入口。<button data-dest="lookup">去语录阁搜原话 →</button></p></div>`,
       '全站目录',
@@ -144,21 +148,31 @@
     const menu = inner.querySelector('.jmDirectory');
     function filterMenu(selected) {
       const terms = jmTerms(search.value);
+      const pair = window.JMPeaks?.pairInfo(search.value);
       menu.classList.toggle('searching', !!terms.length);
       let total = 0;
       for (const button of menu.querySelectorAll('[data-kind]'))
         button.setAttribute('aria-pressed', +button.dataset.kind === selected);
       menu.querySelectorAll('[data-index]').forEach((section, i) => {
         const [kind, name, entries] = catalog[i];
-        const show = selected === i || (!kind && selected === 1) || (selected === -1 && (kind || terms.length));
+        const show = selected === i || (!kind && selected === 1) ||
+          (selected === -1 && ((kind && i !== mountain) || terms.length));
+        if (i === mountain) section.classList.add('jmPeakIndex');
         let count = 0;
         section.querySelectorAll('[data-dest]').forEach((button, j) => {
-          const match =
-            show &&
-            jmMatches(norm([kind, name, ...entries[j].slice(0, 4)].join(' ')).replaceAll(' ', ''), terms);
+          const match = show && (i === mountain && pair
+            ? pair.seats.every(seat => entries[j][6].includes(seat))
+            : jmMatches(norm([kind, name, ...entries[j].slice(0, 4)].join(' ')).replaceAll(' ', ''), terms));
           button.hidden = !match;
+          if (i === mountain) {
+            const together = pair?.common === entries[j][0];
+            button.toggleAttribute('data-most-visited', together);
+            button.querySelector('small').textContent = together ? '最常同游 · 同日留笺 ' + pair.days + ' 天' : entries[j][2];
+          }
           if (match) count++;
         });
+        if (i === mountain)
+          section.querySelector('h3').textContent = pair ? '两人都留过笺 · ' + count + ' 处' : '诸峰小志 · ' + count + ' 处';
         total += count;
         section.hidden = !count;
       });
@@ -195,11 +209,18 @@
         filterMenu(+b.dataset.kind);
       }
     });
-    search.addEventListener('input', () => filterMenu(-1));
+    search.addEventListener('input', () => {
+      const usePeaks = menu.querySelector('[aria-pressed=true][data-kind]').dataset.kind === String(mountain);
+      filterMenu(usePeaks ? mountain : -1);
+    });
     search.addEventListener('keydown', (e) => {
       if (e.isComposing || e.key !== 'Enter') return;
       const selector = 'section:not([hidden]) [data-dest]:not([hidden])';
-      const first = menu.querySelector(selector + '[data-dest^="member-"]') || menu.querySelector(selector);
+      const exact = peaks.find(row => row[5].some(value => norm(value) === norm(search.value)));
+      const first = (exact && menu.querySelector(selector + '[data-dest="' + exact[0] + '"]')) ||
+        menu.querySelector(selector + '[data-most-visited]') ||
+        menu.querySelector(selector + '[data-dest^="member-"]') ||
+        menu.querySelector(selector + '[data-dest^="peak-"]') || menu.querySelector(selector);
       first?.click();
     });
     if (matchMedia('(pointer:fine) and (min-width:760px)').matches) search.focus({ preventScroll: true });

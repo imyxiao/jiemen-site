@@ -25,7 +25,7 @@
     });
     const addPlate = a => add(a.art, '素材/' + a.thumb, a.mini, a.title,
       { plate: a.id, title: a.title, seat: a.seat, label: a.label });
-    plates.filter(a => !a.issue).forEach(addPlate);
+    plates.filter(a => !a.issue && !a.supplement).forEach(addPlate);
     // 旧画序号已用于分享链接。新画只在各册末尾追加，不按题名重排。
     for (const a of mirrors) {
       if (a.room !== s.room) continue;
@@ -33,7 +33,7 @@
       add(a.art, a.preview, a.mini, a.title, { mirror: a });
     }
     // 邸报专绘接在首批镜中人之后，旧链接仍指向旧画。
-    plates.filter(a => a.issue).forEach(addPlate);
+    plates.filter(a => a.issue || a.supplement).forEach(addPlate);
     return [...rows.values()];
   });
   const host = (i) =>
@@ -196,7 +196,7 @@
   };
   window.fateLinks = (p) => {
     const rooms = new Set(stories.filter((s) => s.cast.includes(p.i)).map((s) => s.room));
-    for (const a of archive.outings) if (a.seat === p.i + 1) rooms.add(a.room);
+    for (const a of archive.outings) if (a.seat === p.i + 1 || a.companions?.includes(p.i + 1)) rooms.add(a.room);
     const links = stories.flatMap((s, i) =>
       s.cast.includes(p.i)
         ? ['<button data-river="' + i + '">' + esc(s.place) + ' · ' + esc(host(i)) + '的画册和故事 ↗</button>']

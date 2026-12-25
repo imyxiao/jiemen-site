@@ -7,9 +7,15 @@
     8727436: '暖妹与阿绿、CS哥',
     9088841: '烟皇与大鹅',
     12512098: '1哥与羊羊',
-    182102: '白毛坐堂'
+    182102: '白毛坐堂',
+    3903192: '苏州哥与苏阿灿',
+    12846805: '帅宝与小田'
   };
-  const names = (a) => (a.room === '8727436' ? (a.seat === 6 ? '阿绿与暖妹' : 'CS哥与暖妹') : roomNames[a.room]);
+  const names = (a) => {
+    if (a.room === '8727436') return a.seat === 6 ? '阿绿与暖妹' : 'CS哥与暖妹';
+    if (a.room === '12869858') return people[a.seat - 1].title + '与小冉';
+    return roomNames[a.room] || people[a.seat - 1].title + '与' + a.quotes[0]['房间'];
+  };
   const img = (a, small = false) =>
     '<img alt="" loading="lazy" decoding="async" width="1536" height="1024" src="' +
     esc(jmAsset((small && a.mini) || a.preview || '素材/' + a.image)) +

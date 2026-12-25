@@ -83,3 +83,38 @@
   .inkGate { gap:7px; padding:6px; }
   .inkGate img { width:36px;height:50px; }
 }
+
+/* 新笺共用同游图的预览，长卷正文留到展卷时再读。 */
+.inkNew { display:grid; grid-column:1/-1; gap:12px; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0 0 16px; }
+#inkDoor .inkNew { margin:0; }
+.inkNew button { display:grid; text-align:left; align-content:start; min-width:0; background:#132b2a;
+  border:1px solid var(--line); border-radius:10px; padding:0; overflow:hidden; }
+.inkNew button:hover,.inkOutside:hover,.inkTrails button:hover { background:#263c35; border-color:#e4c28299; }
+.inkNew img { width:100%; aspect-ratio:2.25; object-fit:cover; object-position:50% 36%; }
+.inkNew span { display:grid; padding:9px 14px 12px; gap:3px; }
+.inkNew small { color:#c8d3c9; font:14px/1.5 var(--sans); }
+.inkNew b { color:#ffe2ad; font:600 clamp(16px,1.6vw,20px)/1.5 var(--serif); }
+.inkOutside { grid-column:1/-1; text-align:center; border-block:1px solid var(--line); padding:12px 4px; color:#eddfca; font:16px/1.6 var(--serif); }
+.inkOutside b { color:#e9bb76; margin-right:.8em; }
+.inkOutside .ico { width:16px; height:16px; margin-left:.5em; vertical-align:middle; }
+.inkTrails { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+.inkTrails button,.jmPeakRead { padding:7px 11px; font:15px/1.45 var(--serif); color:#f4d098;
+  border:1px solid #dabc7f52; background:#142c2b; border-radius:7px; max-width:100%; overflow-wrap:anywhere; }
+.jmPeakRead { margin:3px 0 3px 6px; }
+.inkParallel .inkPrint img { aspect-ratio:1.35; object-fit:cover; object-position:50% 0; }
+.inkParallel .inkPrint:first-child img { object-position:50% 0; }
+.inkParallel .inkPrints { margin-bottom:0; }
+.artPreview .guestScroll { width:100%; height:100%; inset:0; position:absolute; object-fit:cover; object-position:50% 20%; opacity:.66; }
+.large :is(.inkNew small,.inkOutside,.inkTrails button,.jmPeakRead) { font-size:17px; }
+.large .inkNew b { font-size:20px; }
+@media(max-width:830px){
+  .inkNew { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .inkNew span { padding:8px 9px 10px; }
+  .inkNew img { aspect-ratio:1.8; }
+  .inkNew small { font-size:13px; }
+}
+@media(max-width:480px){
+  .inkOutside { font-size:15px; }
+  .inkOutside b { margin:0; }
+  .inkParallel .inkPrints { grid-template-columns:1fr; }
+}

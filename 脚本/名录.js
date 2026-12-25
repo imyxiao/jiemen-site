@@ -49,6 +49,13 @@ for (const names of [
   ['迪士尼o', '迪士尼o-O', '12157371'],
   ['宝姐', '电饭宝OoO', '9046690'],
   ['牛姐', '水牛户外', '水牛渡', '9314167'],
+  ['小田', '叫我小田大王吧', '小田大王0125', '麦浪坡', '田间大王', '12846805'],
+  ['小冉', '小冉xoxo', '枕月亭', '枕月仙子', '12869858'],
+  ['苏阿灿', '苏阿灿户外', '七星营', '掌灯营主', '3903192', '37777'],
+  ['隐灾', '隐灾哥', '听雷道人', 'Jered-隐灾'],
+  ['充电宝', '充电宝空电版', '听铃道人', '电玩xoxo'],
+  ['帅宝', 'Jered-帅', '问扇道人'],
+  ['苏州哥', '颜7有鸟', '七星道人', '苏州OPPAI'],
   ['肖哥', '观微真人'],
   ['杰哥', 'Jered-杰', '无名道君']
 ]) {
@@ -919,6 +926,8 @@ function feeling() {
   return (
     window.JMAlbums.index() +
     window.JMPortraitBook.promo() +
+    window.JMPortraitBook.guestBook() +
+    window.JMPortraitBook.news() +
     '<button class="jmAsideTale" data-fun="romance"><b>五大情缘 · 互动番外</b> 下一句怎么接？你来选结局。' + icon('arrow') + '</button>' +
     window.JMPlay.promo() +
     window.JMArt.promo() +
@@ -1238,7 +1247,7 @@ const summaries = [
   '两卷五十问，一盏茶试心',
   '山中岁月无人记，一字一句皆天机',
   '五境听潮，铃落谁家',
-  '一笺入曲，四卷留声'
+  '一笺入曲，展卷闻声'
 ];
 function switchTab(n, scroll = true, section = 'rank') {
   if (tab === 8 && n !== 8) stopSongs();
@@ -1346,6 +1355,10 @@ function photograph() {
       title +
       '</h2><p>点名字看他的故事。　<a class="jmRoom" href="' + esc(jmAsset('杰门群英录_合影.png')) + '" target="_blank" rel="noopener">看群像海报 ↗</a></p>' +
       rows +
+      '<h3>冬夜新席 · 五人同框</h3><a class="winterTable" target="_blank" rel="noopener" href="' +
+      esc(jmAsset('素材/冬夜新席.webp')) + '"><img loading="lazy" src="' + esc(jmAsset('素材/冬夜新席-小.webp')) +
+      '" alt="苏州哥、帅宝、苏少、隐灾哥、充电宝并坐山门"></a>' +
+      '<p>苏少拨了三遍算盘。明明只添了四双筷子，怎么还得多备一碟鱼？</p>' +
       '<h3>开山旧影 · 初代十七人</h3><div class="groupFrame"><button class="ensemble" aria-label="放大或还原合影" aria-pressed="false" data-zoom><span>放大合影</span></button></div></div>',
     title, false, 'photo'
   );
@@ -2789,6 +2802,7 @@ function profile(id, step = false) {
       '<section class="jmTogether"><h3>与' + esc(p.title) + '同游</h3>' +
       artsLinks(p) +
       window.fateLinks(p) +
+      window.JMPortraitBook.trails(id) +
       window.JMArt.strip(id) +
       '</section>' +
       (stats ? '<div class="stats">' + stats + '</div>' : '') +

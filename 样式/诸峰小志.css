@@ -1,0 +1,124 @@
+/* 峰志和人物小传共用翻页与字号。未有画稿的地方，用月色和山影起笔。 */
+.jmSections .jmPeakIndex { grid-column:1/-1; }
+.jmSections .jmPeakIndex > div { grid-template-columns:repeat(auto-fit,minmax(min(214px,100%),1fr)); }
+.jmPeakIndex button { overflow-wrap:anywhere; }
+.jmPeakIndex [data-most-visited] { order:-1; background:#e7b26018; border-color:#dcbf7a88; }
+.jmPeakIndex [data-most-visited] small { color:#ffde9f; }
+.jmIndexHead button { min-width:0; }
+.jpRead { display:flex; gap:6px; flex-wrap:wrap; }
+.tjPairRow small .jmPeakDoor { margin:0; padding:4px 2px; min-height:36px; border:0; color:#ffe0ab; font:inherit; }
+.tjPairRow small .jmPeakDoor:hover { text-decoration:underline; text-underline-offset:4px; }
+.jmPeakBook { color:var(--paper); font-size:var(--body); overflow-wrap:anywhere; }
+.jpVista {
+  position:relative; isolation:isolate; min-height:218px; display:flex; align-items:center;
+  padding:clamp(18px,4vw,36px); color:#fff1d3; text-shadow:0 2px 6px #021916;
+  background:#0d2525; border-bottom:1px solid #e5c48a55; overflow:hidden;
+}
+.jpVista > img,.jpMountains,.jpVista::after {
+  position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:65% 38%;
+}
+.jpVista::after { content:''; z-index:-1; background:linear-gradient(95deg,#061819f5 0%,#0a1b1cc9 34%,#0821201f 80%); }
+.jpVista > div:last-child { max-width:78%; }
+.jpVista h2 { margin:5px 0; font:500 clamp(28px,5vw,40px)/1.4 var(--kai); }
+.jpVista p { color:#dee7dd; line-height:1.65; font:var(--small)/1.6 var(--sans); }
+.jpVista small,.jpVista strong { color:#ffdaa1; font:600 var(--small)/1.6 var(--serif); }
+.jpVista strong { display:block; margin-top:13px; }
+.jpTone0 { --sky:#865d40; --moon:#ffdda2; }
+.jpTone1 { --sky:#407388; --moon:#d7ede4; }
+.jpTone2 { --sky:#725066; --moon:#ffdbc1; }
+.jpTone3 { --sky:#4f7d6d; --moon:#f1eac0; }
+.jpMountains {
+  background:
+    radial-gradient(circle at 79% 35%,var(--moon) 0 25px,#ffffff25 26px,transparent 65px),
+    linear-gradient(159deg,#071f2b 8%,var(--sky) 55%,#b39067);
+}
+.jpMountains::before,.jpMountains::after {
+  content:''; position:absolute; inset:0; background:linear-gradient(155deg,#132429,#24393694);
+  clip-path:polygon(0 35%,14% 55%,26% 44%,31% 51%,37% 48%,47% 69%,57% 57%,63% 59%,73% 45%,80% 55%,84% 51%,95% 35%,100% 41%,100% 100%,0 100%);
+}
+.jpMountains::after {
+  background:linear-gradient(172deg,#1d3438,#0c2124);
+  clip-path:polygon(0 57%,19% 74%,30% 67%,39% 80%,54% 72%,69% 86%,73% 83%,88% 64%,91% 66%,100% 52%,100% 100%,0 100%);
+}
+.jpScroll { padding:clamp(14px,3.3vw,32px); }
+.jpScroll h3 { color:var(--gold); font:600 21px/1.5 var(--serif); }
+.jpScroll > h3 { margin:26px 0 10px; display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 10px; }
+.jpScroll > h3:first-child { margin-top:0; }
+.jpScroll small,.jpRoomAside { color:#b8d3c9; font:400 var(--caption)/1.6 var(--sans); }
+.jpRoomAside { margin-top:8px; }
+.jpBrush { padding-left:17px; border-left:2px solid #d69872; }
+.jpBrush small { color:#ffbe9a; }
+.jpBrush h3 { margin-top:4px; color:#ffe2b3; }
+.jpBrush p { margin:6px 0 0; font:1.14rem/1.92 var(--kai); color:#f8ead0; }
+.jpScroll button { min-width:0; text-align:left; min-height:44px; overflow-wrap:anywhere; }
+.jpScroll button:where(:hover,:focus-visible) { color:#ffe3b0; background:#dec18018; }
+.jpRoomShelf,.jpWhoList { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; }
+.jpRoomShelf button { display:flex; align-items:center; gap:10px; padding:9px; border:1px solid var(--line); border-radius:6px; }
+.jpRoomRoll summary { margin:4px 0; cursor:pointer; color:#eed2a4; line-height:44px; font-size:var(--small); }
+.jpRoomShelf span,.jpWho span { flex:1; min-width:0; }
+.jpRoomShelf img { flex:none; width:72px; height:60px; object-fit:cover; object-position:center 40%; border-radius:3px; }
+.jpRoomShelf b,.jpWho b,.jpTrails b { display:block; font:600 var(--body)/1.5 var(--serif); color:#ffe9be; }
+.jpScroll .ico { width:17px; vertical-align:middle; color:var(--gold); }
+.jpWhoList { list-style:none; padding:0; margin:0; gap:0 18px; }
+.jpWhoList li,.jpWho,.jpFriends button,.jpTail { display:flex; align-items:center; gap:10px; }
+.jpWhoList li,.jpFriends button { border-bottom:1px solid var(--line); justify-content:space-between; }
+.jpWhoList li [data-ming] { flex:none; font-size:var(--small); color:#e6c896; }
+.jpWho { flex:1; padding:9px 0; }
+.jpWho img { border-radius:50%; object-fit:cover; border:1px solid #e1bd7f55; }
+.jpFriends button { width:100%; padding:5px 0; }
+.jpFriends b { flex:none; color:var(--gold); font-weight:500; }
+.jpMonths { display:grid; gap:5px; }
+.jpMonths div { display:grid; grid-template-columns:3.2em minmax(0,1fr) 4.6em; gap:9px; align-items:center; font:var(--small)/1.6 var(--sans); }
+.jpMonths b { text-align:right; color:#ffdfa2; font-variant-numeric:tabular-nums; }
+.jpMonths i { height:7px; border-radius:4px; background:linear-gradient(to right,#83c9b5 var(--fill),#81b7a424 var(--fill)); }
+.jpTrails { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr)); gap:7px; }
+.jpTrails button,.jpTail button { padding:10px 14px; border:1px solid #b499635e; border-radius:5px; }
+.jpTail { justify-content:center; margin-top:26px; flex-wrap:wrap; }
+.jpTail button { color:var(--gold); font-size:var(--small); }
+@media (max-width:760px) {
+  .jmIndexHead button { min-width:0; font-size:clamp(13px,3.9vw,15px); }
+  .jpRoomShelf,.jpWhoList { grid-template-columns:minmax(0,1fr); }
+  .jpVista { min-height:180px; }
+  .jpVista > div:last-child { max-width:87%; }
+  .jpVista::after { background:linear-gradient(96deg,#061819f0 0%,#08181bbf 41%,#06202530); }
+  .jpRoomShelf img { width:62px; height:52px; }
+  .jpTail button { padding-inline:10px; }
+}
+@media (max-width:440px) {
+  .jmIndexHead div { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px 4px; }
+  .jmIndexHead button { min-height:36px; font-size:15px; }
+  .jmIndexHead button:first-child { grid-row:span 2; }
+  #panel:has(.jmDirectory) #inner { scroll-padding-top:154px; }
+}
+@media (max-width:365px) {
+  .jpBrush { padding-left:12px; }
+  .jpTail { gap:6px; }
+  .jpTail button { padding-inline:6px; }
+}
+
+/* 亭主小像与同游横画配对。 */
+.jpKeeper { display:grid; grid-template-columns:minmax(120px,29%) minmax(0,1fr); gap:20px; align-items:center; margin:0 0 26px; }
+.jpKeeper a { display:block; position:relative; }
+.jpKeeper img { display:block; width:100%; border:1px solid #c5ab7357; border-radius:8px; }
+.jpKeeper a span { position:absolute; inset:auto 6px 6px auto; padding:4px 8px; border-radius:5px; font:14px/1.5 var(--serif); background:#071a1cce; color:#ffedc7; }
+.jpKeeper small,.inkHosts small { color:#c9d4cd; font:14px/1.6 var(--sans); }
+.jpKeeper h3 { margin:4px 0 8px; }
+.jpKeeper b { font:1.17rem/1.7 var(--kai); color:#fedda4; }
+.jpKeeper p { font:var(--body)/1.86 var(--serif); margin:10px 0 0; }
+.inkHosts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:15px 0; }
+.inkHosts button { border:1px solid var(--line); background:linear-gradient(125deg,#2a3937,#102527); border-radius:9px;
+  display:flex; padding:8px; gap:12px; align-items:center; text-align:left; }
+.inkHosts button:hover { border-color:#cca772; }
+.inkHosts img { width:clamp(54px,7vw,78px); aspect-ratio:1; object-fit:cover; object-position:50% 25%; border-radius:5px; }
+.inkHosts b { display:block; color:#ffdb9a; font:600 18px/1.65 var(--serif); }
+@media (max-width:560px) {
+  .jpKeeper { display:flow-root; }
+  .jpKeeper a { float:left; width:40%; max-width:156px; margin:0 14px 5px 0; }
+  .jpKeeper h3 { font-size:19px; }
+  .jpKeeper b { font-size:1.03rem; text-wrap:balance; display:block; }
+  .jpVista small { display:block; text-wrap:balance; }
+  .inkHosts { gap:6px; }
+  .inkHosts button { display:block; padding:6px; text-align:center; }
+  .inkHosts img { width:100%; margin-bottom:5px; }
+  .inkHosts b { font-size:16px; }
+}

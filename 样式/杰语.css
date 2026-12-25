@@ -745,3 +745,5 @@
     padding-inline: 7px;
   }
 }
+.family .winterTable,.family .winterTable img { display:block; width:100%; border-radius:8px; }
+.family .winterTable + p { margin:12px 0 22px; font:1.12rem/1.8 var(--kai); color:#efd6ab; }

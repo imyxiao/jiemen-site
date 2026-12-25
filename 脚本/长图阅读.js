@@ -82,7 +82,7 @@
   function open(i) {
     const list = archive.artworks;
     const item = list?.[i];
-    if (!Number.isInteger(i) || !item || !/^长图\/[^/\\?#]+\.png$/i.test(item.file)) return;
+    if (!Number.isInteger(i) || !item || !/^长图\/[^/\\?#]+\.(png|jpg)$/i.test(item.file)) return;
     index = i;
     step = matchMedia('(max-width: 800px), (pointer: coarse) and (max-height: 550px)').matches
       ? fit
