@@ -422,7 +422,7 @@
         '</h2><p>' +
         ending +
         '</p></section>' +
-        '<p class="jcComment"><b>肖哥点评</b>' +
+        '<p class="jcComment"><b>观微批曰</b>' +
         file.note +
         '</p>' +
         '<div class="jcActions"><button class="jpBtn primary" data-jc-file="' +
@@ -562,7 +562,7 @@
     }
     ctx.fillStyle = bronze;
     ctx.fillRect(108, y - 21, 864, 2);
-    write('肖 哥 点 评', 110, y + 52, 'bold 38px ' + face, seal);
+    write('观 微 批 曰', 110, y + 52, 'bold 38px ' + face, seal);
     for (const s of note) {
       y += 67;
       write(s, 110, y + 52, noteFont);

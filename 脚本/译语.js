@@ -1,4 +1,4 @@
-// 所有译句都在浏览器中拼成。只从公开选录读原话和肖评，草稿不进地址、存储。
+// 所有译句都在浏览器中拼成。只从公开选录读原话和评语，草稿不进地址、存储。
 (() => {
   'use strict';
   // 序号用于分享，既有条目不重排。四行依次为嘴硬、深情、隐身、小狗。
@@ -306,7 +306,7 @@
         return;
       }
       const [name, stamp] = schools[style];
-      const tag = reverse ? '肖哥猜的意思' : name + ' · 仿写';
+      const tag = reverse ? '依我看' : name + ' · 仿写';
       ink.innerHTML = '<b aria-hidden="true">' + (reverse ? '解' : stamp) + '</b><small>' + tag + '</small><p dir="auto"></p>';
       ink.querySelector('p').textContent = current.text;
       if (!q) return;
@@ -315,7 +315,7 @@
       find('.jtSource blockquote').textContent = reverse ? '' : q.m;
       find('.jtSource blockquote').hidden = reverse;
       const note = q.gloss?.note || window.JMQuotes?.top(q)?.note;
-      find('.jtGloss').textContent = note ? '肖哥评　' + note : '';
+      find('.jtGloss').textContent = note ? '观微批曰　' + note : '';
       find('.jtGloss').hidden = !note;
     }
     function refreshMode() {

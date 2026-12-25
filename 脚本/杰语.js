@@ -1,9 +1,12 @@
 // 五境用同一份选录。每折演义之后可展开核对原话，水友回声另列。
 (() => {
   const stories = archive.heroines;
+  const mirrors = window.JMMirrors || [];
+  const mirrorRoutes = new Map();
+  const mirrorLink = (id) => mirrorRoutes.get(id) || '';
 
   // 一幅原画可能同时是列传封面、小戏插图和同游图。按房间和原文件合并。
-  const albums = stories.map((s) => {
+  const albums = stories.map((s, i) => {
     const rows = new Map();
     const add = (art, preview, mini, title, extra) => {
       const row = rows.get(art) || { art, title, preview, mini: mini || preview };
@@ -23,6 +26,12 @@
     for (const a of plates) {
       add(a.art, '素材/' + a.thumb, a.mini, a.title, { plate: a.id, title: a.title, seat: a.seat });
     }
+    // 旧画序号已用于分享链接。新画只在各册末尾追加，不按题名重排。
+    for (const a of mirrors) {
+      if (a.room !== s.room) continue;
+      mirrorRoutes.set(a.id, '#' + riverKey(i, 0, rows.size));
+      add(a.art, a.preview, a.mini, a.title, { mirror: a });
+    }
     return [...rows.values()];
   });
   const host = (i) =>
@@ -33,8 +42,17 @@
       <img width="240" height="160" src="${esc(jmAsset(albums[i][0].mini))}" alt="" loading="lazy">
       <b>${esc(host(i))}</b><small>${albums[i].length} 幅</small></button>`;
   }
+  function newPaintings(list) {
+    if (!list.length) return '';
+    const links = list.map((a) =>
+      `<a data-ja-link href="${esc(mirrorLink(a.id))}" title="${esc(a.title)}" aria-label="看新画，${esc(a.id + ' · ' + a.title)}">
+        <img width="60" height="40" src="${esc(jmAsset(a.mini))}" alt="" loading="lazy">${esc(a.id)}</a>`
+    );
+    return `<div class="jaMirrors" role="group" aria-label="镜中人新画"><span>新画</span>${links.join('')}</div>`;
+  }
   window.JMAlbums = {
     count: (i) => albums[i]?.length || 0,
+    mirrorLink,
     link: (i, art) =>
       riverKey(
         i,
@@ -46,19 +64,22 @@
       ),
     index:
       () => `<section class="jaIndex"><h2>主播画册</h2><button type="button" data-stage="gallery" data-host-list>全部主播 · ${new Set(archive.outings.map((a) => a.room)).size} 位 →</button>
-      <div>${stories.map((s, i) => shortcut(i)).join('')}</div></section>`
+      <div>${stories.map((s, i) => shortcut(i)).join('')}</div>${newPaintings(mirrors)}</section>`
   };
   function caption(i, n) {
     const item = albums[i][n];
     const who = item.seat ? people[item.seat - 1]?.title : '';
-    const label = (who ? who + '与' : '') + host(i);
+    const label = item.mirror ? '镜中人 · ' + item.mirror.id : (who ? who + '与' : '') + host(i);
     const original = esc(jmAsset('素材/' + item.art));
+    const ext = item.art.split('.').pop();
     return `<div class="jaLabel"><small>${esc(label)}　·　${n + 1} / ${albums[i].length}</small><b>${esc(item.title)}</b></div>
       <div class="jaActions">
+      ${item.mirror ? `<a data-ja-link href="#${esc(item.mirror.route)}">读画中事</a>` : ''}
       ${item.plate ? '<button data-plate="' + item.plate + '">这幅画的故事</button>' : ''}
       ${item.play ? '<button data-dp="' + (item.play - 1) + '">猜这句弹幕</button>' : ''}
       <a href="${original}" target="_blank" rel="noopener">看原图 ↗</a>
-      <a href="${original}" download="${esc(label + '_' + item.title + '.png')}">保存原图 ↓</a></div>`;
+      <a href="${original}" download="${esc(label + '_' + item.title + '.' + ext)}">保存原图 ↓</a></div>
+      ${item.mirror?.caption ? `<p class="jaCaption">${esc(item.mirror.caption)}</p>` : ''}`;
   }
   function album(i, n) {
     const pics = albums[i],
@@ -70,11 +91,11 @@
         </a>
         ${pics.length > 1 ? '<button data-art-turn="-1" aria-label="上一幅插画">‹</button><button data-art-turn="1" aria-label="下一幅插画">›</button>' : ''}
       </div>
-      <div class="jaBar"><b>${esc(host(i))}的插画 <span>共 ${pics.length} 幅</span></b><button data-art-read>读故事 ↓</button></div>
+      <div class="jaBar"><b>${esc(host(i))}的插画 <span>共 ${pics.length} 幅</span></b><button data-art-read>读列传 ↓</button></div>
       <div class="jaPhotos" role="group" aria-label="选择插画">${pics
         .map(
           (a, j) =>
-            `<button data-art-index="${j}" title="${esc(a.title)}" aria-label="第 ${j + 1} 幅，${esc(a.title)}" aria-pressed="${j === n}"><img src="${esc(jmAsset(a.mini))}" alt="" width="240" height="160" loading="lazy"></button>`
+            `<button data-art-index="${j}" title="${esc(a.title)}" aria-label="第 ${j + 1} 幅，${a.mirror ? '新画，' : ''}${esc(a.title)}" aria-pressed="${j === n}"><img src="${esc(jmAsset(a.mini))}" alt="" width="240" height="160" loading="lazy">${a.mirror ? '<span aria-hidden="true">新</span>' : ''}</button>`
         )
         .join('')}</div>
       <div class="jaInfo" aria-live="polite">${caption(i, n)}</div>
@@ -140,7 +161,7 @@
     const links = archive.artworks.flatMap((a, j) =>
       ids.has(a.uid) ? [`<button data-scroll="${j}">${esc(a.name)} ↗</button>`] : []
     );
-    return links.length ? '<div class="jgRelated"><small>肖哥的点评长图</small>' + links.join('') + '</div>' : '';
+    return links.length ? '<div class="jgRelated"><small>观微手记 · 长卷</small>' + links.join('') + '</div>' : '';
   }
 
   const img = (s) =>
@@ -172,6 +193,8 @@
     );
   };
   window.fateLinks = (p) => {
+    const rooms = new Set(stories.filter((s) => s.cast.includes(p.i)).map((s) => s.room));
+    for (const a of archive.outings) if (a.seat === p.i + 1) rooms.add(a.room);
     const links = stories.flatMap((s, i) =>
       s.cast.includes(p.i)
         ? ['<button data-river="' + i + '">' + esc(s.place) + ' · ' + esc(host(i)) + '的画册和故事 ↗</button>']
@@ -186,7 +209,8 @@
       ' ↗</button>' +
       links.join('') +
       window.JMPlay.strip(p.i) +
-      '</div>'
+      '</div>' +
+      newPaintings(mirrors.filter((a) => rooms.has(a.room)))
     );
   };
   function frame(i, n) {
@@ -293,6 +317,13 @@
     inner.scrollTop += act.getBoundingClientRect().top - inner.getBoundingClientRect().top - 6;
   }
   document.addEventListener('click', (e) => {
+    // 普通点击沿用弹层的返回栈，长按复制或另开标签仍是可分享的原生链接。
+    const link = e.target.closest('a[data-ja-link]');
+    if (link && window.JMNav && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && !e.button) {
+      e.preventDefault();
+      window.JMNav.visit(link.hash.slice(1));
+      return;
+    }
     const b = e.target.closest('button');
     if (!b) return;
     const d = b.dataset;

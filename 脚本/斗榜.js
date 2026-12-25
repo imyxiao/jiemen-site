@@ -219,7 +219,7 @@
     return `<div class="dbCase"><h4>${esc(row.caption)}<em>${row.label}</em></h4>
       ${row.texts.slice(0, cut).map(slip).join('')}
       ${extra.length ? `<details><summary>余下 ${extra.length} 条弹幕 · 展开看</summary>${extra.map(slip).join('')}</details>` : ''}
-      <p><b>肖哥戏评</b>${row.note}</p></div>`;
+      <p><b>观微批曰</b>${row.note}</p></div>`;
   }
   function launch(all) {
     const order = shuffle(all);

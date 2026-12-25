@@ -30,7 +30,7 @@
   const score = () => scenes.filter((a) => solved[a.key] === 0).length;
   const played = () => scenes.filter(done).length;
   const badge = () =>
-    ['山下听风客', '堂前掌灯人', '执卷知音', '肖评亲传', '祖师肚里那条虫'][
+    ['山下听风客', '堂前掌灯人', '执卷知音', '观微亲传', '祖师肚里那条虫'][
       Math.floor((score() / scenes.length) * 4)
     ];
   const notice = () =>
@@ -42,7 +42,7 @@
       '</span><div><small>问心小戏　·　' +
       hanNumber(scenes.length) +
       '折</small><b>这一句，他真敢说？</b><em>' +
-      (played() ? notice() : '三选一，猜原话，看肖哥点评。') +
+      (played() ? notice() : '三选一，猜原话，听我讲讲缘由。') +
       '</em></div><i>' +
       icon('arrow') +
       '</i></button>'
@@ -140,7 +140,7 @@
         esc(line['发言']) +
         '</blockquote>' +
         (solved[a.key] ? '<div class="jdPicked">你选的这句是我编的　' + esc(choices[solved[a.key]]) + '</div>' : '') +
-        '<p><b>肖哥点评　</b>' +
+        '<p><b>观微批曰　</b>' +
         esc(a.quiz.answer) +
         '</p></div>'
       : '<div class="jdChoices">' +

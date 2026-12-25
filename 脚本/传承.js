@@ -1,5 +1,5 @@
 // 数字引用成员的弹幕选录。另补的原话按日期、房间、发言原样录自该席全量弹幕。
-// 每脉以本脉时序穿线，肖评与出师判语皆属演义。
+// 每脉以本脉时序穿线，观微批曰与出师判语皆属演义。
 (() => {
   'use strict';
   const scrolls = [
@@ -336,14 +336,14 @@
  <span>六脉传灯　·　${hanNumber(allSteps)}折</span>
  <button data-lin="close" autofocus aria-label="合卷退出" title="合卷退出">${icon('cross')}</button>
  </div>
- <div class="linPage" tabindex="0" role="region" aria-label="本脉原笺与肖评">
+ <div class="linPage" tabindex="0" role="region" aria-label="本脉原笺与评语">
  <div class="linPaths" role="group" aria-label="选择传承一脉">${scrolls.map(([name], i) => `<button data-vein="${i}"><small>${numeral(i)}</small>${name}</button>`).join('')}</div>
  <div class="linStage">
  <div class="linGuide"><b></b><span>点头像看原话</span></div>
  <div class="linHills" role="group" aria-label="金线循时序，点选人物翻至该折"></div>
  </div>
  <div class="linSheet"></div>
- <p class="linDisclaimer">按时间看同一句话在谁手里变了样。说得像，未必是跟谁学的。肖哥点评只供一笑。</p>
+ <p class="linDisclaimer">按时间看同一句话在谁手里变了样。说得像，未必是跟谁学的。我的几句评语，诸位听个乐。</p>
  </div>
  <div class="linFoot">
  <button data-lin="prev" aria-label="上一折" title="上一折（←）">${icon('icon-back')}<span>上折</span></button>
@@ -495,7 +495,7 @@
   }
   function fitLetter() {
     const page = find('.linPage'), sheet = find('.linSheet'), paths = find('.linPaths');
-    // 矮屏优先露出原笺和肖评，长笺始终从标题读起。
+    // 矮屏优先露出原笺和观微批曰，长笺始终从标题读起。
     const top = sheet.offsetTop - (getComputedStyle(paths).position === 'sticky' ? paths.offsetHeight : 0) - 6;
     // 头像本身也是选页按钮，翻折时不把它们截成半张脸。
     page.scrollTop = page.scrollHeight - page.clientHeight >= top ? top : 0;
@@ -592,7 +592,7 @@
  <div class="linProvenance"><b>${esc(heading)}</b><span>${esc(rows[0].r)} · ${oneDay ? esc(day) + ' · ' : ''}弹幕原话</span></div>
  ${signature}
  ${relevant}
- <div class="linNotes"><b>${end() ? '出师肖评' : '肖评'}</b><p>${note}</p></div>
+ <div class="linNotes"><b>${end() ? '出师判语' : '观微批曰'}</b><p>${note}</p></div>
  </article>`;
     find('.linReader').textContent = [
       scrolls[chapter][0],
@@ -600,7 +600,7 @@
       title,
       heading,
       ...rows.map((q) => q.r + ' ' + q.t + ' ' + q.m),
-      '肖评，' + note
+      '观微批曰，' + note
     ].join('。');
     updateControls();
     fitLetter();

@@ -189,8 +189,8 @@
     grid.insertAdjacentHTML(
       'beforeend',
       `<details class="tjLegend"><summary>查阅口径　·　统计到 ${S.end.replaceAll('-', '.')}</summary>
-     <p>仅计已收录的 ${seats.size} 位门人原文。肖哥执笔，不入此榜。按北京时间分日，同一房号合并旧称。未题名的房间只用代号区分。${unassigned ? '本期有 ' + fmt(unassigned) + ' 条缺少房号，计入弹幕总量，不计房间数和同游。' : ''}多个来源与旧档交叉核对，重复收录只计一次，同一来源内的重复发言仍按次数计算。</p>
-     <p>各站收录的时段和房间各异，首末月未必完整。没有记录的月份不参加当月排行。同分并列。题名与肖哥朱批均为戏作，数字只说明发言分布。</p></details>`
+     <p>仅计已收录的 ${seats.size} 位门人原文。我只执笔，不入此榜。按北京时间分日，同一房号合并旧称。未题名的房间只用代号区分。${unassigned ? '本期有 ' + fmt(unassigned) + ' 条缺少房号，计入弹幕总量，不计房间数和同游。' : ''}多个来源与旧档交叉核对，重复收录只计一次，同一来源内的重复发言仍按次数计算。</p>
+     <p>各站收录的时段和房间各异，首末月未必完整。没有记录的月份不参加当月排行。同分并列。题名与观微朱批均为戏作，数字只说明发言分布。</p></details>`
     );
   }
   document.addEventListener('click', (e) => {
@@ -277,7 +277,7 @@
     <div class="tjCrowner">${pic(hero)}<span>${ties.length > 1 ? '并列' : ''}榜首</span>
       <div><small>${esc(honor(hero).name)}</small><h2>${esc(name(hero))}</h2><strong>${first.value}</strong></div>
     </div>
-    <div class="tjPraise"><b>肖哥朱批</b><p>${esc(honor(hero).comment)}</p>
+    <div class="tjPraise"><b>观微朱批</b><p>${esc(honor(hero).comment)}</p>
     <div><button class="tjBtn primary" data-ming="${hero}">看命簿 ${icon('arrow')}</button><button class="tjBtn" data-duel-with="${hero}">与人斗法</button></div></div></aside>`;
     const bars = list
       .map(({ i, row, rank, n, value: label }) => {

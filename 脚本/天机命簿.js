@@ -60,7 +60,7 @@
         </div>
         <div class="mbDoors"><button class="tjBtn" data-person="${p.i}">人物小传 ↗</button>
         <button class="tjBtn primary" data-duel-with="${p.i}">入擂斗法 ${icon('arrow')}</button></div>
-        <div class="mbRed"><b>肖哥朱批</b><p>${esc(medal.comment)}</p></div>
+        <div class="mbRed"><b>观微朱批</b><p>${esc(medal.comment)}</p></div>
       </div>
       ${count}
       <p class="mbRecord">${row.day ? `${esc(monthDate(row.day))}发的弹幕最多，` : ''}活跃日平均 <b>${fmt(avg)}</b> 条。每条平均 <b>${length}</b> 字，本站选录 <b>${fmt(row.picks)}</b> 条。</p>
@@ -282,7 +282,7 @@
     const picks = flags.map((f) => row.words.find(([word]) => word === f)).filter(Boolean);
     const chips = (items) => items.map(([word, n]) => `<span>${esc(word)}<b>${fmt(n)} 条</b></span>`).join('');
     return `<div class="mbWords"><div>
-      ${picks.length ? `${title('肖哥圈词', '挑梗 · 不论多寡')}<div class="mbChips mbMarked">${chips(picks)}</div>` : ''}
+      ${picks.length ? `${title('观微圈词', '挑梗 · 不论多寡')}<div class="mbChips mbMarked">${chips(picks)}</div>` : ''}
       ${title('常挂嘴边', '全期口头禅')}
       <div class="mbChips">${chips(row.words.slice(0, 8)) || '<p>候选词中暂无常用语。</p>'}</div>
       ${

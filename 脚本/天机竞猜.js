@@ -192,7 +192,7 @@
       ${
         reveal
           ? `<div class="tjAnswer" tabindex="-1" role="status"><strong>${hit(k) ? '料事如神' : '失之毫厘'}</strong><h3>${esc(nick(q.answer))}</h3>
-       <p>${esc(q.proof)}</p><p><b>肖哥朱批　</b>${esc(q.line)}</p><div>
+       <p>${esc(q.proof)}</p><p><b>观微朱批　</b>${esc(q.line)}</p><div>
        <button class="tjBtn primary" data-tj-next>${k === 4 ? '领称号' : '下一问'} ${icon('arrow')}</button>
        <button class="tjBtn" data-ming="${q.answer}">看命簿</button>${q.link ? `<button class="tjBtn"  ${q.summit ? 'data-tj-room="' + q.summit + '"' : 'data-tj-go="' + q.link + '"'}>查原榜</button>` : ''}</div></div>`
           : ''

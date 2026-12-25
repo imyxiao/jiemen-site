@@ -153,6 +153,7 @@
     const i = Number(value) - 1;
     const p = people.find((person) => String(person.uid) === value);
     if (/^(court|translate|mirror|romance)(-|$)/.test(key)) return JMFun.open(key);
+    if (/^(portraits|portrait-[0-9]+|folios|folio-[0-9]+)$/.test(key)) return JMPortraitBook.open(key);
     if (key === 'directory') return JMGuide.open();
     if (key === 'quotes') return JMQuotes.open();
     if (/^quote-[a-z\d-]+$/i.test(key)) return JMQuotes.open(key.slice(6));
@@ -203,7 +204,7 @@
     }
   }
   function background(key) {
-    if (/^(river|letter|drama|romance)/.test(key)) return 7;
+    if (/^(river|letter|drama|romance|folio)/.test(key)) return 7;
     if (/^(court|mirror)/.test(key)) return 5;
     if (/^translate/.test(key)) return 2;
     if (/^(record|night)/.test(key)) return 1;

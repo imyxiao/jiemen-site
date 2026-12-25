@@ -134,7 +134,7 @@
     return `<article class="jqCard" data-jq-id="${esc(id)}">
       <div class="jqMeta">${title ? `<strong>${title}</strong>` : ''}<span>${esc(q.r)}</span><time>${esc(q.t)}</time></div>
       <blockquote>${highlight(q.m, text)}</blockquote>
-      ${notes.length ? `<details class="jqReview" ${top || single ? 'open' : ''}><summary>肖哥点评 · 戏评</summary>${notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
+      ${notes.length ? `<details class="jqReview" ${top || single ? 'open' : ''}><summary>观微批曰</summary>${notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
       <div class="jqButtons"><button data-jq-copy>${icon('copy')}复制原话</button>${share(q)}
         <button data-jq-star aria-pressed="${saved.has(id)}">${favorite(id)}</button>
         ${links.length ? `<button data-jq-links aria-expanded="false">心法与出处 ${icon('arrow')}</button>` : ''}
@@ -254,7 +254,7 @@
     const mode = e.target.closest('[data-jq-open]')?.dataset.jqOpen;
     if (mode) show('', undefined, mode);
   });
-  const scopes = ['全阁选录', '杰哥原话', '其他门人原话', '水友转引', '肖哥点评'];
+  const scopes = ['全阁选录', '杰哥原话', '其他门人原话', '水友转引', '观微批曰'];
   function matches(q, terms) {
     const row = catalog.get(q);
     return (

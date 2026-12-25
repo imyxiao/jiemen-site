@@ -1,0 +1,103 @@
+/* 问情谱、人物小传共用的七幅新画入口。 */
+.jaMirrors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.jaIndex > .jaMirrors {
+  grid-template-columns: auto repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+.jmTogether .jaMirrors {
+  margin-bottom: 14px;
+}
+.jaMirrors span {
+  text-align: center;
+  color: var(--gold);
+  font: 600 1rem/1.4 var(--serif);
+  padding-inline: 5px;
+}
+.jaMirrors a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid #82bcab5c;
+  background: #65b0990d;
+  border-radius: 7px;
+  color: #c3ebdd;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.jaMirrors a img {
+  width: 46px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center;
+}
+.jaMirrors a:is(:hover, :focus-visible) {
+  color: #fff1cf;
+  border-color: #d9b77d;
+  background: #21504b;
+}
+.jaPhotos button span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background: #9d3828;
+  color: #fff3d8;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font: 600 12px/1.4 var(--serif);
+}
+.jaActions a[data-ja-link]:not(:hover) {
+  color: #bbdfd1;
+  background: #c0ecd70a;
+  border-color: #a1d2bf55;
+}
+.jaInfo .jaCaption {
+  grid-column: 1/-1;
+  margin: 0;
+  color: #d6e6dd;
+  font-size: var(--body);
+  line-height: 1.75;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 761px) {
+  .jaPhotos:has(button:nth-child(14):last-child) {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+@media (max-width: 880px) {
+  .jaIndex > .jaMirrors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+@media (max-width: 480px) {
+  .jaMirrors a {
+    gap: 5px;
+    padding-inline: 4px;
+  }
+  .jaMirrors a img {
+    width: 28px;
+    height: 30px;
+  }
+  .jaPhotos:has(button:nth-child(14):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .jaPhotos:has(button:nth-child(9):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .jaIndex .jaMirrors img {
+    display: none;
+  }
+}

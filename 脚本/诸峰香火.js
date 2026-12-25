@@ -118,7 +118,7 @@
     <small>${esc(title)}　／　${cast.length} 位门人</small><h2>${esc(room(id))}</h2>
     <strong>${fmt(total)} <small>条弹幕</small></strong>${tale(id)}
    </div><div class="tjPeakCopy">
-    ${remarks[id] ? `<p><b>肖哥戏说</b>${esc(remarks[id])}</p>` : ''}
+    ${remarks[id] ? `<p><b>观微批曰</b>${esc(remarks[id])}</p>` : ''}
     <p>${regulars.length ? `有 <b>${regulars.length}</b> 位门人在此发言最多，含并列。` : '此地有客过，尚非诸位首选。'}</p>
     <div class="tjSegment" aria-hidden="true">${cast.map(({ count }, i) => `<span style="width:${(count / total) * 100}%;--swatch:${i % 5}"></span>`).join('')}</div>
     <div class="tjCensus">${cast.map(({ i, count }) => `<button data-ming="${i}"><span>${portrait(i)}${esc(getName(i))}</span><b>${fmt(count)} 条</b><em>${count > 0 && count * 1000 < total ? '&lt;0.1%' : percent(count / total)}</em></button>`).join('')}</div>

@@ -162,7 +162,7 @@
   }
 
   const chevron =
-    '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 6 6 6-6"/></svg>';
+    '<svg aria-hidden="true" viewBox="0 0 18 18" fill="none"><path d="M2.5 6.8 9 12.6l6.5-5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="currentColor" d="M9 4 11.1 6.1 9 8.2 6.9 6.1Z"/></svg>';
   const emblem =
     '<svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="49" stroke-dasharray="2 5"/><path d="m60 1 6 7-6 7-6-7zm0 104 6 7-6 7-6-7zM1 60l7-6 7 6-7 6zm104 0 7-6 7 6-7 6z"/></g></svg>';
   function duelist(s, id, seats) {
@@ -223,7 +223,7 @@
         <div class="duCommands"><button class="tjBtn" data-duel-lot>另抽两人</button><button class="tjBtn primary" data-duel-png>下载对决海报</button></div>
       </div>
       <div role="status" class="duStatus"></div>
-      <div class="duRuling"><div><span>肖哥判词</span>宗门戏作</div><p><strong>${esc(verdict[0])}</strong>${esc(verdict[1])}</p></div>
+      <div class="duRuling"><div><span>观微批曰</span>宗门戏作</div><p><strong>${esc(verdict[0])}</strong>${esc(verdict[1])}</p></div>
       <div class="duFacts">
         <div class="duMeet"><h3>同日同房 <b>${fmt(met.count)}</b> 次</h3><span>${note}</span></div>
         <p>同一天在同一房间各有发言，计一次。同日不同房分别计，未必同时在场。</p>
@@ -434,7 +434,7 @@
     c.setLineDash([]);
     circle(600, 389, 59, dim, '#53281d');
     write('斗', 600, 391, 80, gold, 'center', kai, 91, 600);
-    banner(784, '肖哥判词  ·  宗门戏作', 207);
+    banner(784, '观微批曰  ·  宗门戏作', 207);
     write(verdict[0], 600, 857, 46, ivory, 'center', serif, 1010, 600);
     const sentence = [...verdict[1]];
     const mid = Math.ceil(sentence.length / 2);

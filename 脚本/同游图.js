@@ -293,7 +293,7 @@
       '" target="_blank" rel="noopener noreferrer">' +
       esc(a.current || a.host) +
       ' ↗</a></div><p class="jgNote">画面和故事为演义。' +
-      (a.quotes.length ? '下列为门人发言，按各自房间和时间排录。' : '肖哥只执笔，不收录本人的弹幕。') +
+      (a.quotes.length ? '下列为门人发言，按各自房间和时间排录。' : '轮到我自己，照例只留笔墨，不录弹幕。') +
       '</p>' +
       (a.quotes.length ? refs(a.quotes) : '') +
       a.related

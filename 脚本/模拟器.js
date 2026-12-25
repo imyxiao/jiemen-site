@@ -2,7 +2,7 @@
   'use strict';
 
   // 六位依次为深情、嘴硬、隐身、忠诚、尊严、杰化。每折每项 0–4 分，结局按满分折算。
-  // 情节、选项与肖评均为戏作。实录只认名册中的永久引文编号。
+  // 情节、选项与评语均为戏作。实录只认名册中的永久引文编号。
   const traits = ['深情', '嘴硬', '隐身', '忠诚', '尊严', '杰化程度'];
   const chapters = [
     {
@@ -443,7 +443,7 @@
       stage(scene, choice) +
       `<div class="jsmBody">
       <p class="jsmChosen"><span>${scene.puzzle ? '你填' : '你选'}</span>${choice[0]}</p>
-      <div class="jsmVerdict"><h3>肖哥点评 · 戏评</h3><p>${text}</p></div>
+      <div class="jsmVerdict"><h3>观微批曰</h3><p>${text}</p></div>
       ${before ? original(before) : ''}${original(choice[4])}${after ? original(after) : ''}
     </div>`
     );

@@ -51,7 +51,7 @@
     const [i, t, rid, txt] = q;
     return `<div class="nwWitness">${person(i)}<time datetime="${t.replace(' ', 'T')}+08:00">${short(t.slice(0, 10))} ${t.slice(11)}</time><small>${esc(room(rid))}</small><q>${esc(txt)}</q></div>`;
   }
-  const ink = (text) => `<aside class="nwInk"><b>肖哥<br>朱批</b><p>${esc(text)}</p></aside>`;
+  const ink = (text) => `<aside class="nwInk"><b>观微<br>朱批</b><p>${esc(text)}</p></aside>`;
   const prose = (a) => a.story.map((t) => `<p>${esc(t)}</p>`).join('');
   const eyebrow = (txt) => `<div class="nwEye">${esc(txt)}</div>`;
   function head(d, page) {
@@ -135,7 +135,7 @@
     );
     return `<div class="newsFront"><div class="nwLead">
     <article>${eyebrow('头版　／　' + placeName(a.quotes[0][2]))}<h2>${esc(a.title)}</h2>
-      <div class="nwCredit">肖哥　执笔<i></i>故事据本期弹幕改编</div>
+      <div class="nwCredit">观微真人　执笔<i></i>故事据本期弹幕改编</div>
       <div class="nwProse">${prose(a)}</div>${ink(a.note)}
     </article>
     <div class="nwRight">${painting(artFor(d), byId(a.quotes[0][0]) + '与' + room(a.quotes[0][2]))}
@@ -143,7 +143,7 @@
       <div class="nwWitnessTitle">弹幕原话 <small>共 ${a.quotes.length} 则</small><button data-replay>逐条重看 ↻</button></div>
       <div class="nwLines">${shared ? a.quotes.map(([i, t, rid, txt]) => `<div><time title="${esc(byId(i) + ' · ' + room(rid))}">${t.slice(11)}</time><p>${esc(txt)}</p></div>`).join('') : a.quotes.map(detail).join('')}</div>
       <div class="nwInfo" ${shared ? '' : 'hidden'}>${esc(byId(a.quotes[0][0]))}　·　${esc(room(a.quotes[0][2]))}　·　${a.quotes[0][1].slice(0, 10)}</div>
-      ${d.no === 1 ? '<button class="nwParen" data-paren aria-expanded="false">替祖师合上右括号 <strong>）</strong></button><p class="nwAside" hidden>「辛苦了 主人（试探）」<br>肖批　句子倒是圆了。可惜这一合，连尾巴也夹在里头了。<small>楼中戏作，原笺仍少半边。</small></p>' : ''}
+      ${d.no === 1 ? '<button class="nwParen" data-paren aria-expanded="false">替祖师合上右括号 <strong>）</strong></button><p class="nwAside" hidden>「辛苦了 主人（试探）」<br>观微批曰　句子倒是圆了。可惜这一合，连尾巴也夹在里头了。<small>楼中戏作，原笺仍少半边。</small></p>' : ''}
     </div></div></div>
    <div class="nwInBrief">
     ${go(d, 'rank', `<small>全宗传音　·　较前期 ${num(d.total - d.prev)}</small><b>${fmt(d.total)} 条</b><span>翻阅 ${d.rows.length} 席修为 →</span>`)}
@@ -152,11 +152,11 @@
    </div>
    ${eyebrow('本期连载　／　点插画读故事')}
    <div class="nwGallery">${d.stories.map((a, i) => go(d, 'tales', `<img loading="lazy" alt="" src="${esc(jmAsset('素材/' + artFor(d, i).thumb))}"><small>${esc(a.series)}</small><b>${esc(a.title)}</b>`, 'nwTile', i)).join('')}</div>
-   <div class="nwColophon">${seal}<div>天知，地知，你知，主播知。<br>另有一人，正在整理成诗。</div><b>听风楼主　肖哥</b></div></div>`;
+   <div class="nwColophon">${seal}<div>天知，地知，你知，主播知。<br>另有一人，正在整理成诗。</div><b>听风楼主　观微真人</b></div></div>`;
   }
   function moves(d) {
     return (
-      title(d, '叁版　／　道心异动', '风从哪座山头来', '看看这期和上期，大家常去的房间有没有变。红字是肖哥的玩笑话。') +
+      title(d, '叁版　／　道心异动', '风从哪座山头来', '看看这期和上期，大家常去的房间有没有变。红字是我添的几句玩笑话。') +
       `<div class="nwMoves">${d.omens.map(({ i, title, text, note }) => `<section><div>${person(i)}<strong>${esc(title)}</strong></div><p>${esc(text)}</p>${ink(note)}${go(d, 'me', '查两期行迹 →', 'nwArrow', i)}</section>`).join('') || '两期之间尚无可记的动向。'}</div>`
     );
   }
@@ -250,7 +250,7 @@
      .sort((a, b) => a.i - b.i)
      .map((x) => go(d, 'me', face(x.i) + esc(byId(x.i)), '', x.i))
      .join('')}</div>
-   <p class="nwInfo">各期按原刊留存，后续补到的旧弹幕归入天机阁总档，旧报不会跟着改写。榜单只计已收录弹幕，肖哥执笔不入榜。</p></section>`;
+   <p class="nwInfo">各期按原刊留存，后续补到的旧弹幕归入天机阁总档，旧报不会跟着改写。榜单只计已收录弹幕，我只执笔，不入榜。</p></section>`;
   }
   function runQuiz(holder, d) {
     const id = 'gazette-' + d.no + '-' + d.end + '-1',
@@ -408,7 +408,7 @@
   );
   $('#tjGate').insertAdjacentHTML(
     'beforebegin',
-    `<div id="nwSayings">${button('gazette-index', '听风楼新录　·　历期杰语与肖哥朱批 →')}</div>`
+    `<div id="nwSayings">${button('gazette-index', '听风楼新录　·　历期杰语与观微朱批 →')}</div>`
   );
   badge();
   window.JMNews = { parse, mount };

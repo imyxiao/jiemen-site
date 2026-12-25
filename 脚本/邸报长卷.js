@@ -288,7 +288,7 @@
       if (!note) return;
       const first = y;
       rect(L, y, 121, 43, red);
-      text('肖哥朱批', L + 60, y + 22, 25, ivory, serif, 700, 111, 'center');
+      text('观微朱批', L + 60, y + 22, 25, ivory, serif, 700, 111, 'center');
       y = body(note, y - 2, {
         x: L + 142,
         w: span - 142,
@@ -437,7 +437,7 @@
       }
     }
     if (issue.quotes.length) {
-      heading('名笺共赏', '弹幕原话　·　肖哥朱批');
+      heading('名笺共赏', '弹幕原话　·　观微朱批');
       for (const { tag, q, note, context } of issue.quotes) {
         if (!selfQuote(q)) continue;
         if (context) y = body(context, y, { color: gray, size: 30, step: 45 }) + 11;

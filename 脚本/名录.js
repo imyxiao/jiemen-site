@@ -112,7 +112,7 @@ for (const [member, line, term, note] of archive.glosses) {
 function annotation(q) {
   const note = q.gloss || window.JMQuotes?.top(q);
   return note
-    ? '<aside class="gloss"><b>' + (q.gloss ? '肖哥点评' : '镇宗十句') + ' · ' + esc(note.term || note.title) + '</b>' + esc(note.note) + '</aside>'
+    ? '<aside class="gloss"><b>' + (q.gloss ? '观微批曰' : '镇宗十句') + ' · ' + esc(note.term || note.title) + '</b>' + esc(note.note) + '</aside>'
     : '';
 }
 const stories = [
@@ -917,6 +917,7 @@ function letterBook(i, replaceCurrent = false) {
 function feeling() {
   return (
     window.JMAlbums.index() +
+    window.JMPortraitBook.promo() +
     '<button class="jmAsideTale" data-fun="romance"><b>五大情缘 · 互动番外</b> 下一句怎么接？你来选结局。' + icon('arrow') + '</button>' +
     window.JMPlay.promo() +
     window.JMArt.promo() +
@@ -925,7 +926,7 @@ function feeling() {
       .map((x, k) => '<button data-fate="' + k + '" aria-pressed="' + (filter === k) + '">' + x + '</button>')
       .join('') +
     '</div>' +
-    sectionTitle('', '故事是肖哥写的，弹幕是他们说的。只数弹幕，不算姻缘。') +
+    sectionTitle('', '故事由我来写，弹幕是他们的原话。只数弹幕，不算姻缘。') +
     fates.map((x, i) => (filter && filter !== i + 1 ? '' : affection(i))).join('') +
     (filter ? '' : letterMenu([3, 4, 5, 6]))
   );
@@ -1005,7 +1006,7 @@ function bookView(id, replaceCurrent = false) {
       poem(b.chant) +
       '<h3>拆招</h3><p>' +
       b.desc +
-      '</p><h3>藏经阁批注</h3><p>' +
+      '</p><h3>观微批曰</h3><p>' +
       b.back +
       '</p><h3>同门参悟</h3>' +
       tagGroup(b.cast) +
@@ -1126,6 +1127,7 @@ function controls() {
 }
 function render() {
   $('#results').textContent = '';
+  window.JMPortraitBook?.doors(tab === 0 && !filter && !field.value.trim());
 
   grid.className = ['gallery', 'stories', 'quotes', 'diagram', 'library', 'trial', 'rankings', 'fates', 'arts'][
     tab
@@ -2593,10 +2595,10 @@ function tale(p) {
     '回</small><h2>' +
     esc(name).replace('/', '<br>') +
     (p.i === 2
-      ? '</h2><small>宗门演义 · 藏经阁执笔</small></div></div>'
+      ? '</h2><small>观微手记 · 宗门演义</small></div></div>'
       : p.i === 16
-        ? '</h2><small>肖哥据群里的自荐改编</small></div></div>'
-        : '</h2><small>肖哥据弹幕改编</small></div></div>') +
+        ? '</h2><small>观微手记 · 据群中自荐改编</small></div></div>'
+        : '</h2><small>观微手记 · 据弹幕改编</small></div></div>') +
     [first, second]
       .filter(Boolean)
       .map((part) => '<p>' + esc(part) + '</p>')
@@ -2781,6 +2783,7 @@ function profile(id, step = false) {
           fireLamp() +
           '<p>赤鳞卧西极，一炬照万沙；<br>不求域外拜，但使识宗名。</p></div>'
         : '') +
+      (window.JMPortraitBook?.teaser(p) || '') +
       tale(p) +
       '<section class="jmTogether"><h3>与' + esc(p.title) + '同游</h3>' +
       artsLinks(p) +
