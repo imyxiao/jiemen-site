@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#102e2c">
+<link rel="icon" type="image/png" sizes="16x16" href="./素材/favicon-16.png?v=c0c39d126ac6">
+<link rel="icon" type="image/png" sizes="32x32" href="./素材/favicon-32.png?v=b1fe5851a586">
+<link rel="apple-touch-icon" sizes="180x180" href="./素材/apple-touch-icon.png?v=7256884c8d6d">
+<title>圣诞夜·下篇｜我爱你，对不起 · 查理斯开播的四个小时，和阿雅醒来以后</title>
+<link rel="stylesheet" href="./样式/合卷-9.css?v=5e45152124b9">
+</head>
+<body id="top">
+<header>
+  <div class="wrap mast">
+    <div class="brand"><a href="index.html" aria-label="杰门首页"><span>杰门</span></a><a href="topics.html"><b>回专题目录</b></a></div>
+    <div class="tools">
+      <button id="openMap" aria-controls="outline" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>篇内目录 <small id="pct">0%</small></button>
+      <button id="find" aria-controls="finder" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索</button>
+    </div>
+  </div>
+  <nav class="wrap" aria-label="章节导航"></nav>
+  <div id="progress"></div>
+</header>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+  <symbol id="st-fire" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(3 32 32)">
+      <path d="M31 6Q29 16 20 25Q16 22 15 18C-1 43 16 58 33 58C50 58 62 40 50 22Q49 27 44 30Q46 16 31 6Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M31 6Q29 16 20 25Q16 22 15 18C-1 43 16 58 33 58C50 58 62 40 50 22Q49 27 44 30Q46 16 31 6Z" fill="#db4c39"/>
+      <path d="M14 27Q12 43 23 52Q10 47 14 27Z" fill="#ff9260" stroke="none"/>
+      <path d="M31 30C31 39 20 38 21 48C22 60 44 60 45 47Q45 42 40 39Q41 43 37 44Q38 36 31 30Z" fill="#f5ba50" stroke-width="2.5"/>
+      <circle cx="29" cy="47" r="1.65" fill="#163633" stroke="none"/>
+      <circle cx="38" cy="47" r="1.65" fill="#163633" stroke="none"/>
+      <path d="M31 51Q33 53 36 50" stroke-width="1.8"/>
+      <path d="M32 14L28 21" stroke="#ffe8a8" stroke-width="2.6"/>
+      <path d="M50 7q1 4 4 5q-3 1 -4 5q-1 -4 -4 -5q3 -1 4 -5Z" fill="#fffaec" stroke="#fffaec" stroke-width="5"/>
+      <path d="M50 7q1 4 4 5q-3 1 -4 5q-1 -4 -4 -5q3 -1 4 -5Z" fill="#f5ba50" stroke-width="2"/>
+    </g>
+  </symbol>
+  <symbol id="st-tv" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-5 32 32)">
+      <path d="M12 18Q34 16 52 18Q58 18 58 25V47Q58 53 52 53L12 54Q6 54 6 48L6 25Q6 19 12 18Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M20 7L31 18L43 6M15 54L15 56H20M48 54L46 56H52" stroke="#fffaec" stroke-width="8"/>
+      <path d="M20 7L31 18L43 6"/>
+      <circle cx="20" cy="7" r="2.2" fill="#db4c39" stroke-width="2"/>
+      <circle cx="43" cy="6" r="2.2" fill="#f5ba50" stroke-width="2"/>
+      <path d="M16 50L14 56H20L22 51M44 50L46 56H52L49 50" fill="#163633" stroke-width="2"/>
+      <path d="M12 18Q34 16 52 18Q58 18 58 25V47Q58 53 52 53L12 54Q6 54 6 48L6 25Q6 19 12 18Z" fill="#db4c39"/>
+      <path d="M16 24Q26 22 38 24Q42 24 42 28V43Q41 48 37 48H16Q11 47 11 43V29Q11 25 16 24Z" fill="#8ad5b7" stroke-width="2.6"/>
+      <path d="M16 32Q15 28 21 28" stroke="#fffaec" stroke-width="2.5"/>
+      <path d="M24 30L34 36L24 42Z" fill="#fffaec" stroke-width="2.3"/>
+      <circle cx="50" cy="28" r="3.4" fill="#f5ba50" stroke-width="2.2"/>
+      <path d="M48 38H52M48 43H52" stroke-width="2.6"/>
+    </g>
+  </symbol>
+  <symbol id="st-reply" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 32 32)">
+      <path d="M8 15H49Q53 15 53 19V46Q53 49 50 49L9 50Q6 50 6 47V18Q6 15 8 15Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <circle cx="46" cy="43" r="15" fill="#fffaec" stroke="#fffaec"/>
+      <path d="M8 15H49Q53 15 53 19V46Q53 49 50 49L9 50Q6 50 6 47V18Q6 15 8 15Z" fill="#ffe8a8"/>
+      <path d="M7 48L27 31Q29 29 32 31L51 48" fill="#fffaec" stroke-width="2.6"/>
+      <path d="M7 17L26 34Q29 37 32 34L52 17" fill="#fffaec" stroke-width="2.8"/>
+      <path d="M14 39L20 34" stroke="#f5ba50" stroke-width="2"/>
+      <circle cx="46" cy="43" r="12.5" fill="#db4c39"/>
+      <path d="M41 38L51 48M51 38L41 48" stroke="#fffaec" stroke-width="3.7"/>
+      <path d="M44 10L46 7M51 13L56 10" stroke="#fffaec" stroke-width="6"/>
+      <path d="M44 10L46 7M51 13L56 10" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="st-moon" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-3 32 32)">
+      <path d="M34 8C20 6 6 18 7 35C9 59 41 66 55 42C32 50 20 24 34 8Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M34 8C20 6 6 18 7 35C9 59 41 66 55 42C32 50 20 24 34 8Z" fill="#f5ba50"/>
+      <path d="M11 30Q13 51 39 52C24 58 9 46 11 30Z" fill="#ff9260" stroke="none"/>
+      <path d="M15 23Q18 17 23 15" stroke="#fffaec"/>
+      <path d="M15 33Q18 37 22 33M21 41Q24 44 27 40" stroke-width="2.5"/>
+      <path d="M13 39L16 40" stroke="#db4c39"/>
+      <path d="M48 24q1 6 5 7q-4 1 -5 7q-1 -6 -5 -7q4 -1 5 -7Z" fill="#fffaec" stroke="#fffaec" stroke-width="5"/>
+      <path d="M48 24q1 6 5 7q-4 1 -5 7q-1 -6 -5 -7q4 -1 5 -7Z" fill="#f5ba50" stroke-width="2"/>
+      <path d="M36 17L42 17L36 23H42M46 8H55L47 17H56" stroke="#fffaec" stroke-width="6"/>
+      <path d="M36 17L42 17L36 23H42M46 8H55L47 17H56" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="st-phone" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 32 32)">
+      <path d="M19 6L44 6Q50 6 50 12L49 51Q49 57 43 57L19 57Q13 57 13 51V12Q13 6 19 6Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M10 14H34Q39 14 39 19V26Q39 30 34 30H20L12 35L13 30H10Q6 30 6 26V19Q6 14 10 14Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M32 32H53Q58 32 58 37V43Q58 47 54 47H52L53 52L44 47H32Q27 47 27 42V37Q27 32 32 32Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M19 6L44 6Q50 6 50 12L49 51Q49 57 43 57L19 57Q13 57 13 51V12Q13 6 19 6Z" fill="#163633"/>
+      <path d="M18 10H45V50H18Z" fill="#d3eedb" stroke-width="1.8"/>
+      <path d="M28 53H35" stroke="#fffaec" stroke-width="2.3"/>
+      <path d="M10 14H34Q39 14 39 19V26Q39 30 34 30H20L12 35L13 30H10Q6 30 6 26V19Q6 14 10 14Z" fill="#8ad5b7" stroke-width="2.6"/>
+      <path d="M32 32H53Q58 32 58 37V43Q58 47 54 47H52L53 52L44 47H32Q27 47 27 42V37Q27 32 32 32Z" fill="#fffaec" stroke-width="2.6"/>
+      <circle cx="15" cy="22" r="1.8" fill="#163633" stroke="none"/>
+      <circle cx="22" cy="22" r="1.8" fill="#163633" stroke="none"/>
+      <circle cx="29" cy="22" r="1.8" fill="#163633" stroke="none"/>
+      <path d="M34 40H43" stroke="#206458" stroke-width="2.5"/>
+      <circle cx="50" cy="40" r="2" fill="#db4c39" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="st-milk" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(7 32 32)">
+      <path d="M16 12Q15 8 21 7Q32 5 43 7Q49 8 48 12L46 16L49 21V48L47 52Q50 55 44 57H20Q14 56 17 52L15 48V21L18 16Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M16 12Q15 8 21 7Q32 5 43 7Q49 8 48 12L46 16L49 21V48L47 52Q50 55 44 57H20Q14 56 17 52L15 48V21L18 16Z" fill="#db4c39"/>
+      <path d="M16 12Q15 8 21 7Q32 5 43 7Q49 8 48 12Q34 16 16 12ZM17 52Q35 55 47 52Q50 55 44 57H20Q14 56 17 52Z" fill="#fffaec" stroke-width="2.5"/>
+      <path d="M17 25Q25 22 31 26Q39 30 47 24L47 41Q39 46 31 42Q24 39 17 43Z" fill="#fffaec" stroke="none"/>
+      <path d="M32 23C30 28 24 31 24 37C24 46 40 46 40 37Q40 32 32 23Z" fill="#8ad5b7" stroke-width="2.4"/>
+      <path d="M28 36Q27 39 31 40" stroke="#fffaec" stroke-width="2.3"/>
+      <path d="M21 19L25 19M21 47L25 47" stroke="#ff9260" stroke-width="2.6"/>
+      <path d="M30 10H35" stroke-width="2"/>
+      <path d="M54 15q1 5 4 6q-3 1 -4 6q-1 -5 -4 -6q3 -1 4 -6Z" fill="#fffaec" stroke="#fffaec" stroke-width="5"/>
+      <path d="M54 15q1 5 4 6q-3 1 -4 6q-1 -5 -4 -6q3 -1 4 -6Z" fill="#f5ba50" stroke-width="2"/>
+      <path d="M10 34q1 4 4 5q-3 1 -4 5q-1 -4 -4 -5q3 -1 4 -5Z" fill="#fffaec" stroke="#fffaec" stroke-width="5"/>
+      <path d="M10 34q1 4 4 5q-3 1 -4 5q-1 -4 -4 -5q3 -1 4 -5Z" fill="#f5ba50" stroke-width="2"/>
+    </g>
+  </symbol>
+  <symbol id="st-pad" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 32 32)">
+      <path d="M33 20C33 11 18 17 22 9Q24 4 33 9Q40 14 44 7" stroke="#fffaec" stroke-width="8"/>
+      <path d="M31 20Q16 13 11 24C7 31 2 50 10 53Q16 56 24 43L40 43Q49 56 55 53C62 50 57 30 53 24Q48 13 35 20Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M33 20C33 11 18 17 22 9Q24 4 33 9Q40 14 44 7"/>
+      <path d="M31 20Q16 13 11 24C7 31 2 50 10 53Q16 56 24 43L40 43Q49 56 55 53C62 50 57 30 53 24Q48 13 35 20Z" fill="#d3eedb"/>
+      <path d="M8 43Q10 54 23 39H41Q52 53 57 43Q59 59 47 49L41 41H23Q9 61 8 43Z" fill="#318c74" stroke="none"/>
+      <path d="M31 20Q16 13 11 24C7 31 2 50 10 53Q16 56 24 43L40 43Q49 56 55 53C62 50 57 30 53 24Q48 13 35 20Z"/>
+      <path d="M15 26H21V30H26V36H21V41H15V36H10V30H15Z" fill="#206458" stroke-width="2.2"/>
+      <circle cx="47.5" cy="29.5" r="4.3" fill="#db4c39" stroke-width="2.4"/>
+      <circle cx="40" cy="37" r="4.1" fill="#f5ba50" stroke-width="2.3"/>
+      <path d="M29 26H34" stroke-width="2.6"/>
+    </g>
+  </symbol>
+  <symbol id="st-files" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 32 32)">
+      <path d="M7 16Q7 12 11 12H21L27 18H47Q51 18 51 22L50 46Q50 50 46 50H11Q7 50 7 46Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M15 32L18 10Q18 8 21 8H42L48 14L46 35Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M11 50Q8 50 9 46L13 29Q14 25 18 25L51 24Q55 24 54 28L50 46Q49 50 45 50Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M47 45L55 55" stroke="#fffaec" stroke-width="14"/>
+      <path d="M7 16Q7 12 11 12H21L27 18H47Q51 18 51 22L50 46Q50 50 46 50H11Q7 50 7 46Z" fill="#318c74"/>
+      <path d="M15 32L18 10Q18 8 21 8H42L48 14L46 35Z" fill="#fffaec" stroke-width="2.65"/>
+      <path d="M42 8L41 15H48" fill="#ffe8a8" stroke-width="2.2"/>
+      <path d="M24 14H35M23 20H31" stroke="#318c74" stroke-width="2.7"/>
+      <path d="M11 50Q8 50 9 46L13 29Q14 25 18 25L51 24Q55 24 54 28L50 46Q49 50 45 50Z" fill="#f5ba50"/>
+      <path d="M13 43L16 29L46 26L16 31Z" fill="#ffe8a8" stroke="none"/>
+      <path d="M14 46H29" stroke="#ffe8a8" stroke-width="2.4"/>
+      <path d="M16 36L20 41L28 31" stroke="#db4c39" stroke-width="4.7"/>
+      <path d="M47 45L55 55" stroke-width="9.5"/>
+      <path d="M47 45L55 55" stroke="#db4c39" stroke-width="4.6"/>
+      <circle cx="42" cy="39" r="11.8" fill="#8ad5b7"/>
+      <path d="M35 39Q35 33 42 32" stroke="#fffaec" stroke-width="2.9"/>
+      <circle cx="47" cy="44" r="1.4" fill="#206458" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="st-scales" viewBox="0 0 64 64">
+    <g fill="none" stroke="#163633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 18L51 13M32 9V53M20 55L44 55" stroke="#fffaec" stroke-width="12"/>
+      <path d="M5 42Q7 50 15 50Q24 50 26 42Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M38 37Q40 45 49 45Q57 45 59 37Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M6 28Q6 24 10 24H20Q24 24 24 28V33Q24 36 20 36H17L12 40L13 36H10Q6 36 6 33Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M40 23Q40 19 44 19H54Q58 19 58 23V28Q58 31 54 31H51L52 35L46 31H44Q40 31 40 27Z" fill="#fffaec" stroke="#fffaec" stroke-width="8"/>
+      <path d="M14 19L5 42H26L15 19M50 14L38 37H59L51 14" stroke="#fffaec" stroke-width="7"/>
+      <path d="M12 18L51 13M32 9V53M20 55L44 55" stroke-width="7"/>
+      <path d="M12 18L51 13M32 9V53M20 55L44 55" stroke="#f5ba50" stroke-width="2.5"/>
+      <path d="M15 18L6 42H25L15 18M50 13L39 37H58L50 13" stroke-width="2.2"/>
+      <path d="M20 57Q19 50 32 50Q45 50 44 57Z" fill="#318c74" stroke-width="2.8"/>
+      <path d="M5 42Q7 50 15 50Q24 50 26 42Z" fill="#f5ba50" stroke-width="2.65"/>
+      <path d="M38 37Q40 45 49 45Q57 45 59 37Z" fill="#f5ba50" stroke-width="2.65"/>
+      <path d="M6 28Q6 24 10 24H20Q24 24 24 28V33Q24 36 20 36H17L12 40L13 36H10Q6 36 6 33Z" fill="#8ad5b7" stroke-width="2.45"/>
+      <path d="M40 23Q40 19 44 19H54Q58 19 58 23V28Q58 31 54 31H51L52 35L46 31H44Q40 31 40 27Z" fill="#db4c39" stroke-width="2.45"/>
+      <circle cx="12" cy="30" r="1.45" fill="#163633" stroke="none"/>
+      <circle cx="18" cy="30" r="1.45" fill="#163633" stroke="none"/>
+      <circle cx="46" cy="25" r="1.45" fill="#fffaec" stroke="none"/>
+      <circle cx="52" cy="25" r="1.45" fill="#fffaec" stroke="none"/>
+      <circle cx="32" cy="15.5" r="5" fill="#db4c39" stroke-width="2.7"/>
+      <circle cx="31" cy="14" r="1.35" fill="#fffaec" stroke="none"/>
+    </g>
+  </symbol>
+</svg>
+<main>
+  <section id="cover" class="pine" data-nav="封面">
+    <div class="wrap">
+      <div class="coverGrid">
+        <div class="deck">
+          <div class="editions"><a href="christmas-night.html" data-lead="left">圣诞夜 · 上篇</a><b>下篇</b></div>
+          <h1>我爱你，<br><em>对不起</em></h1>
+          <p class="sub">查理斯发来这六个字，<br>阿雅为什么又拉黑了他？</p>
+        </div>
+        <div class="coverArt">
+          <figure class="art"><a href="./素材/圣诞夜下篇/开播.webp?v=83810cfe4799" target="_blank" rel="noopener" aria-label="开播，看原图"><img src="./素材/圣诞夜下篇/开播.webp?v=83810cfe4799" width="1536" height="1024" alt="猪哥扶住耳机，一群信封从电脑屏幕飞了出来" fetchpriority="high"><span data-icon="expand">看原图</span></a></figure>
+          <div class="stamp" aria-hidden="true">DEC<big>26</big>2026</div>
+        </div>
+      </div>
+      <div class="pitch">
+        <p>圣诞夜，两位斗鱼主播为了一局游戏吵了三个半小时。查理斯还盼着能追到阿雅，阿雅说自己早就拒绝过他。第二天，他开了四个小时的直播诉苦。等她醒来，才发现整件事已经讲给观众听了。</p>
+        <div class="paths"><a href="#opening" data-icon="down">看经过</a><a href="#pressure" data-icon="down">各方说法</a><a href="#gems" data-icon="down">金句和梗</a></div>
+      </div>
+    </div>
+    <a class="latest" href="#ending" data-icon="right"><strong>12.27 后续</strong><span>查理斯说想保持距离，正常做朋友。两人还没公开确认和好。</span></a>
+  </section>
+  <section id="opening" data-nav="又拉黑了">
+    <div class="wrap">
+      <div class="sectionTitle"><svg aria-hidden="true"><use href="#st-phone"/></svg><div><span class="eyebrow">01　·　12 月 25 日晚至 26 日中午</span><h2>凌晨解了拉黑，中午又拉黑了</h2></div></div>
+      <div class="duo begin">
+        <div id="distinction" data-index="圣诞夜 查理斯 猪哥 阿雅 IMBA 挂水">
+          <small class="eyebrow">25 日晚 · 阿雅的粉丝群</small>
+          <p>群里的人管查理斯叫猪哥。他最过不去的，是前几天打点滴那一晚。他惦记着回来跟阿雅玩 IMBA，一种 DOTA 玩法。等她那局打完，她劝他去休息。</p>
+          <div class="thread">
+            <div id="q2170" class="utter cha" data-index="群聊 查理斯 #2170"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-25T20:37:23+08:00">20:37:23</time> <a href="#q2170">#2170</a></div><div class="words"><span>出去挂水等你结束imba 被你一脚踢飞</span></div></div></div>
+            <div id="q2171" class="utter aya" data-index="群聊 阿雅 #2171"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-25T20:37:46+08:00">20:37:46</time> <a href="#q2171">#2171</a></div><div class="words"><span>我就没和你约好你挂水结束继续玩啊</span></div></div></div>
+          </div>
+          <p>查理斯听成了推辞。阿雅说，连劝他休息她都有顾虑，怕他又问，既然这么关心我，为什么不跟我谈？</p>
+          <p>那时，阿雅已经在微信上拉黑了他。两人就在群里说。吵到晚上快十一点，她还在说，等他能正常聊天了，就解除拉黑。</p>
+          <div class="links"><a href="christmas-night.html#e-wait" data-icon="right">上篇 · 等她打完那局</a><a href="christmas-night.html#concern" data-icon="right">她为什么不敢关心</a></div>
+        </div>
+        <div class="daybook">
+          <small class="eyebrow">26 日凌晨 · 从群里聊到微信</small>
+          <div class="thread"><div id="q3894" class="utter cha" data-index="群聊 查理斯 #3894"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T04:54:14+08:00">04:54:14</time> <a href="#q3894">#3894</a></div><div class="words"><span>@阿雅  解除一下拉黑 有个东西说一下 </span></div></div></div></div>
+          <p>阿雅说，她照做了。从她晚上贴出的八张微信截图里，能看到接下来发生了什么。</p>
+          <dl class="hours">
+            <div><dt>05:20</dt><dd>他说想让她哄哄自己、陪自己玩，接着说“算了我不播了”。她回“你威胁我呢”。</dd></div>
+            <div><dt>12:18</dt><dd>说过晚安之后，查理斯又发来一张图。图里有三份旺仔牛奶，昨晚群里还在争，聚会时谁喝过阿雅那一罐。</dd></div>
+            <div><dt>12:28</dt><dd>十分钟后，查理斯又发来六个字。<strong>我爱你 对不起</strong></dd></div>
+          </dl>
+          <p>阿雅看完又把他拉黑，睡觉去了。她当晚解释，凌晨刚说“不播了”，中午又说“我爱你”，两句话连起来，她觉得自己被逼着回应。</p>
+          <a href="#q4336" data-icon="down">看第八张图里的对话</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="live" data-nav="查理斯开播" class="sand">
+    <div class="wrap">
+      <div class="sectionTitle"><svg aria-hidden="true"><use href="#st-tv"/></svg><div><span class="eyebrow">02　·　26 日下午 · 粉丝群到直播间</span><h2>“怎么又拉黑我了”</h2></div></div>
+      <div class="duo begin">
+        <div>
+          <p>快到下午三点，查理斯翻朋友圈才发现又看不了了。他说，明明前一会儿还好好的。</p>
+          <div class="thread">
+            <div id="q3895" class="utter cha" data-index="群聊 查理斯 #3895"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T14:59:16+08:00">14:59:16</time> <a href="#q3895">#3895</a></div><div class="words"><span>@阿雅 怎么又拉黑我了 </span></div></div></div>
+            <div id="q3910" class="utter guest" data-index="群聊 群友 #3910"><i class="face" aria-hidden="true">友</i><div><div class="by">群友 <time datetime="2026-12-26T15:06:47+08:00">15:06:47</time> <a href="#q3910">#3910</a></div><div class="words"><span>猪哥 有个铁逻辑，你又进去了 说明只是是你觉得好好的</span></div></div></div>
+          </div>
+          <details class="fold"><summary>查理斯是怎么发现的？</summary><div class="thread">
+            <div id="q3897" class="utter cha" data-index="群聊 查理斯 #3897"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T15:06:01+08:00">15:06:01</time> <a href="#q3897">#3897</a></div><div class="words"><span>我前一会</span></div></div></div>
+            <div id="q3898" class="utter cha" data-index="群聊 查理斯 #3898"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T15:06:03+08:00">15:06:03</time> <a href="#q3898">#3898</a></div><div class="words"><span>还是好好的</span></div></div></div>
+            <div id="q3900" class="utter cha" data-index="群聊 查理斯 #3900"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T15:06:33+08:00">15:06:33</time> <a href="#q3900">#3900</a></div><div class="words"><span>翻着朋友圈就发现看不了了</span></div></div></div>
+          </div></details>
+        </div>
+        <div>
+          <p>阿雅还没回，查理斯先和一位自称群管理员的群友吵了起来。查理斯说，阿雅直播间的房管带头骂他。那位群友反问，跑到阿雅群里吵架，怎么就算替她考虑了？</p>
+          <div class="links"><a href="christmas-night.html#back-to-mods" data-icon="right">上篇 · 查理斯和群管理员的争执</a></div>
+          <div class="thread">
+            <div id="q4122" class="utter guest" data-index="群聊 群友 #4122"><i class="face" aria-hidden="true">友</i><div><div class="by">群友 <time datetime="2026-12-26T15:48:56+08:00">15:48:56</time> <a href="#q4122">#4122</a></div><div class="words"><span>别搞了，开播收SC了</span></div></div></div>
+            <div id="q4167" class="utter guest" data-index="群聊 群友 #4167"><i class="face" aria-hidden="true">友</i><div><div class="by">群友 <time datetime="2026-12-26T15:52:46+08:00">15:52:46</time> <a href="#q4167">#4167</a></div><div class="words"><span>群名改一下（查理斯临时直播间文字版）</span></div></div></div>
+          </div>
+          <div class="onAir" id="air" data-index="查理斯 开播">
+            <small><i></i> 16:14:06　·　斗鱼 5135383</small>
+            <h3>21 分钟后，真开播了。</h3>
+            <p>查理斯说，他本来怕越解释越像在跟阿雅作对。可微信又被拉黑，群里也吵了起来，他一气之下开了播。</p>
+            <a href="https://www.bilibili.com/video/BV18BSLzKENK/?t=120" target="_blank" rel="noopener noreferrer" data-icon="play">听他讲为什么开播</a>
+          </div>
+        </div>
+      </div>
+      <div class="voiceCompare" id="alone" data-index="查理斯 直播 复盘 管太多 切割">
+        <h3>四个小时里，他怎么说？</h3>
+        <p><time>17:35 起</time>聊到阿雅出去喝酒，他承认自己可能管得太多。有人问，阿雅是不是一直吊着他？他说没有。他想少来往，又忍不住想跟她玩。</p>
+        <p><time>18:12 起</time>说到以后还一起玩吗，他把两种情况分开了。平常可以不单独约，大家都在的活动，碰上了照样玩。</p>
+        <p><time>19:03 起</time>又说起打点滴那天。他说，要是阿雅直接回一句“不想玩”，他倒能接受。让他生气的是，他觉得她拿他生病当了借口。后来他还提到，直播没意思，可能要歇一阵。</p>
+        <div class="links"><a href="https://v.douyu.com/show/NVm0WKANzGD7JeBP?t=4874" target="_blank" rel="noopener noreferrer" data-icon="play">管得太多</a><a href="https://v.douyu.com/show/NVm0WKANzGD7JeBP?t=5860" target="_blank" rel="noopener noreferrer" data-icon="play">有没有吊着他</a><a href="https://v.douyu.com/show/wLjGvLAxq0p7mO90?t=2950" target="_blank" rel="noopener noreferrer" data-icon="play">打点滴那一次</a><a href="https://www.bilibili.com/video/BV1e923zZEZd/?t=38" target="_blank" rel="noopener noreferrer" data-icon="play">谈停播</a></div>
+      </div>
+      <p class="bridge">20:17，查理斯下播。<br><b>过了两个多小时，阿雅醒了。</b></p>
+    </div>
+  </section>
+  <section id="awake" data-nav="阿雅醒了">
+    <div class="wrap">
+      <div class="sectionTitle"><svg aria-hidden="true"><use href="#st-reply"/></svg><div><span class="eyebrow">03　·　26 日 22:32 · 阿雅回到群里</span><h2>阿雅醒了，一连贴了八张图</h2></div></div>
+      <div class="duo">
+        <figure class="art"><a href="./素材/圣诞夜下篇/醒来.webp?v=add0e1ad8a60" target="_blank" rel="noopener" aria-label="醒来，看原图"><img src="./素材/圣诞夜下篇/醒来.webp?v=add0e1ad8a60" width="1536" height="1024" alt="阿雅刚坐起身，手机屏幕映亮了她的脸" loading="lazy"><span data-icon="expand">看原图</span></a></figure>
+        <div>
+          <div class="thread">
+            <div id="q4324" class="utter aya" data-index="群聊 阿雅 #4324"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:34:56+08:00">22:34:56</time> <a href="#q4324">#4324</a></div><div class="words"><span>我刚醒啊</span></div></div></div>
+            <div id="q4327" class="utter aya" data-index="群聊 阿雅 #4327"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:35:53+08:00">22:35:53</time> <a href="#q4327">#4327</a></div><div class="words"><span>今早猪哥在群里让我解除拉黑，我解除了，又拉黑的原因：</span></div></div></div>
+          </div>
+          <p><b>22:36:42</b>，第八张图发进群。大家这才看见，查理斯中午发完旺仔，紧跟了一句“我爱你 对不起”。</p>
+          <div class="thread">
+            <div id="q4337" class="utter aya" data-index="群聊 阿雅 #4337"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:36:58+08:00">22:36:58</time> <a href="#q4337">#4337</a></div><div class="words"><span>在看到中午的消息后我再次拉黑了，然后我就睡了</span></div></div></div>
+            <div id="q4338" class="utter aya" data-index="群聊 阿雅 #4338"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:37:26+08:00">22:37:26</time> <a href="#q4338">#4338</a></div><div class="words"><span>醒来发现猪哥在群里又发疯，直播还说了很多</span></div></div></div>
+          </div>
+        </div>
+      </div>
+      <details class="fold extras" id="screens">
+        <summary>看她醒来的原话和八张图里的对话</summary>
+        <div class="thread">            <div id="q4325" class="utter aya" data-index="群聊 阿雅 #4325"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:35:13+08:00">22:35:13</time> <a href="#q4325">#4325</a></div><div class="words"><span>我看到消息了</span></div></div></div>
+            <div id="q4326" class="utter aya" data-index="群聊 阿雅 #4326"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:35:21+08:00">22:35:21</time> <a href="#q4326">#4326</a></div><div class="words"><span>我来理一下</span></div></div></div></div>
+      <div class="album">
+        <h3>八张图，从凌晨翻到中午</h3>
+        <p>每张上方是聊天画面里的时间标记，下方是阿雅贴到群里的时刻。按她发图的顺序重述，保留关键短句，略去私人信息。</p>
+        <ol class="prints">
+          <li id="q4328" data-index="阿雅 查理斯 群图 #4328"><small>01　·　05:07</small><b>怕明天开播被问</b><p>查理斯承认先前骂得难听。他想解释为什么会生气，又担心讲出来牵连别人。</p><span>贴图 22:36:05　#4328</span></li>
+          <li id="q4329" data-index="阿雅 查理斯 群图 #4329"><small>02　·　05:11</small><b>为什么他以为两人特别</b><p>她跟他讲过一些私事。他把这当作亲近，也承认看到她对别人好，自己会不平衡。</p><span>贴图 22:36:09　#4329</span></li>
+          <li id="q4330" data-index="阿雅 查理斯 群图 #4330"><small>03　·　05:17</small><b>她要把前后文放一起</b><p>阿雅说他一再追问，自己才回答，后来也拒绝过他。要是直播提到，她会把聊天记录贴出来。</p><span>贴图 22:36:13　#4330</span></li>
+          <li id="q4332" class="standout" data-index="阿雅 查理斯 群图 #4332 停播"><small>04　·　05:20</small><b>他说不播，她听成威胁</b><p>他先说想让她哄哄自己、陪自己玩，接着说“算了我不播了”。她回了一句“你威胁我呢”。</p><span>贴图 22:36:18　#4332</span></li>
+          <li id="q4333" data-index="阿雅 查理斯 群图 #4333"><small>05　·　05:25 前后</small><b>他反过来问她</b><p>“你说我不播是威胁你吗” 他把打游戏和开播连在一起，跟她玩是他做直播时的乐趣。</p><span>贴图 22:36:24　#4333</span></li>
+          <li id="q4334" data-index="阿雅 查理斯 群图 #4334"><small>06　·　这页没有新时间</small><b>她提到尊重</b><p>他说很难接受她这样看自己。她说“我觉得你不尊重我”。他说想替自己辩解，又担心观众去骂她。</p><span>贴图 22:36:30　#4334</span></li>
+          <li id="q4335" data-index="阿雅 查理斯 群图 #4335"><small>07　·　05:28</small><b>能不能先把原因放一边</b><p>她说“任何原因都不该骂”。他认了当时骂人不对，还是想讲前情。她也说了句“那你别播”。</p><span>贴图 22:36:35　#4335</span></li>
+          <li id="q4336" class="standout" data-index="阿雅 查理斯 群图 #4336 牛奶 旺仔"><small>08　·　晚安以后</small><b>12:18　先来一张图</b><p>画面里有三份旺仔。十分钟后，左边又发来一行字。</p><div class="bubble"><time>12:28</time>我爱你 对不起</div><span>贴图 22:36:42　#4336</span></li>
+        </ol>
+      </div>
+        <p>图里看不到阿雅几点按的拉黑。<a href="https://bbs.nga.cn/read.php?tid=48178998" target="_blank" rel="noopener noreferrer">22:57 的 NGA 帖子</a>又转了一次最后那句话。</p>
+      </details>
+      <div class="skinny">
+        <p>消息传开，有人感慨猪哥“爱惨了”。阿雅把这三个字单独拎了出来。</p>
+        <blockquote>别把事情引导成爱惨了，我感觉不到任何爱<small>阿雅　22:39:08　·　节选</small></blockquote>
+        <details class="fold"><summary>她怎么回应“爱惨了”</summary><div class="thread"><div id="q4340" class="utter aya" data-index="群聊 阿雅 #4340"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:39:08+08:00">22:39:08</time> <a href="#q4340">#4340</a></div><div class="words"><span>1.人与人的相处过程中有矛盾，大家都会很主观，在这个事件里我减少我的主观话语，我发的是聊天记录
+2.别把事情引导成爱惨了，我感觉不到任何爱，你可以说我伤害了查理斯对不起他不关心他，我的视角我也感受不到爱。</span></div></div></div></div></details>
+      </div>
+    </div>
+  </section>
+  <section id="pressure" data-nav="各方说法" class="sand">
+    <div class="wrap">
+      <div class="sectionTitle"><svg aria-hidden="true"><use href="#st-scales"/></svg><div><span class="eyebrow">04　·　26 日 22:39 至深夜 · 各方说法</span><h2>他想诉苦，她怕挨骂</h2></div></div>
+      <div class="twosides">
+        <figure class="art"><a href="./素材/圣诞夜下篇/两头.webp?v=cd46e7d8a4c0" target="_blank" rel="noopener" aria-label="两头，看原图"><img src="./素材/圣诞夜下篇/两头.webp?v=cd46e7d8a4c0" width="1774" height="887" alt="猪哥和阿雅隔着两张书桌，各自盯着面前的手机" loading="lazy"><span data-icon="expand">看原图</span></a></figure>
+        <p>下午查理斯说，他没觉得阿雅在吊着自己。晚上阿雅想说清楚，自己早就拒绝过他，为什么观众却一直以为他还有机会？</p>
+      </div>
+      <article class="issue" id="no" data-index="各方说法 阿雅 查理斯 拒绝 #4342 #4344 #4345 #4359">
+        <h3>拒绝过他，还能一起玩吗？</h3>
+        <p>阿雅翻出 10 月 26 日的微信。那天她连发了两句，“我拒绝你这么多次了”“真拒绝”。第二天凌晨，查理斯还在说以后也许有机会，她回“你没必要这么卑微啊，正常相处是朋友就平等”。</p>
+        <p>那为什么没告诉观众？阿雅说，两人都想过公开，也都劝过对方别说。她以为已经说定了，直播时不提。</p>
+        <div class="common">
+          <small>至于以后能不能一起玩，两人有一点倒是说到了一起。</small>
+          <p><b>查理斯</b>在下午的直播里说，平时少约，集体活动照常参加。</p>
+          <p><b>阿雅</b>在 23:19 写道，“大锅饭小锅饭抬头不见低头见，集体活动里该怎么玩就怎么玩。”</p>
+        </div>
+        <details class="fold"><summary>看她贴的旧对话和当晚的解释</summary>
+        <div class="notes">
+          <div id="sept" data-index="阿雅 9月5日 朋友"><small>9 月 5 日　04:09</small><p>聊到怎么跟观众讲，阿雅说“就每天说朋友就完事了”。</p><span>#4342/069</span></div>
+          <div id="oct" data-index="阿雅 10月26日 拒绝"><small>10 月 26 日　18:56</small><p>阿雅连发“我拒绝你这么多次了”“真拒绝”。</p><span>#4344/038–039</span></div>
+          <div id="oct27" data-index="阿雅 查理斯 男大 10月27日"><small>10 月 27 日　02:47 起</small><p>查理斯说“我就粘着”，说不定以后还有机会。阿雅回“你没必要这么卑微啊，正常相处是朋友就平等”。</p><span>#4345/012–016</span></div>
+        </div>
+        <p>截图 #4359 里，两边还谈到面子，以及外面会怎么说她吊着他。到了 26 日晚，阿雅说两人都动过公开的念头，也都拦过对方。她以为，最后谈妥的是不放到直播间讲。</p>
+          <div class="thread">
+            <div id="q4365" class="utter aya" data-index="群聊 阿雅 #4365"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:55:42+08:00">22:55:42</time> <a href="#q4365">#4365</a></div><div class="words"><span>1.关于猪哥说的，他和我聊天提过，他想过公开“我拒绝过他”这件事，我也想过公开，然后我和他一会你公开一会别公开，一会我公开一会别公开也是真的。因为讨论到最后，都发现不能直播说这个，我以为是我们的共识，我拦过他他拦过我。
+
+2.如果要聊这种细节， 有一段时间我说他有女大，我不知道你们还记不记得。因为我拒绝他了，节奏一直不消，我让他想办法，他就说没事的到时候他就说和女大约会，然后给我看了女大照片，我就很安心觉得到假期就行了。然后假期到了，我问什么时候澄清，他就和我说了很多什么没必要，观众不会理的什么的。
+
+我也想问这种细节</span></div></div></div>
+            <div id="q4371" class="utter aya" data-index="群聊 阿雅 #4371"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:19:32+08:00">23:19:32</time> <a href="#q4371">#4371</a></div><div class="words"><span>不发了，目前发了30%，大锅饭小锅饭抬头不见低头见，集体活动里该怎么玩就怎么玩。
+
+爱怎么嘴硬怎么嘴硬，你扯到的内容我就自证，我说你的内容你也可以自证。</span></div></div></div>
+            <div id="q4373" class="utter aya" data-index="群聊 阿雅 #4373"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:25:40+08:00">23:25:40</time> <a href="#q4373">#4373</a></div><div class="words"><span>看猪哥什么意思吧，我等待他出来沟通</span></div></div></div>
+          </div>
+        </details>
+      </article>
+      <article class="issue" id="drink" data-index="阿雅 查理斯 喝酒 诉苦">
+        <h3>私下说过的事，能讲给观众听吗？</h3>
+        <p><a href="https://www.bilibili.com/video/BV1arSJzSEJ1/" target="_blank" rel="noopener noreferrer">直播里聊起喝酒</a>，查理斯特意分了两件事，能喝多少和爱不爱喝。阿雅当晚也说自己不爱喝，但有时会和朋友喝。</p>
+        <p>阿雅想不通，查理斯明明能猜到观众会怎么议论她，为什么还要讲？十六分钟后，查理斯回到群里，引用了这条消息。</p>
+        <div class="thread">
+          <div id="q4372" class="utter aya" data-index="群聊 阿雅 #4372"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:20:49+08:00">23:20:49</time> <a href="#q4372">#4372</a></div><div class="words"><span>都到这地步了，别一边说爱一边引导了，我知道你比任何人都清楚直播说喝酒这些话，你的弹幕会什么反应，之前的几波节奏观众节奏风向你都能预测对的。</span></div></div></div>
+          <div id="q4403" class="utter cha" data-index="群聊 查理斯 #4403"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:37:00+08:00">23:37:00</time> <a href="#q4403">#4403</a></div><div class="words"><small>回复阿雅 #4372</small><span>有没有可能跟你相关的事 我的智力没那么高 我只想诉苦</span></div></div></div>
+        </div>
+        <details class="fold"><summary>阿雅怎么说自己喝酒的场合</summary><div class="thread"><div id="q4349" class="utter aya" data-index="群聊 阿雅 #4349"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T22:44:38+08:00">22:44:38</time> <a href="#q4349">#4349</a></div><div class="words"><small>引用 #4343</small><span>这两段聊天记录里，我也诚实的说了，我在上海很少喝酒，但是喝过，和朋友喝的
+
+并且我在直播间也经常聊，我之前社交活动会去KTV喝酒，很多水友都是听到的
+
+我没有立“不喝酒”的人设，我不爱喝但我需要社交，朋友喊我我有空就会想出门</span></div></div></div></div></details>
+      </article>
+      <article class="issue" id="rest" data-index="查理斯 阿雅 停播 威胁">
+        <h3>说要停播，是想休息，还是在逼她？</h3>
+        <p>查理斯问，能不能换到私聊？话题一下回到了中午那次拉黑。</p>
+        <div class="thread">
+          <div id="q4420" class="utter aya" data-index="群聊 阿雅 #4420"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:39:08+08:00">23:39:08</time> <a href="#q4420">#4420</a></div><div class="words"><span>你威胁我你要停播，然后来句我爱你</span></div></div></div>
+          <div id="q4421" class="utter aya" data-index="群聊 阿雅 #4421"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:39:14+08:00">23:39:14</time> <a href="#q4421">#4421</a></div><div class="words"><span>我真顶不住了哥</span></div></div></div>
+          <div id="q4422" class="utter cha" data-index="群聊 查理斯 #4422"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:39:27+08:00">23:39:27</time> <a href="#q4422">#4422</a></div><div class="words"><span>我为什么这个是威胁</span></div></div></div>
+          <div id="q4423" class="utter cha" data-index="群聊 查理斯 #4423"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:40:14+08:00">23:40:14</time> <a href="#q4423">#4423</a></div><div class="words"><span>这么大的事换成你换成别人 不都要调整一下吗</span></div></div></div>
+        </div>
+        <p>查理斯追问，难道他一直在威胁她、引人骂她？阿雅说自己没这么讲。觉得受威胁，是这两天的事。担心他引着观众来骂她，指的是今天这场直播。</p>
+        <p>查理斯说，跟她打游戏就是他直播时的乐趣。两人都闹翻了，他得歇一歇。</p>
+        <div class="thread">
+          <div id="q4459" class="utter aya" data-index="群聊 阿雅 #4459"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:51:02+08:00">23:51:02</time> <a href="#q4459">#4459</a></div><div class="words"><span>我觉得是威胁，你觉得不是</span></div></div></div>
+          <div id="q4469" class="utter cha" data-index="群聊 查理斯 #4469"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:53:55+08:00">23:53:55</time> <a href="#q4469">#4469</a></div><div class="words"><span>我撒点气想你哄哄我结果你说我威胁你 </span></div></div></div>
+        </div>
+        <details class="fold" id="games"><summary>看两人怎么解释“不播了”和“这两天”</summary>
+          <div class="thread">
+          <div id="q4415" class="utter aya" data-index="群聊 阿雅 #4415"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:37:46+08:00">23:37:46</time> <a href="#q4415">#4415</a></div><div class="words"><span>其他人别说话</span></div></div></div>
+          <div id="q4418" class="utter cha" data-index="群聊 查理斯 #4418"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:38:36+08:00">23:38:36</time> <a href="#q4418">#4418</a></div><div class="words"><span>你跟我私聊不行吗</span></div></div></div>
+          <div id="q4419" class="utter aya" data-index="群聊 阿雅 #4419"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:39:01+08:00">23:39:01</time> <a href="#q4419">#4419</a></div><div class="words"><span>你私聊正常点我不拉黑你啊</span></div></div></div>
+            <a href="#q4420">阿雅说完为什么拉黑，查理斯又问</a>
+            <div id="q4424" class="utter cha" data-index="群聊 查理斯 #4424"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:40:21+08:00">23:40:21</time> <a href="#q4424">#4424</a></div><div class="words"><span>为什么换我就是威胁了</span></div></div></div>
+            <div id="q4425" class="utter cha" data-index="群聊 查理斯 #4425"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:40:41+08:00">23:40:41</time> <a href="#q4425">#4425</a></div><div class="words"><span>我在你那里跟无所不能 全知全能一样</span></div></div></div>
+            <div id="q4426" class="utter cha" data-index="群聊 查理斯 #4426"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:40:50+08:00">23:40:50</time> <a href="#q4426">#4426</a></div><div class="words"><span>主播也是愣啊</span></div></div></div>
+            <div id="q4427" class="utter aya" data-index="群聊 阿雅 #4427"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:40:56+08:00">23:40:56</time> <a href="#q4427">#4427</a></div><div class="words"><span>。。。。。。。。。。。。。。</span></div></div></div>
+            <div id="q4428" class="utter cha" data-index="群聊 查理斯 #4428"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:41:18+08:00">23:41:18</time> <a href="#q4428">#4428</a></div><div class="words"><span>我以前直播</span></div></div></div>
+            <div id="q4429" class="utter cha" data-index="群聊 查理斯 #4429"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:41:25+08:00">23:41:25</time> <a href="#q4429">#4429</a></div><div class="words"><span>还说过我的娱乐方式就是跟你玩游戏</span></div></div></div>
+            <div id="q4430" class="utter cha" data-index="群聊 查理斯 #4430"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:41:45+08:00">23:41:45</time> <a href="#q4430">#4430</a></div><div class="words"><span>你现在站在我对立面恨我 我就是不知道直播是干嘛的 </span></div></div></div>
+            <div id="q4431" class="utter cha" data-index="群聊 查理斯 #4431"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:41:50+08:00">23:41:50</time> <a href="#q4431">#4431</a></div><div class="words"><span>你告诉我直播的意义是什么</span></div></div></div>
+            <div id="q4432" class="utter cha" data-index="群聊 查理斯 #4432"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:42:09+08:00">23:42:09</time> <a href="#q4432">#4432</a></div><div class="words"><span>赚钱吗 赚钱给谁 </span></div></div></div>
+            <div id="q4455" class="utter cha" data-index="群聊 查理斯 #4455"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:50:38+08:00">23:50:38</time> <a href="#q4455">#4455</a></div><div class="words"><span>你的意思是我长期以来一直对内威胁你 对外引导你被喷吗</span></div></div></div>
+            <div id="q4456" class="utter aya" data-index="群聊 阿雅 #4456"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:50:50+08:00">23:50:50</time> <a href="#q4456">#4456</a></div><div class="words"><span>没有啊，我以证据说话</span></div></div></div>
+            <div id="q4457" class="utter aya" data-index="群聊 阿雅 #4457"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:50:55+08:00">23:50:55</time> <a href="#q4457">#4457</a></div><div class="words"><span>威胁是这两天才说的 </span></div></div></div>
+            <div id="q4458" class="utter aya" data-index="群聊 阿雅 #4458"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:50:58+08:00">23:50:58</time> <a href="#q4458">#4458</a></div><div class="words"><span>都有图</span></div></div></div>
+            <a href="#q4459">她说两人理解不同</a>
+            <div id="q4460" class="utter aya" data-index="群聊 阿雅 #4460"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:51:23+08:00">23:51:23</time> <a href="#q4460">#4460</a></div><div class="words"><span>像早上拉黑你前的聊天记录，你说你不播了</span></div></div></div>
+            <div id="q4461" class="utter aya" data-index="群聊 阿雅 #4461"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:51:29+08:00">23:51:29</time> <a href="#q4461">#4461</a></div><div class="words"><span>我觉得你在威胁我</span></div></div></div>
+            <div id="q4462" class="utter aya" data-index="群聊 阿雅 #4462"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:51:41+08:00">23:51:41</time> <a href="#q4462">#4462</a></div><div class="words"><span>昨天发的，你通过中间人传话的内容，我觉得你在威胁我</span></div></div></div>
+            <div id="q4463" class="utter aya" data-index="群聊 阿雅 #4463"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:51:48+08:00">23:51:48</time> <a href="#q4463">#4463</a></div><div class="words"><span>我从头到尾，没有说过你长期以来威胁我</span></div></div></div>
+            <div id="q4464" class="utter aya" data-index="群聊 阿雅 #4464"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:52:28+08:00">23:52:28</time> <a href="#q4464">#4464</a></div><div class="words"><span>在今天你开播之前，我也没有说过你直播引导我被喷</span></div></div></div>
+            <div id="q4468" class="utter cha" data-index="群聊 查理斯 #4468"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:53:25+08:00">23:53:25</time> <a href="#q4468">#4468</a></div><div class="words"><span>这两天说话我本来就一直在说我在生气 带着情绪 </span></div></div></div>
+          </div>
+        </details>
+        <h3 class="loopTitle">“不断循环啊”</h3>
+        <p id="q4472" data-index="查理斯 #4472 不理人">23:55，查理斯也贴出一页旧微信。他说，阿雅答应过管群里的人。可他觉得自己在群里挨骂，她就在旁边看着。</p>
+        <div class="thread">
+          <div id="q4486" class="utter cha" data-index="群聊 查理斯 #4486"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:57:41+08:00">23:57:41</time> <a href="#q4486">#4486</a></div><div class="words"><span>然后我更委屈了又去你直播间发弹幕 你又骂</span></div></div></div>
+          <div id="q4488" class="utter aya" data-index="群聊 阿雅 #4488"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:57:48+08:00">23:57:48</time> <a href="#q4488">#4488</a></div><div class="words"><span>不断循环啊</span></div></div></div>
+        </div>
+        <details class="fold"><summary>“循环”从哪儿开始的</summary>
+          <p><a href="christmas-night.html#crop">查理斯贴的那张图</a>说的是早先的一次拉黑。两个人此前已经为该由谁管群友争过一轮。</p>
+          <div class="thread">
+            <div id="q4481" class="utter cha" data-index="群聊 查理斯 #4481"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:57:12+08:00">23:57:12</time> <a href="#q4481">#4481</a></div><div class="words"><span>然后你明明说过</span></div></div></div>
+            <div id="q4482" class="utter cha" data-index="群聊 查理斯 #4482"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:57:18+08:00">23:57:18</time> <a href="#q4482">#4482</a></div><div class="words"><span>管群里的人</span></div></div></div>
+            <div id="q4483" class="utter cha" data-index="群聊 查理斯 #4483"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:57:32+08:00">23:57:32</time> <a href="#q4483">#4483</a></div><div class="words"><span>但你根本不管就看着他们骂</span></div></div></div>
+            <div id="q4484" class="utter aya" data-index="群聊 阿雅 #4484"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-26T23:57:36+08:00">23:57:36</time> <a href="#q4484">#4484</a></div><div class="words"><span>我要崩溃了</span></div></div></div>
+            <a href="#q4486">两人说到“不断循环”</a>
+          <div id="q4489" class="utter cha" data-index="群聊 查理斯 #4489"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-26T23:57:56+08:00">23:57:56</time> <a href="#q4489">#4489</a></div><div class="words"><span>那我说的也是事实啊</span></div></div></div>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section id="past" data-nav="过了零点">
+    <div class="wrap">
+      <div class="sectionTitle"><svg aria-hidden="true"><use href="#st-moon"/></svg><div><span class="eyebrow">05　·　12 月 27 日 · 凌晨</span><h2>玩不到的 IMBA，回不到的过去</h2></div></div>
+      <div class="duo">
+        <div>
+          <p>过了零点，两人连一句话从哪儿算起都没说拢。查理斯记得阿雅说过喜欢男大学生。阿雅把前半句补了回来，“我原话是 我不喜欢你 我喜欢男大”。</p>
+          <p>再说下去，连查理斯自己都不知道还想要个什么结果。打了几行字，忽然又提起了那局没打成的游戏。</p>
+        </div>
+        <figure class="art"><a href="./素材/圣诞夜下篇/空位.webp?v=5952295f0126" target="_blank" rel="noopener" aria-label="空位，看原图"><img src="./素材/圣诞夜下篇/空位.webp?v=5952295f0126" width="1536" height="1024" alt="两把游戏椅空着，桌上还放着红罐牛奶" loading="lazy"><span data-icon="expand">看原图</span></a></figure>
+      </div>
+      <div class="skinny">
+        <div class="thread still">
+          <div id="q4522" class="utter cha" data-index="群聊 查理斯 #4522"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:07:50+08:00">00:07:50</time> <a href="#q4522">#4522</a></div><div class="words"><span>玩不到的imba </span></div></div></div>
+          <div id="q4523" class="utter cha" data-index="群聊 查理斯 #4523"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:07:52+08:00">00:07:52</time> <a href="#q4523">#4523</a></div><div class="words"><span>回不到的过去</span></div></div></div>
+        </div>
+        <p>道歉也好，断了来往也好，查理斯说都听她的。再往下，两人的话只差一个“也”。</p>
+        <div class="thread still">
+          <div id="q4528" class="utter cha" data-index="群聊 查理斯 #4528"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:09:11+08:00">00:09:11</time> <a href="#q4528">#4528</a></div><div class="words"><span>我好累</span></div></div></div>
+          <div id="q4529" class="utter aya" data-index="群聊 阿雅 #4529"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:10:57+08:00">00:10:57</time> <a href="#q4529">#4529</a></div><div class="words"><span>我也好累</span></div></div></div>
+        </div>
+        <details class="fold"><summary>零点后，两人还说过什么？</summary>
+          <div class="thread">
+            <div id="q4493" class="utter cha" data-index="群聊 查理斯 #4493"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:01:23+08:00">00:01:23</time> <a href="#q4493">#4493</a></div><div class="words"><span>你说你喜欢男大 喜欢照顾人的感受 </span></div></div></div>
+            <div id="q4496" class="utter aya" data-index="群聊 阿雅 #4496"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:01:44+08:00">00:01:44</time> <a href="#q4496">#4496</a></div><div class="words"><span>我原话是 我不喜欢你 我喜欢男大</span></div></div></div>
+            <div id="q4499" class="utter cha" data-index="群聊 查理斯 #4499"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:01:53+08:00">00:01:53</time> <a href="#q4499">#4499</a></div><div class="words"><span>你这句话也说过</span></div></div></div>
+            <p>群友猜，是不是查理斯没听到阿雅哭的那段语音，才闹到拉黑？</p>
+            <div id="q4510" class="utter aya" data-index="群聊 阿雅 #4510"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:06:04+08:00">00:06:04</time> <a href="#q4510">#4510</a></div><div class="words"><span>不不，和语音无关</span></div></div></div>
+            <div id="q4519" class="utter cha" data-index="群聊 查理斯 #4519"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:07:36+08:00">00:07:36</time> <a href="#q4519">#4519</a></div><div class="words"><span>我也不知道我在这跟你说什么 意义是什么 有什么目的</span></div></div></div>
+            <a href="#q4522">他说完“回不到的过去”，又补了一句</a>
+          <div id="q4527" class="utter cha" data-index="群聊 查理斯 #4527"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:08:47+08:00">00:08:47</time> <a href="#q4527">#4527</a></div><div class="words"><span>你要道歉我就给你道歉 你要切割就切割</span></div></div></div>
+            <p>两人说完累，阿雅紧跟了一句。</p>
+            <div id="q4530" class="utter aya" data-index="群聊 阿雅 #4530"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:10:59+08:00">00:10:59</time> <a href="#q4530">#4530</a></div><div class="words"><span>我要崩溃了</span></div></div></div>
+            <p>查理斯接着说起这几天自己的睡眠。</p>
+            <div id="q4532" class="utter cha" data-index="群聊 查理斯 #4532"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:11:04+08:00">00:11:04</time> <a href="#q4532">#4532</a></div><div class="words"><span>我也崩溃了</span></div></div></div>
+            <div id="q4533" class="utter cha" data-index="群聊 查理斯 #4533"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:11:14+08:00">00:11:14</time> <a href="#q4533">#4533</a></div><div class="words"><span>说错了</span></div></div></div>
+            <div id="q4534" class="utter cha" data-index="群聊 查理斯 #4534"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:11:17+08:00">00:11:17</time> <a href="#q4534">#4534</a></div><div class="words"><span>我已经崩溃了</span></div></div></div>
+          </div>
+        </details>
+      </div>
+      <article id="last" data-index="阿雅 查理斯 最后一个问题 拉黑 私聊" class="skinny">
+        <h3>她想就此打住，他还想再问一句</h3>
+        <div class="thread">
+          <div id="q4535" class="utter aya" data-index="群聊 阿雅 #4535"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:13:36+08:00">00:13:36</time> <a href="#q4535">#4535</a></div><div class="words"><span>你太深情了，如果我不是本人我一定会这么觉得</span></div></div></div>
+          <div id="q4536" class="utter aya" data-index="群聊 阿雅 #4536"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:13:39+08:00">00:13:39</time> <a href="#q4536">#4536</a></div><div class="words"><span>到此为止吧</span></div></div></div>
+          <div id="q4537" class="utter aya" data-index="群聊 阿雅 #4537"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:13:45+08:00">00:13:45</time> <a href="#q4537">#4537</a></div><div class="words"><span>够了</span></div></div></div>
+          <div id="q4538" class="utter cha" data-index="群聊 查理斯 #4538"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:14:43+08:00">00:14:43</time> <a href="#q4538">#4538</a></div><div class="words"><span>我的 </span></div></div></div>
+          <div id="q4539" class="utter cha" data-index="群聊 查理斯 #4539"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:16:36+08:00">00:16:36</time> <a href="#q4539">#4539</a></div><div class="words"><span>你放我一下我最后问个东西</span></div></div></div>
+          <div id="q4540" class="utter cha" data-index="群聊 查理斯 #4540"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-27T00:16:42+08:00">00:16:42</time> <a href="#q4540">#4540</a></div><div class="words"><span>不太方便群里说</span></div></div></div>
+        </div>
+        <p>过了快十六分钟，阿雅又发了一条。有人等着看她会不会答应，结果她回的是群友。</p>
+        <div class="thread"><div id="q4541" class="utter aya" data-index="群聊 阿雅 #4541"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:32:23+08:00">00:32:23</time> <a href="#q4541">#4541</a></div><div class="words"><small>引用群友 · 谁问下，猪哥亲密度还刷不刷了啊</small><span>再串会T</span></div></div></div></div>
+        <p>阿雅警告问亲密度的人，再拱火就踢出群。查理斯一直介意自己在群里挨骂，觉得阿雅没管。这一次，她开口劝了。</p>
+        <div class="thread">
+          <div id="q4549" class="utter aya" data-index="群聊 阿雅 #4549"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:34:14+08:00">00:34:14</time> <a href="#q4549">#4549</a></div><div class="words"><span>这个群也别骂猪哥了</span></div></div></div>
+          <div id="q4553" class="utter aya" data-index="群聊 阿雅 #4553"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:34:50+08:00">00:34:50</time> <a href="#q4553">#4553</a></div><div class="words"><span>别人身攻击</span></div></div></div>
+        </div>
+        <p>00:34:50，公开的群聊停在这里。查理斯想问的那件事，群里没写出来。</p>
+        <details class="fold"><summary>阿雅还跟群友说了什么？</summary><div class="thread">
+          <div id="q4550" class="utter aya" data-index="群聊 阿雅 #4550"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:34:36+08:00">00:34:36</time> <a href="#q4550">#4550</a></div><div class="words"><span>没必要 就这样吧</span></div></div></div>
+          <div id="q4551" class="utter aya" data-index="群聊 阿雅 #4551"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:34:44+08:00">00:34:44</time> <a href="#q4551">#4551</a></div><div class="words"><span>聊是你们的事</span></div></div></div>
+          <div id="q4552" class="utter aya" data-index="群聊 阿雅 #4552"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:34:47+08:00">00:34:47</time> <a href="#q4552">#4552</a></div><div class="words"><span>想聊就聊</span></div></div></div>
+        </div></details>
+      </article>
+    </div>
+  </section>
+  <section id="return" data-nav="结局" class="pine">
+    <div class="wrap">
+      <span class="eyebrow">06　·　斗鱼直播间</span>
+      <h2>27 日下午，<em>查理斯又开播了</em></h2>
+      <p class="lead">16:57:09，查理斯回来解说比赛。直播标题写着“看看比赛打打cdec”。点进来的人，却把昨天那句微信刷到了他面前。</p>
+      <div class="duo">
+        <figure class="art"><a href="./素材/圣诞夜下篇/明天.webp?v=a5989bc88a25" target="_blank" rel="noopener" aria-label="明天，看原图"><img src="./素材/圣诞夜下篇/明天.webp?v=a5989bc88a25" width="1774" height="887" alt="第二天，猪哥重新坐在麦克风前，音箱旁搁着一封信" loading="lazy"><span data-icon="expand">看原图</span></a></figure>
+        <div>
+          <p>开播头十一分钟，181 个账号单独发了“我爱你 对不起”，一共 209 条。屏幕上这次说话的，全是观众。</p>
+          <p id="first" data-index="查理斯 猪哥猪哥 最后一个问题 17:05:26 SC">17:05:26，第一条语音弹幕问的还是凌晨的事。<br><strong>“猪哥猪哥 最后一个问题到底是啥”</strong></p>
+          <a href="https://www.bilibili.com/video/BV1u92jzPEzz/?t=3" target="_blank" rel="noopener noreferrer" data-icon="play">看开播画面</a>
+        </div>
+      </div>
+      <div id="ending" class="resolution" data-index="结局 和好 后来怎么样 复播 保持距离 正常做朋友 查理斯 阿雅">
+        <h3>他们最后和好了吗？</h3>
+        <p class="answer">查理斯说想保持距离，正常做朋友。到这次核对为止，两人没有公开确认和好。</p>
+        <p><b>阿雅</b>在 26 日 23:19 说过，集体活动里碰见了照样玩。过了零点，她对查理斯说<a href="#q4536">“到此为止吧”</a>，后来又<a href="#q4549">劝群友别骂他</a>。</p>
+        <p><b>查理斯</b>在 27 日 17:13 左右说不太想聊，提到有种“如释重负的感觉”。中间又播了两条观众留言，他接着劝大家“别带阿雅节奏”。</p>
+        <p>到了 17:42 前后，他嫌观众把两人讲得跟仇人一样。他想的是“保持一下距离”，正常当朋友。阿雅还没有公开回应他这番话。</p>
+        <div class="links"><a href="https://www.bilibili.com/video/BV1px2jzpEkr/?p=2&amp;t=655" target="_blank" rel="noopener noreferrer" data-icon="play">录播 11:03 · 谈感受</a><a href="https://www.bilibili.com/video/BV1px2jzpEkr/?p=2&amp;t=704" target="_blank" rel="noopener noreferrer" data-icon="play">11:49 · 劝观众</a><a href="https://www.bilibili.com/video/BV1yx2jzpE8a/?t=1" target="_blank" rel="noopener noreferrer" data-icon="play">片中 00:01 起 · 谈以后</a></div>
+        <p><strong>至于最后那个问题，</strong>他只说不方便在群里问。有没有问出去、她有没有回、微信后来有没有再解除拉黑，公开记录都没给出答案。</p>
+        <small>核对到 12 月 27 日 18:10。查理斯仍在播，阿雅没有开播。</small>
+      </div>
+      <div class="skinny">
+        <details class="fold" id="rumour" data-index="退群 房管 冷少">
+          <summary>那几条退群、撤房管的说法，能确认吗？</summary>
+          <p><a href="https://v.douyu.com/show/ZB5Kv9OYYXqMa93x?t=5243" target="_blank" rel="noopener noreferrer">冷少的原场</a>和<a href="https://www.bilibili.com/video/BV1EV2LzkE5c/?t=209" target="_blank" rel="noopener noreferrer">连麦剪辑</a>能听见大家议论群人数变化，游戏画面里看不到谁离开。<a href="https://bbs.nga.cn/read.php?tid=48181692" target="_blank" rel="noopener noreferrer">下午的帖子</a>又有别的说法。</p>
+          <p><a href="https://yuba.douyu.com/feed/3249644987901569948" target="_blank" rel="noopener noreferrer">鱼吧的房管传闻</a>缺少事前事后两份名单。直播间房管、鱼吧管理员、群成员也得分开看。公开记录里没见到最后那个问题的正文，没法确认两人是否私聊、和好。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="gems" data-nav="金句和梗">
+    <div class="wrap">
+      <div class="sectionTitle"><svg aria-hidden="true"><use href="#st-pad"/></svg><div><span class="eyebrow">番外　·　12 月 25 日至 27 日</span><h2>金句和梗，从群里传到直播间</h2></div></div>
+      <div class="stories">
+        <article id="normal" data-index="阿雅 查理斯 正常 一起玩">
+          <small>25 日 22:50　·　群聊</small>
+          <h3>先正常了再玩，还是玩了就正常？</h3>
+          <p>阿雅让查理斯先恢复正常。十二秒后，他把先后顺序倒了过来。</p>
+          <div class="thread">
+            <div id="q3826" class="utter aya" data-index="群聊 阿雅 #3826"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-25T22:50:59+08:00">22:50:59</time> <a href="#q3826">#3826</a></div><div class="words"><span>你正常点拉黑要解除了我说过很多遍了</span></div></div></div>
+            <div id="q3831" class="utter cha" data-index="群聊 查理斯 #3831"><i class="face" aria-hidden="true"></i><div><div class="by">查理斯 <time datetime="2026-12-25T22:51:11+08:00">22:51:11</time> <a href="#q3831">#3831</a></div><div class="words"><span>跟你玩我就正常了</span></div></div></div>
+          </div>
+          <a href="christmas-night.html#last-word" data-icon="right">看上篇这段对话</a>
+        </article>
+        <article id="points" data-index="尊严兑换论 尊严点数 查理斯 旺仔 海肠捞饭">
+          <small>26 日 19:14　·　查理斯直播间</small>
+          <h3>尊严攒够了，能换什么？</h3>
+          <p>查理斯把尊严比作点数，问观众攒起来能换什么。第一个回答还很认真。再过一秒，菜单来了。</p>
+          <ul class="quickLines">
+            <li><time>19:14:25</time>能兑换别人对你的尊重</li>
+            <li><time>19:14:26</time>兑换旺仔牛奶</li>
+            <li><time>19:14:39</time>兑换海肠捞饭</li>
+          </ul>
+          <p>正好是上篇里那桌人争了一晚上的两样东西。</p>
+          <a href="https://v.douyu.com/show/wLjGvLAxq0p7mO90?t=3590" target="_blank" rel="noopener noreferrer" data-icon="play">斗鱼第二卷 · 听他提问，接着看原笺</a>
+        </article>
+        <article id="refresh" data-index="NGA 沟通不了 无法沟通 敲字">
+          <small>27 日 00:02　·　群里和论坛</small>
+          <h3>当事人嫌说不通，看客嫌打字慢</h3>
+          <div class="thread">
+            <div id="q4502" class="utter aya" data-index="群聊 阿雅 #4502"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:02:16+08:00">00:02:16</time> <a href="#q4502">#4502</a></div><div class="words"><span>沟通不了</span></div></div></div>
+            <div id="q4503" class="utter aya" data-index="群聊 阿雅 #4503"><i class="face" aria-hidden="true"></i><div><div class="by">阿雅 <time datetime="2026-12-27T00:02:19+08:00">00:02:19</time> <a href="#q4503">#4503</a></div><div class="words"><span>无法沟通</span></div></div></div>
+          </div>
+          <p>同一分钟，NGA 的第 44 楼在等更新。</p>
+          <blockquote>很急很急，他们怎么敲字这么慢</blockquote>
+          <a href="https://bbs.nga.cn/read.php?tid=48179104&page=3#l44" target="_blank" rel="noopener noreferrer" data-icon="jump">看原帖</a>
+        </article>
+        <article id="fifteen" data-index="最后一个问题 等了15分钟 老蔡">
+          <small>27 日 00:31　·　老菜直播间</small>
+          <h3>“15分钟没更新了”，差几秒？</h3>
+          <p>查理斯 00:16:42 说“不太方便群里说”。老菜房里，00:31:29 飘过一条原笺。</p>
+          <blockquote>奶哥你能帮我去问问查理斯，他最后一个问题到底是什么吗，15分钟没更新了，好急</blockquote>
+          <p>实际等了 <strong>14 分 47 秒</strong>。又过了 54 秒，阿雅回了一条。<a href="#q4541">回的是群友。</a></p>
+          <a href="https://v.douyu.com/show/Kp1QM83AAap7k4bj?t=5228" target="_blank" rel="noopener noreferrer" data-icon="play">回放 01:27:08 起</a>
+        </article>
+        <article id="earn" data-index="赚钱给谁 直播意义 TI8 冠军 阿紫 猪哥">
+          <small>26 日深夜到 27 日下午　·　群聊与观众</small>
+          <h3>“赚钱给谁”，第二天免费念了回来</h3>
+          <p>前一晚，查理斯问过阿雅两句话。</p>
+          <p class="quotation"><a href="#q4431">“你告诉我直播的意义是什么”</a><br><a href="#q4432">“赚钱吗 赚钱给谁 ”</a></p>
+          <p>第二天，观众让他在 TI8 冠军和阿雅之间二选一。公屏上有人选冠军，有人选“阿紫”，也就是阿雅。两条原笺只差一毫秒。</p>
+          <ul class="quickLines">
+            <li><time>17:08:54.670</time>那还是冠军吧</li>
+            <li><time>17:08:54.671</time>阿紫</li>
+            <li><time>17:09:20</time>肯定紫阿 TI8赚再多钱给谁？</li>
+          </ul>
+          <p>到 17:14，系统念起“猪哥直播意义是 赚钱吗？赚钱给谁？”。这条报的还是免费。</p>
+          <div class="links"><a href="https://www.bilibili.com/video/BV1aU2jzqEWR/?p=1&t=388" target="_blank" rel="noopener noreferrer" data-icon="play">听选择题</a><a href="https://www.bilibili.com/video/BV1aU2jzqEWR/?p=2&t=138" target="_blank" rel="noopener noreferrer" data-icon="play">听免费播报</a></div>
+        </article>
+        <article id="hidechat" data-index="查理斯 折叠 免打扰 群聊">
+          <small>27 日 17:47 前后　·　查理斯本人</small>
+          <h3>从反问到改口，片里只隔了二十多秒</h3>
+          <p>观众提到聊天可以折叠。猪哥先反问了一句，过了一会儿又自己接上了。</p>
+          <blockquote>折叠不是只有群聊能折叠吗</blockquote>
+          <blockquote>啊，还真能折叠</blockquote>
+          <p>他确认了可以折叠聊天。至于阿雅用没用过，光听这两句可猜不出来。</p>
+          <div class="links"><a href="https://www.bilibili.com/video/BV1yx2jzpE8a/?t=45" target="_blank" rel="noopener noreferrer" data-icon="play">片中 00:46 反问</a><a href="https://www.bilibili.com/video/BV1yx2jzpE8a/?t=68" target="_blank" rel="noopener noreferrer" data-icon="play">01:09 改口</a></div>
+        </article>
+      </div>
+      <div class="more">
+        <h3>还有几个现场</h3>
+        <details class="bonus" id="four">
+          <summary>四格漫画 · 一位观众演了四个查理斯</summary>
+      <div class="duo">
+        <figure class="art"><a href="./素材/圣诞夜下篇/四个我.webp?v=48c3ebcd64ca" target="_blank" rel="noopener" aria-label="四个我，看原图"><img src="./素材/圣诞夜下篇/四个我.webp?v=48c3ebcd64ca" width="1254" height="1254" alt="猪哥抱臂、握住手柄、转过身去，又悄悄拿起了手机" loading="lazy"><span data-icon="expand">看原图</span></a></figure>
+        <div>
+          <p>第 147 条的作者没请嘉宾，自己一人包办了四个角色。鱼吧管这段叫“四重人格”。照着来信的意思，给四格漫画配上台词。</p>
+          <ol class="roles" id="roles" data-index="四重人格 查理斯 SC147 观众改编">
+            <li>反正我又无所谓。</li><li>我就想跟她玩游戏。</li>
+            <li>我又不想跟她玩。</li><li>可我忍不住找她。</li>
+          </ol>
+          <p class="aside">从左到右读。台词据观众戏仿改写。</p>
+          <div class="links"><a href="#sc-147" data-icon="jump">第 147 条</a><a href="https://yuba.douyu.com/feed/3249073889279581346" target="_blank" rel="noopener noreferrer" data-icon="play">鱼吧切片</a></div>
+        </div>
+      </div>
+        </details>
+        <details class="bonus" id="milk">
+          <summary>旺仔 · 猪哥喝到了，前面那一口是谁喝的？</summary>
+      <div class="duo">
+        <div>
+          <p>十月下旬，麻将赛后一伙人去 KTV，桌上有阿雅的旺仔。圣诞夜她说有三个人抢，右手说自己没抢过。大家追着问了一晚上，连谁坐哪边都画出来了。</p>
+          <p>26 日，查理斯把问题抛了回来。换成你，喜欢的人喝过的牛奶，真不想喝？</p>
+          <details class="guess" id="unwilling" data-index="不想 原笺 211 牛奶">
+            <summary>揭开 19:09 那一分钟的回答</summary>
+            <strong>不想</strong>
+            <p>他觉得大家嘴上这么讲，是因为知道这么做不好。这一分钟，查理斯房里只写这两个字的原笺，偷偷看收录了 <b>211 条</b>，斗鱼回放留有 142 条。两份记录有重合。</p>
+            <a href="https://v.douyu.com/show/wLjGvLAxq0p7mO90?t=3295" target="_blank" rel="noopener noreferrer" data-icon="play">听他拿牛奶举例</a>
+          </details>
+        </div>
+        <figure class="art"><a href="./素材/圣诞夜下篇/牛奶.webp?v=f54d04457e2a" target="_blank" rel="noopener" aria-label="牛奶，看原图"><img src="./素材/圣诞夜下篇/牛奶.webp?v=f54d04457e2a" width="1536" height="1024" alt="猪哥弯腰用放大镜检查一罐开过的旺仔" loading="lazy"><span data-icon="expand">看原图</span></a></figure>
+      </div>
+      <article class="board" id="seats" data-index="右手 老菜 老蔡 白仔 鲷哥 超哥 座位图 喝奶顺序">
+        <div>
+          <div class="seatOpts" role="group" aria-label="切换包厢座位"><button>换桌前</button><button>换桌后</button></div>
+          <div class="tables">
+            <div><small>左边双人位</small><b><span>阿雅</span> <span>查理斯</span></b><span>右手 白仔</span></div>
+            <div><small>中间</small><b>超哥 鲷哥</b><span>一位朋友</span></div>
+            <div><small>右边双人位</small><b>老菜</b><span>一人躺满</span></div>
+          </div>
+          <div class="tables" hidden>
+            <div><small>左桌</small><b><span>阿雅</span> <span>查理斯</span></b><span>右手 <span>小叮当</span> 吴总</span></div>
+            <div><small>右桌</small><b>鲷哥　超哥</b><span>朋友　老菜</span></div>
+          </div>
+          <p class="aside" id="seatNote" aria-live="polite">面向大屏看。右手记得喝奶在换桌以前。这里只画相对位置。</p>
+          <a href="christmas-night.html#blackboard" data-icon="right">回上篇逐个认座</a>
+        </div>
+        <div>
+          <h3>他说自己喝到了，前面那位呢？</h3>
+          <div class="order"><span>阿雅</span><i data-icon="right"></i><b>谁？</b><i data-icon="right"></i><span>查理斯</span></div>
+          <p>按查理斯这次的讲法，他喝到了阿雅喝过的牛奶，但中间还有人先喝了一口。他顺嘴拿老菜开玩笑，等人家真问是不是老菜，他又说记得有人喝过，具体谁喝的，不知道。</p>
+          <p>右手记得查理斯喝了。老菜自己连喝没喝都记不清。座位能换，问号先留着。</p>
+          <div class="links"><a href="https://v.douyu.com/show/wLjGvLAxq0p7mO90?t=3630" target="_blank" rel="noopener noreferrer" data-icon="play">查理斯自述</a><a href="https://www.bilibili.com/video/BV1YeS7z2Edh/?t=48" target="_blank" rel="noopener noreferrer" data-icon="play">听完追问</a><a href="https://www.bilibili.com/video/BV1tvS3zQE4b/?t=40" target="_blank" rel="noopener noreferrer" data-icon="play">老菜的回忆</a></div>
+        </div>
+      </article>
+        </details>
+        <details class="bonus" id="songlist">
+          <summary>隔壁直播间 · 给猪哥点歌，替他猜最后一问</summary>
+      <article id="radio" class="radio pine" data-index="点歌 眼哥 Sylar 刘嘉俊 00:08 白日梦醒 回到过去">
+        <figure class="art"><a href="./素材/圣诞夜下篇/点歌.webp?v=4aad0ef99074" target="_blank" rel="noopener" aria-label="点歌，看原图"><img src="./素材/圣诞夜下篇/点歌.webp?v=4aad0ef99074" width="1774" height="887" alt="雪夜里，音符从收音机飞过一扇扇亮着的窗户" loading="lazy"><span data-icon="expand">看原图</span></a></figure>
+        <div>
+          <span class="eyebrow">同一夜，换到眼哥 Sylar 的直播间</span>
+          <h3>刚说回不去，那边就有人点歌</h3>
+          <p>前一晚七点多，就有观众在这儿给猪哥点歌。等他说完“回不到的过去”，过了 44 秒，下一张点歌单来了。</p>
+          <ol class="playlist">
+            <li><time>00:08:36</time><b>《白日梦醒》</b><span>希望猪哥早点醒过来</span></li>
+            <li><time>00:09:22</time><b>《对不起我爱你》</b><span>点歌的人还特意带上专辑名《一夜长大》</span></li>
+            <li><time>00:10:10</time><b>《爱情怎么了吗》</b><span>给猪哥祈福</span></li>
+          </ol>
+          <p class="aside">按 Sylar 房语音弹幕的记录时间排列，只记点歌。有没有放，另当别论。</p>
+        </div>
+      </article>
+          <div class="skinny">
+          <p id="reverse" data-index="眼哥 Sylar 反方向的钟">00:16:18，眼哥房里又有人点歌。“眼哥，有回到过去了，还需要点一手反方向的钟，让猪哥逆转未来”</p>
+            <p>等查理斯说要私下问，观众先替他拟了几道题。</p>
+          <div class="relay" id="guesses" data-index="最后一个问题 老菜 老蔡 旺仔 IMBA NGA">
+            <small>00:19:05　老菜房 · 斗鱼回放原笺</small>
+            <p><a href="https://v.douyu.com/show/Kp1QM83AAap7k4bj?t=4490" target="_blank" rel="noopener noreferrer">“查理斯最后的问题：旺仔牛奶到底是谁喝的？”</a></p>
+            <small>00:26　NGA · 相邻两楼节选</small>
+            <p><a href="https://bbs.nga.cn/read.php?tid=48179356#l6" target="_blank" rel="noopener noreferrer">“下次聚会还有旺仔牛奶嘛”</a><br><a href="https://bbs.nga.cn/read.php?tid=48179356#l7" target="_blank" rel="noopener noreferrer">“能不能再打把imba”</a></p>
+          </div>
+        <p id="ant" data-index="老陈 最后一个问题 蚂蚁 暗灭 电锤">00:56:24，老陈直播间的语音弹幕终于把刀区拉回了 DOTA。</p>
+        <blockquote>奶哥，别搞情情爱爱的好了，能帮我雕哥问一下查理斯最后一个问题，蚂蚁是出电锤还是暗灭。</blockquote>
+        <p>到<a href="https://www.bilibili.com/video/BV1ZJ27zLEY4/" target="_blank" rel="noopener noreferrer">凌晨三点多的右手直播间</a>，还有人惦记以后能不能再组一局。</p>
+          </div>
+        </details>
+        <details class="bonus" id="crowd">
+          <summary>决赛现场 · 那六个字怎么上了观众席？</summary>
+      <div class="duo">
+        <div>
+          <h3>公屏替他写了另一行标题</h3>
+          <p>26 日这四个小时的直播里，收录的原笺里，还没见过单独发这六个字的。22:36:42，阿雅贴图。22:49:56，在查理斯房间，第一次找到了同样顺序的六个字。</p>
+          <div class="counts" id="echo" data-index="我爱你 对不起 原笺 209 181 58">
+            <div><span>我爱你 对不起</span><b>209 条</b><small>181 个账号</small></div>
+            <div><span>对不起 我爱你</span><b>58 条</b><small>55 个账号</small></div>
+          </div>
+          <p class="aside">27 日开播到 17:08:01，偷偷看共收录 5,423 条普通原笺。只留汉字、英文字母和数字，整条同文才计入。两种写法的账号可能重合。</p>
+          <div class="links"><a href="https://www.bilibili.com/video/BV1u92jzPEzz/?t=3" target="_blank" rel="noopener noreferrer" data-icon="play">看开播画面</a><a href="https://bbs.nga.cn/read.php?tid=48181997" target="_blank" rel="noopener noreferrer" data-icon="jump">同一刻的截图</a></div>
+        </div>
+        <div class="signStory" id="sign" data-index="决赛 举牌 主场 观众席 旺仔">
+          <div class="placard" aria-label="观众举牌文字示意">我爱你<br>对不起</div>
+          <p>连决赛的观众席都举起了牌子。镜头拉近，两行字，跟中午那张截图一个顺序。再往后，有人把手机举起来，屏幕里是猪哥抱着旺仔罐。</p>
+          <div class="links"><a href="https://www.bilibili.com/video/BV1Gm2jzMEBV/?t=35" target="_blank" rel="noopener noreferrer" data-icon="play">片中 00:35 看举牌</a><a href="https://www.bilibili.com/video/BV1Gm2jzMEBV/?t=58" target="_blank" rel="noopener noreferrer" data-icon="play">00:58 看手机</a></div>
+        </div>
+      </div>
+        <details class="fold" id="daytwo" data-index="27 日 解说 毛哥 高能弹幕 99">
+          <summary>第二天的 SC 也没闲着，比赛和弹幕听哪个？</summary>
+          <p>17:10:34，有人说“你播多久我看多久！” 十六秒后有人追问最后一个问题。再过六秒，又催他“给我狠狠解说毛哥！” <a href="https://www.bilibili.com/video/BV1AT27zsExa/?t=98" target="_blank" rel="noopener noreferrer">这三条在同一段剪辑里都能听到。</a></p>
+          <p>17:29:18，又有人来信。“耶格尔解说音量轻一点，听不清兄弟们高能弹幕了”</p>
+          <p>17:42:54，第 62 条连包装都想好了。</p>
+          <blockquote>建议旺仔出个限定包装：“刀区吃瓜版”</blockquote>
+          <p class="aside">27 日 · 观众 SC</p>
+          <p>截至 18:10:04，偷偷看已收录 99 条语音弹幕。取样时直播还在继续。</p>
+        </details>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="sc" data-nav="SC 大赏" class="sand">
+    <div class="wrap">
+      <div class="sectionTitle"><svg aria-hidden="true"><use href="#st-fire"/></svg><div><span class="eyebrow">附录　·　26 日 · 语音弹幕记录 16:17 至 20:07</span><h2>那场直播的 246 条 SC</h2></div></div>
+      <p>观众写下留言，系统排队念给全场听。这些语音弹幕，大家叫它 SC。想听查理斯本人的回答，可以回到<a href="#alone">下午那场直播</a>。</p>
+      <details class="bonus" id="awards">
+        <summary>高能弹幕大赏 · 看观众怎么接梗</summary>
+      <div id="scShow"></div>
+      </details>
+      <details class="bonus" id="archive">
+        <summary>查全部 246 条 · 按编号、时间或内容翻找</summary>
+      <div id="scArchive"></div>
+      </details>
+      <details class="bonus" id="chart">
+        <summary>分时图 · 什么时候公屏最热闹？</summary>
+      <div class="tally" id="wave" data-index="原笺 热度 高峰 分时">
+        <div><h3>头四十多分钟，来了大半场的信</h3><p>按整点分段，点一列就能翻到那时的第一条。曲线画的是每分钟的普通原笺条数。最热闹的一分钟在 17:31。</p></div>
+        <div id="bars" aria-label="每个时段的 SC 条数"></div>
+        <div id="spark" aria-label="普通公屏逐分钟条数"></div>
+        <p class="minute" id="minute"></p>
+      </div>
+      </details>
+      <details class="bonus" id="delayed">
+        <summary>第 211 条 · 一封迟到 99 分钟的来信</summary>
+      <article id="delay" class="rail pine" data-index="迟到 慢了 99 分钟">
+        <div class="railText">
+          <span class="eyebrow">第 211 条　·　500 鱼翅</span>
+          <h2>这封信在路上走了<em>约 99 分钟</em></h2>
+          <p>有位观众把三个字母排成 abc、bca、cab，兜了一圈，问猪哥打 DOTA 是不是出错了装备。偷偷看记下这条信时，查理斯还在解释自己为什么管起了阿雅出去聚会的事。等到音箱里响起这三组字母，他连旺仔都讲完了。</p>
+        </div>
+        <figure class="art"><a href="./素材/圣诞夜下篇/慢信.webp?v=d61f42f73027" target="_blank" rel="noopener" aria-label="慢信，看原图"><img src="./素材/圣诞夜下篇/慢信.webp?v=d61f42f73027" width="1774" height="887" alt="一列满载信封的夜班火车正沿着雪山驶向留声机" loading="lazy"><span data-icon="expand">看原图</span></a></figure>
+        <div class="railBody">
+          <div class="railEnds"><a href="#sc-211" data-icon="jump">17:36:40<small>偷偷看记下这条 SC</small></a><a href="https://v.douyu.com/show/wLjGvLAxq0p7mO90?t=3699" target="_blank" rel="noopener noreferrer" data-icon="play">约 19:15:46<small>斗鱼第二卷 01:01:39</small></a></div>
+          <div class="ride">
+            <div class="postLine"><span>信</span></div>
+            <div class="journeyTime" aria-live="polite"></div>
+            <div class="lineStops" role="group" aria-label="看看等播报时聊到了哪儿">
+              <button>17:36</button><button>17:51</button><button>18:12</button><button>18:32</button><button>19:09</button><button>19:15</button>
+            </div>
+          </div>
+          <div class="stops" aria-live="polite">
+            <p id="stop1" data-index="17:36 查理斯">他刚谈到，自己可能管得太多。观众这时写下了那道排列题。<a href="https://v.douyu.com/show/NVm0WKANzGD7JeBP?t=4874" target="_blank" rel="noopener noreferrer" data-icon="play">听前文</a></p>
+            <p id="stop2" data-index="17:51 查理斯">问到阿雅有没有吊着自己，他觉得没有。接着他说，让他难受的是两个人又没彻底断开。<a href="https://v.douyu.com/show/NVm0WKANzGD7JeBP?t=5860" target="_blank" rel="noopener noreferrer" data-icon="play">听他的说法</a></p>
+            <p id="stop3" data-index="18:12 查理斯">说起以后还一起玩吗，他把平常约游戏和大家一起参加活动分开了。碰上集体活动，该怎么玩还怎么玩。</p>
+            <p id="stop4" data-index="18:32 查理斯">又说回打点滴那回。他想玩 IMBA，阿雅让他休息。他说，直接告诉他不想玩，反倒好受些。<a href="https://www.bilibili.com/video/BV1rES7zoEuy/?t=228" target="_blank" rel="noopener noreferrer" data-icon="play">听他讲邀请</a></p>
+            <p id="stop5" data-index="19:09 查理斯">轮到他考观众了。喜欢的人喝剩下的牛奶，你们就真不想喝？接下来又聊到尊严能换什么。<a href="#milk" data-icon="down">看公屏怎么答</a></p>
+            <p id="stop6" data-index="19:15 abc bca cab">女声终于把三组字母念了出来，末了还配了一套蝴蝶、大炮、强袭，让他上高地。<a href="https://www.bilibili.com/video/BV1u925zxENS/?t=1098" target="_blank" rel="noopener noreferrer" data-icon="play">对照 B 站剪辑</a></p>
+          </div>
+          <p class="aside">点时间看沿途的话题。各段按先后等距排开，间隔长短看时钟。上方两端分记入表和回放出声，沿途时间取约数。这一条隔了约 99 分钟，别的信要逐条听。</p>
+        </div>
+      </article>
+      </details>
+      <details class="fold" id="listen" data-index="查理斯 门槛 500 130 免费 播报 女声">
+        <summary>门槛调到 500，怎么还听见 130？</summary>
+        <p>17:26 左右，他提到门槛和没保存。公屏开始刷 500。到 17:27 前已有 204 条，此后 42 条里还有 26 条原价低于 500。单看一个时间点，没法判断设置何时生效。</p>
+        <p><a href="#sc-206">第 206 条</a>恰好能看清另一层区别。原价 500，页面显示 130，合成女声也念的 130。前面的第 3、4 条，原价同为 100，一条报免费，一条报 100。</p>
+        <p>再听<a href="https://v.douyu.com/show/NVm0WKANzGD7JeBP?t=2544" target="_blank" rel="noopener noreferrer">劝他冷处理那条</a>。自动转写把后半句记到了查理斯头上，原声里仍然是系统在念。看切片时，先认准说话的人。</p>
+        <div class="links"><a href="https://v.douyu.com/show/NVm0WKANzGD7JeBP?t=4305" target="_blank" rel="noopener noreferrer" data-icon="play">谈门槛</a><a href="https://v.douyu.com/show/NVm0WKANzGD7JeBP?t=4435" target="_blank" rel="noopener noreferrer" data-icon="play">听 130</a><a href="https://bbs.nga.cn/read.php?tid=48177458#l11" target="_blank" rel="noopener noreferrer" data-icon="jump">当时的讨论</a></div>
+      </details>
+    </div>
+  </section>
+  <section id="sources" data-nav="出处">
+    <div class="wrap">
+      <div class="sectionTitle"><svg aria-hidden="true"><use href="#st-files"/></svg><div><span class="eyebrow">附记　·　2026 年 12 月 26 至 27 日 · 北京时间</span><h2>回到原来的那一刻</h2></div></div>
+      <div class="sourceGrid">
+        <div><h3>群聊和转发</h3><p>在<a href="https://dotabkm.com/#chat" target="_blank" rel="noopener noreferrer">公开整理站</a>输入带井号的编号。上篇收录到 26 日 16:13:28，此后新增 176 条，阿雅 112 条，查理斯 64 条。末条 #4553 在 27 日 00:34:50。23 张图和 3 份转发都在这 176 条里。转发中相同的 3 项只读一次，共 265 项。</p><p>27 日 18:10 再查，公开整理站尚无更新。本篇节选群聊，保留原话里的错字和空格。图中另有旧时间，不能用发图时刻给旧话定日期。插画为 AI 创作，举牌为文字示意。</p></div>
+        <div><h3>26 日的四小时直播</h3><p>斗鱼<a href="https://v.douyu.com/show/NVm0WKANzGD7JeBP" target="_blank" rel="noopener noreferrer">第一卷</a>、<a href="https://v.douyu.com/show/wLjGvLAxq0p7mO90" target="_blank" rel="noopener noreferrer">第二卷</a>共收录 189,101 条原笺，最后一条在 20:14:08，离下播差约三分钟。<a href="https://www.bilibili.com/video/BV18rSJzSEff/?p=5" target="_blank" rel="noopener noreferrer">末段另有录播</a>。回放进度每卷从头起算，链接会提前几秒，留出听前文的时间。</p><p>直播部分据录音和转写概述。系统播报、主播和赛事解说有时叠在一起。另看<a href="https://sina.cn/news/detail/5380425084308583.html" target="_blank" rel="noopener noreferrer">微博转卡</a>、<a href="https://yuba.douyu.com/feed/3249066421581356112" target="_blank" rel="noopener noreferrer">鱼吧接梗</a>。</p></div>
+        <div><h3>自己翻到那条 SC</h3><p>进<a href="https://www.nuonuop.top/chatmsg" target="_blank" rel="noopener noreferrer">偷偷看</a>，选「语音弹幕」，日期选 2026-12-26，点「查看语音弹幕」，找 Chalice。按入表先后给 200 个账号的 246 条来信编号。免费也算一条。卡片价格不能用来算主播收入。</p><p>分时图和同文统计用偷偷看，26 日开播期间有 228,782 条普通原笺。全天能翻到的比页面总数少 16 条，原因未明。两处公屏记录有重叠，不相加。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="christmas-night.html" data-lead="left">上篇 · 圣诞夜</a>
+    <a href="topics.html">回专题目录</a>
+    <a href="#top" data-icon="up">回到开头</a>
+  </div>
+</footer>
+<dialog id="outline" aria-labelledby="outlineTitle">
+  <div class="dlgHead"><h2 id="outlineTitle">篇内目录</h2><button data-close>关闭</button></div>
+  <div class="scrollBody"><div id="chapters"></div><a class="prev" href="christmas-night.html" data-lead="left">上篇 · 圣诞夜吵了什么？</a></div>
+</dialog>
+<dialog id="finder" aria-labelledby="searchTitle">
+  <div class="dlgHead"><h2 id="searchTitle">搜索下篇</h2><button data-close>关闭</button></div>
+  <div class="input"><input type="search" id="term" aria-label="搜下篇" placeholder="人名、时间、SC 或群聊编号" maxlength="100" autocomplete="off"><button id="clear">清空</button></div>
+  <div id="matches" role="status"></div>
+  <div id="results" class="scrollBody"></div>
+</dialog>
+<script src="./脚本/合卷-10.js?v=9f1f8dbcbd6c"></script>
+</body>
+</html>
