@@ -1512,7 +1512,7 @@ function photograph(id) {
       <div id="familyPhotos" hidden>
         <figure aria-live="polite">
           <div class="familyPrint">
-            <div class="groupFrame"><button class="ensemble" aria-pressed="false" aria-label="放大合影"><img loading="lazy" alt=""></button></div>
+            <div class="groupFrame"><button class="ensemble" aria-pressed="false" aria-label="放大合影"></button></div>
             <span aria-hidden="true">放大</span>
           </div>
           <figcaption></figcaption>
@@ -1528,17 +1528,40 @@ function photograph(id) {
   const prints = album.querySelector('.familyPrints');
   const frame = album.querySelector('.groupFrame');
   const zoom = frame.querySelector('button');
-  const image = zoom.querySelector('img');
-  image.onload = () => image.classList.add('ready');
   const positions = { pairs: 0, history: 0 };
   let photos, picks, current;
   function magnify(on) {
-    if (on) image.src = original.href;
+    if (on) zoom.querySelector('img').src = original.href;
     zoom.setAttribute('aria-pressed', on);
     zoom.setAttribute('aria-label', on ? '还原合影' : '放大合影');
     album.querySelector('.familyPrint span').textContent = on ? '还原' : '放大';
     frame.scrollLeft = on ? (frame.scrollWidth - frame.clientWidth) / 2 : 0;
     frame.scrollTop = on ? (frame.scrollHeight - frame.clientHeight) / 2 : 0;
+  }
+  function showPrint(photo) {
+    // 直接在旧图上换 src 时，慢网会把上一对门人留在新题签上。先复用选片栏的小图。
+    const image = new Image();
+    const small = photo.mini ? picks[current].querySelector('img').src : '';
+    const preview = jmAsset(photo.preview || photo.file);
+    if (small) {
+      image.style.aspectRatio = 'auto 3 / 2';
+      image.style.background = `center / contain no-repeat url("${small}")`;
+      image.style.color = 'transparent';
+    }
+    image.alt = photo.alt;
+    image.onload = () => {
+      image.style.background = '';
+      image.style.color = '';
+      image.classList.add('ready');
+    };
+    image.onerror = () => {
+      if (!image.isConnected) return;
+      if (photo.preview && image.src === original.href) image.src = preview;
+      else if (small && image.src !== small) image.src = small;
+      else image.style.color = '';
+    };
+    image.src = preview;
+    zoom.replaceChildren(image);
   }
   function showPhoto(index) {
     current = (index + photos.length) % photos.length;
@@ -1547,9 +1570,7 @@ function photograph(id) {
     original.href = jmAsset(photo.file);
     original.textContent = '看原图 ↗';
     original.setAttribute('aria-label', '看原图 · ' + photo.title);
-    image.classList.remove('ready');
-    image.src = jmAsset(photo.preview || photo.file);
-    image.alt = photo.alt;
+    showPrint(photo);
     const caption = album.querySelector('figcaption');
     caption.textContent = photo.note;
     if (photo.story) {
