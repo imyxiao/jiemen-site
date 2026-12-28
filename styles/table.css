@@ -163,9 +163,12 @@ article figcaption a:hover { color:var(--accent);text-decoration:underline }
 .bang { display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:clamp(1.8rem,4vw,3rem);transform:rotate(-4deg);margin:1em 0 }
 .marks { transform:scaleX(-1);stroke:none }
 .marks:last-child { transform:none }
-.rline { grid-template-columns:auto auto 1fr }
+.rline { grid-template-columns:auto minmax(0, 1fr) auto }
+.rline time { grid-column:3;grid-row:1;font:var(--ink-meta);color:var(--ink-muted);font-variant-numeric:tabular-nums }
+.rline strong { grid-column:1;grid-row:1;font:var(--ink-byline);color:var(--ink-jade) }
+.rline div { font:var(--ink-original);white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty }
 .line,.cell { grid-template-columns:auto 1fr }
-.rline time,.line time,.cell time { color:var(--accent);font-weight:650 }
+.line time,.cell time { color:var(--accent);font-weight:650 }
 .logbook h3,.sliptop strong,.receipt h3 { font:800 1.56rem var(--serif) }
 .sliptop,.logbook>small { padding-bottom:15px;border-bottom:2px dashed var(--line);margin-bottom:20px }
 .logbook>small,.legend { display:block }
@@ -346,7 +349,8 @@ mark { color:var(--ink);background:#ffdd83 }
   .speak>div>div { padding:10px 12px }
   .frame svg { width:24px;height:24px;top:5px;right:5px }
   .rline,.line,.cell { gap:0 10px;line-height:1.7 }
-  .rline { grid-template-columns:auto 1fr }
+  .rline { grid-template-columns:1fr auto }
+  .rline time { grid-column:2 }
   .rline div { grid-column:1/-1 }
   .line { grid-template-columns:1fr }
   .sliptop { flex-wrap:wrap;gap:4px 10px }

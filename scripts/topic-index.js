@@ -36,7 +36,7 @@ const JMTopics = (() => {
     {
       id: 'snow', file: 'christmas-night.html',
       title: '为什么吵了 3 个半小时？', people: '阿雅和查理斯 · 圣诞夜上篇',
-      cover: 'assets/christmas/平安夜的空位.webp',
+      cover: 'assets/christmas/平安夜的空位.webp', mini: 'previews/topics/snow.webp',
       period: '2026 年 12 月 25–26 日', updated: '2026-12-28', companion: ['snowAfter', '接着读下篇'],
       lead: '阿雅愿意让座，查理斯却问「我要你位置有啥用」。从一个空位，怎么吵到了十月的那杯旺仔？',
       words: '查猪 chalice Midori 圣诞夜 圣诞特辑 平安夜 钻粉群 旺仔牛奶 奶哥 海肠捞饭 郑翔 Zard Ori 男大 鲷哥 右手 老菜 超哥 阿雅与查理斯 阿雅和查理斯为什么吵了3个半小时 26日后续',
@@ -51,7 +51,7 @@ const JMTopics = (() => {
     {
       id: 'snowAfter', file: 'christmas-after.html',
       title: '我爱你，对不起', people: '阿雅和查理斯 · 圣诞夜下篇',
-      cover: 'assets/christmas-after/开播.webp', thumb: 'assets/christmas-after/开播小.webp',
+      cover: 'assets/christmas-after/开播.webp', thumb: 'assets/christmas-after/开播小.webp', mini: 'previews/topics/snow-after.webp',
       period: '2026 年 12 月 26–28 日', updated: '2026-12-28', companion: ['snow', '从上篇读起'],
       lead: '凌晨，阿雅解除了拉黑。中午，查理斯发来一张旺仔的图，十分钟后又跟了一句“我爱你 对不起”。28 日凌晨，阿雅开了播。还能一起玩吗？两个人都提到了一口锅。',
       words: '查猪 猪哥 Chalice Midori 阿雅与查理斯 圣诞夜下篇我爱你对不起 圣诞夜后续 27日后续',
@@ -138,9 +138,9 @@ const JMTopics = (() => {
     const version = window.JM_ASSETS?.[path];
     return version ? path + '?v=' + version : path;
   }
-  function cards(entries) {
+  function cards(entries, picture = img => img) {
     return entries.map(t => `<a class="jmIssue ${t.id}Issue" href="${esc(url(t.file))}">
-      <img loading="lazy" src="${esc(url(t.mini || t.thumb || t.cover))}" width="120" height="80" alt="">
+      ${picture(`<img loading="lazy" src="${esc(url(t.mini || t.thumb || t.cover))}" width="120" height="80" alt="">`)}
       <span><small>${esc(t.people)}</small><b>${esc(t.title)}</b></span>
       <em>读专题</em>${icon('arrow')}</a>`).join('');
   }

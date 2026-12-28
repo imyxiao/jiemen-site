@@ -4,6 +4,16 @@ function jmAsset(file) {
   const rev = window.JM_ASSETS?.[file];
   return rev ? file + '?v=' + rev : file;
 }
+// 直达卷页时 WebKit 可能为隐藏的懒加载图重新发请求。先留在模板里，回到对应目录才挂图。
+function jmHomeArt(img) {
+  return document.documentElement.classList.contains('jrOpening')
+    ? '<template data-home-art>' + img + '</template>' : img;
+}
+function jmShowHomeArt() {
+  if (document.documentElement.matches('.jrOpening, .jmUnderlay')) return;
+  const root = tab ? grid : $('#home');
+  for (const t of root.querySelectorAll('template[data-home-art]')) t.replaceWith(t.content);
+}
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const esc = (v) =>
@@ -304,18 +314,54 @@ function qmeta(q) {
     '<span class="meta">' +
     (q.type === '水友转引' ? '<i>水友转引</i>' : '') +
     esc(q.r) +
-    '<time>' +
-    esc(q.t.slice(5)) +
-    '</time>' +
+    inkTime(q.t, {short:true}) +
     '</span>'
   );
 }
-// 正文里单独摘引的原笺。连续多人的现场记录由 JMRead.proof 排列。
-function inkQuote(byline, room, time, text, className = '') {
-  return `<figure class="inkQuote${className ? ' ' + esc(className) : ''}">
-    <figcaption><b>${esc(byline)}</b> <span>${esc(room)}</span>
-      <time datetime="${esc(time.replace(' ', 'T'))}+08:00">${esc(time)}</time></figcaption>
-    <blockquote>${esc(text)}</blockquote></figure>`;
+// 单独成段且有原笺可对照的引语才另排。演义里的对白、赠礼记录仍按正文读。
+function inkCited(line, rows) {
+  const quote = /^「(.+)」$/.exec(line);
+  return !!quote && rows.some(q => !q.gift && !q.礼物 && (q.text ?? q.发言)?.includes(quote[1]));
+}
+// 连发只收起重复署名。换房、改名、跨日、间隔超过五分钟或引句另起一行。
+// 每四条重新署名，长段落翻屏也能认出说话人。检索命中时按原样展开。
+function inkLines(rows, render, source = row => row) {
+  let turns = 0, prev;
+  return rows.map(item => {
+    const row = source(item);
+    const follows = turns < 4 && row.uid != null && row.uid !== '' && row.uid === prev?.uid &&
+      row.byline === prev.byline && row.room === prev.room && row.rid === prev.rid &&
+      !row.key && !prev.key && !row.gift && !prev.gift &&
+      row.time.slice(0, 10) === prev.time.slice(0, 10) && row.time >= prev.time &&
+      Date.parse(row.time.replace(' ', 'T') + '+08:00') - Date.parse(prev.time.replace(' ', 'T') + '+08:00') <= 300000;
+    turns = follows ? turns + 1 : 1;
+    prev = row;
+    return render(item, follows);
+  }).join('');
+}
+function inkTime(time, {short = false, showDate = true, sameDay = false, context} = {}) {
+  const label = context && esc([...context, time].filter(Boolean).join(' · '));
+  const title = label ? ' aria-label="' + label + '" title="' + label + '"' :
+    (short || !showDate ? ' title="' + esc(time) + '"' : '');
+  const day = showDate ? '<span' + (sameDay ? ' class="jrSameDay"' : '') + '>' +
+    esc(time.slice(short ? 5 : 0, 11)) + '</span>' : '';
+  return '<time datetime="' + esc(time.replace(' ', 'T')) + '+08:00"' + title + '>' +
+    day + esc(time.slice(11)) + '</time>';
+}
+// 同游图以有序列表记时，其他摘录用独立引文。刑堂已在整组上方标明人名。
+function inkQuotes(rows, {className = '', timeline = false, short = timeline} = {}) {
+  const tag = timeline ? 'li' : 'figure', caption = timeline ? 'div' : 'figcaption';
+  return inkLines(rows, (q, follows) => {
+    const classes = ['inkQuote', className, q.key && 'jdKey', follows && 'inkNext'].filter(Boolean).join(' ');
+    return `<${tag} class="${esc(classes)}">
+      <${caption} class="inkHead"><span class="inkSource">${q.byline ? '<b>' + esc(q.byline) + '</b>' : ''}${q.key ? '<em>谜底</em>' : ''}<span>${esc(q.room)}</span></span>
+        ${inkTime(q.time, {short, context:follows && [q.byline, q.room]})}</${caption}>
+      ${q.gift ? '<strong class="jgGift">礼物记录　·　' + esc(q.gift) + '</strong>' :
+        '<blockquote>' + esc(q.text) + '</blockquote>'}</${tag}>`;
+  });
+}
+function inkQuote(byline, room, time, text, className) {
+  return inkQuotes([{byline, room, time, text}], {className});
 }
 function quoteSourceName(q) {
   return q.type === '水友转引' ? '水友转引' : '原笺';
@@ -696,7 +742,7 @@ function card(p) {
       '大长老<span class="secondPost">兼藏经阁主</span>'
     ) +
     '</div><div class="real">' +
-    face(p) +
+    jmHomeArt(face(p)) +
     '</div><div class="who">' +
     esc(p.title) +
     (titleNote(p) ? '<small>' + esc(titleNote(p)) + '</small>' : '') +
@@ -1134,7 +1180,7 @@ function story(s, full = false) {
     esc(s.title) +
     '</h2>' +
     s.text.split(/\n+/).map(line =>
-      '<p' + (/^「.*」$/.test(line) ? ' class="recordVoice"' : '') + '>' + esc(line) + '</p>'
+      '<p' + (inkCited(line, refs) ? ' class="recordVoice"' : '') + '>' + esc(line) + '</p>'
     ).join('') +
     JMRead.proof(refs, {className:'jrRecord', open:true}) + JMRead.continuation(key) + '</article>'
   );
@@ -1326,6 +1372,7 @@ function switchTab(n, scroll = true, section) {
   $('#part').textContent = parts[n];
   $('#partNote').textContent = summaries[n];
   document.body.dataset.page = n;
+  if (!n) jmShowHomeArt();
   filter = state[n].f;
   field.value = state[n].q;
   document.title = '杰门群英录 2.0 · ' + tabs[n];
@@ -1361,6 +1408,7 @@ function profileFold(name, count, content, cls = '') {
     '<small>' + esc(count) + '</small></summary>' + content + '</details>';
 }
 function companions(p) {
+  const photos = archive.companions.filter(item => item.uids.includes(String(p.uid)));
   const scenes = stories.filter((s) => s.parts.some((q) => q.p.i === p.i)),
     links = books.filter((b) => b.cast.includes(p.i));
   const peers = [
@@ -1369,11 +1417,17 @@ function companions(p) {
         ...scenes.flatMap((s) => s.parts.map((q) => q.p.i)),
         ...(p.i === 14 ? [16] : p.i === 16 ? [14] : []),
         ...vows.filter((v) => v.slice(2).includes(p.i)).flatMap((v) => v.slice(2)),
-        ...links.flatMap((b) => b.cast)
+        ...links.flatMap((b) => b.cast),
+        ...photos.flatMap(item => item.uids.map(uid => memberByUid(uid).i))
       ].filter((x) => x !== p.i)
     )
   ];
-  return peers.length ? profileFold('同门往来', peers.length + ' 人', tagGroup(peers), 'jmPeers') : '';
+  const cards = photos.map(item =>
+    `<button class="familyLink" data-read="photo-${item.id}">
+      <img loading="lazy" alt="" src="${esc(jmAsset('previews/companions/' + item.id + '-240.webp'))}">
+      <span><small>同门合影 · ${esc(photoNames(item))}</small>${esc(item.title)}</span>${icon('arrow')}
+    </button>`).join('');
+  return peers.length ? profileFold('同门往来', peers.length + ' 人', cards + tagGroup(peers), 'jmPeers') : '';
 }
 function life(p) {
   const lesson = lessonFor(p.i);
@@ -1407,7 +1461,13 @@ function life(p) {
       : '')
   );
 }
-function photograph() {
+function memberByUid(uid) {
+  return people.find(p => String(p.uid) === uid);
+}
+function photoNames(photo) {
+  return photo.uids.map(uid => memberByUid(uid).title).join('、');
+}
+function photograph(id) {
   focusId = -1;
   // 海报每排最多七人。屏幕按席次分组，同一组的续排接在原排后面。
   const groups = new Map();
@@ -1423,27 +1483,32 @@ function photograph() {
       ).join('')}</div>
     </section>`
   ).join('');
-  const photos = [
+  const albums = { pairs: archive.companions.map(item => ({
+    ...item, seats: photoNames(item), file: 'assets/companions/' + item.id + '.webp',
+    preview: 'previews/companions/' + item.id + '-920.webp', mini: 'previews/companions/' + item.id + '-240.webp'
+  })), history: [
     {
-      title: '冬夜新席', seats: '五人同框', file: '冬夜新席.webp', preview: '冬夜新席-小.webp',
+      id: 'winter', title: '冬夜新席', seats: '五人同框', file: 'assets/冬夜新席.webp', preview: 'assets/冬夜新席-小.webp',
       alt: '苏州哥、帅宝、苏少、隐灾、充电宝并坐山门',
       note: '苏少拨了三遍算盘。明明只添了四双筷子，怎么还得多备一碟鱼？'
     },
     {
-      title: '开山旧影', seats: '初代十七人', file: '合影.webp',
+      id: 'founders', title: '开山旧影', seats: '初代十七人', file: 'assets/合影.webp',
       alt: '杰哥手捧长卷，初代十七人在月下山巅合影',
       note: '十七人排好了座次。抬头一看，明月也在后排。'
     }
-  ];
+  ]};
+  const selected = Object.keys(albums).find(key => albums[key].some(photo => photo.id === id));
   const poster = jmAsset('杰门群英录_合影.png');
   openPane(
     `<div class="family">
       <div class="familyBar" role="group" aria-label="群像浏览">
         <button aria-pressed="true" aria-controls="familySeats">门人席次</button>
-        <button aria-pressed="false" aria-controls="familyPhotos">历次合影</button>
+        ${albums.pairs.length ? '<button data-album="pairs" aria-pressed="false" aria-controls="familyPhotos">同门合影</button>' : ''}
+        <button data-album="history" aria-pressed="false" aria-controls="familyPhotos">历次合影</button>
         <a href="${esc(poster)}" target="_blank" rel="noopener" aria-label="看原图 · 群像海报">群像海报 ↗</a>
       </div>
-      <div id="familySeats">${rows}</div>
+      <div id="familySeats"${selected ? ' hidden' : ''}>${rows}</div>
       <div id="familyPhotos" hidden>
         <figure aria-live="polite">
           <div class="familyPrint">
@@ -1452,47 +1517,59 @@ function photograph() {
           </div>
           <figcaption></figcaption>
         </figure>
-        <div class="familyPrints" role="group" aria-label="选一幅合影">
-          ${photos.map((photo, i) => `<button data-family-photo="${i}" aria-pressed="${i === 0}">
-            <img loading="lazy" src="${esc(jmAsset('assets/' + (photo.preview || photo.file)))}" alt="">
-            <span>${photo.title}<small>${photo.seats}</small></span>
-          </button>`).join('')}
-        </div>
+        <div class="familyPrints" role="group" aria-label="选一幅合影"></div>
       </div>
     </div>`,
-    '门人群像', false, 'photo'
+    '门人群像', false, selected ? 'photo-' + id : 'photo'
   );
   const bar = inner.querySelector('.familyBar');
   const original = bar.querySelector('a');
   const album = inner.querySelector('#familyPhotos');
-  const picks = [...album.querySelectorAll('[data-family-photo]')];
+  const prints = album.querySelector('.familyPrints');
   const frame = album.querySelector('.groupFrame');
   const zoom = frame.querySelector('button');
   const image = zoom.querySelector('img');
-  let current = 0;
+  image.onload = () => image.classList.add('ready');
+  const positions = { pairs: 0, history: 0 };
+  let photos, picks, current;
   function magnify(on) {
     if (on) image.src = original.href;
     zoom.setAttribute('aria-pressed', on);
+    zoom.setAttribute('aria-label', on ? '还原合影' : '放大合影');
     album.querySelector('.familyPrint span').textContent = on ? '还原' : '放大';
     frame.scrollLeft = on ? (frame.scrollWidth - frame.clientWidth) / 2 : 0;
     frame.scrollTop = on ? (frame.scrollHeight - frame.clientHeight) / 2 : 0;
   }
   function showPhoto(index) {
     current = (index + photos.length) % photos.length;
+    positions[album.dataset.album] = current;
     const photo = photos[current];
-    original.href = jmAsset('assets/' + photo.file);
+    original.href = jmAsset(photo.file);
     original.textContent = '看原图 ↗';
     original.setAttribute('aria-label', '看原图 · ' + photo.title);
-    image.src = picks[current].querySelector('img').src;
+    image.classList.remove('ready');
+    image.src = jmAsset(photo.preview || photo.file);
     image.alt = photo.alt;
-    album.querySelector('figcaption').textContent = photo.note;
+    const caption = album.querySelector('figcaption');
+    caption.textContent = photo.note;
+    if (photo.story) {
+      const links = photo.uids.map(uid =>
+        `<button data-read="member-${uid}">${esc(memberByUid(uid).title)}</button>`).join('');
+      caption.insertAdjacentHTML('afterbegin', `<div class="familyStory"><b>${esc(photo.title)}</b>${links}
+        <button data-read="${photo.story}">读这段故事${icon('arrow')}</button></div>`);
+    }
     picks.forEach((button, i) => button.setAttribute('aria-pressed', i === current));
     magnify(false);
+    JMNav.panel('photo-' + photo.id, true);
   }
-  picks.forEach((button, i) => button.onclick = () => showPhoto(i));
+  prints.onclick = event => {
+    const button = event.target.closest('[data-family-photo]');
+    if (button) showPhoto(+button.dataset.familyPhoto);
+  };
   zoom.onclick = () => magnify(zoom.getAttribute('aria-pressed') !== 'true');
   album.onkeydown = e => {
     if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    if (e.target !== zoom && !picks.includes(e.target)) return;
     if (e.target === zoom && zoom.getAttribute('aria-pressed') === 'true') return;
     e.preventDefault();
     e.stopPropagation();
@@ -1514,20 +1591,37 @@ function photograph() {
     if (e.cancelable) e.preventDefault();
     showPhoto(current + (dx < 0 ? 1 : -1));
   }, { passive: false });
-  bar.onclick = event => {
-    const next = event.target.closest('button');
-    if (!next || next.getAttribute('aria-pressed') === 'true') return;
+  function switchAlbum(key) {
     for (const button of bar.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', button === next);
-      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== next;
+      button.setAttribute('aria-pressed', button.dataset.album === key);
     }
+    inner.querySelector('#familySeats').hidden = !!key;
+    album.hidden = !key;
     if (album.hidden) {
       original.href = poster;
       original.textContent = '群像海报 ↗';
       original.setAttribute('aria-label', '看原图 · 群像海报');
-    } else showPhoto(current);
+      JMNav.panel('photo', true);
+    } else {
+      album.dataset.album = key;
+      photos = albums[key];
+      prints.innerHTML = photos.map((photo, i) => `<button data-family-photo="${i}" aria-label="${esc(photo.title + ' · ' + photo.seats)}">
+        <img loading="lazy" decoding="async" src="${esc(jmAsset(photo.mini || photo.preview || photo.file))}" alt="">
+        <span>${esc(photo.title)}<small>${esc(photo.seats)}</small></span>
+      </button>`).join('');
+      picks = [...prints.children];
+      showPhoto(positions[key]);
+    }
     inner.scrollTop = 0;
+  }
+  bar.onclick = event => {
+    const next = event.target.closest('button');
+    if (next && next.getAttribute('aria-pressed') !== 'true') switchAlbum(next.dataset.album);
   };
+  if (selected) {
+    positions[selected] = albums[selected].findIndex(photo => photo.id === id);
+    switchAlbum(selected);
+  }
 }
 // 试炼只取杰哥本人的原笺。接话题的四个选项也都从原笺读取。
 function trialItem(kind, ask, answers, refs, note, extra = {}) {
@@ -2115,7 +2209,8 @@ function trialCue(item) {
   }
   if (!item.cue) return '';
   const q = getRef(item.cue);
-  return `<div class="trialCue">${pic(q.p.i)}<div><small>${esc(q.p.title)} · ${esc(q.r)} · ${esc(q.t.slice(5))}</small>
+  return `<div class="trialCue">${pic(q.p.i)}<div>
+    <small class="inkSource"><b>${esc(q.p.title)}</b><span>${esc(q.r)}</span>${inkTime(q.t, {short:true})}</small>
     <blockquote>${esc(q.m)}</blockquote></div></div>`;
 }
 function trialNote(item, pick) {
@@ -3267,6 +3362,10 @@ $('#sparks').innerHTML = Array.from({ length: 38 }, () => {
 }).join('');
 // 名录在首页下方。背景拼图没有原生懒加载，接近名录时再取一次。
 if (typeof IntersectionObserver === 'function') {
+  const sky = $('.hero');
+  new IntersectionObserver(([entry]) => {
+    sky.toggleAttribute('data-away', !entry.isIntersecting);
+  }).observe(sky);
   grid.dataset.waitPortraits = '';
   const portraits = new IntersectionObserver(([entry]) => {
     if (!(entry.isIntersecting ?? entry.intersectionRatio > 0)) return;

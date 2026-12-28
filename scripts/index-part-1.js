@@ -128,25 +128,15 @@
   function timelineRows(a) {
     return a.events ? [...a.events, ...a.quotes].sort((x, y) => x['时间'].localeCompare(y['时间'])) : a.quotes;
   }
+  function evidenceRows(a) {
+    return [...timelineRows(a), ...a.related.flatMap(r => r.quotes)];
+  }
   function timeline(rows) {
-    return (
-      '<ol class="jgTime">' +
-      rows
-        .map(
-          (x) =>
-            '<li class="inkQuote"><div><b>' +
-            esc(nick(x)) +
-            '</b><span>' +
-            esc(x['房间']) +
-            '</span><time>' +
-            esc(x['时间'].slice(5)) +
-            '</time></div>' +
-            (x['礼物'] ? '<strong class="jgGift">礼物记录　·　' + esc(x['礼物']) + '</strong>'
-              : '<blockquote>' + esc(x['发言']) + '</blockquote>') + '</li>'
-        )
-        .join('') +
-      '</ol>'
-    );
+    const data = rows.map(x => ({
+      uid: x.guest ? undefined : peopleAt(x)?.uid, byline:nick(x), room:x.房间, rid:x.房间号,
+      time:x.时间, text:x.发言, gift:x.礼物
+    }));
+    return '<ol class="jgTime">' + inkQuotes(data, {timeline:true}) + '</ol>';
   }
   function result() {
     const words = jmTerms(state.q);
@@ -368,6 +358,7 @@
     const book = document.querySelector('#panel[open] [data-river-open]')?.dataset.riverOpen;
     const room = state.host || archive.heroines[book]?.room;
     const river = archive.heroines.findIndex(h => h.room === (includesRoom(a, room) ? room : a.room));
+    const evidence = evidenceRows(a);
     dialog.innerHTML =
       head(false) +
       '<div class="jgBody" tabindex="-1"><div class="jgDetail"><div class="jgLeft"><a class="jgImage" href="' +
@@ -389,7 +380,9 @@
       '</h2><h4>' +
       esc(a.rhyme) +
       '</h4>' +
-      a.story.flatMap((s) => s.split(/\n+/)).map((s) => '<p>' + esc(s) + '</p>').join('') +
+      a.story.flatMap(s => s.split(/\n+/)).map(s =>
+        '<p' + (inkCited(s, evidence) ? ' class="recordVoice"' : '') + '>' + esc(s) + '</p>'
+      ).join('') +
       '<div class="jgHost"><b>' +
       esc(a.place) +
       ' · ' +
@@ -472,6 +465,7 @@
     if (fold) fold.open = true;
     const quote = row.querySelector('blockquote, .jgGift');
     quote.innerHTML = JMRead.marked(quote.textContent, terms);
+    row.classList.remove('inkNext');
     row.classList.add('jgHit');
     row.tabIndex = -1;
     row.focus({ preventScroll: true });
@@ -561,7 +555,7 @@
   });
   window.JMArt = {
     open: start,
-    timelineRows,
+    evidenceRows,
     revealQuote,
     promo,
     strip,
@@ -764,13 +758,11 @@
       line = a.quotes[a.quiz.at],
       choices = [line['发言'], ...a.quiz.wrong];
     const prev = a.quotes.slice(Math.max(0, a.quiz.at - (a.quiz.before ?? 2)), a.quiz.at);
-    const q = (x) => {
-      const answer = answered && x === line;
-      return `<div class="inkQuote jdQuote${answer ? ' jdKey' : ''}">
-        <small><b>${esc(people[x.seat - 1].title)}</b>${answer ? '<em>谜底</em>' : ''}<span>${esc(x.房间)}</span>
-          <time datetime="${esc(x.时间.replace(' ', 'T'))}+08:00">${esc(x.时间.slice(5))}</time></small>
-        <blockquote>${esc(x.发言)}</blockquote></div>`;
-    };
+    const quotes = rows => inkQuotes(rows.map(x => ({
+      uid: people[x.seat - 1].uid, byline: people[x.seat - 1].title, room:x.房间, rid:x.房间号,
+      time:x.时间, text:x.发言,
+      key: answered && x === line
+    })), {className:'jdQuote', short:true});
     const original = a.original || (a.preview && a.image);
     const src =
       (a.room === '8727436' ? '<button data-gate>放大二维码</button>' : '') +
@@ -782,7 +774,9 @@
     if (next < 0) next = scenes.findIndex((s) => !done(s));
     // 进度只记选项序号，演义会修订。重读旧卷时不拿新句子冒充上回的选择。
     const answers = answered
-      ? '<div class="jdReveal" aria-live="polite"><small>' +
+      ? '<div class="jdReveal" aria-live="polite">' +
+        (justPicked ? '<i class="jdSeal" aria-hidden="true">' + (solved[a.key] ? '惜' : '中') + '</i>' : '') +
+        '<small>' +
         (solved[a.key] ? '猜错了 · 他的原话是' : '猜中了 · 果然是自己人') +
         '</small><blockquote>' +
         esc(line['发言']) +
@@ -791,7 +785,7 @@
         '<p><b>观微批曰　</b>' +
         esc(a.quiz.answer) +
         '</p></div>'
-      : '<div class="jdChoices">' +
+      : '<div class="jdChoices" role="group" aria-label="猜原话"><span>哪一句是当时的原话？</span>' +
         shuffle([0, 1, 2])
           .map(
             (k, i) =>
@@ -817,7 +811,7 @@
       ? '<div class="jdStory">' +
         a.story.map((x) => '<p>' + esc(x) + '</p>').join('') +
         '</div><h3>当时的原笺 <small>' + a.quotes.length + ' 条</small></h3>' +
-        a.quotes.map(q).join('') + total() +
+        quotes(a.quotes) + total() +
         '<div class="jdFoot">' +
         '<button data-dp-list>返回题目列表</button>' +
         (next < 0 ? '' : '<button data-dp="' + next + '">再猜一折 →</button>') +
@@ -829,7 +823,7 @@
         n +
         '">' +
         text +
-        (!answered && prev.length ? '<div class="jdBefore">' + prev.map(q).join('') + '</div>' : '') +
+        (!answered && prev.length ? '<div class="jdBefore">' + quotes(prev) + '</div>' : '') +
         answers +
         body +
         '</article>',
@@ -1108,7 +1102,7 @@
     return `<span class="dbFaces" aria-hidden="true">${row.members.map((p) => pic(p.i)).join('')}</span>`;
   }
   function slip(q) {
-    return `<div class="dbSlip verse"><div><button data-person="${q.p.i}">${esc(q.p.title)} ↗</button><span>${esc(q.r)}</span><time>${esc(q.t)}</time>${copyBtn(q)}</div><blockquote>${esc(q.m)}</blockquote></div>`;
+    return `<div class="dbSlip verse"><div><button data-person="${q.p.i}">${esc(q.p.title)} ↗</button><span>${esc(q.r)}</span>${inkTime(q.t)}${copyBtn(q)}</div><blockquote>${esc(q.m)}</blockquote></div>`;
   }
   function evidence(row, cut = 2) {
     const extra = row.texts.slice(cut);

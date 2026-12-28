@@ -380,9 +380,9 @@ footer .jmLink {
   flex-wrap: wrap;
 }
 .jcSlip {
-  margin-top: 9px;
+  margin: 9px 0 0;
   padding: 11px 0 0;
-  border-top: 1px dashed var(--rule);
+  border-top: 1px solid var(--ink-rule);
 }
 .jcReveal {
   display: flex;
@@ -840,15 +840,11 @@ html:not(.still) .jcVerdict .jcStamp {
   letter-spacing: .08em;
   font-variant-numeric: tabular-nums;
 }
-.jtInk p, .jtSource blockquote, .jtReading blockquote {
-  font: var(--quote)/1.72 var(--kai);
+.jtInk p {
+  font: 600 calc(var(--quote) + 2px)/1.72 var(--kai);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-.jtInk p {
   margin-top: 12px;
-  font-size: calc(var(--quote) + 2px);
-  font-weight: 600;
   text-wrap: pretty;
 }
 .jtInk .jtEmpty {
@@ -867,8 +863,9 @@ html:not(.still) .jcVerdict .jcStamp {
   color: var(--jtAccent);
   font-size: var(--small);
 }
-.jtRecord b {
-  font-weight: 500;
+.jtRecord b, .jtReading small {
+  font: var(--ink-byline);
+  color: var(--ink-name);
 }
 .jtRecord button {
   display: inline-flex;
@@ -883,24 +880,13 @@ html:not(.still) .jcVerdict .jcStamp {
   padding-block: 16px;
   margin-bottom: 18px;
 }
-.jtReading small {
-  font-size: var(--small);
-  color: var(--jtAccent);
-}
 .jtReading blockquote, .jtSource blockquote {
-  color: var(--paper);
   margin: 4px 0;
-  text-wrap: balance;
 }
 .jtSource blockquote {
   margin-top: 0;
-  border-left: 2px solid #89d6bd8a;
+  border-left: 2px solid var(--ink-rail);
   padding-left: 12px;
-  font-family: var(--serif);
-}
-.jtReading blockquote {
-  font-size: calc(var(--quote) + 3px);
-  word-break: keep-all;
 }
 .jtGloss {
   color: #bfd3cc;
@@ -1327,6 +1313,17 @@ html:not(.still) .jcVerdict .jcStamp {
   color:var(--rx);font:600 20px/1.6 var(--kai);
 }
 .rxGet {display:block;text-align:center;font:14px/1.5 var(--serif);color:#aed9c6;}
+.rxGet.rxNew::before {
+  content:'';display:inline-block;width:8px;height:8px;vertical-align:1px;
+  margin-right:10px;transform:rotate(45deg);background:var(--rx);
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not(.still) .rxGet.rxNew::before {animation:rx-light 750ms ease-out;}
+  @keyframes rx-light {
+    from {transform:rotate(-45deg) scale(.2);}
+    45% {transform:rotate(45deg) scale(1.5);box-shadow:0 0 11px var(--rx);}
+  }
+}
 .rxBelow {padding:0 clamp(14px,3vw,32px);}
 .rxActions {display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:10px 0 16px;}
 .rxProof .jpBtn {margin:0 var(--inset) var(--inset);}
@@ -1334,7 +1331,37 @@ html:not(.still) .jcVerdict .jcStamp {
 .jmRomance > .rxLedger {padding-inline:clamp(14px,3vw,32px);}
 .rxLedger h3 {font-size:19px;color:#f5dbad;}
 .rxLedger p,.rxNote {font-size:14px;color:#b4cac3;}
-.rxBookName {width:100%;text-align:left;min-height:48px;color:var(--rx);font:600 16px/1.5 var(--serif);border-bottom:1px solid var(--rx-line);}
+.rxVolume {
+  margin-top:10px;border:1px solid var(--rx-line);border-radius:8px;
+  background:linear-gradient(105deg,color-mix(in srgb,var(--rx) 8%,transparent),transparent 60%),#102628;
+}
+.rxVolume:has(.rxBookName:is(:hover,:focus-visible)) {border-color:var(--rx);}
+.rxBookName {
+  display:grid;grid-template-columns:auto minmax(0,1fr) 180px 52px 20px;align-items:center;
+  gap:14px;width:100%;padding:12px 16px;text-align:left;color:var(--rx);border-radius:7px;
+}
+.rxBookName b {font:600 17px/1.5 var(--serif);text-wrap:balance;}
+.rxMark {
+  display:grid;place-items:center;width:34px;height:38px;border-radius:5px;
+  border:1px solid currentColor;outline:1px solid currentColor;outline-offset:-4px;
+  font:600 18px/1 var(--kai);background:#06171980;
+}
+.rxSlots {display:flex;align-items:center;gap:11px;padding:3px;}
+.rxSlots i {width:10px;height:10px;transform:rotate(45deg);border:1px solid var(--rx);opacity:.52;}
+.rxSlots .lit {background:var(--rx);opacity:1;box-shadow:0 0 8px #ffe1a54a;}
+.rxScore {font:600 15px/1.5 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+.rxBookName .ico {width:18px;height:18px;}
+.rxVolume .rxStamps {margin:0 14px 12px;padding-top:10px;border-top:1px solid var(--rx-line);}
+@media(max-width:650px){
+  .rxBookName {grid-template-columns:auto minmax(0,1fr) auto 16px;gap:6px 10px;padding:10px;}
+  .rxMark,.rxScore,.rxBookName .ico {grid-row:1/3;}
+  .rxScore {grid-column:3;font-size:14px;}
+  .rxBookName .ico {grid-column:4;width:16px;}
+  .rxBookName b {font-size:16px;}
+  .rxSlots {grid-area:2/2;gap:8px;}
+  .rxSlots i {width:7px;height:7px;}
+  .rxVolume .rxStamps {margin-inline:10px;}
+}
 .rxStamps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px;margin:8px 0;}
 .rxStamps button {
   display:flex;align-items:center;gap:8px;font:15px/1.42 var(--serif);
@@ -4933,14 +4960,17 @@ body[data-page='6'] #filters button[aria-pressed='true']::after {
 
 /* styles/duel.css */
 /* 两席同屏，选人和命簿分别使用原生选择框、站内按钮。 */
+.tjSub[data-view="duel"],
+.jmDuel {
+  max-width: 1080px;
+  margin-inline: auto;
+}
 .jmDuel {
   --duLeft: #a3e9d4;
   --duRight: #ffc9a7;
   --duGold: #f2d299;
   --duEdge: #d2b27756;
   --duGutter: clamp(13px, 3.3vw, 38px);
-  max-width: 1080px;
-  margin: 0 auto;
   color: var(--paper);
   background: linear-gradient(120deg, #173331, #0d2225 54%, #24231f);
   font-size: var(--body);
@@ -6056,15 +6086,17 @@ body.hasNews #shelf {
 .nwLines time,
 .nwWitness time {
   white-space: nowrap;
-  font: 500 0.91rem/1.6 var(--sans, sans-serif);
-  color: var(--gold);
+  font: var(--ink-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
 }
 .nwLines p,
 .nwWitness q {
   white-space: pre-wrap;
   text-wrap: pretty;
-  color: var(--jade);
-  font: 500 1.04rem/1.75 var(--serif);
+  color: var(--ink-words);
+  font: var(--ink-original);
+  overflow-wrap: anywhere;
 }
 .nwParen {
   display: block;
@@ -6149,6 +6181,8 @@ body.hasNews #shelf {
 }
 .nwWitness .nwPerson {
   grid-row: 1 / 3;
+  font: var(--ink-byline);
+  color: var(--ink-name);
 }
 .nwWitness :is(time, small) {
   text-align: right;
@@ -6158,7 +6192,6 @@ body.hasNews #shelf {
 .nwWitness q {
   grid-column: 1 / -1;
   margin-top: 8px;
-  font-size: 1.075rem;
 }
 /* 头版多人原笺按时间顺读，宽屏让原话与发言人、出处同行。 */
 @media (min-width: 760px) {
@@ -8119,13 +8152,16 @@ body[data-page='0'] .toolbar { scroll-margin-top:44px; }
 .inkFurther .inkRoutes > button:last-child { border-bottom:0; }
 .inkFront ~ .inkNav:last-child { margin-bottom:0; }
 .inkPage .inkReading { margin-top:22px; font: 500 max(1.16rem, var(--quote))/1.85 var(--serif); color:#ffdcaa; }
-/* 摘引的署名、房间、时间和原话共用排法。刑堂与同游图已有分隔线，无需逐条加底。 */
-.inkQuote:where(figure, .jdQuote) { margin:10px 0; padding:13px 17px; background:#031a1cb0; border-left:2px solid #6fafa0; }
-.inkQuote > :where(figcaption, small, div) { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px; color:#b8c9c3; font:var(--caption)/1.6 var(--sans); }
-.inkQuote b { color:#8ed6c0; font-size:var(--small); }
-.inkQuote time { font-variant-numeric:tabular-nums; margin-left:auto; white-space:nowrap; }
-.inkQuote blockquote { overflow-wrap:anywhere; white-space:pre-wrap; text-wrap:pretty; font-family:var(--sans); color:#fff3d9; margin:5px 0 0; font-size:max(1.06rem, var(--body)); line-height:1.75; }
 .inkFull { position:relative; }
+/* 画面铺满画册，手记单独收住行长。门人写照仍用原来的竖画布局。 */
+#panel:has(.inkFolios, .inkTale, .jdTheatre) { width:1080px; }
+.inkTale { max-width:988px; margin-inline:auto; }
+.inkManuscript { max-width:46rem; margin-inline:auto; }
+.inkTale .inkFull img { height:auto; aspect-ratio:3/2 auto; object-fit:contain; }
+@media (min-width:900px) {
+  .inkFolios :is(.inkHosts,.inkPrints) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .inkFolios .inkPrints { row-gap:24px; }
+}
 .inkFull span { position:absolute; bottom:9px; right:9px; padding:5px 10px; background:#081819e6; border:1px solid #dac59a7a; border-radius:5px; color:#ffdf9d; font-size:13px; }
 @media (hover:hover) {
   .inkGate:hover,.inkGlance:hover,.inkPage button:hover { border-color:var(--gold); color:white; }
@@ -8154,8 +8190,6 @@ body[data-page='0'] .toolbar { scroll-margin-top:44px; }
   .inkGlance .ico { display:none; }
   .inkGlance b { font-size:18px; }
   .inkGlance small,.inkGlance em { font-size:13px; }
-  .inkQuote:where(figure, .jdQuote) { padding:11px; }
-  .inkQuote > :where(figcaption, small, div) { column-gap:6px; }
 }
 @media (max-width:370px) {
   .inkNav button { padding:6px; font-size:13px; }
@@ -8507,7 +8541,8 @@ body:not([data-page='0']) #shelf .jmIssues { display:none; }
 .inkHosts button { border:1px solid var(--line); background:linear-gradient(125deg,#2a3937,#102527); border-radius:9px;
   display:flex; padding:8px; gap:12px; align-items:center; text-align:left; }
 .inkHosts button:hover { border-color:#cca772; }
-.inkHosts img { width:clamp(54px,7vw,78px); aspect-ratio:1; object-fit:cover; object-position:50% 25%; border-radius:5px; }
+.inkHosts picture { display:block; flex:none; }
+.inkHosts img { display:block; width:clamp(54px,7vw,78px); aspect-ratio:1; object-fit:cover; object-position:50% 25%; border-radius:5px; }
 .inkHosts b { display:block; color:#ffdb9a; font:600 18px/1.65 var(--serif); }
 @media (max-width:560px) {
   .jpKeeper { display:flow-root; }
@@ -8537,14 +8572,6 @@ html.jrOpening,
 .jrBook h2 { font-size:clamp(min(7.3vw,26px),3.2vw,35px); margin:12px 0; }
 .jrBook h3 { margin:5px 0 10px; }
 .jrBook :where(p) { margin:0 0 .75em; text-wrap:pretty; }
-.jrBook .jrCited {
-  margin-inline-start:.15em;
-  padding:.25em .6em;
-  border-left:2px solid #7caf9e;
-  color:#ffdfa8;
-  font-family:var(--kai);
-}
-.jrBook .jrCited + .jrCited { margin-top:-.75em; }
 .jrBook section { padding:24px 0 10px; }
 .jrTop, .jrPages { display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; }
 .jrTop button, .jrPages button, .jrRelated button { padding:8px 0; font:600 16px/1.65 var(--serif); color:#f3cc8e; text-align:left; }
@@ -8569,21 +8596,21 @@ html.jrOpening,
   .jrLinks button:hover,.jrCards button:hover { background:#283c36; border-color:#c7a065; }
 }
 .jrLinks:not(.jrResults) button { text-wrap:balance; }
-.jrLine + .jrLine { border-top:1px dashed #8bb5a64d; }
+.jrLine + .jrLine { border-top:1px solid var(--ink-rule); }
 .jrLine > div:first-child { display:flex; align-items:center; flex-wrap:wrap; gap:0 8px; color:#ebcc96; }
 .jrLine button { padding:4px 0; border:0; }
 .jrLine .jrLinks { margin-left:var(--indent); }
 .jrLine .jrLinks button { padding:3px 6px; color:#acd9cb; background:#9cd3c00e; }
-.jrLine blockquote { font:var(--quote)/1.6 var(--kai); color:#f2e9d5; overflow-wrap:anywhere; white-space:pre-wrap; text-wrap:pretty; }
 .profile .bio .jrNames { margin:0 0 16px; padding:9px 14px; border:1px solid var(--line); border-radius:8px; background:#09222255; }
 .jrNames summary, .mbWords li summary { cursor:pointer; color:var(--gold); font:var(--small)/1.6 var(--sans); padding:6px 0; }
-.jrNames small, .jrSignature small { display:block; font:var(--caption)/1.65 var(--sans); color:#b4cec5; }
+.jrNames small, .jrSignature small { display:block; font:var(--ink-meta); color:var(--ink-dim); }
 .jrNames ol { margin:0; padding:0; list-style:none; }
 .jrNames li { margin-top:12px; padding:12px 0 2px; border-top:1px dashed var(--line); overflow-wrap:anywhere; }
 .jrNames li b { color:#ffdfa1; font:600 1.05em/1.55 var(--serif); }
 .jrNames .jrSelectedName { padding:12px; border:1px solid #e7bc7759; background:#dfa8530d; border-radius:6px; }
-.jrSignature { margin:8px 0 2px; border-left:2px solid #b79557; padding-left:12px; overflow-wrap:anywhere; }
-.jrSignature blockquote { margin:1px 0; white-space:pre-wrap; font:1em/1.75 var(--serif); color:#f2e9d5; }
+.jrSignature { margin:8px 0 2px; border-left:2px solid var(--ink-rail); padding-left:12px; overflow-wrap:anywhere; }
+.jrSignature time { display:inline-block; font-variant-numeric:tabular-nums; }
+.jrSignature blockquote { margin:1px 0; }
 .jrSignature button {
   display:flex;
   align-items:center;
@@ -8674,8 +8701,8 @@ html.jrOpening,
   display: inline-flex;
   align-items: center;
   gap: var(--face-gap);
-  color: #ffdfa5;
-  font: 600 var(--body)/1.4 var(--serif);
+  color: var(--ink-name);
+  font: var(--ink-byline);
   min-height: 44px;
   padding: 0;
   text-decoration: none;
@@ -8724,7 +8751,7 @@ html.jrOpening,
   border-radius: 3px;
   padding: 1px 5px;
 }
-.jrLine time { margin-left: auto; white-space: nowrap; font: var(--small)/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.jrLine time { color:var(--ink-dim); margin-left: auto; white-space: nowrap; font:var(--ink-meta); font-variant-numeric: tabular-nums; }
 .jrLog .jrCopy {
   display: grid;
   place-items: center;
@@ -8737,7 +8764,6 @@ html.jrOpening,
 .jrLine > div:first-child button:is(:focus-visible,:hover) { color: #ffdf9c; background: #dfb66b12; border-radius: 5px; }
 .jrLine > small, .jrLine blockquote { margin: 1px 0 0 var(--indent); }
 .jrLine > small { color: #a9c7be; font-size: var(--caption); overflow-wrap: anywhere; }
-.jrLog .isKey blockquote { color: #ffdf9f; }
 @media (max-width: 480px) {
   .jrProof > summary { gap: 8px; padding-block: 10px; }
   .jrProof > summary > .ico { width: 20px; height: 20px; }
@@ -8750,7 +8776,6 @@ html.jrOpening,
 @media (max-width: 375px) {
   .jrProof { --inset: 10px; }
   .jrProof > summary > .ico { display: none; }
-  .jrLine blockquote { text-wrap: balance; }
   .jrLine > div:first-child { position: relative; }
   .jrLine b { position: absolute; top: 47px; left: 0; font-size: 12px; padding-inline: 3px; }
 }
@@ -9169,12 +9194,7 @@ body:not([data-page="0"]) #jrEntry { display:none; }
   .jrLatest .ico { display:block; width:16px; }
 }
 /* 串读把连发当成一段对话。只有切换到逐条时间时才展开逐句信息。 */
-.jrBook .jrSpeech {
-  display:block; margin:0 0 .9em .12em; padding:.12em 0 .12em .85em;
-  border-left:2px solid #75ac9a; font:1em/1.85 var(--kai); color:#f5e5c8;
-}
-.jrSpeech + .jrSpeech { margin-top:-.65em; }
-.jrSpeech .jrVoice { color:#9ed2bf; font:600 .86em/1.5 var(--serif); margin-right:.65em; }
+.jrSpeech .jrVoice { color:var(--ink-name); font:var(--ink-byline); margin-right:.65em; }
 .jrSpeech .jrVoice .jrName { color:inherit; }
 .jrSpeech .jrWords { text-wrap:pretty; }
 .jrSpeech > :is(img, .ico), .jrPhrase time { display:none; }
@@ -9182,16 +9202,13 @@ body:not([data-page="0"]) #jrEntry { display:none; }
 .jrPhrase > span { white-space:pre-wrap; }
 .jrBook.jrShowTimes .jrSpeech {
   display:grid; grid-template-columns:var(--face-size) minmax(0,1fr); gap:3px 10px;
-  font:1em/1.7 var(--sans); padding:10px 12px; background:#163130;
+  padding:10px 12px; background:var(--ink-sheet);
 }
 .jrShowTimes .jrSpeech > :is(img,.ico) { display:block; grid-row:1/3; }
-.jrShowTimes .jrSpeech .jrVoice { color:#ffdb9d; }
 .jrShowTimes .jrPhrase { display:flex; align-items:baseline; gap:10px; }
-.jrShowTimes .jrPhrase + .jrPhrase { border-top:1px solid #b1d1b526; margin-top:5px; padding-top:5px; }
+.jrShowTimes .jrPhrase time { display:inline; order:1; margin-left:auto; flex:none; font:var(--ink-meta); color:var(--ink-dim); font-variant-numeric:tabular-nums; }
+.jrShowTimes .jrPhrase + .jrPhrase { border-top:1px solid var(--ink-rule); margin-top:5px; padding-top:5px; }
 .jrShowTimes .jrPhrase + .jrPhrase::before { content:none; }
-.jrShowTimes .jrPhrase time {
-  display:inline; flex:none; font:400 13px/1.6 var(--sans); font-variant-numeric:tabular-nums; color:#afd1c7;
-}
 .jrShowTimes .jrPhrase > span { min-width:0; }
 .jrSceneRoom {
   display:flex;
@@ -9207,8 +9224,6 @@ body:not([data-page="0"]) #jrEntry { display:none; }
   color:var(--gold); font-weight:600; margin-block:1em;
 }
 @media (max-width:540px) {
-  .jrShowTimes .jrPhrase { display:block; }
-  .jrShowTimes .jrPhrase time { display:block; }
   .jrBook.jrShowTimes .jrSpeech { padding:9px 7px; }
 }
 .jrShelf > h2 { display:flex; align-items:baseline; gap:12px; margin:0 0 4px; }
@@ -9332,13 +9347,6 @@ body:not([data-page="0"]) #jrEntry { display:none; }
   .jrFilters { grid-template-columns:1fr; }
   .jrFilters .jrPick select { min-height:44px; }
 }
-.jrBook.jrQuiet .jrSpeech {
-  margin-left:0;
-  padding:0;
-  border:none;
-  font-family:var(--serif);
-  line-height:2;
-}
 .jrQuiet .jrSpeech .jrVoice { margin-right:0; }
 .jrQuiet .jrSpeech .jrWords::before { content:'「'; }
 .jrQuiet .jrSpeech .jrWords::after { content:'」'; }
@@ -9423,4 +9431,105 @@ body .jmAtmos select:not([multiple]) {
     padding-right: 4px;
   }
 }
+
+/* styles/citations.css */
+/* 原笺。署名用青，出处退一层。金色只强调选中的引句和谜底。 */
+:root {
+  --ink-name: #9cd9c5;
+  --ink-dim: #b4c9c5;
+  --ink-words: #fbefda;
+  --ink-rail: #70ad9a;
+  --ink-rule: #9ecaba36;
+  --ink-sheet: #051b1d9e;
+}
+
+/* 夹在叙事里的句子沿用正文行高，静读时让掉引线和底色。 */
+.jrBook:where(:not(.jrQuiet)) :is(.jrCited, .jrSpeech),
+.entry .recordVoice,
+.jgBody .recordVoice {
+  padding: .12em .3em .12em .8em;
+  margin-left: 0;
+  border-left: 2px solid var(--ink-rail);
+  color: var(--ink-words);
+  font: 400 max(1em, 18px)/1.85 var(--kai);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.jrBook :is(.jrCited, .jrSpeech) + :is(.jrCited, .jrSpeech),
+.recordVoice + .recordVoice { margin-top: -.65em; }
+
+/* 独立的摘引和卷末的原笺共用字号，人物弹窗、排行榜等保留各自的操作区。 */
+:is(.inkQuote, .jrLine, .jdReveal, .say, .verse, .jmMapQuote,
+    .jrSignature, .jqCard, .jtReading, .jtSource, .linWord, .lessonHint, .songCard) > blockquote,
+.letterSample,
+.ordeal .trialCue blockquote {
+  color: var(--ink-words);
+  font: var(--ink-original);
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  text-wrap: pretty;
+}
+.inkQuote > blockquote { margin: 4px 0 0; }
+figure.inkQuote:where(:not(.jcSlip)) {
+  padding: 13px clamp(11px, 2vw, 17px);
+  margin: 12px 0;
+  border-left: 2px solid var(--ink-rail);
+  background: var(--ink-sheet);
+}
+figure.inkQuote:has(+ .inkQuote) { margin-bottom: 0; }
+:where(figure.inkQuote:not(.jcSlip)) + figure.inkQuote {
+  margin-top: 0;
+  border-top: 1px solid var(--ink-rule);
+}
+.inkQuote .inkHead, .inkSource {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 10px;
+  flex-wrap: wrap;
+  font: var(--ink-meta);
+  color: var(--ink-dim);
+  overflow-wrap: anywhere;
+}
+.inkSource { flex: 1 1 auto; }
+.inkSource b { font: var(--ink-byline); color: var(--ink-name); }
+.inkQuote time, .inkSource time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.inkQuote time { margin-left: auto; }
+.jrLog .isKey blockquote, .jdKey blockquote { color: #ffdf9f; }
+
+@media (max-width: 480px) {
+  .inkQuote .inkHead, .inkSource { column-gap: 7px; }
+  figure.inkQuote:where(:not(.jcSlip)) { padding-block: 10px; }
+}
+
+/* 连发只另起原话和时刻。各条仍有独立的原文、时间、定位和操作。 */
+:is(.inkQuote, .jrLine):has(+ .inkNext) { padding-bottom: 2px; }
+:is(.inkQuote, .jrLine).inkNext {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: baseline;
+  border-top: none;
+  padding-top: 2px;
+}
+.inkNext > .inkHead {
+  grid-row: 1;
+  grid-column: 2;
+  align-items: center;
+}
+.inkNext .inkHead :is(.jrByline, .jrSpeaker, .inkSource, time span) { display: none; }
+.inkNext .inkHead time { min-height: 0; }
+.inkNext > blockquote {
+  grid-row: 1;
+  grid-column: 1;
+  margin-top: 0;
+  min-width: 0;
+}
+.inkNext > :not(.inkHead, blockquote) { grid-column: 1 / -1; }
+.jgTime li.inkNext::before { content: none; }
 

@@ -19,19 +19,26 @@
       const id = row.id;
       const by = esc(row.card.by + ' · ' + row.host);
       return '<button data-plate="' + id + '">' +
-        '<img alt="" loading="lazy" decoding="async" src="' + esc(jmAsset('assets/' + row.thumb)) + '"' +
+        jmHomeArt('<img alt="" loading="lazy" decoding="async" src="' + esc(jmAsset('assets/' + row.thumb)) + '"' +
         (row.mini ? ' srcset="' + esc(jmAsset(row.mini)) + ' 240w, ' + esc(jmAsset('assets/' + row.thumb)) +
-          ' 780w" sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 240px"' : '') + '>' +
+          ' 780w" sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 240px"' : '') + '>') +
         '<span><small>' + by + '</small><b>' + esc(row.title) + '</b></span></button>';
     }).join('') + '</section>';
   // 镜中人、山头小志和问情画册共用画像与原画地址。
-  const keepers = new Map(archive.heroines.filter(s => s.keeper).map(({ room, name, place, keeper }) => {
+  const keepers = new Map(archive.heroines.filter(s => s.keeper).map(({ room, name, place, keeper, keeperMini }) => {
     const path = 'keepers/' + room;
-    return [room, { room, name, place, ...keeper, art: path + '-原画.webp', preview: 'assets/' + path + '.webp' }];
+    return [room, { room, name, place, ...keeper, art: path + '-原画.webp', preview: 'assets/' + path + '.webp', mini: keeperMini }];
   }));
+  // 宽屏小像至多 78px，已有的 200px 预览足够。手机的双列大图和高倍屏仍用大一档。
+  function keeperCard(a) {
+    const photo = img(a.preview, '', true);
+    if (!a.mini) return photo;
+    return `<picture><source media="(min-width:561px) and (max-resolution:2.5dppx), (max-width:430px) and (max-resolution:1dppx)"
+      srcset="${esc(jmAsset(a.mini))}">${photo}</picture>`;
+  }
   function guestBook() {
     return '<div class="inkHosts">' + [...keepers.values()].map(a =>
-      '<button data-peak-book="' + a.room + '">' + img(a.preview, '', true) +
+      '<button data-peak-book="' + a.room + '">' + keeperCard(a) +
       '<span><small>' + esc(a.place) + '</small><b>' + esc(a.name) + ' →</b></span></button>').join('') + '</div>';
   }
   function trails(i, context) {
@@ -77,13 +84,13 @@
       <div class="inkLinks">${link('folio-2', '前一杯 · 多放一个「又」')}<button data-plate="39">下一杯 · 两本账</button></div></article>`;
   }
   function doors() {
-    $('#shelf .jmIssues').innerHTML = JMTopics.cards(JMTopics.featured);
+    $('#shelf .jmIssues').innerHTML = JMTopics.cards(JMTopics.featured, jmHomeArt);
     const paths = $('#jmPaths');
     const gate = (attr, art, title, note) =>
-      '<button class="inkGate" ' + attr + '>' + art + '<span><b>' + title +
+      '<button class="inkGate" ' + attr + '>' + jmHomeArt(art) + '<span><b>' + title +
       '</b><small>' + esc(note) + '</small></span>' + icon('arrow') + '</button>';
-    paths.innerHTML = gate('data-ink-route="portraits"', img(cast[0].thumb), '门人写照', '看 ' + cast.length + ' 幅写照与原笺') +
-      gate('data-ink-route="love"', img(paintings[0].albumMini || paintings[0].mini), '问情谱', '按主播读故事、看画册') +
+    paths.innerHTML = gate('data-ink-route="portraits"', img(cast[0].thumb, '', true), '门人写照', '看 ' + cast.length + ' 幅写照与原笺') +
+      gate('data-ink-route="love"', img(paintings[0].albumMini || paintings[0].mini, '', true), '问情谱', '按主播读故事、看画册') +
       gate('id="jmClassics" title="杰哥经典语录" aria-label="杰哥经典语录" aria-haspopup="dialog"', icon('book'), '经典语录', '镇宗十句、搜索与收藏') +
       gate('id="jmPlay" aria-haspopup="dialog"', icon('cast'), '互动奇遇', '抽杰签、断案、选结局');
     paths.hidden = false;
@@ -104,16 +111,23 @@
       `<span><small>门人写照　/　${row.count ? esc(person.title) + '的旧事' : '执笔人自述'}</small>
       <b>${esc(row.title)}</b><em>${esc(row.couplet)}</em></span>` + icon('arrow'), 'inkGlance') + memberTopics(person.uid);
   }
-  const quote = (q, uid) => inkQuote(name(uid), q.room, q.time, q.text);
+  const quotes = (rows, uid) => inkQuotes(rows.map(q => ({
+    uid: uid || q.uid, byline: name(uid || q.uid), room:q.room, time:q.time, text:q.text
+  })));
   function nextUp(rows, i, key, index, title) {
     const side = (delta, label) => link(key(rows[(rows.length + i + delta) % rows.length]), label);
     return `<div class="inkNav">${side(-1,'← 上一幅')}${link(index, title)}${side(1,'下一幅 →')}</div>`;
   }
-  const card = t => link(t.route,
-    img(t.mini, '', true) + `<span><small>${esc(t.head)}</small><b>${titleParts(t.title)}</b></span>`, 'inkPrint');
+  const card = t => {
+    const preview = esc(jmAsset(t.mini));
+    const sizes = t.albumMini ? ` srcset="${esc(jmAsset(t.albumMini))} 240w, ${preview} 540w"
+      sizes="auto, (max-width:899px) 45vw, 330px"` : '';
+    return link(t.route, `<img alt="" loading="lazy" decoding="async" src="${preview}"${sizes}>
+      <span><small>${esc(t.head)}</small><b>${titleParts(t.title)}</b></span>`, 'inkPrint');
+  };
   const shelf = (list) => `<div class="inkPrints">${list.map(card).join('')}</div>`;
   function cover(art) {
-    return (art ? JMAlbums.navigation('folios') : '') + `<section class="inkPage inkBook">
+    return (art ? JMAlbums.navigation('folios') : '') + `<section class="inkPage inkBook${art ? ' inkFolios' : ''}">
       ${art ? `<small>问情谱　/　观微手记</small><h2>镜中人</h2><h3 class="inkGroup">主播小像<small>${keepers.size} 幅 · 读诸峰小志</small></h3>` : ''}
       ${art ? guestBook() + `<h3 class="inkGroup">画中故事<small>${paintings.length} 幅 · 读镜中人手记</small></h3>` + shelf(paintings) : `<div class="inkWall">${cast.map((r, i) => link(handle(r),
         img(r.thumb, '', i > 5) + `<span>${label(i)}　${esc(name(r.uid))}</span><small>${esc(r.title)}</small>`
@@ -147,7 +161,7 @@
     const thread = JMRead.threads.find(t => t.cover === handle(p));
     const sheet = p.story.map((para, i) =>
       `<section class="inkPart"><h3><span>${['壹','贰','叁'][i]}</span>${esc(p.traits[i])}</h3>
-       <p>${esc(para)}</p>${(p.examples[i] || []).map(q => quote(q, p.uid)).join('')}</section>`).join('');
+       <p>${esc(para)}</p>${quotes(p.examples[i] || [], p.uid)}</section>`).join('');
     return `<article class="inkPage">
       <div class="inkFront"><a href="${esc(jmAsset(p.image))}" title="看原图" aria-label="看原图，${name}的国风角色画" target="_blank" rel="noopener">${img(p.image,name + '的国风角色画')}</a>
        <div><small>${m.dao && m.dao !== m.title && m.dao !== '待定' ? esc(m.dao) + '　/　' : ''}${esc(m.pos)}</small><h2>${name}</h2>
@@ -176,12 +190,14 @@
       <small>镜中人　/　${label(i)}　·　${esc(t.head)}</small><h2>${esc(t.title)}</h2>
       ${link(album, img(t.preview,t.caption) + '<span>入画册看大图 ↗</span>', 'inkFull')}
       <p class="inkCaption">${esc(t.caption)}</p>
+      <div class="inkManuscript">
       <h3>画从何处来</h3><p>${esc(t.lead)}</p>
       <a class="inkFootnote" href="${esc(t.source.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(t.source.name)} · ${esc(t.source.group)}　${esc(t.source.title)}</span>${icon('arrow')}</a>
       <h3>观微手记 <small>演义</small></h3>
       ${t.paragraphs.map(p => '<p>' + esc(p) + '</p>').join('')}
       <h3>翻阅原笺 <small>${t.quotes.length} 条 · 北京时间</small></h3>
-      ${t.quotes.map(q => quote(q, q.uid)).join('')}
+      ${quotes(t.quotes)}
+      </div>
       ${nextUp(paintings, i, t => t.route, 'folios', '全部手记')}
       <div class="inkRoutes">
         <div><small>门人写照</small>${peopleInStory.map(uid => link('portrait-' + uid, esc(name(uid)) + icon('arrow'))).join('')}</div>
@@ -299,9 +315,10 @@
   }
   function shortcut(i) {
     const s = stories[i];
+    const cover = `<img width="240" height="160" src="${esc(jmAsset(s.mini))}" alt="" loading="lazy" decoding="async"
+      srcset="${esc(jmAsset(s.mini))} 240w, ${esc(jmAsset(s.preview))} 780w" sizes="(max-width:620px) 25vw, (max-width:940px) 46vw, min(30vw, 400px)">`;
     return `<article class="jaStory">
-      <img width="240" height="160" src="${esc(jmAsset(s.mini))}" alt="" loading="lazy" decoding="async"
-        srcset="${esc(jmAsset(s.mini))} 240w, ${esc(jmAsset(s.preview))} 780w" sizes="(max-width:620px) 25vw, (max-width:940px) 46vw, min(30vw, 400px)">
+      ${jmHomeArt(cover)}
       <b>${esc(host(i))}</b>
       <strong>${esc(s.title)}</strong><em>${esc(s.lead || openers[i])}</em>
       ${choices(i)}${portraitLinks(i, true)}</article>`;
@@ -316,9 +333,10 @@
       const kind = season ? '小像' : mirror ? '镜中人' : '山中主人';
       const label = season ? '四时小像' : kind + ' · ' + (mirror ? mirror.head : keeper.name);
       const title = overview ? kind : `<span><small>${esc(keeper ? kind : label)}</small>${esc(item.title)}</span>${icon('arrow')}`;
+      const thumb = `<img src="${esc(jmAsset(item.mini))}" alt="" width="120" height="80" loading="lazy" decoding="async">`;
       links.push(`<a data-ja-link${season ? ' data-season' : ''} href="#${riverKey(i, 0, n)}" title="${esc(item.title)}"
         aria-label="${esc(host(i) + ' · ' + label + ' · ' + item.title)}">
-        <img src="${esc(jmAsset(item.mini))}" alt="" width="120" height="80" loading="lazy" decoding="async">${title}${season && overview ? '<small>' + esc(item.title) + '</small>' : ''}</a>`);
+        ${overview ? jmHomeArt(thumb) : thumb}${title}${season && overview ? '<small>' + esc(item.title) + '</small>' : ''}</a>`);
     });
     return links.length ? `<div class="${overview ? 'jaMirrors' : 'jaFeatured'}" aria-label="主播画像" role="group">${links.join('')}</div>` : '';
   }
@@ -2654,7 +2672,7 @@ function loreScenery(i, place) {
   function card({ id, q, top, notes, links }, text, single = false) {
     const title = top ? `第${hanNumber(top.rank)}句 · ${esc(top.title)}` : esc(q.gloss?.term || '');
     return `<article class="jqCard" data-jq-id="${esc(id)}">
-      <div class="jqMeta">${title ? `<strong>${title}</strong>` : ''}<span class="jqSource">${esc(q.r)}<time>${esc(q.t)}</time></span></div>
+      <div class="jqMeta">${title ? `<strong>${title}</strong>` : ''}<span class="jqSource">${esc(q.r)}${inkTime(q.t)}</span></div>
       <blockquote>${highlight(q.m, text)}</blockquote>
       ${notes.length ? `<details class="jqReview" ${top || single ? 'open' : ''}>
         <summary><span>观微批曰</span><small aria-hidden="true"><span>展开</span><span>收起</span></small></summary>
@@ -5964,7 +5982,7 @@ function loreScenery(i, place) {
     const relevant = rows
       .map(
         (q) => `<div class="linWord${oneDay ? ' linTimed' : ''}">
- <time datetime="${esc(q.t.replace(' ', 'T'))}" title="${esc(q.t)}">${esc(q.t.slice(oneDay ? 11 : 5))}</time>
+ ${inkTime(q.t, {short:true, showDate:!oneDay})}
  <blockquote>${esc(q.m)}</blockquote>
  </div>`
       )
@@ -10210,19 +10228,9 @@ window.JMFilms = archive.films.map((film, index) => ({
     );
   }
   function notes(file, from, to) {
-    return file.proof
-      .slice(from, to)
-      .map(
-        (q) =>
-          '<div class="inkQuote jcSlip"><small>' +
-          esc(q.r) +
-          ' <time>' +
-          esc(q.t) +
-          '</time></small><blockquote>' +
-          esc(q.m) +
-          '</blockquote></div>'
-      )
-      .join('');
+    return inkQuotes(file.proof.slice(from, to).map(q => ({
+      uid: q.type === '本人弹幕' ? q.p.uid : undefined, room: q.r, time: q.t, text: q.m
+    })), {className:'jcSlip'});
   }
   const shelfBtn = '<button class="jcShelfBtn" data-jc-index>‹ ' + size + '案</button>';
   function banner(file) {
@@ -11684,6 +11692,20 @@ window.JMFilms = archive.films.map((film, index) => ({
         : '').join('') + '</div>';
   }
 
+  function ledgerRow(book, i, state) {
+    const count = state.seen.length;
+    const size = book.endings.length;
+    const slots = book.endings.map((_, n) =>
+      state.seen.includes(n + 1) ? '<i class="lit"></i>' : '<i></i>').join('');
+    return `<div class="rxVolume" style="--rx:${book.color}">
+      <button class="rxBookName" data-rx-enter="${i}" aria-label="${marks[i]} · ${book.title}，已点亮 ${count} / ${size} 局">
+        <span class="rxMark">${marks[i]}</span><b>${book.title}</b>
+        <span class="rxSlots" aria-hidden="true">${slots}</span>
+        <span class="rxScore">${count} / ${size}</span>${icon('arrow')}
+      </button>${collection(i, state)}
+    </div>`;
+  }
+
   function catalog(saves) {
     const sum = saves.reduce((n, v) => n + v.seen.length, 0);
     const all = sum === total;
@@ -11697,7 +11719,7 @@ window.JMFilms = archive.films.map((film, index) => ({
     <section class="rxLedger" tabindex="-1">
       <h3>${all ? '五境题遍，授君「掌缘使」' : '结局册'}　<small>${sum} / ${total}</small></h3>
       <p>${all ? '五个故事你都试遍了。要不再替杰哥送一杯咖啡，看看这次能不能瞒过牛姐？' : '自己走完一条线，就能点亮一个结局，随时重读。打开别人分享的结局不会计入进度。'}</p>
-      ${books.map((b,i) => `<div style="--rx:${b.color}"><button class="rxBookName" data-rx-enter="${i}">${marks[i]} · ${b.title}　${saves[i].seen.length}/${b.endings.length} ↗</button>${collection(i,saves[i])}</div>`).join('')}
+      ${books.map((book, i) => ledgerRow(book, i, saves[i])).join('')}
     </section>`;
   }
 
@@ -11846,12 +11868,15 @@ window.JMFilms = archive.films.map((film, index) => ({
       toast('另一页已更新本卷，已接上最新一折');
       return;
     }
-    let ending = 0;
+    let ending = 0, unlocked = false;
     if ('rxChoice' in d) {
       const next = path + d.rxChoice;
       if (next.length === depth(book)) {
         ending = parseInt(next, 2) + 1;
-        if (!state.seen.includes(ending)) state.seen.push(ending);
+        if (!state.seen.includes(ending)) {
+          state.seen.push(ending);
+          unlocked = true;
+        }
         state.path = '';
       } else state.path = next;
     } else if ('rxUndo' in d) state.path = path.slice(0, -1);
@@ -11859,6 +11884,7 @@ window.JMFilms = archive.films.map((film, index) => ({
     else return;
     transient = !JMFun.save(slot, saves);
     draw(i, ending, true, saves);
+    if (unlocked) inner.querySelector('.rxGet').classList.add('rxNew');
   });
   window.JMRomance = {open};
 })();
@@ -11889,7 +11915,8 @@ window.JMFilms = archive.films.map((film, index) => ({
       [
         ['roster', '门人名录', '查' + hanNumber(people.length) + '位门人的小传', '斗鱼 昵称 UID 人物 ID'],
         ['portraits', '门人写照', '看画像，读门中旧事', '人物画册 性格 弹幕分析 原话 角色'],
-        ['photo', '门人群像', '看合影与海报', '合照 下载'],
+        ['photo', '门人群像', '看同门合影与海报', '合照 羁绊 历次合影 下载 ' +
+          archive.companions.map(photo => photo.title + ' ' + photoNames(photo)).join(' ')],
         ['map', '宗门图', '访门人驻地与女君仙境', '地图 仙境 山头 宗门驻地 看师承'],
         ['tree', '师承架构', '看堂口与辈分', '组织 关系 树'],
         ['lore-1', '诸峰掌故', '游' + hanNumber(JMLore.places.length) + '处，读山中趣事', '地点 别院 掌故 读掌故'],
@@ -12741,7 +12768,7 @@ window.JMFilms = archive.films.map((film, index) => ({
           : `<label class="tjMonth"><span>统计月份</span><select id="tjPeriod" aria-label="统计月份">${['all', ...S.months].map((p) => `<option value="${p}" ${p === at.period ? 'selected' : ''}>${p === 'all' ? '全部月份' : p.slice(0, 4) + '年' + Number(p.slice(5)) + '月'}</option>`).join('')}</select></label>`;
       gate.insertAdjacentHTML(
         'beforeend',
-        `<div class="tjSub"><div><strong>${viewLabel(at.view)}</strong><span>${range(at.period)} <em>${fmt(total(at.period))} 条原笺</em></span></div>${tools}</div>`
+        `<div class="tjSub" data-view="${at.view}"><div><strong>${viewLabel(at.view)}</strong><span>${range(at.period)} <em>${fmt(total(at.period))} 条原笺</em></span></div>${tools}</div>`
       );
     }
   }

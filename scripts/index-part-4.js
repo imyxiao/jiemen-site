@@ -4629,7 +4629,7 @@
     if (!q) return '';
     const story = threads.find(t => t.sheets.some(sheet => sheet.includes(q)));
     const i = story?.sheets.findIndex(sheet => sheet.includes(q));
-    return '<div class="jrSignature"><small>' + esc(q.room) + '　' + esc(q.time.slice(5)) +
+    return '<div class="jrSignature"><small>' + esc(q.room) + '　' + inkTime(q.time, {short:true}) +
       '</small><blockquote>' + esc(q.text) + '</blockquote>' +
       (story ? storyLink(story.key + '-' + (i+1), story.scenes[i][1]) : '') + '</div>';
   }
@@ -4680,7 +4680,7 @@
   // 原画先排正文，再排附段。检索库已去重，不能直接用库中行号定位同秒接话。
   function paintingLine(plate, quote) {
     const code = signature(quote);
-    const rows = [...JMArt.timelineRows(plate), ...plate.related.flatMap(r => r.quotes)];
+    const rows = JMArt.evidenceRows(plate);
     const line = rows.findIndex(q => signature(q.guest ? fromEvent(q) : fromSeat(q)) === code);
     return line >= 0 ? line : undefined;
   }
@@ -4722,22 +4722,23 @@
     return resultButton(key, proofHit(doc, q), render(title));
   }
   // 目录、语录阁和卷末共用一行原笺。卷末标题已有的日期和房间不必逐行重复。
-  function quoteLine(q, {showRoom, roomLinks, showDate, sameDay, currentMember, interactive = true, actions = interactive, links = '', terms}) {
+  function quoteLine(q, {showRoom, roomLinks, showDate, sameDay, currentMember, interactive = true, actions = interactive, links = '', terms}, follows = false) {
     const p = people[q.i];
     const name = speakerFace(q) + '<span>' + esc(speaker(q) || '来客') + '</span>';
     const who = !p ? '<span class="jrSpeaker jrGuest">' + name + '</span>' :
       !interactive || p.i === currentMember ? `<span class="jrSpeaker">${name}</span>` :
       `<button class="jrSpeaker" data-read="member-${p.uid}">${name}</button>`;
-    const day = showDate ? '<span' + (sameDay ? ' class="jrSameDay"' : '') +
-      '>' + esc(q.time.slice(5, 11)) + '</span>' : '';
+    const time = inkTime(q.time, {
+      short:true, showDate, sameDay, context:follows && [speaker(q), q.nickname, q.room]
+    });
     const rid = roomLinks && (q.rid || roomId(q.room));
     const room = rid && JMPeaks.has(rid) ? button('peak-' + rid, q.room) : showRoom ? esc(q.room) : '';
     const copyLabel = actions && q.tag && '复制' + quoteSourceName(q.tag) + '与出处';
     const copy = copyLabel ? `<button class="jrCopy" data-copy="${q.tag.id}" aria-label="${copyLabel}" title="${copyLabel}">${icon('copy')}</button>` : '';
     const share = actions && q.tag && window.JMQuotes?.share(q.tag);
-    return `<div class="jrLine${q.key ? ' isKey' : ''}"${q.nickname ? ' data-jr-name="' + esc(q.nickname) + '"' : ''}>
-      <div>${room ? '<div class="jrByline">' + who + '<small>' + room + '</small></div>' : who}${q.key ? '<b>引句</b>' : ''}
-        <time datetime="${esc(q.time.replace(' ', 'T'))}+08:00">${day}${esc(q.time.slice(11))}</time>${copy}</div>
+    return `<div class="jrLine${q.key ? ' isKey' : ''}${follows ? ' inkNext' : ''}"${q.nickname ? ' data-jr-name="' + esc(q.nickname) + '"' : ''}>
+      <div class="inkHead">${room ? '<div class="jrByline">' + who + '<small>' + room + '</small></div>' : who}${q.key ? '<b>引句</b>' : ''}
+        ${time}${copy}</div>
       ${q.nickname ? '<small>当时署名 · ' + esc(q.nickname) + '</small>' : ''}
       <blockquote>${q.gift ? '赠礼 · ' : ''}${terms ? marked(q.text, terms) : esc(q.text)}</blockquote>
       ${q.archived ? '<small>旧选录记作 ' + esc(q.archived.slice(11)) + '</small>' : ''}
@@ -4843,7 +4844,10 @@
       showRoom: rooms.size > 1, roomLinks, showDate: days.size > 1 || roomLinks,
       sameDay: days.size === 1, currentMember, interactive
     };
-    const lines = refs.map(q => quoteLine(q, options)).join('');
+    const lines = inkLines(refs, (q, follows) => quoteLine(q, options, follows), q => ({
+      uid: people[q.i]?.uid, byline: q.nickname || speaker(q), rid: q.rid, room: q.room,
+      time: q.time, key: q.key, gift: q.gift
+    }));
     const gifts = refs.filter(q => q.gift).length;
     return `<details class="jrProof${className ? ' ' + esc(className) : ''}"${open ? ' open' : ''}>
       ${proofSummary(gifts ? '现场记录' : title, recordCount(refs.length, gifts), [place, date].filter(Boolean).join(' · '))}
@@ -5050,8 +5054,8 @@
   const latest = threads[threads.length - 1];
   $('#inkDoor').insertAdjacentHTML('afterbegin',
     '<div class="homeTitle"><h2>故事新卷</h2><button data-ink-route="directory-stories">全部故事' + icon('arrow') + '</button></div>' +
-    '<button class="inkGate jrLatest" data-ink-route="' + latest.key + '"><img alt="" loading="lazy" src="' +
-    esc(cover(latest, true)) + '"><span><small>' + latest.count +
+    '<button class="inkGate jrLatest" data-ink-route="' + latest.key + '">' +
+    jmHomeArt('<img alt="" loading="lazy" src="' + esc(cover(latest, true)) + '">') + '<span><small>' + latest.count +
     '</small><b>' + esc(latest.title) + '</b><small class="jrLead">' +
     esc(latest.lead) + '</small></span><em>从头读</em>' + icon('arrow') + '</button>');
 
@@ -5256,9 +5260,7 @@
     }
     return lines.map(line => {
       if (Array.isArray(line)) return speech(line);
-      const quote = /^「(.+)」$/.exec(line);
-      const cited = quote && refs.some(q => q.text.includes(quote[1]));
-      return '<p' + (cited ? ' class="jrCited"' : '') + '>' + withNames(line) + '</p>';
+      return '<p' + (inkCited(line, refs) ? ' class="jrCited"' : '') + '>' + withNames(line) + '</p>';
     }).join('');
   }
   function introduce(b) {
@@ -5917,6 +5919,7 @@
     const terms = source === undefined ? jmTerms(query) : [[compact(query)]];
     for (const el of target.querySelectorAll(ending ? 'p' : 'blockquote, q'))
       el.innerHTML = marked(el.textContent, terms);
+    target.classList.remove('inkNext');
     target.classList.add('jrHit');
     target.tabIndex = -1;
     target.focus({preventScroll:true});
@@ -6038,7 +6041,7 @@
       case 'echo':
       case 'bark':
         return '<div class="jwCalls">' + repeat(3, () => '<i>' + (id === 'echo' ? '阿杰' : '汪') + '</i>') +
-          '</div>' + (id === 'echo' ? '<b class="jwWoof">汪！</b>' : faces);
+          '</div>' + (id === 'echo' ? '<b class="jwWoof">汪<span>！</span></b>' : faces);
       case 'paw':
         return '<div class="jwPaws">' + repeat(5, i => '<i style="--step:' + i + '"></i>') + '</div>' +
           print(['无罪', '休庭', '结案'][turn]);
@@ -6506,8 +6509,10 @@
     let title = JMGuide.anchor(key)?.title || stageTitles[key];
     if (layer === 'panel' && currentPane) {
       const label = currentPane.label;
-      const heading = /^(portrait|folio|record|night|thread|peak|ming|drama|romance|court|omen)-/.test(key)
-        ? inner.querySelector('h2')?.textContent.trim() : '';
+      let heading = '';
+      if (kind === 'photo' && no) heading = inner.querySelector('.familyPrints [aria-pressed="true"] span')?.firstChild?.textContent;
+      else if (/^(portrait|folio|record|night|thread|peak|ming|drama|romance|court|omen)-/.test(key))
+        heading = inner.querySelector('h2')?.textContent.trim();
       title = heading && !label.includes(heading) ? heading + ' · ' + label : label;
     } else if (kind === 'painting') title = archive.outings.find(a => a.id === +no)?.title + ' · 同游图';
     else if (kind === 'scroll') title = archive.artworks[no - 1].name + ' · 长图画卷';
@@ -6798,7 +6803,7 @@
     if (key === 'quotes') return JMQuotes.open();
     if (key === 'saved') return JMQuotes.saved();
     if (/^quote-[a-z\d-]+$/i.test(key)) return JMQuotes.open(key.slice(6));
-    if (key === 'photo') return photograph();
+    if (key === 'photo' || /^photo-[a-z][a-z0-9]*$/.test(key)) return photograph(value);
     if (key === 'lessons') return studyList();
     if (key === 'letters') return letterIndex();
     if (key === 'drama') return JMPlay.list();

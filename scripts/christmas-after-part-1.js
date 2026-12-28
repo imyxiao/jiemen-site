@@ -410,7 +410,7 @@ window.ChristmasSC = [
       <div class="scaTag">${row.group} · ${index + 1} / ${lineup.length}</div>
       <h3>${row.title}</h3>
       ${metadata(row)}
-      <p class="scaQuote${text.length > 50 ? ' scaLong' : ''}"><small>${row.edited ? '编辑大意' : '观众原话'}</small>${escape(text)}</p>
+      <p class="scaQuote${row.edited ? ' scaEdited' : ''}${text.length > 50 ? ' scaLong' : ''}"><small>${row.edited ? '编辑大意' : '观众原话'}</small>${escape(text)}</p>
       <p class="scaNote">${annotation(row)}</p>`;
     show.querySelector('.scaActions span').innerHTML = clipLinks(row)[0] ||
       `<a href="#sc-${row.id}" data-icon="down">查第 ${num(row.id)} 条</a>`;
@@ -571,7 +571,7 @@ window.ChristmasSC = [
   const article = (row, expanded) => `<article id="sc-${row.id}" class="scaEntry" tabindex="-1" aria-label="SC ${num(row.id)}">
     ${metadata(row, highlight)}
     ${row.group ? `<div class="scaEntryTitle">精选 · ${highlight(row.group)} · ${highlight(row.title)}</div>` : ''}
-    <p class="scaText"><small>${row.edited ? '大意' : '原话'}</small>${highlight(row.text.trim())}</p>
+    <p class="scaText${row.edited ? ' scaEdited' : ''}"><small>${row.edited ? '大意' : '原话'}</small>${highlight(row.text.trim())}</p>
     ${row.excerpt ? `<p class="scaText"><small>原话节选</small>${highlight(row.excerpt)}</p>` : ''}
     <div class="scaEntryFoot">
       <button type="button" data-toggle="${row.id}" aria-controls="sca-detail-${row.id}"
