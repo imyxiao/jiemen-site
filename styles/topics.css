@@ -63,11 +63,17 @@ a:hover h3,.note a:hover,footer a:hover { color:#a13d2b; text-decoration:underli
   .read span { font-size:.8125rem; }
 }
 @media(max-width:580px) {
-  .earlier .story { grid-template-columns:clamp(76px,24vw,110px) 1fr; gap:0 12px; padding:12px 14px; }
+  /* 图片跨两行时，多出的高度留在标题下方，题签和标题之间的距离不变。 */
+  .earlier .story {
+    grid-template-columns:clamp(72px,23vw,110px) 1fr;
+    grid-template-rows:max-content 1fr auto;
+    gap:0 12px;
+    padding:12px 14px;
+  }
   .earlier .story img { grid-row:1 / 3; }
   .earlier .copy { display:contents; }
-  .earlier .people { font-size:.85rem; }
-  .earlier h3 { margin-bottom:0; font-size:1.1rem; }
+  .earlier .people { font-size:clamp(.8rem,4vw,.85rem); text-wrap:balance; }
+  .earlier h3 { margin:5px 0 0; font-size:1.1rem; }
   .earlier .lead { grid-column:1/-1; margin-top:10px; }
   .earlier .note { margin:0 14px; }
 }

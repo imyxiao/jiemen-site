@@ -951,7 +951,8 @@ kbd {
 #content.gallery[data-wait-portraits] {
   --portraits: none;
 }
-#content.gallery[data-wait-portraits] .real img {
+/* 慢网下浏览器会提前数屏取懒加载图。独立画像、双人画和头像都等名录靠近后再取。 */
+#content.gallery[data-wait-portraits] .paint img {
   display: none;
 }
 .painting {
