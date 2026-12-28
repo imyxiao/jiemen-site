@@ -8522,10 +8522,10 @@ body:not([data-page='0']) #shelf .jmIssues { display:none; }
 }
 
 /* styles/threads.css */
-/* 直达故事时不露出正在排版的首页。阅读底色独立于背后的山门和动效。 */
+/* 直达故事时不露出正在排版的首页。串读和问情列传共用不透明底色，避免底页图片加载时透出来。 */
 .jrOpening body { opacity:0; }
 html.jrOpening,
-#panel:has(.jrBook[data-thread])::backdrop {
+#panel:has(.jrBook[data-thread], .jmRiver)::backdrop {
   background:radial-gradient(ellipse at 65% 30%, #0c2123, #040e11 85%);
   backdrop-filter:none;
 }

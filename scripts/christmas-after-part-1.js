@@ -706,23 +706,13 @@ window.ChristmasSC = [
   const chapters = $$('[data-nav]');
   const nav = $('header nav');
   const chapterID = el => el.id === 'cover' ? 'top' : el.id;
-  // 窄屏保留固定的五个入口。篇内目录仍列出完整章节。
-  const narrow = matchMedia('(max-width:900px)');
-  const shortcuts = {opening:'经过',pressure:'各方说法',return:'结局',gems:'金句和梗',sc:'SC 大赏'};
-  function drawNav() {
-    nav.innerHTML = chapters.flatMap(el => {
-      const label = narrow.matches ? shortcuts[el.id] : el.dataset.nav;
-      if (!label) return [];
-      const target = narrow.matches && el.id === 'return' ? 'ending' : chapterID(el);
-      return ['<a href="#' + target + '" data-start="' + el.id + '">' + label + '</a>'];
-    }).join('');
-  }
-  drawNav();
-  narrow.addEventListener('change',() => { drawNav(); active = -1; refresh(); });
+  const menu = $$('a',nav);
+  const chapterNumber = el => $('.sectionTitle .eyebrow b',el)?.textContent;
+  const chapterCount = pad($$('.chapter').length);
   $('#chapters').innerHTML = chapters.map(el => {
     const name = $('h1,h2',el)?.textContent || el.dataset.nav;
-    const num = $('.sectionTitle .eyebrow, :scope > .wrap > .eyebrow',el)?.textContent.split('　')[0] || '✦';
-    return '<a href="#' + chapterID(el) + '"><small>' + num + '</small>' + esc(name) + '</a>';
+    const num = chapterNumber(el) || $('.eyebrow',el)?.textContent.split('　')[0] || '封面';
+    return '<a href="#' + chapterID(el) + '"><small>' + esc(num) + '</small>' + esc(name) + '</a>';
   }).join('');
   let active = -1;
   function updateNav() {
@@ -730,20 +720,18 @@ window.ChristmasSC = [
     document.documentElement.style.setProperty('--top', h + 'px');
     const progress = Math.min(1,Math.max(0,scrollY / Math.max(1,document.documentElement.scrollHeight - innerHeight)));
     $('#progress').style.transform = 'scaleX(' + progress + ')';
-    $('#pct').textContent = Math.round(progress * 100) + '%';
     const idx = progress > .999 ? chapters.length - 1 :
       Math.max(0,chapters.findLastIndex(el => el.getBoundingClientRect().top <= h + 42));
     if (active === idx) return;
     active = idx;
-    const links = $$('a',nav);
-    const current = links.findLast(a => chapters.indexOf(byId(a.dataset.start)) <= idx) || links[0];
+    const current = menu.findLast(a => chapters.indexOf(byId(a.hash.slice(1))) <= idx);
     const item = $('#chapters').children[idx];
-    for (const a of [...links,...$('#chapters').children]) {
+    const number = chapterNumber(chapters[idx]);
+    $('#position').textContent = number ? '目录 ' + number + '/' + chapterCount : '篇内目录';
+    for (const a of [...menu,...$('#chapters').children]) {
       if (a === item || a === current) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     }
-    if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = current.offsetLeft - nav.offsetLeft - (nav.clientWidth - current.offsetWidth)/2;
-    if (nav.scrollHeight > nav.clientHeight) nav.scrollTop = current.offsetTop - (nav.clientHeight - current.offsetHeight)/2;
   }
   let frame = 0;
   function refresh() {
@@ -751,7 +739,6 @@ window.ChristmasSC = [
   }
   addEventListener('scroll',refresh,{passive:true});
   addEventListener('resize',() => { active = -1; refresh(); });
-  new ResizeObserver(refresh).observe(document.body);
 
   // 26 日查理斯房 16:14:06 起，含首尾不完整的两分钟。普通原笺与语音分开计算。
   const minuteCounts = [470,999,976,1186,1142,877,1497,1229,541,515,535,459,670,732,478,610,1418,922,739,658,411,571,1356,1296,987,1730,684,647,720,788,1584,1333,1119,1235,876,1067,869,936,783,1204,691,1729,676,838,1340,1124,753,936,1757,1062,871,1293,871,2393,790,627,863,877,530,807,789,471,704,739,1266,1108,999,849,600,2319,467,421,1116,507,518,546,1535,2783,2420,1844,2093,1352,1560,897,1794,901,834,1528,1086,531,2101,871,633,1119,1511,1578,905,599,1882,2072,1882,1669,1710,1398,1987,1501,897,837,879,514,1542,952,1153,531,937,801,1097,1910,1207,708,1573,578,849,676,1318,1208,1258,1329,573,602,465,1711,1205,932,1743,1283,984,1814,1473,1349,945,657,928,831,800,1086,724,1458,1008,949,1524,974,969,792,978,415,689,986,646,786,413,1156,963,841,1694,1533,821,1060,1063,1120,940,525,915,810,755,2222,910,1474,1437,958,1575,1951,657,452,1400,642,774,418,958,376,405,178,167,373,218,532,179,646,951,666,1324,545,428,538,310,194,349,664,765,305,743,606,731,304,636,1337,672,586,1005,372,251,456,850,346,422,417,331,212,193,275,517,505,193,791,1364,753,669,522,260,214,187,205,578,24];
@@ -813,6 +800,29 @@ window.ChristmasSC = [
   stop(0);
   seats(0);
 
+  // 原声和番外都用真实锚点。全文检索仍覆盖没选中的内容。
+  const clips = $$('.cuttings > article');
+  $('.clippings').innerHTML = clips.map((clip,i) =>
+    '<a href="#' + clip.id + '" aria-label="' + esc(pad(i+1) + ' ' + clip.dataset.label + '，' + $('h3',clip).textContent) + '"><b>' + pad(i+1) +
+    '</b><span>' + esc(clip.dataset.label) + '</span></a>').join('');
+  function switcher(selector) {
+    const options = $$(selector+' a').map(link => [link,byId(link.hash.slice(1))]);
+    function show(id) {
+      const current = options.find(([,panel]) => panel.id === id) || options[0];
+      for (const option of options) {
+        const [link,panel] = option;
+        panel.hidden = option !== current;
+        if (panel.hidden) link.removeAttribute('aria-current');
+        else link.setAttribute('aria-current','true');
+      }
+      return current[0];
+    }
+    show();
+    return show;
+  }
+  const tune = switcher('.dial');
+  const clip = switcher('.clippings');
+
   // 连写的六个字也可命中群图中的空格和文章标题里的逗号，原文保留。
   const compact = s => s.replace(/[\s，,、。！？!?]/g,'');
   const index = [];
@@ -866,7 +876,7 @@ window.ChristmasSC = [
     if (!matches.length) {
       results.innerHTML = '<div class="empty"><svg aria-hidden="true"><use href="#st-' + (q ? 'reply' : 'milk') + '"/></svg><p>' +
         (q ? '这次没找到。换半句话，或试试这些词。' : '从一句话，回到当时。') + '</p>' +
-        ['最后和好了吗','保持距离','尊严','折叠','我只想诉苦','阿雅 我也好累','#4539','SC 211'].map(s => '<button>' + s + '</button>').join('') +
+        ['大锅饭','一选','跨年快乐','最后和好了吗','保持距离','尊严','折叠','我只想诉苦','阿雅 我也好累','#4539','SC 211'].map(s => '<button>' + s + '</button>').join('') +
         '</div>';
       return;
     }
@@ -920,6 +930,7 @@ window.ChristmasSC = [
   function getState() {
     return {
       reader:true,y:scrollY,station,seat,minute:+$('#spark input').value,archive:window.scAwards.state(),
+      channel:$('.dial [aria-current]').hash.slice(1),clip:$('.clippings [aria-current]').hash.slice(1),
       details:$$('details').filter(el => !el.closest('#scArchive,#scShow')).map(el => el.open)
     };
   }
@@ -952,24 +963,36 @@ window.ChristmasSC = [
     });
   }
   let flash;
-  function jump(id) {
+  function jump(id, switching = false) {
     const sc = id.match(/^sc-0*(\d+)$/i);
     const el = sc ? window.scAwards.open(+sc[1]) : byId(id);
     if (!el) return;
+    const broadcast = el.closest('.broadcasts > article');
+    const story = el.closest('.cuttings > article');
+    const option = broadcast ? tune(broadcast.id) : story ? clip(story.id) : null;
     if (el.closest('.stops')) stop($$('.stops p').indexOf(el.closest('.stops p')));
     for (let node = el; node; node = node.parentElement) {
       if (node.matches('details')) node.open = true;
     }
     $$('.lit').forEach(node => node.classList.remove('lit'));
-    if (el.hasAttribute('data-index') || sc) {
+    if ((el.hasAttribute('data-index') || sc) && el !== broadcast && el !== story) {
       el.classList.add('lit');
       clearTimeout(flash);
       flash = setTimeout(() => el.classList.remove('lit'),2400);
     }
-    if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
-    el.focus({preventScroll:true});
-    const y = id === 'top' ? 0 : scrollY + el.getBoundingClientRect().top - $('header').offsetHeight - 16;
-    scrollTo(0,Math.max(0,y));
+    const focus = el === broadcast || el === story ? option : el;
+    if (focus === el && !focus.hasAttribute('tabindex')) focus.tabIndex = -1;
+    focus.focus({preventScroll:true});
+    // 黏在页边的题记随整章定位，切换时保留选项和正文的共同起点。
+    const note = el.closest('.margin');
+    const anchor = focus === option ? option.closest('.receiver,.stories') :
+      note && getComputedStyle(note).position === 'sticky' ? note.closest('.chapter') : el;
+    const top = $('header').offsetHeight + 16;
+    const rect = anchor.getBoundingClientRect();
+    // 在当前视窗内能读完时，换台和换段子都留在原处。
+    if (!switching || rect.top < top - 16 || rect.bottom > innerHeight) {
+      scrollTo(0,id === 'top' ? 0 : Math.max(0,scrollY + rect.top - top));
+    }
     updateNav();
   }
   document.addEventListener('click',e => {
@@ -986,7 +1009,7 @@ window.ChristmasSC = [
     url.hash = id;
     if (hadModal || location.hash === a.hash) history.replaceState({},'',url);
     else history.pushState({},'',url);
-    jump(id);
+    jump(id, !!a.closest('.dial,.clippings'));
     save();
   });
   document.addEventListener('keydown',e => {
@@ -1000,6 +1023,8 @@ window.ChristmasSC = [
     dismiss();
     if (state?.reader) {
       if (state.archive) window.scAwards.restore(state.archive);
+      tune(state.channel);
+      clip(state.clip);
       stop(state.station);
       seats(state.seat);
       minute(state.minute);
@@ -1016,17 +1041,20 @@ window.ChristmasSC = [
   addEventListener('pagehide',save);
   updateNav();
   const q = new URLSearchParams(location.search).get('q');
-  if (q) {
-    term.value = q.slice(0,100);
-    showDialog(finder);
-  } else {
-    const init = () => {
-      if (!location.hash && !history.state?.reader) return save();
-      if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && history.state?.reader) restore(history.state);
-      else { jump(location.hash.slice(1) || 'top'); save(); }
-    };
-    if (document.readyState === 'complete') init();
-    else addEventListener('load',() => document.fonts.ready.then(init),{once:true});
+  function init() {
+    if (q) {
+      term.value = q.slice(0,100);
+      showDialog(finder);
+    } else if (history.state?.reader && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+      restore(history.state);
+    } else {
+      if (location.hash || history.state?.reader) jump(location.hash.slice(1) || 'top');
+      save();
+    }
+    // 先展开直达的段落或恢复折页，再开始跟踪正文高度，避免和字体重排挤在同一轮。
+    new ResizeObserver(refresh).observe(document.body);
   }
+  if (q || document.readyState === 'complete') init();
+  else addEventListener('load',() => document.fonts.ready.then(init),{once:true});
 })();
 

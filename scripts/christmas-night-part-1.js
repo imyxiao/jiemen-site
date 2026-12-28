@@ -356,7 +356,19 @@ window.圣诞纪事 = [
     id: 'back-on-air', date: '12.27', time: '斗鱼 16:57–17:42', stage: 6,
     title: '查理斯再开播，说想保持一点距离',
     body: '开播约八分钟，第一条语音弹幕就问“猪哥猪哥 最后一个问题到底是啥”。17:13 左右，查理斯说不太想聊，又让观众别带阿雅节奏。17:42 前后，他说“就是保持一下距离”，想正常当朋友。没听见他公开那个问题，也没见阿雅确认和好。',
-    refs: [], after: ['ending', '听查理斯说起以后怎么相处']
+    refs: [], after: ['friends', '听查理斯说起以后怎么相处']
+  },
+  {
+    id: 'supper', date: '12.27', time: '斗鱼 20:03', stage: 6,
+    title: '查理斯说聊好了，提到大锅饭',
+    body: '解说还在聊比赛，查理斯说他跟阿雅聊好了。除了大锅饭那样的集体活动，平时不接触。有人在公屏上问，能不能每天都有大锅饭。',
+    refs: [], after: ['chalice-night', '听比赛里的这段话']
+  },
+  {
+    id: 'midori-live', date: '12.28', time: '斗鱼 00:28–00:52', stage: 6,
+    title: '阿雅开播，说大锅饭大家都正常参加',
+    body: '阿雅说，其他时候不会再一起玩了。她也劝观众别太过分地人身攻击。临下播，提前祝大家跨年快乐。',
+    refs: [], after: ['aya-night', '听阿雅说完“不能”之后的话']
   }
 ];
 
@@ -2391,10 +2403,10 @@ window.圣诞对读 = [
   },
   {
     id: 'end', label: '后来和好没', title: '两人都道了歉，算和好了吗？',
-    after: ['q4549', '27 日凌晨，她让群友别再骂他'],
+    after: ['ending', '27 日晚和 28 日凌晨，分别听两人的说法'],
     aya: '阿雅说完“对不起行了吧”，紧接着就说“我不想和你沟通了”。她说本来能和朋友吃饭、按摩，结果圣诞夜都花在打字上了。',
     cha: '查理斯为给阿雅招来议论道了歉。他还是希望加回微信，或者一起打一局，让观众知道两人没闹翻。',
-    fact: '25 日 22:54 之后，阿雅当晚没再接话。26 日下午，查理斯说翻朋友圈时突然看不了了。晚上，阿雅说早上确实解除了拉黑，看到中午的消息又拉黑了。到了 27 日凌晨，两人都说累了。公开记录里没见两人确认和好。',
+    fact: '25 日 22:54 之后，阿雅当晚没再接话。26 日下午，查理斯说翻朋友圈时突然看不了了。晚上，阿雅说早上确实解除了拉黑，看到中午的消息又拉黑了。27 日凌晨，她劝群友别骂他。后来两人各自在直播里提到大锅饭，阿雅明确说其他时候不会再一起玩。',
     refs: ['#3710', '#3711', '#3715', '#3719', '#3757', '#3851', '#3855', '#3859', '#3884', '#3893', '#3894', '#3895', '#3900']
   }
 ];
@@ -8245,8 +8257,11 @@ window.圣诞查语 = [
         if (span && items[i].style.getPropertyValue('--rows') !== String(span)) items[i].style.setProperty('--rows', span);
       });
     }
-    const resize = new ResizeObserver(pack);
+    // 写回网格行高会改变上层正文高度，分到下一帧，避免观察器在同一轮再次触发。
+    const resize = new ResizeObserver(() => requestAnimationFrame(pack));
     items.forEach(el => resize.observe(el));
+    // 字体替换会改变分行。先算好两栏高度，再让页末的 startReading 定位跨篇链接。
+    document.fonts.ready.then(pack);
     return pack;
   }
   const cards = $$('#exchanges article');
@@ -8383,7 +8398,7 @@ window.圣诞查语 = [
   const stages = [
     ['history-0','8–9 月'], ['history-1','10–11 月'], ['history-2','12 月 19–24 日'],
     ['history-3','25 日 21:08 前'], ['history-4','25 日 21:08 起'], ['history-next','26 日至开播'],
-    ['history-after','下篇 · 26–27 日']
+    ['history-after','下篇 · 26–28 日']
   ];
   const dateLabel = date => date.replace(/^(\d+)\.(\d+)$/, (_, m, d) => Number(m) + ' 月 ' + Number(d) + ' 日');
   const voiceGroups = [
@@ -8474,7 +8489,7 @@ window.圣诞查语 = [
     christmas:'dec25', crop:'files', october:'moon', outing:'rice', 'asked-milk':'milk', milk:'rice', 'milk-name':'milk',
     pressure:'fire', answer:'files', stop:'moon', witnesses:'mic', 'next-request':'phone', 'next-moderator':'reply',
     'next-reason':'mic', 'on-air':'tv', 'delayed-sc':'mic', 'milk-poll':'milk', 'aya-returns':'phone',
-    'on-air-pressure':'reply', 'past-midnight':'moon', 'back-on-air':'tv'
+    'on-air-pressure':'reply', 'past-midnight':'moon', 'back-on-air':'tv', supper:'mic', 'midori-live':'tv'
   };
   const chronicle = list('history', '#stages', '#timeline', historyRows, 'stage', stages,
     x => '<article id="' + x.id + '"><div class="date"><b>' + esc(dateLabel(x.date)) + '</b><span>' + esc(x.time) + '</span></div><div class="eventBody">' +
