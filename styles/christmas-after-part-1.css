@@ -67,7 +67,7 @@ h1,h2 { font-family:var(--serif); }
 h2 { font-weight:850;font-size:clamp(28px,2.7vw,38px);line-height:1.34;letter-spacing:.01em; }
 h3 { font-size:clamp(21px,1.7vw,24px);line-height:1.5; }
 img { display:block;width:100%;height:auto; }
-.wrap { width:min(1100px,90%);margin-inline:auto; }
+.wrap { width:min(var(--reader-width), 100% - 2 * var(--reader-inset));margin-inline:auto; }
 header { position:sticky;top:0;z-index:10;background:var(--dark);color:var(--cream);border-bottom:1px solid #ffffff1c; }
 .mast,.brand,.brand a,header nav,.tools,.tools button,footer .wrap,.dlgHead { display:flex;align-items:center; }
 .mast,.dlgHead,footer .wrap { justify-content:space-between; }
@@ -134,7 +134,7 @@ h1 em { padding-left:.6em;white-space:nowrap; }
 .latest::after { grid-area:2/2; }
 
 /* 七章同一阅读顺序。大屏的题记留在页边，小屏接在每一章开头。 */
-.spread { display:grid;grid-template-columns:34% minmax(0,1fr);gap:8%;align-items:start;padding-block:clamp(48px,6vw,82px); }
+.spread { display:grid;grid-template-columns:min(30%,308px) minmax(0,1fr);gap:var(--reader-gap);align-items:start;padding-block:clamp(48px,6vw,82px); }
 .chapter+.chapter .spread { border-top:1px solid #d2c9b4; }
 .margin { color:#394f48; }
 @media(min-width:961px) and (min-height:725px) {
@@ -305,9 +305,7 @@ summary::-webkit-details-marker { display:none; }
 .more>.bonus>summary:hover,.more>.bonus[open]>summary { color:var(--gold); }
 .more>.bonus[open] { background:var(--paper);padding:0 clamp(18px,3vw,40px) 26px;border-radius:12px; }
 .more>.bonus[open]>summary { color:var(--red);margin-bottom:14px;border-bottom:1px solid var(--line); }
-.more .skinny,.more .fold,.bonus>p { max-width:760px;margin-inline:auto; }
 #honey blockquote { margin-block:16px; }
-#listen .links { max-width:760px;margin-inline:auto; }
 .duo,.board { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(22px,4vw,62px); }
 .duo { margin-block:14px; }
 #sources { background:#f1ebdd;border-top:1px solid var(--line); }
@@ -331,7 +329,7 @@ summary::-webkit-details-marker { display:none; }
 .minute b { color:var(--red); }
 .rail,.radio { border-radius:18px;overflow:hidden; }
 .rail { margin:56px auto 20px; }
-.railText,.railBody,.radio>div { max-width:860px;margin:auto;padding:36px 42px; }
+.railText,.railBody,.radio>div { padding:36px var(--reader-gap); }
 .railText p { margin-top:15px; }
 .railText em { display:inline-block; }
 .rail img,.radio img { border-radius:0; }
@@ -421,7 +419,6 @@ body:has(dialog[open]) { overflow:hidden; }
 .tables b span { font-size:inherit; }
 
 @media(max-width:1100px) {
-  .spread { grid-template-columns:35% minmax(0,1fr);gap:6%; }
   .eyebrow { gap:8px; }
   .eyebrow b { font-size:22px;gap:8px; }
   .eyebrow b::after { width:16px; }
@@ -430,7 +427,7 @@ body:has(dialog[open]) { overflow:hidden; }
   .margin .art { margin-bottom:14px; }
 }
 @media(max-width:960px) {
-  .spread { grid-template-columns:minmax(0,1fr);gap:24px;max-width:700px;padding-block:48px; }
+  .spread { grid-template-columns:minmax(0,1fr);gap:24px;padding-block:48px; }
   .margin .sectionTitle { margin-bottom:14px; }
   .margin .sectionTitle svg { width:40px;top:0; }
   .margin h2 br { display:none; }
@@ -449,13 +446,12 @@ body:has(dialog[open]) { overflow:hidden; }
   .counts span,.counts b { font-size:16px; }
 }
 @media(max-width:780px) {
-  .wrap { width:min(calc(100% - 40px),640px); }
   .mast { min-height:52px; }
   header nav a:not([href="#ending"]) { display:none; }
   header nav { margin:0 20px 0 auto; }
   header nav a { color:var(--gold); }
   #openMap { width:auto; }
-  .coverGrid { grid-template-columns:minmax(0,1fr);grid-template-areas:"deck" "art" "paths";gap:24px;padding-block:24px 32px;max-width:540px; }
+  .coverGrid { grid-template-columns:minmax(0,1fr);grid-template-areas:"deck" "art" "paths";gap:24px;padding-block:24px 32px; }
   .coverArt { transform:rotate(1deg);padding:5px;margin-inline:3px; }
   .editions { font-size:15px; }
   .editions a { margin-left:auto; }

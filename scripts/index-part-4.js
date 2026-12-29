@@ -5323,36 +5323,12 @@
     picker.title = t.title + ' · ' + part + '，选读章节';
     picker.setAttribute('aria-label', picker.title);
   }
-  // 横竖屏重排后，原像素位置可能已落在前一折。记住眼前这一段，跳折时以折首为准。
-  function rememberReading(book, target) {
-    const rect = inner.getBoundingClientRect();
-    if (!target) {
-      const node = document.elementFromPoint(rect.left + rect.width / 2,
-        rect.top + Math.min(60, rect.height / 4));
-      target = node?.closest('.jrLine, .jrPhrase, p, h3, section, .jrArt');
-    }
-    book.readingAnchor = inner.scrollTop > 0 && target && book.contains(target) ?
-      {target, offset:target.getBoundingClientRect().top - rect.top, width:inner.clientWidth} : null;
-  }
-  new ResizeObserver(() => {
-    const book = pane.open && inner.querySelector('.jrBook[data-thread]');
-    const point = book?.readingAnchor;
-    if (!point || point.width === inner.clientWidth) return;
-    if (!point.target.getClientRects().length) {
-      rememberReading(book);
-      return;
-    }
-    const offset = Math.min(point.offset, inner.clientHeight * .4);
-    inner.scrollTop += point.target.getBoundingClientRect().top - inner.getBoundingClientRect().top - offset;
-    book.readingTop = inner.scrollTop;
-    point.width = inner.clientWidth;
-  }).observe(inner);
   function scrollToReading(target, block = 'start') {
     target.scrollIntoView({block, behavior:'instant'});
     // 长屏可同时容纳两折。程序跳折后即使已经触底，也保留读者点选的那一折。
     const book = target.closest('.jrBook');
     book.readingTop = inner.scrollTop;
-    rememberReading(book, target);
+    rememberPaneReading(book, target);
   }
   function trackScene(t, index) {
     // 在同一条历史记录上同步分享、刷新与续读。回到卷首仍保留上次读到的折。
@@ -5429,7 +5405,7 @@
       book.readingTop = e.detail.scroll;
       book.readingAnchor = null;
       requestAnimationFrame(() => {
-        if (pane.open && inner.contains(book)) rememberReading(book);
+        if (pane.open && inner.contains(book)) rememberPaneReading(book);
       });
       chapterPicker(activeThread());
     }
@@ -5443,7 +5419,7 @@
     const top = inner.scrollTop, previous = book.readingTop;
     if (previous === top || (book.readingAnchor && book.readingAnchor.width !== inner.clientWidth)) return;
     book.readingTop = top;
-    rememberReading(book);
+    rememberPaneReading(book);
     if (top < 1) return trackScene(t, -1);
     const bottom = inner.scrollHeight - inner.clientHeight - top <= 2;
     // 收起原笺可能让浏览器把滚动位置向上夹到新的卷底，不能算成读到了末折。
@@ -5854,15 +5830,15 @@
     const fromShelf = previous?.startsWith('threads') || (previous && threadRoute.test(previous) &&
       inner.querySelector('[data-jr-shelf]')) || (history.state?.jm?.key === key && shelfDepth(history.state.jm.trail));
     const shelfLink = fromShelf ? '<button data-jr-shelf>返回书架</button>' : button('threads', '串读书架');
-    openPane('<article class="jrBook" data-thread="' + t.key + '">' +
+    openPane('<article class="jrBook" data-thread="' + t.key + '"><div class="jrCover"><div>' +
       (previous?.startsWith('threads') ? '' : '<div class="jrTop">' + shelfLink + '</div>') +
       '<small>观微演义 · 卷' + numeral(threads.indexOf(t)) +
       ' · ' + t.count + '</small><h2>' + esc(t.title) + '</h2>' +
       '<p>' + esc(t.lead) + '</p><div class="jrModes jrActions"><button data-star-book></button>' +
       (scenes.includes('class="jrSpeech"') ? '<button data-jr-times></button>' : '') +
-      '<button data-quiet></button></div><button class="jrArt" data-read="' + esc(artKey) + '"><img alt="' +
+      '<button data-quiet></button></div></div><button class="jrArt" data-read="' + esc(artKey) + '"><img alt="' +
       (artKey.startsWith('portrait-') ? '读门人写照' : '展开这幅同游图') + '" src="' +
-      esc(cover(t)) + '"></button>' + scenes +
+      esc(cover(t)) + '"></button></div>' + scenes +
       (verse ? '<p class="jrVerse">' + esc(verse) + '</p>' : '') + more + '<div class="jrTop">' + shelfLink +
       '<button data-jr-step="top">回卷首' + icon('arrow') + '</button>' +
       (next ? button(next.key, '下卷 · ' + next.title) : '') + '</div></article>', '故事串读', false, key);
@@ -5883,7 +5859,8 @@
     if (!b) return;
     // WebKit 点按钮时不一定移交焦点。开卷或展画前记住来处，收起时才能回到同一条原笺。
     b.focus({preventScroll:true});
-    const key = b.dataset.read;
+    // 首折的篇目编号不变。故事和原笺链接带折数，只看封面才单用卷号。
+    const key = b.dataset.read.replace(/^river\d+$/, '$&-1');
     const hit = b.dataset.jrHit;
     const source = b.closest('[data-source-quote]')?.dataset.sourceQuote;
     const query = hit !== undefined && (qs[source]?.m ||
@@ -6127,6 +6104,8 @@
     const search = inner.querySelector('.jmIndexHead');
     if (pane.open) {
       if (search) search.after(hint);
+      // 重访啸月台时，奇遇跟在画册或列传末尾，不挤动主图和折首。
+      else if (inner.querySelector('.jmRiver')) inner.append(hint);
       else inner.prepend(hint);
     } else if (id === 'novice') $('.jrFirst summary').after(hint);
     else if (id === 'lost') $('.hero').after(hint);
@@ -6496,9 +6475,14 @@
 // 目录、内页、展画共用一条浏览记录。同一卷内翻页只换地址，退回时保留来处的筛选与滚动。
 (() => {
   const chapters = ['home', 'records', 'sayings', 'map', 'library', 'trial', 'rank', 'love', 'arts'];
-  const chapterIndex = key => JMGuide.anchor(key)?.tab ??
+  const chapterIndex = key => JMAlbums.shelfIndex(key) ? 7 : JMGuide.anchor(key)?.tab ??
     (JMLore.match(key) || JMRealm.match(key) ? 3 : window.JMTian?.matches(key) ? 6 : chapters.indexOf(key));
-  const chapterKey = n => n === 3 ? JMRealm.route() || JMLore.route() : n === 6 && window.JMTian ? JMTian.key() : chapters[n];
+  function chapterKey(n) {
+    if (n === 3) return JMRealm.route() || JMLore.route();
+    if (n === 6 && window.JMTian) return JMTian.key();
+    if (n === 7) return JMAlbums.shelfRoute(tab === n ? filter : state[n].f);
+    return chapters[n];
+  }
   const hash = () => location.hash.slice(1) || 'home';
   // 标签页与分享地址对应。收卷后还原原来的栏目名，包括期号和榜名。
   let chapterTitle = document.title;
@@ -6511,6 +6495,8 @@
       const label = currentPane.label;
       let heading = '';
       if (kind === 'photo' && no) heading = inner.querySelector('.familyPrints [aria-pressed="true"] span')?.firstChild?.textContent;
+      else if (kind.startsWith('river'))
+        heading = inner.querySelector('.jaAlbum:not([hidden]) .jaLabel b, .jmChapters:not([hidden]) h3 span:last-child')?.textContent;
       else if (/^(portrait|folio|record|night|thread|peak|ming|drama|romance|court|omen)-/.test(key))
         heading = inner.querySelector('h2')?.textContent.trim();
       title = heading && !label.includes(heading) ? heading + ' · ' + label : label;
@@ -6614,6 +6600,7 @@
     if (currentPane) currentPane.route = key;
     share.hidden = !key;
     if (key) go(key, 'panel', replace);
+    if (!frames.length && canBackToList()) $('#back').hidden = false;
   }
   // 跨主卷会关闭弹窗。把列表状态只留在来处的历史项，同一篇可能在多条原话下出现。
   const memberActions = ['fate', 'abode', 'hear'];
@@ -6727,7 +6714,7 @@
   // 跨主卷后浏览器能恢复上一页，弹窗的节点栈却已清空。只回到本站实际记下的列表。
   function canBackToList() {
     return here?.layer === 'panel' && here.key === currentPane?.route && here.key === hash() &&
-      /^(?:directory|threads(?:-\d+){0,2})$/.test(here.trail[here.trail.length - 1]);
+      /^(?:directory|gallery|painting-\d+|threads(?:-\d+){0,2})$/.test(here.trail[here.trail.length - 1]);
   }
   window.JMNav = {
     go,
@@ -6737,10 +6724,16 @@
     visit(key, nickname) {
       const index = chapterIndex(key);
       if (index >= 0) {
+        const album = JMAlbums.shelfIndex(key);
+        const inBooks = tab === 7 && index === 7;
         if (pane.open) closePane();
         const within = tab === 6 && index === 6;
         switchTab(index, !within, key);
         JMGuide.alignAnchor(key);
+        if (album || inBooks) {
+          grid.querySelector('.jaNav').scrollIntoView({block:'start', behavior:'instant'});
+          grid.querySelector(album ? '.jaSelected' : '#jaHosts button')?.focus({preventScroll:true});
+        }
         if (within) {
           const gate = $('#tjGate');
           const top = gate.getBoundingClientRect().top;
@@ -6787,7 +6780,7 @@
     if (pane.open) closePane();
     if ($('#jmGallery').open) JMStage.clear();
     // 从目录跳入画目时，收卷应回目录；明确点列传则直接回问情谱。
-    if (key === 'love' && tab === 7 && !here.trail.includes('directory')) return;
+    if (key === 'love' && tab === 7 && !filter && !here.trail.includes('directory')) return;
     JMNav.visit(key);
   }, true);
   function read(key, nickname) {
@@ -6810,7 +6803,7 @@
     const river = /^river([1-9]\d*)(?:-([1-9]\d*))?(?:-art([1-9]\d*))?$/.exec(key);
     if (river) {
       const r = +river[1] - 1, n = +(river[2] || 1) - 1, picture = +(river[3] || 1) - 1;
-      if (archive.heroines[r]?.stages[n] && picture < JMAlbums.count(r)) JMRiver(r, false, n, picture);
+      if (archive.heroines[r]?.stages[n] && picture < JMAlbums.count(r)) JMRiver(r, false, n, picture, !!river[2] && !river[3]);
       return;
     }
     if (page !== undefined || !/^\d+$/.test(value)) return;
@@ -6887,8 +6880,8 @@
     try {
       if (!gallery || !$('#jmGallery').open) JMStage.clear();
       if ($('#jmReader')?.open && !key.startsWith('scroll-')) $('#jmReader').close();
-      const section = n === 6 || n === 3 ? key : (saved?.section || (key.startsWith('ming-') ? 'ledger' : key.startsWith('peak-') ? 'peaks' : 'rank'));
-      if (tab !== base || ((base === 6 || base === 3) && chapterKey(base) !== section)) switchTab(base, false, section);
+      const section = [3,6,7].includes(n) ? key : (saved?.section || (base === 7 ? 'love' : key.startsWith('ming-') ? 'ledger' : key.startsWith('peak-') ? 'peaks' : 'rank'));
+      if (tab !== base || ([3,6,7].includes(base) && chapterKey(base) !== section)) switchTab(base, false, section);
       if (gallery && ($('#jmGallery').open || (pane.open && saved?.trail.includes(currentPane?.route)))) {
         JMArt.open(+key.slice(9) || 0);
       } else if (pane.open && currentPane?.route === key) {
@@ -6950,8 +6943,10 @@
   }
   if (topic) restoreTopic(topic);
   function shareLink(button) {
-    const current = here.key === 'directory' ? JMGuide.shareKey() : here.key;
-    return url(button.dataset.shareRoute || current);
+    if (button.dataset.shareRoute) return url(button.dataset.shareRoute);
+    if (here.key === 'directory') return url(JMGuide.shareKey());
+    if (here.key.startsWith('river') && inner.querySelector('[data-river-open]')) return url(JMAlbums.shareKey());
+    return url(here.key);
   }
   async function copy(link, button) {
     try {

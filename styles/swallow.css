@@ -26,7 +26,7 @@ small { color:var(--muted); font-size:.88rem; letter-spacing:.05em }
 header,nav { position:sticky; z-index:3 }
 header,.hero,footer { background:var(--lake); color:var(--paper) }
 header { top:0; border-bottom:1px solid #ffffff1c }
-.bar,.front { max-width:1176px; margin:auto; padding:0 28px }
+.bar,.front,nav div,article,aside { width:var(--reader-page); margin-inline:auto }
 .bar { display:flex; align-items:center; height:calc(var(--mast) - 1px); gap:8px }
 .brand { display:flex; margin-right:auto; font-size:21px; font-weight:bold; gap:10px }
 .brand a { gap:inherit; white-space:nowrap }
@@ -45,15 +45,14 @@ h1 span { font-size:15px; color:#fff2d9; writing-mode:vertical-rl; background:va
 .picture img { display:block; width:100%; height:auto }
 .picture span { position:absolute; left:0; bottom:0; padding:6px 14px; background:#112d2de8; font-size:13px; border-radius:0 6px 0 0; color:#ffdc9d }
 nav { top:var(--mast); background:#faf6ecfa; box-shadow:0 1px 0 var(--line) }
-nav div { max-width:760px; margin:auto; display:flex }
+nav div { display:flex }
 nav a { flex:1; height:53px; border-bottom:3px solid transparent; font:600 1rem var(--serif) }
 nav a[aria-current],nav a:hover { border-color:var(--red); color:var(--red) }
-article { width:min(100% - 40px,730px); margin:auto }
 section { padding:4.4rem 0 3.4rem; border-bottom:1px solid var(--line) }
 section>small,.quiz small { color:var(--red); font-weight:600; letter-spacing:.09em }
 h2 { font-size:clamp(1.65rem,3.1vw,2.5rem); line-height:1.37; margin:.45em 0 .8em }
 h3 { font-size:1.45rem; margin:2em 0 .7em; line-height:1.55 }
-article p { margin:1.15em 0; font-size:1.1rem; line-height:1.83; text-wrap:pretty }
+article p { margin:1.15em 0; font-size:var(--reader-size); line-height:1.83; text-wrap:pretty }
 [data-lines] { display:grid; gap:10px; margin:24px 0 }
 blockquote { width:fit-content; max-width:90%; min-width:min(19em,100%); padding:10px 17px 12px; border-radius:0 6px 6px 0; background:var(--ink-sand); border-left:2px solid #c7936a; overflow-wrap:anywhere }
 blockquote.other { justify-self:end; border-radius:6px 0 0 6px; border-left:none; border-right:2px solid #77a391; background:var(--ink-wash) }
@@ -101,7 +100,7 @@ figcaption strong { color:var(--gold); font-size:1.35em; font-variant-numeric:ta
 .quiz button:hover,.quiz .right { background:var(--green); color:white }
 .quiz .wrong { color:var(--red); border-color:var(--red); background:#ffe4d2 }
 #result { font-size:.98rem; margin:10px 0 0; min-height:3.6em }
-aside { display:grid; grid-template-columns:1fr 2fr; max-width:860px; margin:48px auto; align-items:center; background:var(--lake); color:var(--paper); overflow:hidden; border-radius:12px }
+aside { display:grid; grid-template-columns:1fr 2fr; margin-block:48px; align-items:center; background:var(--lake); color:var(--paper); overflow:hidden; border-radius:12px }
 aside img { width:100%; height:100%; object-fit:cover; object-position:50% 20% }
 aside>div { padding:32px }
 aside p { margin:1em 0 }
@@ -123,19 +122,18 @@ body:has(dialog[open]) { overflow:hidden }
 #hits time { white-space:nowrap }
 #hits mark { color:var(--ink); background:var(--gold) }
 @media(max-width:850px){
-  .front { gap:24px; padding:32px 24px; grid-template-columns:1fr 1.22fr }
+  .front { gap:24px; padding-block:32px; grid-template-columns:1fr 1.22fr }
   h1 { font-size:46px }
-  aside { margin:32px 20px }
+  aside { margin-block:32px }
 }
 @media(max-width:680px){
   :root { --mast:54px }
-  .bar { padding:0 16px; gap:8px }
   .brand { font-size:18px; gap:6px }
   .brand span { font-size:14px; padding-left:10px }
   .brand svg { width:24px }
   #find { padding:0 12px; font-size:15px }
   #find svg { width:16px }
-  .front { display:flex; flex-direction:column-reverse; padding:20px; gap:22px }
+  .front { display:flex; flex-direction:column-reverse; padding-block:20px; gap:22px }
   .picture { width:100%; border-radius:32px 3px; outline-offset:3px }
   .picture span { font-size:12px; padding:3px 10px }
   .invite { width:100% }
@@ -146,7 +144,6 @@ body:has(dialog[open]) { overflow:hidden }
   .gold { margin-top:16px }
   nav a { font-size:15px; height:46px }
   section { padding:2.6rem 0 2rem }
-  article p { font-size:1.04rem }
   blockquote { min-width:0; max-width:97%; padding:11px 13px 13px }
   blockquote small { gap:2px 7px }
   #journey { padding:18px 14px 10px }
@@ -169,7 +166,7 @@ body:has(dialog[open]) { overflow:hidden }
   nav a { height:44px }
   section,blockquote { scroll-margin-top:98px }
   section { padding-block:18px }
-  .front { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:16px 20px }
+  .front { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-block:16px }
   h1 { font-size:clamp(26px,5.25vw,34px); margin:6px 0 12px; letter-spacing:0 }
   h1 span { font-size:11px; margin-left:8px; padding:2px 1px }
   h1 br { display:none }

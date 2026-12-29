@@ -25,7 +25,8 @@
       }[a.room]
     ].join(' ');
   const stamp = (a) => String(a.id).padStart(2, '0');
-  const roomCount = (rows) => new Set(rows.map((a) => a.room)).size;
+  const rooms = a => [a.room, ...(a.otherRooms || [])];
+  const roomCount = rows => new Set(rows.flatMap(rooms)).size;
   const phrase = (a) => a.host + ' · ' + a.place;
   const miniatures = new Map(archive.drama.filter((a) => a.mini).map((a) => [a.image, a.mini]));
   const photo = (a, mode = 'card') =>
@@ -45,6 +46,7 @@
         ...((a.events || []).map(x => [x.guest, x['房间'], x['发言'] || x['礼物']].join(' '))),
         ...((a.companions || []).map(k => people[k - 1].words)),
         hostWord(a),
+        ...rooms(a).map(JMAlbums.words),
         a.title,
         a.rhyme,
         a.story.join(' '),
@@ -52,7 +54,7 @@
         ...a.related.map((c) => c.title + ' ' + quoteList(c))
       ].join(' ')
     ).replaceAll(' ', '');
-  const texts = new Map(plates.map((a) => [a, archiveText(a)]));
+  let texts;
   const hosts = [...new Map(plates.map((a) => [a.room, a])).values()];
   const detailUrl = (id) => 'painting-' + id;
   const dialog = document.createElement('dialog');
@@ -140,11 +142,12 @@
   }
   function result() {
     const words = jmTerms(state.q);
+    if (words.length) texts ??= new Map(plates.map(a => [a, archiveText(a)]));
     return plates.filter(
       (a) =>
         (!state.host || includesRoom(a, state.host)) &&
         (!state.seat || includesSeat(a, +state.seat)) &&
-        jmMatches(texts.get(a), words)
+        (!words.length || jmMatches(texts.get(a), words))
     );
   }
   let previews;
@@ -156,40 +159,37 @@
     stopPreviews();
     const defer = typeof IntersectionObserver === 'function';
     const rows = result();
-    const covers =
-      state.mode === 'places'
-        ? [
-            ...new Map(
-              rows
-                .slice()
-                .reverse()
-                .map((a) => [a.room, a])
-            ).values()
-          ].sort((a, b) => a.id - b.id)
-        : rows;
-    sel('.jgCount').textContent = roomCount(rows) + ' 境 · ' + rows.length + ' 幅';
-    const river = archive.heroines.findIndex(h => h.room === state.host);
+    // 合画按两处山头都能找到。已限定山头时，画目和境数也只显示这一处。
+    const places = state.mode === 'places';
+    const groups = hosts.filter(h => !state.host || h.room === state.host)
+      .map(host => ({ host, items:rows.filter(a => includesRoom(a, host.room)) }))
+      .filter(group => group.items.length);
+    const covers = places
+      ? groups.map(({host, items}) => ({host, a:items.find(a => a.room === host.room) || items[0], n:items.length}))
+      : rows.map(a => ({a}));
+    sel('.jgCount').textContent = groups.length + ' 境 · ' + rows.length + ' 幅';
+    const terms = jmTerms(state.q);
+    const matches = terms.length ? hosts.filter(h => jmMatches(JMAlbums.words(h.room), terms)) : [];
+    const book = JMAlbums.entry(state.host || (matches.length === 1 ? matches[0].room : ''));
     const album = sel('.jgAlbum');
-    album.hidden = river < 0;
-    if (river >= 0) {
-      album.href = '#river' + (river + 1);
-      album.textContent = '看' + hosts.find(h => h.room === state.host).host + '的全部 ' + JMAlbums.count(river) + ' 幅插画和故事 →';
+    album.hidden = !book;
+    if (book) {
+      album.href = '#' + book.route;
+      album.textContent = '看' + book.name + '的全部 ' + book.count + ' 幅插画 →';
     }
     const grid = sel('.jgGrid');
     grid.innerHTML =
       covers
-        .map((a) => {
-          const isHost = state.mode === 'places',
-            n = rows.filter((r) => includesRoom(r, a.room)).length;
+        .map(({a, host, n}) => {
           return (
             '<button class="jgCard" ' +
-            (isHost ? 'data-jg-room="' + a.room + '"' : 'data-plate="' + a.id + '"') +
+            (places ? 'data-jg-room="' + host.room + '"' : 'data-plate="' + a.id + '"') +
             '>' +
             photo(a, defer ? 'deferred' : 'card') +
             '<span><small>' +
-            (isHost ? esc(a.alias) + '　·　同游图 ' + n + ' 幅' : stamp(a) + '　' + esc(a.label || nick(a) + ' × ' + a.host)) +
+            (places ? esc(host.alias) + '　·　同游图 ' + n + ' 幅' : stamp(a) + '　' + esc(a.label || nick(a) + ' × ' + a.host)) +
             '</small><b>' +
-            esc(isHost ? phrase(a) : a.title) +
+            esc(places ? phrase(host) : a.title) +
             '</b><i>↗</i></span></button>'
           );
         })
@@ -357,29 +357,25 @@
     // 合画可从两卷进入，优先回到当前筛选或下层正在看的画册。
     const book = document.querySelector('#panel[open] [data-river-open]')?.dataset.riverOpen;
     const room = state.host || archive.heroines[book]?.room;
-    const river = archive.heroines.findIndex(h => h.room === (includesRoom(a, room) ? room : a.room));
+    const albums = rooms(a).sort((x, y) => (y === room) - (x === room)).map(id => {
+      const album = JMAlbums.entry(id, a.art);
+      return album ? `<a class="jgAlbum" href="#${album.route}">${esc(album.name)}的画册 · ${album.count} 幅 →</a>` : '';
+    });
     const evidence = evidenceRows(a);
     dialog.innerHTML =
       head(false) +
-      '<div class="jgBody" tabindex="-1"><div class="jgDetail"><div class="jgLeft"><a class="jgImage" href="' +
+      '<div class="jgBody" tabindex="-1"><div class="jgDetail"><div class="jgOpening">' +
+      '<div class="jgHeading"><small>宗门演义　·　' + esc(a.label || nick(a) + ' × ' + a.host) +
+      '</small><h2>' + esc(a.title) + '</h2><h4>' + esc(a.rhyme) + '</h4></div>' +
+      '<div class="jgLeft"><a class="jgImage" href="' +
       file +
       '" target="_blank" rel="noopener" title="看原图" aria-label="看原图，' + esc(a.title) + '">' +
       photo(a, 'detail') +
       '</a><div class="jgSave">' + imageLinks(a, file) +
       (a.room === '8727436' && !a.issue ? '<button data-gate>放大方印</button>' : '') +
       (a.quotes.length ? '<button data-jg="jump">查看原笺 ↓</button>' : '') +
-      '</div><nav class="jgTurn" aria-label="翻画">' +
-      nav +
-      '</nav>' +
-      (river < 0 ? '' : '<a class="jgAlbum" href="#' + JMAlbums.link(river, a.art) + '">打开' +
-        esc(JMAlbums.host(river)) + '的画册 · 共 ' + JMAlbums.count(river) + ' 幅 →</a>') +
-      '</div><article><small>宗门演义　·　' +
-      esc(a.label || nick(a) + ' × ' + a.host) +
-      '</small><h2>' +
-      esc(a.title) +
-      '</h2><h4>' +
-      esc(a.rhyme) +
-      '</h4>' +
+      '</div></div><div class="jgControls"><nav class="jgTurn" aria-label="翻画">' +
+      nav + '</nav><div class="jgAlbums">' + albums.join('') + '</div></div></div><article>' +
       a.story.flatMap(s => s.split(/\n+/)).map(s =>
         '<p' + (inkCited(s, evidence) ? ' class="recordVoice"' : '') + '>' + esc(s) + '</p>'
       ).join('') +
@@ -413,8 +409,16 @@
       (rows.length > 1 && idx >= 0 ? '<nav class="jgTurn jgTail" aria-label="卷末翻画">' + nav + '</nav>' : '') +
       connections(a) +
       '</article></div></div>';
-    sel('.jgBody').focus({ preventScroll: true });
+    const body = sel('.jgBody');
+    body.addEventListener('scroll', () => followReading(body, body), {passive:true});
+    body.focus({ preventScroll: true });
   }
+  // 逐幅换画会重建正文，观察固定的画窗即可。
+  new ResizeObserver(() => {
+    if (!dialog.open || !viewId) return;
+    const body = sel('.jgBody');
+    if (body) fitReadingPosition(body, body);
+  }).observe(dialog);
   function address(key) {
     window.JMNav?.go(key, key === 'gallery' ? 'gallery' : 'painting');
   }
@@ -423,9 +427,9 @@
   }
   const pageKey = (id) => id ? detailUrl(id) : 'gallery';
   // 去主播画册会关闭同游图。筛选和两层滚动位置只随来处的历史项恢复。
-  function rememberAlbum() {
+  function rememberAlbum(link) {
     if (history.state?.jm?.key !== pageKey(viewId)) return;
-    const gallery = { state, scroll: sel('.jgBody').scrollTop };
+    const gallery = { state, scroll:sel('.jgBody').scrollTop, album:link.hash };
     try {
       history.replaceState({ ...history.state, gallery }, '');
     } catch {}
@@ -449,7 +453,8 @@
     else list(!!viewId);
     if (saved) {
       sel('.jgBody').scrollTop = saved.scroll;
-      sel('.jgAlbum:not([hidden])')?.focus({ preventScroll: true });
+      const links = [...dialog.querySelectorAll('.jgAlbum:not([hidden])')];
+      (links.find(a => a.hash === saved.album) || links[0])?.focus({ preventScroll: true });
     }
   }
   function turn(delta) {
@@ -478,7 +483,19 @@
   });
   dialog.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (e.target.closest('.jgAlbum')) return rememberAlbum();
+    const album = e.target.closest('.jgAlbum');
+    if (album && !e.button && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+      // 由画册点进同一张画的故事，合起同游图即可回到原来的选折和缩图。
+      if (pane.open && JMAlbums.samePage(currentPane?.route, album.hash.slice(1))) {
+        e.preventDefault();
+        return dialog.close();
+      }
+      e.preventDefault();
+      rememberAlbum(album);
+      dialog.close();
+      JMNav.visit(album.hash.slice(1));
+      return;
+    }
     const b = e.target.closest('button');
     if (e.target === dialog) {
       dialog.close();
@@ -616,10 +633,12 @@
       const pt = locations[key];
       if (!pt) return;
       const r = img.getBoundingClientRect();
-      if (
-        Math.abs(e.clientX - r.left - (r.width * pt[0]) / 1536) > Math.max(22, r.width * 0.04) ||
-        Math.abs(e.clientY - r.top - (r.height * pt[1]) / 1024) > Math.max(22, r.width * 0.04)
-      )
+      // 画册用 contain 展示整幅画，点印时扣除两边或上下的留白。
+      const scale = Math.min(r.width / 1536, r.height / 1024);
+      const x = r.left + r.width / 2 + (pt[0] - 768) * scale;
+      const y = r.top + r.height / 2 + (pt[1] - 512) * scale;
+      const radius = Math.max(22, 61 * scale);
+      if (Math.abs(e.clientX - x) > radius || Math.abs(e.clientY - y) > radius)
         return;
       e.preventDefault();
       e.stopPropagation();
@@ -714,42 +733,50 @@
     openPane((n === undefined ? JMAlbums.navigation('drama') : '') + '<section class="jdTheatre">' + content + '</section>', '问心小戏', replace,
       n === undefined ? 'drama' : 'drama-' + (n + 1));
   }
+  function progressBar() {
+    const next = scenes.findIndex(a => !done(a));
+    return total() + '<div class="jdFoot">' +
+      (next >= 0 ? '<button data-dp="' + next + '">' + (played() ? '接着猜' : '猜第一题') + ' →</button>' : '') +
+      (played() > score() ? '<button data-dp-wrong>重看错题</button>' : '') +
+      (played() ? '<button data-dp-reset>重新答题</button>' : '') + '</div>';
+  }
+  const verdict = a => done(a) ? (solved[a.key] ? '错' : '中') : '›';
   function list(replace = false) {
     syncSolved();
-    const next = scenes.findIndex((a) => !done(a));
     put(
       '<small>问情谱　·　灯下听书</small><h2>这一句，他真敢说？</h2><p>话说到一半，且停一停。三句里，两句是观微添的戏。挑出他当时说的那一句，再看下文。</p>' +
-        total() +
-        '<div class="jdFoot">' +
-        (next >= 0
-          ? '<button data-dp="' + next + '">' + (played() ? '接着猜' : '猜第一题') + ' →</button>'
-          : '') +
-        (played() > score() ? '<button data-dp-wrong>重看错题</button>' : '') +
-        (played() ? '<button data-dp-reset>重新答题</button>' : '') +
-        '</div>' +
-        '<div class="jdMenu">' +
-        scenes
-          .map(
-            (a, n) =>
-              '<button data-dp="' +
-              n +
-              '">' +
-              img(a, true) +
-              '<span><small>' +
-              numeral(n) +
-              ' · ' +
-              esc(names(a)) +
-              '</small><b>' +
-              esc(a.title) +
-              '</b></span><i>' +
-              (done(a) ? (solved[a.key] ? '错' : '中') : '›') +
-              '</i></button>'
-          )
-          .join('') +
-        '</div>',
+        '<div class="jdProgress">' + progressBar() + '</div>' +
+        '<div class="jdMenu">' + scenes.map((a, n) =>
+          `<button data-dp="${n}">${img(a, true)}
+            <span><small>${numeral(n)} · ${esc(names(a))}</small><b>${esc(a.title)}</b></span>
+            <i>${verdict(a)}</i></button>`).join('') + '</div>',
       replace
     );
+    const menu = inner.querySelector('.jdMenu');
+    filterInPane(menu, menu.querySelectorAll('button'), '主播、门人或题名', (_, i) => {
+      const a = scenes[i];
+      return [names(a), JMAlbums.words(a.room), people[a.seat-1].words, a.title];
+    });
+    listReturn(inner, $('#panelName'), inner.querySelector('.jmListSearch'));
   }
+  // 从一折回到目录时只更新进度和揭晓的画，保留原筛选、焦点和滚动位置。
+  inner.addEventListener('jm:resume', ({detail}) => {
+    if (detail.route !== 'drama') return;
+    syncSolved();
+    const progress = inner.querySelector('.jdProgress');
+    const resume = progress.contains(detail.active);
+    const top = inner.querySelector('.jdMenu').offsetTop;
+    progress.innerHTML = progressBar();
+    if (resume) detail.active = progress.querySelector('button');
+    else if (detail.scroll > 0) detail.scroll += inner.querySelector('.jdMenu').offsetTop - top;
+    inner.querySelectorAll('.jdMenu button').forEach((b, i) => {
+      const mark = b.querySelector('i');
+      const a = scenes[i];
+      if (mark.textContent === verdict(a)) return;
+      mark.textContent = verdict(a);
+      if (a.quiz.portraitSeat) b.querySelector('img').outerHTML = img(a, true);
+    });
+  });
   function show(n, replace = false, justPicked = false) {
     syncSolved();
     const a = scenes[n];
@@ -763,10 +790,12 @@
       time:x.时间, text:x.发言,
       key: answered && x === line
     })), {className:'jdQuote', short:true});
-    const original = a.original || (a.preview && a.image);
+    const original = JMAlbums.playArt(a);
+    const album = JMAlbums.entry(a.room, original);
     const src =
       (a.room === '8727436' ? '<button data-gate>放大二维码</button>' : '') +
-      (original ? '<a href="' + esc(jmAsset('assets/' + original)) + '" target="_blank" rel="noopener" aria-label="看原图">看原图 ↗</a>' : '') +
+      JMAlbums.bookLink(a.room, original) +
+      '<a href="' + esc(jmAsset('assets/' + original)) + '" target="_blank" rel="noopener" aria-label="看原图">看原图 ↗</a>' +
       (a.room === '182102'
         ? '<a href="https://www.douyu.com/182102" target="_blank" rel="noopener noreferrer">国民大舅哥 ↗</a>'
         : '<button data-plate="' + a.plate + '">翻同游图 ↗</button>');
@@ -799,7 +828,9 @@
       '折　·　' +
       esc(names(a)) +
       '</small></div><div class="jdPanel">' +
-      img(a) +
+      (answered && album
+        ? `<a data-ja-link href="#${album.route}" aria-label="到${esc(album.name)}的画册看图">${img(a)}<span>看画册 ↗</span></a>`
+        : img(a)) +
       '<div><small>' +
       (answered ? '宗门演义' : '猜原话') +
       '</small><h2>' +
@@ -823,8 +854,8 @@
         n +
         '">' +
         text +
-        (!answered && prev.length ? '<div class="jdBefore">' + quotes(prev) + '</div>' : '') +
-        answers +
+        (answered ? answers : '<div class="jdQuestion">' +
+          (prev.length ? '<div class="jdBefore">' + quotes(prev) + '</div>' : '') + answers + '</div>') +
         body +
         '</article>',
       replace, n
@@ -840,10 +871,8 @@
     const d = b.dataset,
       live = !!b.closest('.jdTheatre');
     if ('dpList' in d) {
-      if (live && frames[frames.length - 1]?.route === 'drama') {
-        backPane();
-        list(true);
-      } else list(live);
+      if (live && frames.at(-1)?.route === 'drama') backPane();
+      else list(live);
     }
     if ('dp' in d) show(+d.dp, live && !!b.closest('[data-dp-id]'));
     if ('dpChoose' in d) {

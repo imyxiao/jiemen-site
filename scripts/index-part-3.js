@@ -40,7 +40,7 @@
   const group = (i) => `<button class="tjGuest" data-ming="${i}">${portrait(i)}${esc(getName(i))}</button>`;
   const tale = (id) => {
     const i = archive.heroines.findIndex((h) => h.place === place(id));
-    if (i !== -1) return `<button class="tjBtn" data-river="${i}">读${esc(room(id))}传 ↗</button>`;
+    if (i !== -1) return `<button class="tjBtn" data-story-start data-river="${i}">读${esc(room(id))}传 ↗</button>`;
     if (rooms.has(id))
       return `<button class="tjBtn" data-stage="painting-${rooms.get(id).id}">看同游图 ↗</button>`;
     return '';
@@ -115,7 +115,7 @@
         '<span><small>' + esc(label) + '</small><b>' + esc(title) + '</b></span>' + icon('arrow') + '</button>');
     };
     archive.heroines.forEach((t, i) => {
-      if (String(t.room) === id) card('data-river="' + i + '"', '问情列传', t.title, t.preview);
+      if (String(t.room) === id) card('data-story-start data-river="' + i + '"', '问情列传', t.title, t.preview);
     });
     if (['5135383','12899567','9667590'].includes(id))
       card('data-peak-route="parallel"', '山外对读', '查猪与杰哥');

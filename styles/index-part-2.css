@@ -198,7 +198,7 @@ footer .jmLink {
   --red: #ffb494;
   --faint: #bec9c3;
   --rule: #dbba8538;
-  padding: clamp(15px, 3.5vw, 30px);
+  padding: clamp(15px, 3.5vw, 30px) var(--reader-inset);
   background: radial-gradient(ellipse at 8% 0%, #60332960, transparent 42%), linear-gradient(#162221, #0b2021);
 }
 .jmCourt h2 {
@@ -335,22 +335,25 @@ footer .jmLink {
   border-radius: 8px;
   border: 1px solid var(--rule);
   padding: 2px 18px 22px;
+  background: #131f1f;
+  display: flex;
+  align-items: center;
+  min-height: clamp(148px, 15vw, 220px);
 }
 .jcScene img,
 .jcScene:after {
   position: absolute;
   inset: 0 0 0 auto;
   height: 100%;
-  width: 65%;
+  width: min(57%, 540px);
   object-fit: cover;
-  object-position: 50% 36%;
+  object-position: 50% 25%;
   z-index: -2;
 }
 .jcScene:after {
   content: '';
   z-index: -1;
-  background: linear-gradient(90deg, #131f1f 0%, #131f1f 35%, #121e1da8 51%, transparent 86%);
-  width: 100%;
+  background: linear-gradient(90deg, #131f1f, #131f1f4d 34%, transparent 76%);
 }
 .jcScene small {
   display: block;
@@ -583,6 +586,7 @@ html:not(.still) .jcVerdict .jcStamp {
     object-position: 65% 40%;
   }
   .jcScene:after {
+    width: 100%;
     background: linear-gradient(90deg, #131f1f 25%, #131f1fbd 45%, #131f1f05);
   }
   .jcActions {
@@ -634,7 +638,7 @@ html:not(.still) .jcVerdict .jcStamp {
 /* styles/translation.css */
 /* 戏译和原笺分色。所有控件留在当前卷内，切流派时只换笺上的墨迹。 */
 #panel:has(.jmTranslate) {
-  width: 750px;
+  width: var(--reader-width);
   /* 来稿逐字变长时，保持书写处和关窗按钮稳定。 */
   height: min(760px, 92dvh);
 }
@@ -644,7 +648,7 @@ html:not(.still) .jcVerdict .jcStamp {
 .jmTranslate {
   --jtAccent: #a9e6ce;
   min-height: 100%;
-  padding: 20px clamp(14px, 4vw, 32px) 25px;
+  padding: 20px var(--reader-inset) 25px;
   background: radial-gradient(100% 25% at 10% 0%, #2150458a, transparent), #0d2324;
   color: var(--ink);
 }
@@ -733,6 +737,7 @@ html:not(.still) .jcVerdict .jcStamp {
   min-width: 0;
   padding: 0;
   resize: vertical;
+  field-sizing: content;
   border: 0;
   outline: none;
   color: #fff1d7;
@@ -894,6 +899,28 @@ html:not(.still) .jcVerdict .jcStamp {
   margin-top: 8px;
   line-height: 1.65;
 }
+/* 两种读法共用左右两栏。改写时能对照原句，下面的出处始终占整行。 */
+@media (min-width: 900px) {
+  #panel:has(.jmTranslate) { height: min(640px, 92dvh); }
+  .jmTranslate {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    column-gap: var(--reader-gap);
+    padding-block: 30px;
+  }
+  .jtTop, .jtSource { grid-column: 1/-1; }
+  .jtTools { grid-area: 2 / 1; }
+  .jtWriting, .jtReading { grid-area: 3 / 1; margin: 0; }
+  .jtWriting { display: flex; flex-direction: column; }
+  .jtWriting textarea { flex: 1 0 auto; max-height: 24em; font-size: var(--reader-size); }
+  .jtHint { margin-top: auto; }
+  .jtStyles { grid-area: 4 / 1; }
+  .jtPaper { grid-area: 3 / 2; min-height: 180px; }
+  .jtActions { grid-area: 4 / 2; }
+  .jtReading:not([hidden]) ~ .jtActions { grid-column: 1 / -1; }
+  .jtActions, .jtStyles { margin: 14px 0 22px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   html:not(.still) .jtInk:not(.jtTyping) b {
     animation: jtSeal .35s cubic-bezier(.32,.7,.27,1.28) backwards;
@@ -1002,7 +1029,7 @@ html:not(.still) .jcVerdict .jcStamp {
   --mxGold: #f5d69d;
   --mxLine: #dfbd773e;
   --mxMint: #aae3ce;
-  padding: clamp(17px, 4vw, 34px);
+  padding: clamp(17px, 4vw, 34px) var(--reader-inset);
   color: var(--paper);
   background: radial-gradient(ellipse 70% 270px at 17% -40px, #61502a68, transparent),
     radial-gradient(ellipse 65% 380px at 95% 22%, #26575557, transparent), #0d2224;
@@ -1105,7 +1132,10 @@ html:not(.still) .jcVerdict .jcStamp {
 .jmMirror .mxGlass:after { top:auto; bottom:-4px; }
 .jmMirror .painting { border-radius:50%; width:100%; border:1px solid #c3a975; }
 .jmMirror .mxIdentity h2 { font:600 clamp(29px,6vw,43px)/1.25 var(--kai); }
-.jmMirror .mxIdentity p { color:var(--ink); font-size:var(--small); }
+.jmMirror .mxIdentity p {
+  display:flex; flex-wrap:wrap; column-gap:1em; text-wrap:balance;
+  color:var(--ink); font-size:var(--small);
+}
 .jmMirror .mxIdentity b {
   display:inline-block; margin-top:7px;
   padding:3px 10px; border-radius:4px; color:#ffd5b2;
@@ -1117,7 +1147,7 @@ html:not(.still) .jcVerdict .jcStamp {
   border-block:1px solid var(--mxLine); background:linear-gradient(90deg,transparent,#e3c3950b,transparent);
   text-wrap:balance;
 }
-.jmMirror .mxNote { line-height:1.85; color:#e7eee6; }
+.jmMirror .mxNote { font:var(--reader-size)/1.85 var(--serif); color:#e7eee6; }
 .jmMirror .mxScore {
   display:grid; grid-template-columns:auto auto; justify-content:space-between; gap:5px;
   margin-top:16px; font-size:var(--small); color:var(--mxMint);
@@ -1142,6 +1172,20 @@ html:not(.still) .jcVerdict .jcStamp {
 .jmMirror .mxPartner strong { margin-left:9px; color:var(--mxGold); font:600 var(--quote)/1.45 var(--serif); }
 .jmMirror .mxPartner span span { display:block; color:var(--ink); font-size:var(--small); }
 .jmMirror .mxOriginal { margin-top:17px; }
+@media(min-width:900px) {
+  .jmMirror .mxChoices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .jmMirror .mxChoices button { font-size: var(--reader-size); min-height: 68px; }
+  .jmMirror .mxResult {
+    display: grid;
+    grid-template-columns: minmax(365px, 40%) minmax(0, 1fr);
+    column-gap: var(--reader-gap);
+  }
+  .jmMirror .mxIdentity { grid-area: 1 / 1 / 3; gap: 20px; }
+  .jmMirror .mxGlass { width: min(13vw, 156px); }
+  .jmMirror .mxPoem { margin-top: 0; align-self: end; text-align: left; }
+  .jmMirror .mxResult > :not(.mxIdentity, .mxPoem, .mxNote) { grid-column: 1/-1; }
+  .jmMirror .mxButtons { margin-top: 24px; }
+}
 @media(max-width:510px) {
   .jmMirror .mxSteps { gap:3px; margin:15px 0; }
   .jmMirror .mxSteps button { font-size:var(--small); }
@@ -1172,7 +1216,6 @@ html:not(.still) .jcVerdict .jcStamp {
 
 /* styles/romances.css */
 /* 五境番外。插图始终按原比例展示，题签留在画外。 */
-#panel:has(.jmRomance) {width:1000px;}
 .jmRomance {
   --rx:#ffcc8d;
   --rx-line:#e7c18942;
@@ -1200,7 +1243,7 @@ html:not(.still) .jcVerdict .jcStamp {
 .rxPreface {
   position:static;
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
-  padding:22px clamp(14px,3vw,32px) 15px;gap:5px 10px;
+  padding:22px var(--reader-inset) 15px;gap:5px 10px;
   background:linear-gradient(93deg,#0d2223f7 4%,#0b2223d4 58%,#07171dd6),var(--art) center 39%/cover;
   border-bottom:1px solid var(--rx-line);
 }
@@ -1218,7 +1261,7 @@ html:not(.still) .jcVerdict .jcStamp {
 }
 .rxCount b {display:block;font-size:21px;line-height:1.35;}
 .rxTiles {
-  padding:18px clamp(14px,3vw,32px);gap:14px;
+  padding:18px var(--reader-inset);gap:14px;
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
 }
 .rxTile {
@@ -1255,13 +1298,13 @@ html:not(.still) .jcVerdict .jcStamp {
 .jmRomance article {background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--rx) 10%,#0d2427),transparent 62%);}
 .rxRail {
   display:flex;align-items:center;justify-content:space-between;gap:7px;
-  color:var(--rx);padding:2px clamp(12px,3vw,28px);border-bottom:1px solid var(--rx-line);
+  color:var(--rx);padding:2px var(--reader-inset);border-bottom:1px solid var(--rx-line);
 }
 .rxRail b {font-size:16px;font-weight:550;line-height:1.45;text-align:center;letter-spacing:.08em;}
 .rxRail button {min-height:44px;min-width:44px;font-size:14px;flex:none;}
 .rxSpread {
   display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;
-  padding:clamp(16px,3vw,32px) clamp(14px,3vw,32px) 16px;
+  padding:clamp(16px,3vw,32px) var(--reader-inset) 16px;
   gap:clamp(18px,3vw,32px);
 }
 .rxPainting {
@@ -1281,7 +1324,7 @@ html:not(.still) .jcVerdict .jcStamp {
 }
 .rxPainting figcaption b {color:var(--rx);font-size:18px;letter-spacing:.14em;}
 .rxPainting figcaption span {font-size:14px;color:#bfd0c8;}
-.rxWords {min-width:0;font:17px/1.8 var(--serif);}
+.rxWords {min-width:0;font:var(--reader-size)/1.8 var(--serif);}
 .rxProgress {display:flex;gap:7px;align-items:center;margin-bottom:5px;}
 .rxProgress i {width:8px;height:8px;background:#c9bb9344;transform:rotate(45deg);}
 .rxProgress i.lit {background:var(--rx);box-shadow:0 0 9px #ffd4984f;}
@@ -1324,11 +1367,12 @@ html:not(.still) .jcVerdict .jcStamp {
     45% {transform:rotate(45deg) scale(1.5);box-shadow:0 0 11px var(--rx);}
   }
 }
-.rxBelow {padding:0 clamp(14px,3vw,32px);}
+.rxBelow {padding:0 var(--reader-inset);}
 .rxActions {display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:10px 0 16px;}
+.rxActions .jaBookLink {border:1px solid var(--line);border-radius:6px;padding:6px 12px;}
 .rxProof .jpBtn {margin:0 var(--inset) var(--inset);}
 .rxLedger {border-top:1px solid var(--rx-line);padding:18px 0 2px;scroll-margin-top:16px;outline:0;}
-.jmRomance > .rxLedger {padding-inline:clamp(14px,3vw,32px);}
+.jmRomance > .rxLedger {padding-inline:var(--reader-inset);}
 .rxLedger h3 {font-size:19px;color:#f5dbad;}
 .rxLedger p,.rxNote {font-size:14px;color:#b4cac3;}
 .rxVolume {
@@ -1384,19 +1428,19 @@ html:not(.still) .jcVerdict .jcStamp {
   .rxTile:first-child .rxLabel b {font-size:23px;}
   .rxTile:first-child .rxLabel > span {font-size:15px;}
   .rxSpread {grid-template-columns:1fr;gap:13px;}
-  .rxPainting {width:min(100%,416px);margin:auto;}
+  .rxPainting {width:100%;}
   .rxPainting figcaption {display:none;}
-  .rxWords {font-size:16px;line-height:1.7;}
+  .rxWords {line-height:1.75;}
   .rxChoices {margin-top:13px;}
   .rxChoices button {min-height:48px;}
 }
 @media(max-width:520px){
-  .rxPreface {padding:15px 13px 12px;}
+  .rxPreface {padding-block:15px 12px;}
   .rxPreface h2 {font-size:clamp(19px,5.7vw,23px);letter-spacing:0;}
   .rxPreface p {font-size:14px;}
   .rxCount {min-width:80px;padding:4px 7px;}
   .rxCount b {font-size:18px;}
-  .rxTiles {padding:12px;gap:10px;}
+  .rxTiles {padding-block:12px;gap:10px;}
   .rxTile:first-child {grid-template-columns:1fr;}
   .rxTile:first-child .rxCover {aspect-ratio:1.75;}
   .rxTile:first-child .rxLabel {padding:13px;}
@@ -1404,14 +1448,13 @@ html:not(.still) .jcVerdict .jcStamp {
   .rxTile:not(:first-child) .rxLabel em {margin:0;}
   .rxRail b {font-size:14px;letter-spacing:0;}
   .rxRail button {font-size:14px;}
-  .rxSpread {padding:12px 13px 6px;}
+  .rxSpread {padding-block:12px 6px;}
   .rxWords h2 {font-size:23px;}
   .rxWords p {margin-top:6px;}
   .rxProgress small {font-size:13px;}
   .rxChoices button {padding:8px 10px;gap:9px;}
-  .rxBelow {padding:0 13px;}
   .rxActions {gap:7px;justify-content:flex-start;}
-  .rxActions button.jpBtn {flex:1 0 auto;font-size:14px;padding:6px 10px;}
+  .rxActions :is(button.jpBtn,.jaBookLink) {flex:1 0 auto;font-size:14px;padding:6px 10px;}
   .rxStamps {gap:6px;}
   .rxStamps > * {gap:6px;font-size:14px;padding:6px;}
   .rxStamps i {height:20px;width:20px;font-size:13px;}
@@ -1614,13 +1657,13 @@ body > header .mast {
 
 /* 索引：桌面上一屏并列六栏，手机分类与检索不随结果滚走。 */
 #panel:has(.jmDirectory) {
-  width: 1110px;
+  width: var(--reader-width);
   height: min(92dvh, 790px);
   background: linear-gradient(155deg, #112c2c, #0a1d20 58%, #0e2526);
 }
 .jmDirectory {
   --gap: clamp(14px, 2.3vw, 30px);
-  padding: 0 var(--gap) var(--gap);
+  padding: 0 var(--reader-inset) var(--gap);
 }
 #panel:has(.jmDirectory) #inner {
   scroll-padding-top: 84px;
@@ -1944,7 +1987,7 @@ body > header .mast {
 
 /* 人物章节与联动 */
 .profile .bookmarks {
-  padding-inline: clamp(4px, 2vw, 16px);
+  padding-inline: var(--reader-inset);
 }
 .profile .bookmarks button {
   font-size: var(--body);
@@ -2080,7 +2123,7 @@ body > header .mast {
   grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   bottom:0;
   min-height:54px;
-  padding:4px clamp(5px,2vw,17px);
+  padding:4px var(--reader-inset);
   align-items:center;
 }
 .profile .switch button {
@@ -2229,6 +2272,13 @@ body > header .mast {
 .profile .bio .tale small,
 .profile .jmCastDeck small {
   font-size: var(--caption);
+}
+.profile .bio .tale > p:not(.note),
+.profile .bio > p:not(.note),
+.chapter > p:not(.note, .vigil),
+.letters .case > p,
+.excerpt .entry > p {
+  font-size: var(--reader-size);
 }
 .profile .bio .tale > p,
 .chapter > p,
@@ -3797,9 +3847,12 @@ body[data-page='6'] #filters button[aria-pressed='true']::after {
 }
 
 /* 天机竞猜：用金签标记待答，用朱印揭榜。 */
+.tjSub[data-view="guess"],
 .tjQuiz {
   max-width: 960px;
-  margin: auto;
+  margin-inline: auto;
+}
+.tjQuiz {
   border: 1px solid #aa905b99;
   background: linear-gradient(130deg, #173232, #0c2124);
   border-radius: 14px;
@@ -4061,14 +4114,14 @@ body[data-page='6'] #filters button[aria-pressed='true']::after {
 /* styles/calendar.css */
 /* 门人命簿 · 以金线标所选，以青墨记全期。 */
 #panel:has(.jmMing) {
-  width: 1000px;
+  width: var(--reader-width);
 }
 .jmMing {
   --leaf: #97e1c8;
   --wash: #1d3d3b;
   --fine: #b6cfca;
   --edge: #baad814f;
-  --inset: clamp(14px, 3.3vw, 34px);
+  --inset: var(--reader-inset);
   --gap: clamp(12px, 2vw, 20px);
   font: var(--body)/1.65 var(--sans);
   font-variant-numeric: tabular-nums;
@@ -4286,6 +4339,7 @@ body[data-page='6'] #filters button[aria-pressed='true']::after {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   background: #0a1d20;
+  padding-inline: var(--inset);
   box-shadow: 0 3px 12px #00141899;
   border-block: 1px solid #d4b17552;
 }
@@ -4300,7 +4354,7 @@ body[data-page='6'] #filters button[aria-pressed='true']::after {
 .mbBody {
   display: grid;
   gap: var(--gap);
-  padding: var(--gap);
+  padding: var(--gap) var(--inset);
 }
 .mbCard {
   min-width: 0;
@@ -4899,7 +4953,7 @@ body[data-page='6'] #filters button[aria-pressed='true']::after {
     min-height: 44px;
   }
   .mbBody {
-    padding: 10px;
+    padding-block: 10px;
   }
   .mbCard {
     padding: 12px;
@@ -7852,51 +7906,6 @@ body.hasNews #shelf {
   border-color: #d9b77d;
   background: #21504b;
 }
-/* 竖画保留完整构图，手机上给画下的翻页和读故事按钮留出空间。 */
-.jaFull[data-vertical] {
-  aspect-ratio: 2/3;
-  max-height: min(62vh, 680px);
-  max-height: min(62svh, 680px);
-}
-.jaFull[data-vertical] img {
-  height: 100%;
-  aspect-ratio: auto;
-}
-/* 横屏翻画时，横幅与竖幅共用画框高度，翻页箭头不随画幅上下挪动。 */
-@media (orientation: landscape) and (max-height: 650px) {
-  .jaMain .jaFull {
-    height: min(calc(92dvh - 98px), 64vw);
-    max-height: none;
-  }
-  .jaMain .jaFull img { width:auto; height:100%; max-width:100%; margin:auto; }
-}
-/* 竖幅人像的脸在上半部。短画册的缩图若铺满整行，限高后会裁掉眉眼。 */
-.jaPhotos:has(img[data-vertical]):not(:has(button:nth-child(5))) {
-  display: flex;
-  justify-content: center;
-}
-.jaPhotos:has(img[data-vertical]) button {
-  flex: 0 1 144px;
-  min-width: 0;
-}
-.jaPhotos img[data-vertical] {
-  object-position: center 20%;
-}
-.jaPhotos button span {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  background: #9d3828;
-  color: #fff3d8;
-  border-radius: 4px;
-  padding: 1px 4px;
-  font: 600 12px/1.4 var(--serif);
-}
-.jaActions a[data-ja-link]:not(:hover) {
-  color: #bbdfd1;
-  background: #c0ecd70a;
-  border-color: #a1d2bf55;
-}
 .jaInfo .jaCaption {
   grid-column: 1/-1;
   margin: 0;
@@ -7906,14 +7915,6 @@ body.hasNews #shelf {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-@media (min-width: 761px) {
-  .jaPhotos:has(button:nth-child(18):last-child) {
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-  }
-  .jaPhotos:has(button:nth-child(14):last-child) {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-}
 @media (max-width: 480px) {
   .jaMirrors a {
     gap: 5px;
@@ -7922,12 +7923,6 @@ body.hasNews #shelf {
   .jaMirrors a img {
     width: 28px;
     height: 30px;
-  }
-  .jaPhotos:has(button:nth-child(14):last-child) {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .jaPhotos:has(button:nth-child(9):last-child) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .jaStory .jaMirrors {
@@ -8004,52 +7999,6 @@ body.hasNews #shelf {
 @media (max-width: 620px) {
   .jaStory .jaMirrors { margin: 4px 0 -6px; }
 }
-.jaFeatured {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 12px 18px;
-  margin: 20px 0;
-}
-.jaFeatured a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-right: 16px;
-  border-radius: 5px;
-  text-decoration: none;
-  color: #ffe7b8;
-  font: 600 18px/1.55 var(--serif);
-}
-.jaFeatured a:is(:hover, :focus-visible) {
-  background: #21504b;
-}
-.jaFeatured a:not(:only-child) {
-  padding-right: 4px;
-  gap: 9px;
-}
-.jaFeatured a:not(:only-child) .ico { display: none; }
-.jaFeatured a > span { text-wrap: pretty; }
-.jaFeatured img {
-  width: clamp(76px, 30%, 96px);
-  height: auto;
-  aspect-ratio: 3/2;
-  object-fit: cover;
-  object-position: center 33%;
-  border-radius: 5px;
-}
-.jaFeatured small {
-  display: block;
-  color: #b0d5c5;
-  font: 14px/1.6 var(--sans);
-}
-.jaFeatured .ico {
-  margin-left: auto;
-  flex-shrink: 0;
-}
-@media (max-width: 480px) {
-  .jaFeatured a { gap: 9px; padding-right: 4px; font-size: 16px; }
-  .jaFeatured .ico { display: none; }
-}
 
 /* styles/portraits.css */
 /* 写照和镜中人沿用卷内的阅读字号与回退方式。 */
@@ -8081,10 +8030,10 @@ body[data-page='0'] .toolbar { scroll-margin-top:44px; }
 .inkGate .ico,.inkGlance .ico { color:var(--gold); width:20px; }
 #inner .inkGlance { margin:0 0 20px; padding:10px 16px 10px 10px; }
 .inkGlance img { width:72px; height:108px; }
-.inkPage { padding:clamp(17px,4vw,36px); background:radial-gradient(ellipse at top right,#4e372846,transparent 600px); color:#f7e9d2; overflow-wrap:anywhere; }
+.inkPage { padding:clamp(17px,4vw,36px) var(--reader-inset); background:radial-gradient(ellipse at top right,#4e372846,transparent 600px); color:#f7e9d2; overflow-wrap:anywhere; }
 .inkPage small,.inkPage .inkAbout,.inkPage .inkCaption,.inkPage .inkFootnote { color:#b4c6be; font-size:14px; line-height:1.8; }
 .inkPage h2 { margin:7px 0 18px; color:#ffe5b5; font:600 clamp(26px,5vw,36px)/1.4 var(--serif); letter-spacing:.05em; text-wrap:balance; }
-.inkPage p { margin:0 0 1em; font-size:max(1.06rem, var(--body)); line-height:1.85; text-wrap:pretty; }
+.inkPage p { margin:0 0 1em; font-size:var(--reader-size); line-height:1.85; text-wrap:pretty; }
 .inkPage h3 { font:600 21px/1.55 var(--serif); color:#f1cc8b; margin:30px 0 10px; }
 .inkPage h3 span { color:#ffa777; font:500 16px var(--kai); padding-right:12px; }
 .inkPage h3 small { margin-left:6px; font:400 14px var(--serif); }
@@ -8099,6 +8048,7 @@ body[data-page='0'] .toolbar { scroll-margin-top:44px; }
 .inkGroup::before { content: ''; order: 1; flex: 1; height: 1px; background: var(--line); }
 .inkPage .inkGroup small { order: 2; margin: 0; font-family: var(--sans); }
 .inkBook .inkGroup + :is(.inkHosts,.inkPrints) { margin-top: 0; }
+.inkGroup small .inkCount { font:inherit; color:inherit; padding:0; }
 .inkPage img { display:block; width:100%; height:auto; border-radius:6px; }
 .inkPage .inkCaption { color:#c2cabd; padding:12px 0 15px; margin:0; }
 .inkWall,.inkPrints { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 14px; margin:22px 0; }
@@ -8122,7 +8072,7 @@ body[data-page='0'] .toolbar { scroll-margin-top:44px; }
 }
 .jmListSearch span { font:14px var(--sans); font-variant-numeric:tabular-nums; }
 .inkPrint b > span { display:inline-block; max-width:100%; text-wrap:balance; }
-.inkFront { display:grid; grid-template-columns:minmax(0,46%) minmax(0,1fr); gap:clamp(15px,4vw,34px); align-items:center; }
+.inkFront { display:grid; grid-template-columns:minmax(0,min(46%,380px)) minmax(0,1fr); gap:clamp(15px,4vw,34px); align-items:center; }
 .inkFront img { aspect-ratio:2/3; }
 .inkFront h2 { margin-bottom:0; }
 .inkSub { color:#e4ceb0; margin:2px 0 16px; font:600 21px/1.6 var(--serif); }
@@ -8153,12 +8103,25 @@ body[data-page='0'] .toolbar { scroll-margin-top:44px; }
 .inkFront ~ .inkNav:last-child { margin-bottom:0; }
 .inkPage .inkReading { margin-top:22px; font: 500 max(1.16rem, var(--quote))/1.85 var(--serif); color:#ffdcaa; }
 .inkFull { position:relative; }
-/* 画面铺满画册，手记单独收住行长。门人写照仍用原来的竖画布局。 */
-#panel:has(.inkFolios, .inkTale, .jdTheatre) { width:1080px; }
-.inkTale { max-width:988px; margin-inline:auto; }
-.inkManuscript { max-width:46rem; margin-inline:auto; }
+.inkFolios :is(.inkHosts,.inkPrints):not(:has(> :not([hidden]))),
+.inkFolios .inkGroup:not(:has(+ div > :not([hidden]))) { display:none; }
+.inkFolios .inkGroup:has(+ div > [hidden]) .inkCount { display:none; }
+.inkLegend { display:flex; align-items:center; gap:0 16px; flex-wrap:wrap; margin-top:12px; }
+.inkOpening h3 { margin-top:0; }
+.inkOpening + .inkManuscript { border-top:1px solid var(--line); margin-top:16px; }
+@media (min-width:900px) {
+  .inkOpening { display:grid; grid-template-columns:55% minmax(0,1fr); gap:var(--reader-gap); align-items:center; }
+  .inkOpening .inkCaption { padding-bottom:0; }
+  .inkFront { margin-bottom:22px; }
+  .inkFront .inkReading { margin-bottom:0; }
+}
+.inkFolios .jmListEmpty + .inkGroup { margin-top:18px; }
+/* 搜索只剩一条时也固定卷首，输入框不随弹窗一起上下移动。 */
+#panel:has(.inkFolios, .jdMenu) { height:92dvh; }
+#panel:has(.inkFolios, .jdMenu) #inner { flex:1; }
 .inkTale .inkFull img { height:auto; aspect-ratio:3/2 auto; object-fit:contain; }
 @media (min-width:900px) {
+  .inkWall { grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); }
   .inkFolios :is(.inkHosts,.inkPrints) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
   .inkFolios .inkPrints { row-gap:24px; }
 }
@@ -8434,7 +8397,7 @@ body:not([data-page='0']) #shelf .jmIssues { display:none; }
 .jmPeakBook { color:var(--paper); font-size:var(--body); overflow-wrap:anywhere; }
 .jpVista {
   position:relative; isolation:isolate; min-height:218px; display:flex; align-items:center;
-  padding:clamp(18px,4vw,36px); color:#fff1d3; text-shadow:0 2px 6px #021916;
+  padding:clamp(18px,4vw,36px) var(--reader-inset); color:#fff1d3; text-shadow:0 2px 6px #021916;
   background:#0d2525; border-bottom:1px solid #e5c48a55; overflow:hidden;
 }
 .jpVista > img,.jpMountains,.jpVista::after {
@@ -8463,7 +8426,7 @@ body:not([data-page='0']) #shelf .jmIssues { display:none; }
   background:linear-gradient(172deg,#1d3438,#0c2124);
   clip-path:polygon(0 57%,19% 74%,30% 67%,39% 80%,54% 72%,69% 86%,73% 83%,88% 64%,91% 66%,100% 52%,100% 100%,0 100%);
 }
-.jpScroll { padding:clamp(14px,3.3vw,32px); }
+.jpScroll { padding:clamp(14px,3.3vw,32px) var(--reader-inset); }
 .jpScroll h3 { color:var(--gold); font:600 21px/1.5 var(--serif); }
 .jpScroll > h3 { margin:26px 0 10px; display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 10px; }
 .jpScroll > h3:first-child { margin-top:0; }
@@ -8538,9 +8501,10 @@ body:not([data-page='0']) #shelf .jmIssues { display:none; }
 .jpKeeper b { font:1.17rem/1.7 var(--kai); color:#fedda4; }
 .jpKeeper p { font:var(--body)/1.86 var(--serif); margin:10px 0 0; }
 .inkHosts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:15px 0; }
-.inkHosts button { border:1px solid var(--line); background:linear-gradient(125deg,#2a3937,#102527); border-radius:9px;
-  display:flex; padding:8px; gap:12px; align-items:center; text-align:left; }
-.inkHosts button:hover { border-color:#cca772; }
+.inkHosts > div { border:1px solid var(--line); background:linear-gradient(125deg,#2a3937,#102527); border-radius:9px; }
+.inkHosts > div:is(:hover,:focus-within) { border-color:#cca772; }
+.inkHosts button { display:flex; width:100%; padding:8px; gap:12px; align-items:center; text-align:left; }
+.inkHosts .jaBookLink { width:100%; border-top:1px solid var(--line); }
 .inkHosts picture { display:block; flex:none; }
 .inkHosts img { display:block; width:clamp(54px,7vw,78px); aspect-ratio:1; object-fit:cover; object-position:50% 25%; border-radius:5px; }
 .inkHosts b { display:block; color:#ffdb9a; font:600 18px/1.65 var(--serif); }
@@ -8565,8 +8529,8 @@ html.jrOpening,
   backdrop-filter:none;
 }
 /* 正文只留故事。原笺与旁篇共用一层折页。 */
-.jrBook, .jrFurther { margin:auto; max-width:810px; padding:clamp(20px,4vw,42px); color:#eee4d2; overflow-wrap:anywhere; }
-.jrBook { font:18px/1.85 var(--serif); }
+.jrBook, .jrFurther { padding:clamp(20px,4vw,42px) var(--reader-inset); color:#eee4d2; overflow-wrap:anywhere; }
+.jrBook { font:var(--reader-size)/1.85 var(--serif); }
 .jrBook small, .jrLine time, .jrPages small { color:#a9c7be; font:14px/1.6 var(--sans,sans-serif); }
 .jrBook h2, .jrBook h3, .jrBook b { font:600 23px/1.5 var(--serif); color:#ffe2ab; text-wrap:balance; }
 .jrBook h2 { font-size:clamp(min(7.3vw,26px),3.2vw,35px); margin:12px 0; }
@@ -8579,8 +8543,17 @@ html.jrOpening,
 .jrTop:last-child button { min-height:44px; }
 .jrBook > .lampFollow { text-wrap:balance; }
 .jrArt { display:block; width:100%; }
-.jrArt img { display:block; width:100%; max-height:300px; object-fit:cover; object-position:center 32%; border-radius:8px; }
+.jrArt img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; object-position:center 32%; border-radius:8px; }
+@media (min-width:900px) {
+  .jrCover { display:grid; grid-template-columns:minmax(0,1fr) 47%; align-items:center; gap:var(--reader-gap); }
+  .jrCover .jrActions { margin:22px 0 0; }
+  .jrCover .jrTop { margin-bottom:6px; }
+}
 .jrCards { display:grid; gap:12px; }
+@media (min-width:1050px) {
+  .jrShelf .jrCards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .jrShelf .jrCards > :only-child { grid-column:1/-1; }
+}
 .jrCards button { border-radius:8px; background:#ffffff04; border:1px solid var(--line); display:flex; text-align:left; gap:18px; align-items:center; padding:12px; }
 .jrCards img { width:28%; aspect-ratio:1.7; border-radius:5px; object-fit:cover; }
 .jrCards small { display:block; font-variant-numeric:tabular-nums; }
@@ -8796,8 +8769,6 @@ html.jrOpening,
 .jrRelated button .ico { width:16px; height:16px; flex:none; }
 .jrRelated button, .jrTop button { text-wrap:balance; }
 @media (max-width:690px) {
-  .jrBook, .jrFurther { padding-inline:16px; }
-  .jrBook { font-size:17px; }
   .jrCards button { gap:12px; align-items:flex-start; padding:10px; }
   .jrCards b { font-size:18px; }
   .jrCards img { margin-top:4px; }
@@ -8946,7 +8917,6 @@ body:not([data-page="0"]) #jrContinue { display:none; }
 #jrContinue:hover span { color:var(--gold); }
 #jrContinue .ico { flex:none; }
 
-.jrArt img { aspect-ratio: 1.8; }
 .jrBook .jrEnding p:last-child { margin-bottom:0; }
 .jrSceneHead small {
   display:flex;
@@ -9219,7 +9189,6 @@ body:not([data-page="0"]) #jrEntry { display:none; }
   margin:1.3em 0 .5em;
 }
 .jrSceneRoom::after { content:""; height:1px; background:#b1d1b540; flex:1; }
-.jrBook:has(.jrSpeech) .jrArt img { aspect-ratio:3/2; max-height:none; }
 .jrBook:has(.jrSpeech) section > p:last-of-type:not(.jrSpeech) {
   color:var(--gold); font-weight:600; margin-block:1em;
 }
@@ -9250,7 +9219,7 @@ body:not([data-page="0"]) #jrEntry { display:none; }
 .jrQuiet .jrName:disabled { pointer-events:none; color:inherit; opacity:1; -webkit-text-fill-color:currentColor; }
 
 /* 卷尾的小目录。每篇一行，篇名换行时分类和箭头仍留在各自一栏。 */
-.inkPage + .jrFurther { padding:0 clamp(17px,4vw,36px) 28px; }
+.inkPage + .jrFurther { padding-block:0 28px; }
 .jrAlso.jrMoreStories {
   margin:6px 0 0;
   border-block:1px solid #cead705c;
@@ -9510,26 +9479,25 @@ figure.inkQuote:has(+ .inkQuote) { margin-bottom: 0; }
 /* 连发只另起原话和时刻。各条仍有独立的原文、时间、定位和操作。 */
 :is(.inkQuote, .jrLine):has(+ .inkNext) { padding-bottom: 2px; }
 :is(.inkQuote, .jrLine).inkNext {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* 短句与时刻并排。长句另起整行，复制按钮不再挤窄每一行原话。 */
+  display: flex;
+  flex-flow: row-reverse wrap;
   column-gap: 10px;
   align-items: baseline;
   border-top: none;
   padding-top: 2px;
 }
 .inkNext > .inkHead {
-  grid-row: 1;
-  grid-column: 2;
+  flex: none;
   align-items: center;
 }
 .inkNext .inkHead :is(.jrByline, .jrSpeaker, .inkSource, time span) { display: none; }
 .inkNext .inkHead time { min-height: 0; }
 .inkNext > blockquote {
-  grid-row: 1;
-  grid-column: 1;
+  flex: 1 1 max-content;
   margin-top: 0;
   min-width: 0;
 }
-.inkNext > :not(.inkHead, blockquote) { grid-column: 1 / -1; }
+.inkNext > :not(.inkHead, blockquote) { flex-basis: 100%; }
 .jgTime li.inkNext::before { content: none; }
 

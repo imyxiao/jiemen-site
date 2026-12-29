@@ -57,6 +57,7 @@ for (const names of [
   ['大鹅', '大鹅uvuv', '叫我好姑娘吧', '云汀仙子', '留灯渡', '9088841'],
   ['羊羊', '羊羊ou', '栖铃汀', '铃汀仙子', '12512098'],
   ['毛毛mum', '毛毛ma', '12875865'],
+  ['白毛', '白发台', '国民大舅哥', '182102'],
   ['迪士尼o', '迪士尼o-O', '12157371'],
   ['宝姐', '电饭宝OoO', '9046690'],
   ['牛姐', '水牛户外', '水牛渡', '9314167'],
@@ -891,8 +892,7 @@ function affection(i) {
   const tale = archive.heroines[i], room = tale.room;
   const stats = f.ids.map((id) => fateTally(id, room)).join('');
   return (
-    '<article class="judge river">' +
-    window.riverChapter(i) +
+    '<article class="judge river"><div class="jaNoteBody"><div>' +
     '<div class="panorama">' +
     f.ids
       .slice(0, 2)
@@ -905,14 +905,15 @@ function affection(i) {
     '</div></div></div><p>' +
     esc(f.note) +
     '</p>' + (f.end ? '<p class="note">' + esc(f.end) + '</p>' : '') +
-    JMAlbums.portraitLinks(i) +
-    (stats
-      ? '<div class="where">' + f.peak + '　·　此处原笺 / 本人全部原笺</div><div class="reckon">' + stats + '</div>'
-      : '') +
-    (tale.coverId ? '<div class="refs"><button data-read="peak-' + room + '">再听一段 · ' +
-      esc(tale.place) + '小志</button><button data-read="painting-' + tale.coverId + '">看画中另一件趣事 →</button></div>' :
-    JMRead.proof(f.refs.map(getRef)) +
-    '<div class="refs"><button data-scene="' +
+    '</div>' +
+    (stats ? '<aside><div class="where">' + esc(f.peak) +
+      '　·　此处原笺 / 本人全部原笺</div><div class="reckon">' + stats + '</div></aside>' : '') +
+    '</div>' +
+    (tale.coverId ? '' : JMRead.proof(f.refs.map(getRef))) +
+    '<div class="refs">' +
+    (tale.coverId ? '<button data-read="peak-' + room + '">再听一段 · ' +
+      esc(tale.place) + '小志</button><button data-read="painting-' + tale.coverId + '">看画中另一件趣事 →</button>' :
+    '<button data-scene="' +
     f.scene +
     '">' +
     (i === 3 ? '看五回同时落笔' : esc(stories[f.scene].title)) +
@@ -920,8 +921,7 @@ function affection(i) {
     f.book +
     '">参《' +
     books[f.book].name +
-    '》</button></div>') +
-    '<div class="refs">' +
+    '》</button>') +
     f.ids
       .filter((id) => lessonFor(id))
       .map(
@@ -1012,26 +1012,6 @@ function letterBook(i, replaceCurrent = false) {
   );
 }
 
-function feeling() {
-  const tags = [0, ...JMAlbums.order.map(i => i + 1)];
-  return (
-    JMAlbums.navigation('love') +
-    '<div class="jaPicker"><label>' + icon('search') +
-    '<input id="jaHost" type="search" aria-label="查找主播" placeholder="搜主播、别名或房间号" enterkeyhint="search" autocomplete="off"></label>' +
-    '<button id="jaExpand" aria-controls="jaHosts" aria-expanded="true">收起名单</button></div>' +
-    '<div class="jaCount" role="status"></div>' +
-    '<div id="jaHosts" class="passes expanded" role="group" aria-label="选主播读列传">' +
-    tags.map(k => {
-      const name = k ? JMAlbums.host(k - 1) : '全部';
-      const count = k ? JMAlbums.count(k - 1) : 0;
-      const label = k ? name + ' · ' + count + ' 幅插画' : '全部主播';
-      return '<button' + (name.length >= 4 ? ' class="jaWide"' : '') + ' data-fate="' + k +
-        '" aria-label="' + esc(label) + '" aria-pressed="' + (filter === k) + '"><span>' + esc(name) +
-        '</span>' + (k ? '<small aria-hidden="true">' + count + '幅</small>' : '') + '</button>';
-    }).join('') +
-    '</div>' + window.JMAlbums.index(filter)
-  );
-}
 function tie(id) {
   const i = fates.findIndex((f) => f.ids.includes(id));
   return i === -1
@@ -1259,7 +1239,7 @@ function render() {
     return;
   }
   if (tab === 7) {
-    grid.innerHTML = feeling();
+    grid.innerHTML = JMAlbums.picker(filter) + JMAlbums.index(filter);
     JMAlbums.bindPicker();
     return;
   }
@@ -1364,6 +1344,7 @@ const summaries = [
 ];
 function switchTab(n, scroll = true, section) {
   if (tab === 8 && n !== 8) stopSongs();
+  if (tab === 7 && (n !== 7 || (section && section !== JMAlbums.shelfRoute(filter)))) JMAlbums.rememberPicker();
   state[tab] = { q: field.value, f: filter };
   tab = n;
   $('.hero').hidden = n !== 0;
@@ -1375,7 +1356,9 @@ function switchTab(n, scroll = true, section) {
   if (!n) jmShowHomeArt();
   filter = state[n].f;
   field.value = state[n].q;
+  if (n === 7 && section) filter = JMAlbums.shelfIndex(section);
   document.title = '杰门群英录 2.0 · ' + tabs[n];
+  if (n === 7 && filter) document.title = JMAlbums.host(filter-1) + '的画册 · 问情谱｜杰门';
   if (n === 6) {
     // 从主导航回来沿用上次所选榜单，目录和分享的明确地址优先。
     section ||= rankPages[filter][0];
@@ -2619,13 +2602,7 @@ document.addEventListener('click', (e) => {
   if ('toc' in d) studyList();
   if ('watch' in d) nightStory(+d.watch, !!b.closest('.watchNav,.switch'));
   if ('fate' in d) {
-    if (pane.open) closePane();
-    if (tab === 7) filter = +d.fate;
-    else state[7] = { f: +d.fate, q: '' };
-    switchTab(7, false);
-    const target = $('.passes');
-    grid.querySelector('.jaNav').scrollIntoView({ block: 'start' });
-    target.querySelector('button[aria-pressed=true],button[data-letter]')?.focus({ preventScroll: true });
+    JMNav.visit(JMAlbums.shelfRoute(+d.fate));
   }
   if ('letter' in d) letterBook(+d.letter, !!b.closest('.switch'));
   if ('letterIndex' in d) {
@@ -2875,11 +2852,68 @@ function listReturn(scroller, bar, controls) {
   jump.hidden = true;
   requestAnimationFrame(update);
 }
+// 只在当前卷窗内记阅读位置。横竖屏换行后，原来的像素距离可能已经落在另一段。
+// 只查卷窗的直接子项，滚动长目录时不遍历所有检索结果。
+function readingPage() {
+  for (const node of inner.children) {
+    if (node.matches('.jmRiver, .inkPage:not(.inkBook), .chapter, .excerpt, .profile, .jmPeakBook, .jmCourt, .jmMing, .jrBook[data-thread]'))
+      return node;
+    if (node.matches('.jdTheatre, .jmRomance')) return node.querySelector('article');
+  }
+}
+function readingLineAt(x, y) {
+  const node = document.elementFromPoint(x, y);
+  // 署名、原话和时刻会重新折行。落在其中任意一处都以该条原笺为准。
+  return node?.closest('.jrLine, .inkQuote, .verse, .jrPhrase') ||
+    node?.closest('p, h2, h3, h4, summary, blockquote, li, figure, .shi span, .jrArt, .jrSceneHead, ' +
+      '.inkOpening, .inkFront, .jmChapterBar, .jgOpening, .mbCard, .jpMonths > div, .rxProgress') ||
+    node?.closest('button, a, img, [role="img"], small, strong, .shi');
+}
+function rememberPaneReading(book, target, scroller = inner) {
+  const rect = scroller.getBoundingClientRect();
+  if (!target && scroller.scrollTop > 0) {
+    // 读到段间距或两列之间时，再往下一行、偏左一点找。只查眼前的元素。
+    const y = rect.top + Math.min(68, rect.height / 4);
+    target = readingLineAt(rect.left + rect.width / 2, y) || readingLineAt(rect.left + rect.width * .42, y + 24);
+  }
+  book.readingAnchor = scroller.scrollTop > 0 && target && book.contains(target) ?
+    {target, offset:target.getBoundingClientRect().top - rect.top, width:scroller.clientWidth} : null;
+}
+function followReading(book, scroller = inner) {
+  if (!book || book.readingTop === scroller.scrollTop) return;
+  // 转屏可能先触发滚动。等排版稳定后再用新位置替换原段落。
+  if (book.readingAnchor && book.readingAnchor.width !== scroller.clientWidth) return;
+  book.readingTop = scroller.scrollTop;
+  rememberPaneReading(book, null, scroller);
+}
+function fitReadingPosition(book, scroller = inner) {
+  const point = book?.readingAnchor;
+  if (!point || point.width === scroller.clientWidth) return;
+  if (!point.target.getClientRects().length) return rememberPaneReading(book, null, scroller);
+  const offset = Math.min(point.offset, scroller.clientHeight * .4);
+  scroller.scrollTop += point.target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - offset;
+  book.readingTop = scroller.scrollTop;
+  point.width = scroller.clientWidth;
+}
+function fitReadingPage() {
+  if (!pane.open) return;
+  const book = readingPage();
+  if (book?.matches('.jmRiver') && !book.querySelector('.jaAlbum').hidden) return JMAlbums.fit(book);
+  fitReadingPosition(book);
+}
+new ResizeObserver(fitReadingPage).observe(inner);
+inner.addEventListener('scroll', () => {
+  // 串读在记录选折进度时另记段落。放大看图时不改变正文位置。
+  if (!pane.open) return;
+  const book = readingPage();
+  if (!book || book.matches('.jrBook, .jmRiver:has(.jaAlbum:not([hidden]))')) return;
+  followReading(book);
+}, {passive:true});
 function panelLabel(label) {
   const name = $('#panelName');
   name.textContent = label;
   inner.onscroll = null;
-  const filters = inner.querySelector('.jrShelf .jrModes, .inkBook .jmListSearch');
+  const filters = inner.querySelector('.jrShelf .jrModes, .inkBook .jmListSearch, .jdTheatre .jmListSearch');
   if (filters) listReturn(inner, name, filters);
   pane.setAttribute('aria-label', label);
   $('#back').hidden = !frames.length;
@@ -3282,7 +3316,8 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   const d = b.dataset;
   if ('tab' in d) {
-    switchTab(+d.tab);
+    if (tab === 7 && d.tab === '7' && filter) JMNav.visit('love');
+    else switchTab(+d.tab);
     if (tab === 0) window.JMGuide?.roster();
   }
   if ('filter' in d) {

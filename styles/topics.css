@@ -9,7 +9,7 @@ header {
   background:linear-gradient(90deg,#082927d9,#0c302de0,#0b292b88),url('../assets/横幅.webp?v=b29e6282d858') center 42% / cover #102e2c;
   border-bottom:3px solid #cda566;
 }
-nav,main,footer { width:min(1160px,calc(100% - 32px)); margin:auto; }
+nav,main,footer { width:var(--reader-width); max-width:calc(100% - 32px); margin:auto; }
 nav,footer,.heading,.read,.note { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 nav { color:#ffe2aa; font-weight:600; }
 nav a:last-child { padding-inline:14px; border:1px solid #eeca8859; border-radius:7px; background:#09201f66; }

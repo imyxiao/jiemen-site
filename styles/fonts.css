@@ -44,6 +44,14 @@
 :root {
   --sans: JMSans, 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans SC', system-ui, sans-serif;
   --serif: JMSerif, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', var(--sans);
+  /* 一卷的外宽、单侧留白与正文字号。带目录的专题另给目录留位。 */
+  --reader-width: 1180px;
+  --reader-inset: clamp(14px, 4.5vw, 58px);
+  --reader-page: min(1120px, 100% - 2 * var(--reader-inset));
+  --reader-spread: min(1320px, 100% - 2 * var(--reader-inset));
+  --reader-rail: clamp(174px, 16vw, 222px);
+  --reader-gap: clamp(24px, 2.8vw, 36px);
+  --reader-size: clamp(1.0625rem, 1rem + .2vw, 1.1875rem);
   /* 站内各卷和纸色专题沿用同一套原笺字阶，专题只用各自已有的字体。 */
   --ink-original: 400 var(--quote, 1.08rem)/1.7 var(--kai, var(--serif));
   --ink-byline: 600 max(.9rem, 14px)/1.55 var(--sans);

@@ -386,7 +386,6 @@ svg {
 }
 
 .profile .identity {
-  padding: 37px 48px 29px 37px;
   background:
     linear-gradient(90deg, #071516f7 10%, #081517b8 52%, #0d202244),
     linear-gradient(0deg, #0d2022, transparent 50%),
@@ -408,9 +407,6 @@ svg {
 .profile .who small {
   color: var(--paper);
   font-size: 19px;
-}
-.bio {
-  padding: 0 32px 14px;
 }
 .stats {
   justify-content: space-around;
@@ -673,12 +669,15 @@ header {
   width: 42px;
   height: 42px;
 }
-nav {
+/* 只有主导航填满顶栏，卷内翻页按钮按自身内容定高。 */
+:where(.mast) nav,
+:where(.mast) nav button {
   height: 100%;
+}
+:where(.mast) nav {
   gap: clamp(15px, 2.1vw, 38px);
 }
 nav button {
-  height: 100%;
   font: 600 17px var(--serif);
   letter-spacing: 0.06em;
   color: #d2e0da;
@@ -1151,6 +1150,11 @@ dialog {
   overflow: hidden;
   box-shadow: 0 16px 60px #0009;
 }
+/* 书架与正文共用卷宽，换篇、揭晓、回到人物小传都不挪动两侧边界。 */
+#panel:has(.jrBook, .excerpt, .profile, .chapter, .sidebook, .inkPage,
+           .jmPeakBook, .jmRiver, .jdTheatre, .jmRomance, .jmCourt, .jmMirror) {
+  width: var(--reader-width);
+}
 dialog::backdrop {
   background: #010a0ddc;
   backdrop-filter: blur(6px);
@@ -1235,7 +1239,7 @@ dialog[open] {
 }
 .switch {
   bottom: -1px;
-  padding: 5px 20px 6px;
+  padding: 5px var(--reader-inset) 6px;
   gap: 3px;
 }
 .switch button,
@@ -1249,7 +1253,7 @@ dialog[open] {
   outline-offset: -2px;
 }
 .profile .identity {
-  padding: 25px 33px 27px;
+  padding: 25px var(--reader-inset) 27px;
 }
 .profile .id {
   color: #e1eae4;
@@ -1258,7 +1262,7 @@ dialog[open] {
   font-variant-numeric: tabular-nums;
 }
 .bio {
-  padding: 16px 30px 18px;
+  padding: 16px var(--reader-inset) 18px;
 }
 .bio p,
 .bio .tale p {
@@ -1315,7 +1319,7 @@ dialog[open] {
     width: 36px;
     height: 36px;
   }
-  nav {
+  :where(.mast) nav {
     gap: 18px;
   }
   nav button {
@@ -1357,7 +1361,7 @@ dialog[open] {
   .brand {
     font-size: 25px;
   }
-  nav {
+  :where(.mast) nav {
     gap: 14px;
   }
   #content.gallery {
@@ -1418,7 +1422,7 @@ dialog[open] {
     width: 32px;
     height: 32px;
   }
-  nav {
+  :where(.mast) nav {
     grid-column: 1/-1;
     grid-row: 2;
     justify-content: space-between;
@@ -1484,7 +1488,7 @@ dialog[open] {
 @media (max-width: 760px) {
   .profile .identity {
     gap: 15px;
-    padding: 21px 17px 22px;
+    padding-block: 21px 22px;
   }
   .profile .portrait {
     width: 69px;
@@ -1503,14 +1507,8 @@ dialog[open] {
   .profile .rank {
     font-size: 14px;
   }
-  .bio {
-    padding-inline: 16px;
-  }
   .bookmarks {
     padding-inline: 6px;
-  }
-  .switch {
-    padding-inline: 9px;
   }
   .switch button,
   .switch a {
@@ -1574,7 +1572,7 @@ dialog[open] {
     width: 31px;
     height: 31px;
   }
-  nav {
+  :where(.mast) nav {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: 40px 40px;
@@ -1864,14 +1862,10 @@ dialog[open] {
   }
   .profile .identity {
     gap: 11px;
-    padding-inline: 13px;
   }
   .profile .portrait {
     width: 60px;
     height: 60px;
-  }
-  .bio {
-    padding-inline: 13px;
   }
   .profile .who {
     font-size: 21px;
@@ -1913,7 +1907,7 @@ dialog[open] {
     letter-spacing: 0;
   }
   .brand svg { display: none; }
-  nav {
+  :where(.mast) nav {
     display: flex;
     flex: 1;
     margin-inline: 12px;
@@ -1943,7 +1937,7 @@ dialog[open] {
   }
 }
 @media (max-height: 510px) and (max-width: 700px) and (min-width: 568px) {
-  nav {
+  :where(.mast) nav {
     margin: 0 4px;
   }
   nav button {
@@ -2177,9 +2171,6 @@ dialog[open] {
   font-size: 15px;
   gap: 6px;
 }
-.excerpt {
-  padding: 26px 12px 12px;
-}
 .entry .group p {
   min-width: 0;
   white-space: pre-wrap;
@@ -2397,9 +2388,6 @@ dialog[open] {
 .book .shi {
   font-size: 18px;
 }
-.chapter {
-  padding: 38px;
-}
 .chapter h2 {
   margin: 6px 0 16px;
 }
@@ -2509,7 +2497,6 @@ dialog[open] {
 .river {
   overflow: hidden;
 }
-.river .jaIntro { margin: -24px -28px 24px; }
 .river .panorama {
   display: flex;
   align-items: center;
@@ -2704,9 +2691,8 @@ dialog[open] {
   padding-top: 22px;
 }
 #inner > .sidebook {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: clamp(16px, 3vw, 30px);
+  margin: 0;
+  padding: clamp(16px, 3vw, 30px) var(--reader-inset);
   border: 0;
 }
 .sidebook h3 {
@@ -3088,9 +3074,6 @@ dialog[open] {
 .lot h2 {
   white-space: pre-wrap;
 }
-.excerpt {
-  padding: 10px;
-}
 .entry,
 .say {
   --tone: var(--gold);
@@ -3157,7 +3140,14 @@ dialog[open] {
   color: var(--gold);
 }
 .recordLink .ico { width: 16px; }
-.excerpt .entry { padding: 23px 24px 14px; }
+.excerpt .entry {
+  padding: clamp(16px, 3vw, 32px) var(--reader-inset) 14px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(150deg, #152f31, transparent 85%);
+}
+.excerpt .entry h2 { font-size: clamp(23px, 3vw, 32px); }
 .entry .num,
 .place {
   font: 600 var(--small) var(--serif);
@@ -3185,7 +3175,7 @@ dialog[open] {
   padding-left: 44px;
 }
 .chapter {
-  padding: 28px 34px;
+  padding: clamp(18px, 3vw, 28px) var(--reader-inset);
 }
 .chapter .shi {
   background:
@@ -3453,9 +3443,6 @@ dialog[open] {
     letter-spacing: 0;
     font-size: 13px;
   }
-  .chapter {
-    padding: 20px;
-  }
   .ode .shi,
   .chapter .shi,
   .sutra .shi {
@@ -3468,7 +3455,6 @@ dialog[open] {
   .exam {
     padding: 23px 20px;
   }
-  .river .jaIntro { margin: -23px -20px 20px; }
   .final .painting {
     max-width: 180px;
   }
@@ -3621,7 +3607,6 @@ dialog[open] {
   .entry .group {
     padding: 9px 0;
   }
-  .chapter,
   .judge,
   .exam {
     padding: 18px 16px;
@@ -3642,7 +3627,6 @@ dialog[open] {
     font-size: 19px;
     letter-spacing: 0.07em;
   }
-  .river .jaIntro { margin: -18px -16px 18px; }
   .river .panorama {
     gap: 12px;
     font-size: 17px;
@@ -3709,12 +3693,6 @@ dialog[open] {
   }
   .qbar {
     gap: 4px;
-  }
-  .excerpt {
-    padding: 8px;
-  }
-  .excerpt .entry {
-    padding: 11px 13px;
   }
   .vows article {
     padding: 15px 17px;
@@ -3827,13 +3805,9 @@ dialog[open] {
   .binding {
     width: 4px;
   }
-  .chapter,
   .judge,
   .exam {
     padding-inline: 13px;
-  }
-  .river .jaIntro {
-    margin-inline: -13px;
   }
   .bookmarks button {
     font-size: 14px;
@@ -4325,8 +4299,8 @@ img.painting.portraitArt {
 /* styles/lights.css */
 /* 山门流光。静止状态直接沿用原画，不留遮罩或装饰层。 */
 @media (prefers-reduced-motion: no-preference) {
-  /* 3:1 的画面跟横幅共用取景。入场只振两下，翅根始终停在鹤背上。 */
-  @supports (width: 1cqh) {
+  /* 3:1 的画面跟横幅共用取景。三只鹤自山间滑向原画的位置。 */
+  @supports (width: 1cqh) and (mask-image: radial-gradient(black, transparent)) {
     :root:not(.still) .sky { container-type: size; }
     :root:not(.still) .skyCrane {
       display: block;
@@ -4342,35 +4316,78 @@ img.painting.portraitArt {
     @media (max-width: 640px) {
       :root:not(.still) .skyCrane { width: 276cqh; }
     }
-    /* 只动 2172 × 724 横幅中 60 × 80 的一小块。借旁边的月色盖住原画的翅尖。 */
+    /* 只在月前 240 × 132 的范围借邻近月纹遮住原来的鹤，随收势一起淡出。 */
     .craneMotion {
       position: absolute;
-      left: calc(1200 / 2172 * 100%);
-      top: calc(125 / 724 * 100%);
-      width: calc(60 / 2172 * 100%);
-      aspect-ratio: 3 / 4;
+      left: calc(1176 / 2172 * 100%);
+      top: calc(116 / 724 * 100%);
+      width: calc(240 / 2172 * 100%);
+      aspect-ratio: 240 / 132;
       opacity: 0;
-      animation: jm-crane 2.28s 1.45s ease;
+      animation: jm-crane 4.65s linear;
     }
-    .craneMotion::before {
+    .craneMotion::before,
+    .craneMotion::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: var(--art) calc(1230 / (2172 - 60) * 100%) calc(79 / (724 - 80) * 100%) / calc(2172 / 60 * 100%) auto;
-      mask-image: radial-gradient(ellipse 39% 38% at 41% 30%, black 62%, transparent 97%);
-      clip-path: polygon(0 0, 100% 0, 100% 48%, 43% 57%, 0 48%);
+      background: var(--art) calc(var(--x) / (2172 - 240) * 100%) calc(var(--y) / (724 - 132) * 100%) / calc(2172 / 240 * 100%) auto;
     }
-    .craneMotion svg { display: block; position: relative; width: 100%; height: 100%; }
-    .craneWing {
-      transform-origin: 36px 44px;
-      animation: jm-flap 1.14s 1.45s ease-in-out 2;
+    .craneMotion::before {
+      --x: 1259;
+      --y: 109;
+      mask-image:
+        radial-gradient(ellipse 9% 20% at 21% 30%, black 76%, transparent),
+        radial-gradient(ellipse 10% 11% at 17% 49%, black 86%, transparent),
+        radial-gradient(ellipse 12% 12% at 31.5% 38%, black 83%, transparent);
     }
-    @keyframes jm-crane { 5%, 95% { opacity: 1; } }
+    .craneMotion::after {
+      --x: 1200;
+      --y: 77;
+      mask-image:
+        radial-gradient(ellipse 13% 15% at 50% 62%, black 77%, transparent),
+        radial-gradient(ellipse 11% 12% at 70% 74%, black 79%, transparent);
+    }
+    .craneMotion svg {
+      display: block;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .craneFlight { --beat: 1.62s; --lag: .26s; }
+    .craneMiddle { --beat: 1.48s; --lag: .61s; }
+    .craneDistant { --beat: 1.35s; --lag: .93s; }
+    .craneGlide { animation: jm-glide 4.12s cubic-bezier(.3,.27,.63,1); }
+    .craneWing, .craneTip, .craneBack {
+      animation: jm-flap var(--beat) var(--lag) ease-in-out 2;
+    }
+    .craneTip { animation-name: jm-feather; }
+    .craneBack { animation-name: jm-far-wing; opacity: .77; }
+    .craneLead .craneBack { transform: translate(-3px, -1px) rotate(-54deg) scale(.75); }
+    .craneMiddle .craneBack { transform: rotate(24deg) scale(.85); }
+    .craneDistant .craneBack { transform: rotate(31deg) scale(.9); }
+    @keyframes jm-crane { 0%, 88% { opacity: 1; } }
+    @keyframes jm-glide {
+      from { transform: translate(-92px, 20px); }
+      to { transform: none; }
+    }
+    /* 翼根先发力，翼尖晚一点收，远翼从背后展开。 */
     @keyframes jm-flap {
-      0%, 100% { transform: rotate(0) scaleY(1); }
-      25% { transform: rotate(-18deg) scaleY(.62); }
-      48% { transform: rotate(-16deg) scaleY(-.68); }
-      72% { transform: rotate(-22deg) scaleY(.1); }
+      0%, 100% { transform: rotate(0); }
+      41% { transform: rotate(-105deg) scale(.98,.94); }
+    }
+    @keyframes jm-feather {
+      0%, 100% { transform: rotate(0); }
+      27% { transform: rotate(30deg) scaleY(.93); }
+      51% { transform: rotate(-7deg); }
+      76% { transform: rotate(-43deg) scaleY(.76); }
+    }
+    @keyframes jm-far-wing {
+      25% { transform: rotate(30deg) scale(.82,.74); }
+      45% { transform: rotate(96deg) scale(.8); }
+      76% { transform: rotate(45deg) scale(.92,.57); }
     }
   }
   /* 云过山腰，远近两层各走一向，不移动山、月、殿宇。 */
@@ -4571,7 +4588,7 @@ img.painting.portraitArt {
       transform: none;
     }
   }
-  :root:not(.still) :is(body:has(dialog[open]) .hero, .hero[data-away]) :is(.craneMotion,.craneWing,#sparks i),
+  :root:not(.still) :is(body:has(dialog[open]) .hero, .hero[data-away]) :is(.skyCrane *, #sparks i),
   :root:not(.still) :is(body:has(dialog[open]) .hero, .hero[data-away]) :is(.sky,#sparks)::before {
     animation-play-state: paused;
   }
@@ -5065,7 +5082,7 @@ img.painting.portraitArt {
   font: var(--small)/1.7 var(--serif);
 }
 .nightTale p {
-  font: var(--body)/1.94 var(--serif);
+  font: var(--reader-size)/1.94 var(--serif);
   color: #e9eddf;
   text-indent: 2em;
   margin: 1em 0;
@@ -6433,61 +6450,11 @@ html:has(#jmReader[open]) {
 }
 #content.fates > .jaNav { margin-bottom: 12px; }
 .jgBody > .jaNav { margin-bottom: 18px; }
-/* 一卷只留一个封面。标题的点击区域延伸至插图，读故事与看画各自独立。 */
-.jaIntro {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 55% 0%, #253e35, #0b1d1e);
-  border-bottom: 1px solid #cdb07845;
-}
-.jaIntro > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  mask-image: linear-gradient(to right, #000 85%, transparent);
-}
-.jaIntro > div {
-  min-width: 0;
-  padding: 24px clamp(18px, 3vw, 36px) 24px 22px;
-}
-.jmTaleBanner {
-  display: block;
-  width: 100%;
-  text-align: left;
-}
-.jmTaleBanner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.jmTaleBanner > span {
-  display: grid;
-  gap: 10px;
-}
-.jmTaleBanner strong {
-  font: 600 clamp(23px, 3vw, 32px)/1.42 var(--serif);
-  color: #ffe7b8;
-}
-.jmTaleBanner strong span {
-  display: inline-block;
-  max-width: 100%;
-}
-.jmTaleBanner :is(small, strong span), .jaLabel b, .jaStories strong {
-  text-wrap: balance;
-}
-.jmTaleBanner small {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
+.jaLabel b, .jaStories strong { text-wrap: balance; }
 .jmRiver {
   background: #153232;
   overflow-wrap: anywhere;
 }
-.jmTaleBanner small,
 .jmRiver small {
   font: 500 14px/1.6 var(--sans);
   color: #b0d5c5;
@@ -6509,22 +6476,11 @@ html:has(#jmReader[open]) {
   text-decoration: none;
   color: var(--gold);
 }
-.jaIntro .jaChoices {
-  position: relative;
-  margin-top: 22px;
-  container-type: inline-size;
-}
-@container (max-width: 292px) {
-  .jaIntro .jaChoices .ico { display: none; }
-}
-.jaIntro .jaChoices a { border-color: transparent; color: #c5e8db; }
-.jaIntro .jaChoices button { color: #24190f; background: #f4d598; }
 .jaChoices :is(button,a):is(:hover,:focus-visible) { color: #24190f; background: #ffebbc; }
 .jaChoices .ico { width: 16px; height: 16px; }
-.jmHeroine > div,
 .jmPage,
 .jmChapters > .jmTaleLinks {
-  padding: 16px clamp(14px, 4vw, 32px);
+  padding: 16px var(--reader-inset);
 }
 .jmHeroine h2 {
   font: 600 1.72rem/1.5 var(--serif);
@@ -6688,14 +6644,6 @@ html:has(#jmReader[open]) {
   html:not(.still) .jmPage article {
     animation: jmReadIn 0.34s ease-out both;
   }
-  @media (hover: hover) {
-    html:not(.still) .jaIntro > img {
-      transition: transform 0.6s;
-    }
-    html:not(.still) .jaIntro:has(.jmTaleBanner:hover) > img {
-      transform: scale(1.04);
-    }
-  }
 }
 @keyframes jmReadIn {
   0% {
@@ -6708,24 +6656,6 @@ html:has(#jmReader[open]) {
   }
 }
 @media (max-width: 675px) {
-  #content.fates .passes {
-    display: grid;
-    grid-template-columns: repeat(6,minmax(0,1fr));
-    gap: 3px;
-  }
-  #content.fates .passes button {
-    padding-inline: 0;
-    font-size: clamp(14px, 4.2vw, 16px);
-  }
-  #content.fates .passes button[aria-pressed='true'] {
-    background: linear-gradient(transparent, #ecbd6924);
-  }
-  .jaIntro { display: block; }
-  .jaIntro > img { height: auto; mask-image: none; }
-  .jaIntro > div { padding: 18px 16px; }
-  .jmTaleBanner > span { gap: 6px; }
-  .jmTaleBanner strong { font-size: clamp(21px, 5.5vw, 27px); }
-  .jaIntro .jaChoices { margin-top: 14px; }
   .jmPage nav { gap: 8px; }
   .jmPage nav button { font-size: .93rem; padding: 6px 8px; flex: none; }
   .jmPage nav button:last-child { flex: 0 1 11rem; }
@@ -6755,7 +6685,7 @@ html:has(#jmReader[open]) {
 }
 /* 席次按门人分组，历次合影单独翻看。 */
 #panel:has(.family) {
-  width: 1060px;
+  width: var(--reader-width);
   height: min(96dvh, 724px);
 }
 #panel:has(.family) #inner {
@@ -6763,7 +6693,7 @@ html:has(#jmReader[open]) {
   scroll-padding-top: 68px;
 }
 .family {
-  padding: 0 clamp(10px, 2vw, 24px) 16px;
+  padding: 0 var(--reader-inset) 16px;
 }
 .familyBar {
   position: sticky;
@@ -7138,10 +7068,6 @@ html:has(#jmReader[open]) {
 
 /* 从问情谱直达每位主播的完整图集。 */
 .jaIndex { margin: 0 0 22px; }
-.jaSelected {
-  max-width: 870px;
-  margin-inline: auto;
-}
 .jaShelfBar {
   display: flex;
   align-items: center;
@@ -7184,7 +7110,8 @@ html:has(#jmReader[open]) {
 .jaStory:is(:hover,:focus-within) {
   border-color: var(--gold);
 }
-.jaStory > img {
+.jaCover { z-index: 1; cursor: zoom-in; }
+.jaCover img {
   display: block;
   width: 100%;
   height: auto;
@@ -7193,93 +7120,135 @@ html:has(#jmReader[open]) {
   object-position: 50% 37%;
 }
 .jmRiver > .jaAlbum {
-  padding: 0;
-  background: linear-gradient(#091619, #0d2426);
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(308px, 32%, 382px);
+  align-items: start;
+  background: linear-gradient(120deg,#091719,#10282a);
 }
-.jaMain {
-  position: relative;
+.jaBookLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 42px;
+  font: 500 15px/1.5 var(--sans);
+  color: #f6d397;
+  text-decoration: none;
 }
-.jaMain img,
+.jaBookLink .ico { width: 15px; height: 15px; }
+.jaBookLink:is(:hover,:focus-visible) { color: #fff2c7; background: #f3d59d0c; }
+.jaMain { min-width: 0; position: sticky; top: 0; }
 .jaFull {
-  display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3/2;
-}
-.jaMain img {
-  object-fit: contain;
-}
-.jaFull {
+  height: min(58svh, 65vw, 540px);
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #061213;
   cursor: zoom-in;
   touch-action: pan-y pinch-zoom;
 }
-.jaMain button {
+.jaCanvas { position: absolute; inset: 0; }
+.jaFull img {
+  width: 100%;
+  height: 100%;
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  inset: 0;
+  object-fit: contain;
+}
+.jaZoomHint {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  color: var(--paper);
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: #061617c9;
+  border: 1px solid #d7c08c6b;
+  font: 14px/1.65 var(--sans);
+}
+.jaTurn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 18px;
+  min-height: 88px;
+  text-align: center;
+}
+.jaLabel { flex: 1; }
+.jaLabel small { font-variant-numeric: tabular-nums; }
+.jaLabel b {
+  display: block;
+  color: #ffdfa8;
+  font: 600 1.2rem/1.5 var(--serif);
+  overflow-wrap: anywhere;
+}
+.jaTurn button {
   display: grid;
   place-items: center;
-  width: 44px;
+  flex: 0 0 44px;
   height: 44px;
   border-radius: 50%;
   color: #ffedc7;
-  border: 1px solid #f6d69e99;
-  background: #091a1cd9;
-  box-shadow: 0 2px 10px #0003;
+  border: 1px solid #f6d69e66;
+  background: #d8c6990a;
 }
-.jaMain .ico { width: 24px; height: 24px; stroke-width: 2; }
-/* 系统的浮动滚动条会盖住卷窗右边，给两边同样的余量。 */
-.jaMain [data-art-turn='-1'] { left: clamp(16px, 3vw, 28px); }
-.jaMain [data-art-turn='1'] { right: clamp(16px, 3vw, 28px); }
-.jaMain [data-art-turn='-1'] .ico { transform: rotate(180deg); }
-.jaBar,
-.jaInfo {
+.jaTurn .ico { width: 22px; height: 22px; stroke-width: 2; }
+.jaTurn [data-art-turn='-1'] .ico { transform: rotate(180deg); }
+.jaRail { min-width: 0; padding: 8px clamp(12px, 1.6vw, 22px) 12px; }
+.jaBar, .jaBar button, .jaBookPick, .jaTools a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--gold);
+  min-height: 44px;
+}
+.jaBar { justify-content: space-between; min-height: 58px; flex-wrap: wrap; }
+.jaBookPick {
+  position: relative;
+  font: 600 1.1rem/1.5 var(--serif);
+  color: #ffecca;
+}
+.jaBookPick:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.jaBookPick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.jaBookPick .ico, .jaTools [download] .ico { transform: rotate(90deg); }
+.jaActions [target] .ico { transform: rotate(-45deg); }
+.jaBar .ico, .jaActions .ico { width: 16px; height: 16px; }
+.jaTools {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
   flex-wrap: wrap;
-  padding: 0 20px;
+  gap: 0 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
 }
-.jaBar {
-  min-height: 54px;
-}
-.jaBar b {
-  font: 600 1.22rem/1.45 var(--serif);
-}
-.jaBar b span {
-  font: normal 14px/1.5 var(--sans);
-  color: #b8d7cb;
-  margin-left: 6px;
-}
-.jaBar button { display: flex; gap: 5px; align-items: center; }
-.jaBar button .ico, .jaActions [download] .ico { transform: rotate(90deg); }
-.jaActions [target] .ico { transform: rotate(-45deg); }
-.jaBar .ico, .jaActions .ico { width: 16px; height: 16px; }
-.jaBar button,
-.jaBack,
-.jgAlbum {
-  color: var(--gold);
-  min-height: 44px;
-  font-size: 15px;
-}
+.jaTools a { color: #b5d6ca; gap: 4px; text-decoration: none; font: 15px/1.5 var(--sans); }
+.jaBar button, .jaBack, .jgAlbum { color: var(--gold); min-height: 44px; font-size: 15px; }
+.jaTools a:hover, .jaBar :is(label,button):hover { color: var(--paper); }
 .jaPhotos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  position: relative;
   gap: 7px;
-  padding: 0 19px;
 }
-.jaPhotos:has(button:nth-child(7)) {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
+.jaPhotos:has(button:nth-child(5)) { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.jaPhotos:has(button:nth-child(10)) { grid-template-columns: repeat(4, minmax(0,1fr)); }
 .jaPhotos button {
-  display: block;
   position: relative;
   min-height: 44px;
-  border-radius: 6px;
+  aspect-ratio: 3 / 2;
+  border-radius: 5px;
   overflow: hidden;
-  max-height: 90px;
 }
 .jaPhotos button::after {
   content: '';
@@ -7288,42 +7257,30 @@ html:has(#jmReader[open]) {
   border-radius: inherit;
   border: 1px solid #fae4b842;
 }
-.jaPhotos [aria-pressed='true']::after {
+.jaPhotos [aria-pressed=true]::after {
   border: 3px solid #ffcf7d;
   box-shadow: inset 0 0 0 1px #0008;
 }
-.jaPhotos button:not([aria-pressed='true']) img {
-  opacity: 0.78;
+.jaPhotos button:not([aria-pressed=true],:hover) img { opacity: .8; }
+.jaPhotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.jaPhotos img[data-vertical] { object-position: center 20%; }
+.jaInfo { display: grid; gap: 12px; margin-top: 16px; }
+.jaActions { display: grid; gap: 12px; }
+/* 宽屏右侧的工具与主图下的题签对齐。换画时保留选图位置。 */
+@media (min-width: 901px) and (min-height: 651px) {
+  .jaRail { align-self: stretch; display: flex; flex-direction: column; padding-bottom: 0; }
+  .jaRail:has(.jaPhotos button:nth-child(2):last-child) .jaPhotos {
+    grid-template-columns: minmax(0,1fr);
+    width: min(84%, 28svh);
+    align-self: center;
+  }
+  .jaInfo { display: flex; flex: 1; flex-direction: column; }
+  .jaActions { display: contents; }
+  .jaInfo::before, .jaTools { margin-top: auto; }
+  .jaInfo::before { content: ''; }
+  .jaTools { min-height: 88px; padding-top: 0; }
 }
-.jaPhotos button:hover img {
-  opacity: 1;
-}
-.jaPhotos img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 1.6;
-  object-fit: cover;
-}
-.jaInfo {
-  padding-block: 15px 18px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-.jaLabel b {
-  display: block;
-  color: #ffdfa8;
-  font: 600 1.12rem/1.5 var(--serif);
-  overflow-wrap: anywhere;
-}
-.jaActions {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-}
-.jaActions a { gap: 4px; }
-.jaActions :is(a, button) { white-space: nowrap; }
-.jaActions :is(a, button),
+.jaActions > :is(a:not(.jaThread), button),
 .jgAlbum {
   border-radius: 6px;
   border: 1px solid #bcaa785e;
@@ -7337,17 +7294,13 @@ html:has(#jmReader[open]) {
   justify-content: center;
   min-height: 44px;
 }
-.jaActions:has(> :nth-child(4)) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.jaActions > :is(a:not(.jaThread), button) {
+  background: #dbbb7d14;
+  color: #ffdf9e;
+  font-weight: 600;
 }
-.jaActions button {
-  color: #bbdfd1;
-  background: #c0ecd70a;
-  border-color: #a1d2bf55;
-}
-.jaMain button:hover,
-.jaActions :is(a, button):hover,
+.jaTurn button:hover,
+.jaActions > :is(a:not(.jaThread), button):hover,
 .jgAlbum:hover {
   background: #f0cd93;
   color: #132522;
@@ -7356,15 +7309,27 @@ html:has(#jmReader[open]) {
   margin: 12px 0 14px;
   text-wrap: balance;
 }
-.jgDetail .jgAlbum:not([hidden]) {
-  width: 100%;
+.jgAlbums { display: flex; gap: 0 8px; flex-wrap: wrap; margin: 12px 0; }
+.jgAlbums .jgAlbum:not([hidden]) {
+  margin: 0;
+  flex: 1 0 auto;
   text-align: center;
 }
 .jgAlbum[hidden] {
   display: none;
 }
 /* 选折与画册共用一行，进度依据实际折数。 */
-.jmChapterBar { display:flex; align-items:center; gap:clamp(8px,2.4vw,20px); margin:-4px 0 19px; }
+.jmChapterBar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px,2.4vw,20px);
+  margin: -4px 0 19px;
+  background: #153232;
+  box-shadow: 0 5px 0 #153232;
+}
 .jmChapterChoice, .jmChapterBar .jaBack {
   position:relative; display:inline-flex; align-items:center; justify-content:center; gap:7px;
   min-height:44px; flex:none; border-radius:6px; font:600 16px/1.4 var(--serif); color:var(--gold);
@@ -7405,98 +7370,74 @@ html:has(#jmReader[open]) {
   color: #ffe5b4;
 }
 .jmRiver .jmHeroine > div {
-  padding-block: 18px 12px;
+  padding-block: 10px 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
 .jmRiver .jmHeroine :is(h2, small) { text-wrap: balance; }
 .jmHeroine h2 > span { display: inline-block; max-width: 100%; }
-.jmChapters > .jmPage {
-  padding-top: 8px;
+.jmChapters { padding-top: 6px; }
+.jmChapters > .jmPage { padding-top: 8px; }
+/* 手机上缩图只占一行。主图保持完整，题名和翻页按钮始终在同一处。 */
+@media(max-width:900px) and (orientation:portrait), (max-width:740px) {
+  .jmRiver > .jaAlbum { grid-template-columns: minmax(0,1fr); }
+  .jaMain { position: static; }
+  .jaFull { height: min(65vw,48svh); }
+  .jaFull[data-vertical] { height: min(98vw,48svh); }
+  .jaRail { padding: 0 12px 6px; }
+  .jaTurn { min-height: 78px; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .jaLabel b { font-size: 17px; }
+  .jaLabel small { font-size: 13px; }
+  .jaBar { min-height: 50px; }
+  .jaBookPick { font-size: 17px; }
+  .jaZoomHint { font-size: 13px; bottom: 6px; right: 7px; padding: 2px 7px; }
+  .jaInfo { margin-top: 12px; }
+  .jaTools a, .jaBar button { font-size: 14px; }
 }
-@media (max-width: 760px) {
-  .jaInfo {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding-block: 10px 14px;
-  }
-  .jaInfo,
-  .jaBar,
+@media (max-width: 900px), (max-height: 650px) {
   .jaPhotos {
-    padding-inline: 12px;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #907855 transparent;
+    padding-bottom: 4px;
   }
-  .jaActions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .jaActions > :first-child:nth-last-child(odd) { grid-column: 1/-1; }
-  .jaActions :is(a, button) {
-    padding: 8px 10px;
-    min-height: 44px;
-    font-size: 14px;
-  }
-  .jaPhotos,
-  .jaPhotos:has(button:nth-child(7)) {
-    grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
-    gap: 6px;
-  }
-  .jaPhotos:has(button:nth-child(6)) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .jaPhotos img {
-    min-height: 44px;
-  }
-  .jaPhotos:has(button:nth-child(8):last-child) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .jaBar b {
-    font-size: 17px;
-  }
-  .jaBar b span {
-    font-size: 13px;
-    margin-left: 3px;
-  }
-  .jaMain button { background: #081519bd; }
+  .jaPhotos button { flex: 0 0 clamp(76px, 21vw, 122px); }
+  .jaPhotos:not(:has(button:nth-child(5))) button { flex: 1 1 0; max-width: 126px; min-width: 0; }
 }
-@media (max-width: 362px) {
-  .jaPhotos:has(button:nth-child(6)) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 3px;
-  }
+@media (max-width:362px) {
   .jaShelfBar button { font-size: 15px; }
-  .jaActions :is(a, button) {
-    padding-inline: 7px;
-  }
+  .jaBookPick { gap: 3px; }
 }
+@media(orientation:landscape) and (max-height:650px) {
+  .jmRiver > .jaAlbum { grid-template-columns: minmax(0,1fr) minmax(280px,35%); }
+  .jaMain { position: sticky; top: 0; }
+  .jaBar { min-height: 46px; }
+  .jaPhotos button { flex-basis: 76px; }
+  .jaRail { padding-top: 0; }
+  .jaFull, .jaFull[data-vertical] { height: calc(92dvh - 128px); }
+  .jaTurn { padding: 5px 8px; min-height: 68px; gap: 4px; }
+  .jaLabel b { font-size: 16px; }
+}
+@media (max-width:900px) and (orientation:portrait) {
+  .jaLarge .jaFull:not([data-vertical]) { touch-action: auto; }
+  .jaLarge .jaFull:not([data-vertical]) .jaCanvas { overflow-x: auto; overscroll-behavior-x: contain; }
+  .jaLarge .jaFull:not([data-vertical]) img { width: min(215vw,110svh); max-width: none; }
+  .jaLarge .jaFull:not([data-vertical]) .jaZoomHint::before { content: '左右滑看细节 · '; }
+}
+#panel:has(.jaLarge) { width: 98vw; max-width: 98vw; max-height: 98dvh; }
+#panel:has(.jaLarge) #inner { height: calc(98dvh - 51px); }
+#inner:has(.jaLarge) > :not(.jmRiver),
+.jmRiver:has(.jaLarge) > :not(.jaAlbum),
+.jaLarge .jaRail { display: none; }
+.jmRiver:has(.jaLarge), .jmRiver .jaLarge, .jaLarge .jaMain { display: block; height: 100%; }
+.jaLarge .jaMain { display: flex; flex-direction: column; }
+.jaLarge .jaFull { flex: 1; min-height: 0; cursor: zoom-out; }
+.jaLarge .jaTurn { width: min(100%, 810px); margin-inline: auto; padding-block: 6px; min-height: 64px; }
 
-/* 选名字看一卷，未选时按故事排书架。 */
-#content.fates .passes {
-  display:grid;
-  width:100%;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  font-size:clamp(15px,4.4vw,17px);
-  gap:2px 6px;
-  margin:0 auto 18px;
-}
-#content.fates .passes button {
-  min-width:0; display:flex; align-items:center; justify-content:center; gap:6px;
-  padding:8px 0;
-  font:600 1em/1.4 var(--serif);
-  text-wrap:balance;
-  border-color:#d7c08c32;
-}
-#content.fates .passes button[hidden] { display:none; }
-#content.fates .passes button small {
-  font:13px/1.25 var(--sans); color:#a7c7bf; white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
-#content.fates .passes button[aria-pressed=true] small { color:#604516; }
-#content.fates .passes button[aria-pressed=true] {
-  color:#162824;
-  background:#ebc88c;
-  border-radius:6px;
-}
 .jaAlbum[data-art-current="0"]:not(:has([data-art-turn])) .jaPhotos { display:none; }
-.jaIndex > .jaStories {
+.jaStories {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
@@ -7518,23 +7459,12 @@ html:has(#jmReader[open]) {
 }
 .jmRiver .jmPage article .jmSpoken + .jmSpoken { margin-top: .3em; }
 @media(max-width:940px) {
-  .jaIndex > .jaStories { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  /* 名单默认展开，窄屏为长昵称留出两格。 */
-  #content.fates .passes { grid-template-columns:repeat(auto-fill,minmax(6.5em,1fr)); }
+  .jaStories { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:620px) {
   #content.fates > .jaNav { margin-bottom: 6px; }
-  #content.fates .passes {
-    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
-    font-size: clamp(14px, 4.1vw, 16px);
-    gap: 0 2px;
-    margin-bottom: 6px;
-  }
-  #content.fates .passes .jaWide { grid-column: span 2; }
-  #content.fates .passes button { font-size:inherit; gap:4px; }
-  #content.fates .passes button small { font-size:12px; }
   .jaShelfBar { margin-bottom: 6px; }
-  .jaIndex > .jaStories { grid-template-columns:minmax(0,1fr);gap:12px; }
+  .jaStories { grid-template-columns:minmax(0,1fr);gap:12px; }
   .jaStory {
     display:grid;
     grid-template-columns:28% minmax(0,1fr);
@@ -7543,7 +7473,8 @@ html:has(#jmReader[open]) {
     gap:3px 12px;
     padding:12px;
   }
-  .jaStory > img { grid-row:1/3;grid-column:1;aspect-ratio:1;object-position:46% 34%;border-radius:5px; }
+  .jaStory .jaCover { grid-row:1/3;grid-column:1; }
+  .jaCover img { aspect-ratio:1;object-position:46% 34%;border-radius:5px; }
   .jaStory > b,.jaStories strong { grid-column:2;padding:0; }
   .jaStories strong { font-size:19px; }
   .jaStories em { grid-column:1/-1; padding:5px 0 0; font-size:16px; }
@@ -7554,31 +7485,246 @@ html:has(#jmReader[open]) {
   .jaChoices .ico { display:none; }
 }
 
-/* 手机初次展示三排，选中人始终留在可见范围。 */
-.jaPicker { display:flex;gap:10px;align-items:center;margin:12px 0 6px; }
+/* 问情谱先按人找画。同一套画目也用于搜到唯一一位主播的时候。 */
+.jaPicker {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+  margin: 22px 0 12px;
+}
+.jaPicker h2, .jaCollectionHead h2 {
+  color: var(--gold);
+  font: 600 clamp(20px, 2vw, 26px)/1.5 var(--serif);
+}
 .jaPicker label {
-  display:flex;gap:8px;align-items:center;flex:1;min-width:0;
-  padding:0 12px;border:1px solid #53706b;border-radius:6px;background:#0c2022;color:#b6cbc6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  max-width: 510px;
+  padding-inline: 12px;
+  background: #08191a;
+  border: 1px solid #53706b;
+  border-radius: 6px;
+  color: #b6cbc6;
 }
-.jaPicker label:focus-within { border-color:var(--gold); }
-#jaHost { flex:1;min-width:0;height:44px;font-size:16px;color:var(--paper);outline:0; }
-#jaHost::placeholder { color:#b7cac4; }
-#jaExpand { display:none;min-height:44px;font:600 15px/1.4 var(--serif);color:var(--gold); }
-.jaCount:not(:empty) { margin:12px 0;font:var(--small)/1.65 var(--sans);color:#b5d2c6; }
-#jaHosts { position:relative; }
-#content.findingHost > :is(.jaIndex,.sidebook) { display:none; }
-@media(max-width:940px) {
-  #jaExpand:not([hidden]) { display:block; }
-  #content.fates:not(.findingHost) #jaHosts:not(.expanded) {
-    max-height:132px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a5c2b5 transparent;
-    row-gap:0;
+.jaPicker label:focus-within { border-color: var(--gold); }
+#jaHost { scroll-margin-top: 96px; flex: 1; min-width: 0; height: 44px; font-size: 16px; color: var(--paper); outline: 0; }
+#jaHost::placeholder { color: #b7cac4; }
+.jaPicker button, .jaSingle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  font: 600 16px/1.4 var(--serif);
+  color: var(--gold);
+}
+.jaPicker button:is(:hover,:focus-visible), .jaSingle:hover { color: var(--paper); }
+.jaPicker .jaShare { color: #b9dbd0; margin-left: auto; }
+#jaExpand { margin-left: auto; }
+.jaShare:not([hidden]) + #jaExpand { margin-left: 0; }
+#jaExpand::after {
+  content: '';
+  width: 7px; height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  margin: 0 3px 4px;
+  transform: rotate(45deg);
+}
+#jaExpand[aria-expanded=true]::after { margin-block: 4px 0; transform: rotate(225deg); }
+.jaCount:not(:empty) { margin-block: 10px; font: var(--small)/1.65 var(--sans); color: var(--muted); }
+#content.fates .passes {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(9,minmax(0,1fr));
+  font-size: clamp(15px, 1.4vw, 17px);
+  gap: 2px 8px;
+  margin: 0 auto 18px;
+}
+#content.fates .passes button {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 0;
+  font: 600 1em/1.4 var(--serif);
+  text-wrap: balance;
+  border-color: #d7c08c32;
+}
+#content.fates .passes button small {
+  font: 13px/1.25 var(--sans);
+  color: #a7c7bf;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#content.fates .passes button:is(:hover,:focus-visible) { background: #cdb47b14; border-radius: 5px; }
+#content.fates .passes button[aria-pressed=true] small { color: #604516; }
+#content.fates .passes button[aria-pressed=true] { color: #162824; background: #ebc88c; border-radius: 5px; }
+#content.fates:not(.findingHost):has(.jaSelected) #jaHosts:not(.expanded),
+#content.fates:not(.findingHost) #jaHosts:not(.expanded) button:nth-child(n+13) { display: none; }
+#content.findingHost .passes { display: flex; flex-wrap: wrap; justify-content: start; }
+#content.findingHost .passes button { padding-inline: 14px; }
+.jaCount.jaOnly { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#content.fates .jaCollectionHead .passes { width: auto; margin: 0; }
+#content.fates .jaCollectionHead .passes button {
+  border: none;
+  background: transparent;
+  min-height: 40px;
+  padding: 0 4px;
+  gap: 10px;
+  color: var(--gold);
+  font-size: clamp(19px, 2vw, 24px);
+}
+#content.fates .jaCollectionHead .passes span::after { content: '的画册'; }
+#content.fates .jaCollectionHead .passes small { color: #b7d1ca; font-size: 15px; }
+#content.fates .jaCollectionHead .passes button::after { content: '↗'; font: 16px var(--sans); }
+.jaCollection { margin: 0 0 32px; }
+.jaCollectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+.jaCollectionHead h2 small {
+  font: 15px/1.6 var(--sans);
+  color: #b5d3c9;
+  white-space: nowrap;
+  margin-left: 6px;
+}
+.jaCollectionHead .jaChoices { width: min(100%, 330px); }
+.jaCollectionHead .jaChoices a { color: #192023; background: #f1cf92; }
+.jaCollectionHead .jaChoices a:hover { background: #ffe4ad; }
+/* 横幅和竖幅按画幅分配宽度，画名在停留时浮现。点开后一直显示完整题签。 */
+.jaPrints {
+  --space: clamp(10px, 1.2vw, 16px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+.jaPrint {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  min-width: 0;
+  /* 先预留行间空隙，剩余宽度由同一行的画按原比例分完。 */
+  --row: var(--large);
+  flex: var(--span) 1 calc((100% - 4 * var(--space)) * var(--span) / var(--row));
+  aspect-ratio: var(--span) / 18;
+  container-type: inline-size;
+  border-radius: 7px;
+  background: #102629;
+  outline: 1px solid #d3be873d;
+  outline-offset: -1px;
+  color: var(--paper);
+  cursor: zoom-in;
+}
+.jaPrint img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jaPrintTitle {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(transparent,#061315c9 45%,#051515ef);
+  opacity: 0;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.jaPrintTitle small { display: block; color: #f1cf92; font: 14px/1.6 var(--sans); }
+.jaPrintTitle b { font: 600 clamp(16px,1.24vw,20px)/1.5 var(--serif); }
+.jaPrint:is(:focus-visible,:hover) { outline: 2px solid var(--gold); outline-offset: -2px; }
+.jaPrint:is(:focus-visible,:hover) .jaPrintTitle { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .jaPrintTitle { transition: opacity .18s ease; }
+}
+.jaPrint:only-child { max-width: 740px; margin-inline: auto; }
+.jaCollectionHead h2 .jmEggShade { display: inline-flex; margin-left: 12px; vertical-align: middle; }
+.jaNotes {
+  margin: 0 0 28px;
+  border-block: 1px solid var(--line);
+}
+.jaNotes > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 15px 2px;
+  color: var(--gold);
+  cursor: pointer;
+  font: 18px/1.6 var(--serif);
+}
+.jaNotes > summary::-webkit-details-marker { display: none; }
+.jaNotes > summary span { font: 15px/1.6 var(--sans); color: #b6cfc6; flex: 1; }
+.jaNotes > summary .ico:last-child { transform: rotate(90deg); }
+.jaNotes[open] > summary .ico:last-child { transform: rotate(-90deg); }
+.jaNotes .river { max-width: none; margin: 0 0 20px; }
+.jaNoteBody > div > p:last-child { margin-bottom: 0; }
+.jaNoteBody .where { margin-top: 18px; }
+.jaNoteBody + .jrProof { margin-top: 20px; }
+.jaNotes .refs button { min-height: 44px; }
+@media (min-width: 960px) {
+  .jaNoteBody:has(.tally:only-child) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(300px,31%);
+    gap: clamp(24px,3vw,46px);
+    align-items: center;
   }
-  #content.fates #jaHosts button { min-height:44px; }
+  .jaNoteBody:has(.tally:only-child) aside {
+    border-left: 1px solid var(--line);
+    padding-left: clamp(20px,2.5vw,32px);
+  }
+  .jaNoteBody:has(.tally:only-child) .where {
+    border: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
 }
-@media(max-width:350px) {
-  .jaPicker { gap:6px; }
-  .jaPicker label { padding:0 8px;gap:6px; }
-  .jaPicker .ico { display:none; }
+@media(max-width:1160px) {
+  #content.fates .passes { grid-template-columns: repeat(6,minmax(0,1fr)); }
+}
+@media(max-width:1020px) {
+  .jaPrint { --row: var(--medium); }
+}
+@container (max-width: 176px) {
+  .jaPrintTitle { padding: 16px 7px 7px; }
+  .jaPrintTitle small { display: none; }
+  .jaPrintTitle b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 14px; }
+}
+@media(max-width:720px) {
+  .jaPicker { margin-block: 10px 6px; gap: 10px; flex-wrap: wrap; }
+  .jaPicker label { order: 2; flex-basis: 100%; max-width: none; }
+  .jaPicker h2, .jaCollectionHead h2 { font-size: 20px; }
+  .jaPicker button { font-size: 15px; }
+  #content.fates .passes { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0 3px; margin-bottom: 10px; }
+  #content.fates .passes button { gap: 4px; font-size: clamp(14px,4.1vw,16px); }
+  #content.fates .passes button small { font-size: 12px; }
+  .jaPrints { --space: 8px; }
+  .jaPrint { --row: var(--small); }
+  .jaNotes > summary { gap: 4px 8px; font-size: 16px; }
+  .jaNotes > summary span { font-size: 14px; }
+  .jaCollectionHead .jaChoices { width: 100%; }
+  .jaCollectionHead .jaChoices :is(button,a) { font-size: 15px; }
+  .jaCollection { margin-bottom: 20px; }
+  #content.fates:not(.findingHost) .passes.expanded button { flex-direction: column; gap: 1px; }
+  #content.fates:not(.findingHost) .passes [data-long] { font-size: min(15px,4vw); }
+  .jaMatches .jaCollectionHead { padding-top: 8px; gap: 6px; }
+}
+@media(max-width:370px) {
+  #content.fates .passes { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 
 /* styles/map.css */
@@ -8995,16 +9141,18 @@ html:has(#jmReader[open]) {
 .jlPage {
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
-  grid-template-rows: auto minmax(56px, 1fr);
+  --inset: max(var(--reader-inset), (100% - 1120px) / 2);
+  grid-template-columns: minmax(0, 1fr);
 }
 .jlView {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
-  padding: 17px clamp(22px, 3vw, 44px);
-  min-height: clamp(180px, 17vw, 248px);
+  grid-area: 1 / 1;
+  background: #102a2d;
+  padding: 16px var(--inset) 65px;
+  min-height: clamp(180px, 16vw, 226px);
 }
 .jlView > svg, .jlView::before {
   position: absolute;
@@ -9013,11 +9161,19 @@ html:has(#jmReader[open]) {
   width: 100%;
   height: 100%;
 }
+.jlView > svg {
+  left: auto;
+  width: min(68%, 640px);
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
+}
 .jlView::before {
   content: '';
   z-index: -1;
-  background: linear-gradient(90deg, #051818e8, #0a1e20aa 35%, transparent 72%);
+  background: linear-gradient(90deg, #051818b3, #0a1e2070 38%, transparent 72%);
 }
+.jlView > div { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 24px; }
+.jlView h3 { grid-column: 1/-1; }
+.jlView [data-lore-map] { grid-area: 1 / 2; justify-self: start; }
 .jlView small {
   font: 600 var(--small)/1.55 var(--serif);
   color: #ffdda5;
@@ -9034,20 +9190,18 @@ html:has(#jmReader[open]) {
   color: #d8f1e8;
 }
 .jlControls {
-  background: #0b2021;
-  align-items: flex-start;
-  padding-top: 5px;
-  justify-content: space-around;
-  border-top: 1px solid var(--line);
-  gap: 4px;
+  grid-area: 1 / 1;
+  z-index: 1;
+  align-self: end;
+  padding: 0 var(--inset) 11px;
+  gap: clamp(14px, 2vw, 28px);
 }
-.jlControls button { flex: 1; font-family: var(--serif); }
+.jlControls button { font-family: var(--serif); }
 .jlControls [data-lucky] { color: #beede2; }
 .jlBody {
-  grid-area: 1 / 2 / 3 / 3;
-  padding: 12px clamp(18px, 3vw, 38px) 5px;
+  padding: 16px var(--inset) 8px;
   min-width: 0;
-  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 .jlCast { gap: 2px 14px; flex-wrap: wrap; }
 .jlCast .inline { min-height: 42px; }
@@ -9066,7 +9220,7 @@ html:has(#jmReader[open]) {
 }
 .jlCast [data-share-route] .ico { width: 17px; height: 17px; }
 .jlCast [data-share-route]:is(:hover, :focus-visible) { border-color: var(--gold); background: #deab5926; }
-.jlText { margin: 10px 0 14px; color: var(--paper); font: var(--quote)/1.8 var(--kai); }
+.jlText { margin: 12px 0 18px; color: var(--paper); font: var(--reader-size)/1.86 var(--serif); }
 .jlText p { text-wrap: pretty; }
 .jlText p + p { margin-top: .35em; }
 .jlText small {
@@ -9094,21 +9248,20 @@ html:has(#jmReader[open]) {
 #jmLore :is(button, summary):is(:hover,:focus-visible) { color: #fff0c8; }
 @media (max-width: 739px), (max-width: 900px) and (min-height: 521px) {
   .jlPage { display: block; }
-  .jlBody { border: 0; border-top: 1px solid var(--line); padding: 10px 18px 5px; }
-  .jlView { min-height: clamp(130px, 34vw, 196px); padding: 10px 18px; background: #102a2d; }
-  .jlView > svg {
-    max-width: 540px;
-    left: auto;
-    mask-image: linear-gradient(90deg, transparent, #000 33%);
-  }
-  .jlControls { padding: 0; }
-  .jlControls button { font-size: 16px; }
+  .jlBody { padding-block: 10px 5px; }
+  .jlView { min-height: clamp(130px, 34vw, 196px); padding-block: 10px; }
+  .jlView > div { display: block; }
+  .jlView > svg { width: min(100%, 540px); }
+  .jlView::before { background: linear-gradient(90deg, #051818e8, #0a1e20aa 35%, transparent 72%); }
+  .jlControls { padding: 0; gap: 4px; background: #0b2021; border-top: 1px solid var(--line); }
+  .jlControls button { flex: 1; font-size: 16px; }
   .jlCast { gap: 0 10px; }
   .jlText { margin-top: 6px; line-height: 1.7; }
 }
 @media (min-width: 740px) and (max-height: 520px) {
-  .jlView { min-height: 150px; padding: 12px; }
-  .jlBody { padding: 6px 16px; }
+  .jlView { min-height: 150px; padding-block: 4px 50px; }
+  .jlControls { padding-bottom: 0; }
+  .jlBody { padding-block: 6px; }
   .jlHead { margin-bottom: 5px; }
   .jlText { margin: 4px 0; font-size: var(--body); line-height: 1.6; }
 }
@@ -9256,7 +9409,7 @@ html:has(#jmReader[open]) {
   background: #ffe1aa;
 }
 #panel:has(.jqDesk) {
-  width: 800px;
+  width: var(--reader-width);
   height: 92vh;
   height: 92dvh;
 }
@@ -9265,7 +9418,7 @@ html:has(#jmReader[open]) {
   scroll-padding-top: 76px;
 }
 .jqDesk {
-  padding: 0 24px 25px;
+  padding: 0 var(--reader-inset) 25px;
 }
 .jqSticky {
   position: sticky;
@@ -12557,11 +12710,11 @@ dialog#jmSim {
 /* styles/heritage.css */
 /* 杰语传承大典 */
 #jmLineage {
-  --linEdge: clamp(12px, 3vw, 32px);
+  --linEdge: var(--reader-inset);
   --linGold: #ffda93;
   --linBronze: #c89b5d;
   --linFaint: #bdcfc8;
-  width: 950px;
+  width: var(--reader-width);
   max-width: calc(100vw - 30px);
   height: 750px;
   max-height: 92dvh;
@@ -14160,9 +14313,9 @@ dialog.jmCinema {
   padding: 0;
   inset: 0;
   margin: auto;
-  max-width: 100%;
+  max-width: calc(100% - 32px);
   max-height: 100%;
-  width: min(1350px, 96vw);
+  width: var(--reader-width);
   height: min(944px, 94vh);
   height: min(944px, 94dvh);
   border: 1px solid #caab7159;
@@ -14209,7 +14362,7 @@ body:has(#jmGallery[open]) {
   justify-content: space-between;
 }
 .jgBar {
-  padding: 9px clamp(14px, 3vw, 42px);
+  padding: 9px var(--reader-inset);
   background: #0d1d1df7;
   border-bottom: 1px solid var(--line);
   font-size: 15px;
@@ -14254,7 +14407,7 @@ body:has(#jmGallery[open]) {
   overflow: auto;
   overscroll-behavior: contain;
   outline: 0;
-  padding: clamp(18px, 3vw, 44px);
+  padding: clamp(18px, 3vw, 36px) var(--reader-inset);
   scroll-padding: 22px;
   scrollbar-color: #897753 #112424;
 }
@@ -14351,6 +14504,10 @@ body:has(#jmGallery[open]) {
   border-radius: 8px;
   box-shadow: 0 7px 20px #020a0c44;
 }
+.jgCard {
+  display: flex;
+  flex-direction: column;
+}
 .jgCard img,
 .jgMini img,
 .jgImage img {
@@ -14376,7 +14533,7 @@ body:has(#jmGallery[open]) {
 }
 .jgCard small,
 .jgMini small,
-.jgDetail article > small,
+.jgHeading > small,
 .jgProof h3 small,
 .jgRelated small {
   display: block;
@@ -14406,15 +14563,22 @@ body:has(#jmGallery[open]) {
 .jgEmpty button {
   color: var(--gold);
 }
-.jgDetail {
-  display: grid;
-  align-items: start;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: clamp(25px, 3.5vw, 60px);
+/* 同游图和镜中人只在卷首分栏。叙事、原笺和卷末翻画始终共用整栏。 */
+.jgOpening {
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
 }
-.jgLeft {
-  position: sticky;
-  top: 0;
+@media (min-width: 900px) {
+  .jgOpening {
+    display: grid;
+    grid-template-columns: 55% minmax(0, 1fr);
+    column-gap: var(--reader-gap);
+    padding-bottom: 16px;
+  }
+  .jgLeft { grid-area: 1 / 1 / 3 / 2; align-self: center; }
+  .jgHeading { grid-column: 2; align-self: end; }
+  .jgControls { grid-column: 2; align-self: start; }
+  .jgLeft .jgSave { border-bottom: 0; padding-bottom: 0; }
 }
 .jgImage {
   display: block;
@@ -14445,7 +14609,6 @@ body:has(#jmGallery[open]) {
   padding: 0 16px;
 }
 .jgTail {
-  display: none;
   margin-top: 16px;
   border-top: 1px solid var(--line);
   padding-top: 14px;
@@ -14462,7 +14625,7 @@ body:has(#jmGallery[open]) {
   text-wrap: balance;
 }
 .jgDetail p {
-  font: 18px/1.91 var(--serif);
+  font: var(--reader-size)/1.85 var(--serif);
   margin: 0 0 12px;
   color: #f2e9d8;
 }
@@ -14664,13 +14827,11 @@ body:has(#jmGallery[open]) {
   .jgFind select {
     font-size: 16px;
   }
-  .jgDetail {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
 }
 @media (max-width: 760px), (max-height: 530px) {
   #jmGallery {
     width: 100vw;
+    max-width: 100%;
     height: 100vh;
     height: 100dvh;
     border: 0;
@@ -14694,18 +14855,6 @@ body:has(#jmGallery[open]) {
   }
   .jgIntro p {
     font-size: 15px;
-  }
-  .jgDetail {
-    display: block;
-    max-width: 680px;
-    margin: auto;
-  }
-  .jgLeft {
-    position: static;
-    margin-bottom: 20px;
-  }
-  .jgTail {
-    display: flex;
   }
   .jgDetail h2 {
     font-size: 30px;
@@ -14771,14 +14920,6 @@ body:has(#jmGallery[open]) {
   }
   .jgCard span {
     padding: 10px 27px 12px 13px;
-  }
-}
-@media (max-height: 650px) {
-  .jgLeft {
-    position: static;
-  }
-  .jgTail {
-    display: flex;
   }
 }
 @media (orientation: landscape) and (max-height: 530px) {
@@ -14968,8 +15109,6 @@ body:has(#jmGallery[open]) {
   width: 24px;
 }
 .jdTheatre {
-  max-width: 1080px;
-  margin: auto;
   text-align: left;
   font: 17px/1.8 var(--serif);
   color: #ede6cf;
@@ -15090,6 +15229,12 @@ body:has(#jmGallery[open]) {
   align-self: stretch;
   object-fit: cover;
 }
+.jdPanel > a { flex: none; width: 40%; align-self: stretch; display: block; position: relative; }
+.jdPanel > a img { display: block; width: 100%; height: 100%; }
+.jdPanel > a span {
+  position: absolute; bottom: 8px; right: 8px; border-radius: 4px;
+  padding: 3px 8px; color: #ffe2ac; background: #081a19df; font: 14px/1.7 var(--sans);
+}
 .jdPanel > div {
   padding: 15px 0;
 }
@@ -15188,7 +15333,7 @@ article:has(.jdReveal) .jdPanel p {
   font: 15px/1.6 var(--sans);
 }
 .jdStory p {
-  font: 18px/1.92 var(--serif);
+  font: var(--reader-size)/1.85 var(--serif);
 }
 .jdTheatre h3 {
   font: 600 21px var(--serif);
@@ -15227,7 +15372,8 @@ article:has(.jdReveal) .jdPanel p {
   .jdPanel > div {
     padding: 13px;
   }
-  .jdPanel img {
+  .jdPanel > a { width: 100%; }
+  .jdPanel img, .jdPanel > a img {
     display: block;
     width: 100%;
     height: clamp(125px, 42vw, 216px);
@@ -15282,7 +15428,7 @@ article:has(.jdReveal) .jdPanel p {
 }
 
 .jdTheatre {
-  padding: clamp(12px, 3vw, 30px);
+  padding: clamp(12px, 3vw, 30px) var(--reader-inset);
 }
 .jdPanel > div {
   min-width: 0;
@@ -15297,7 +15443,6 @@ article:has(.jdReveal) .jdPanel p {
   .jdTheatre article:has(.jdChoices) > .jdFoot { grid-column: 1 / -1; }
   .jdTheatre article:has(.jdChoices) .jdPanel {
     display: block;
-    grid-row: 2 / 4;
     padding: 0;
   }
   .jdTheatre article:has(.jdChoices) .jdPanel img {
@@ -15308,9 +15453,9 @@ article:has(.jdReveal) .jdPanel p {
   .jdTheatre article:has(.jdChoices) .jdPanel > div { padding: 18px 22px 22px; }
   .jdTheatre article:has(.jdChoices) .jdPanel p { text-wrap: pretty; }
   .jdBefore, .jdBefore .inkQuote:first-child { margin-top: 0; }
-  .jdChoices { grid-column: 2; margin: 0; align-self: end; }
-  .jdTheatre article:has(.jdReveal) { max-width: 54rem; margin-inline: auto; }
-  .jdStory { max-width: 43em; margin: 24px auto; }
+  .jdQuestion { align-self: center; }
+  .jdQuestion .jdChoices { margin: 0; }
+  .jdStory { margin-block: 24px; }
 }
 .jdReveal,
 .jdStory {
