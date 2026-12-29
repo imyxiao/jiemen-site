@@ -29,14 +29,15 @@
   const roomCount = rows => new Set(rows.flatMap(rooms)).size;
   const phrase = (a) => a.host + ' · ' + a.place;
   const miniatures = new Map(archive.drama.filter((a) => a.mini).map((a) => [a.image, a.mini]));
-  const photo = (a, mode = 'card') =>
-    (mode === 'deferred' ? '<img data-src="' : '<img src="') +
-    esc(jmAsset((mode === 'fan' && miniatures.get(a.thumb)) || 'assets/' + a.thumb)) +
-    '" alt="' +
-    esc((a.label || nick(a) + '与' + a.host) + ' · ' + a.title) +
-    '" width="1536" height="1024" ' +
-    (mode === 'detail' ? 'fetchpriority="high"' : 'loading="lazy"') +
-    ' decoding="async">';
+  function photo(a, mode = 'card') {
+    const file = (mode === 'fan' && miniatures.get(a.thumb)) || 'assets/' + a.thumb;
+    const sizes = mode === 'detail' ? '(max-width:899px) 88vw, min(48vw,584px)' :
+      mode === 'related' ? 'auto, (max-width:680px) 38vw, min(44vw,524px)' : '';
+    const source = mode === 'deferred' ? ' data-src="' + esc(jmAsset(file)) + '"' : jmReadingSource(file, sizes);
+    const alt = (a.label || nick(a) + '与' + a.host) + ' · ' + a.title;
+    return '<img' + source + ' alt="' + esc(alt) + '" width="1536" height="1024" ' +
+      (mode === 'detail' ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
+  }
   const quoteList = (a) => a.quotes.map((x) => x['发言']).join(' ');
   const archiveText = (a) =>
     norm(
@@ -69,7 +70,7 @@
     '<button data-plate="' +
     a.id +
     '" class="jgMini">' +
-    (short ? '' : photo(a)) +
+    (short ? '' : photo(a, 'related')) +
     '<span><small>' +
     esc(a.place) +
     ' · ' +
@@ -684,11 +685,13 @@
   function img(a, small = false) {
     const seat = !done(a) && a.quiz.portraitSeat;
     const person = seat && people[seat - 1];
+    const portrait = person && archive.portraits.find((row) => row.uid === person.uid);
     const source = person
-      ? archive.portraits.find((row) => row.uid === person.uid)?.thumb || person.face
+      ? (small ? portrait?.thumb : portrait?.image) || person.face
       : (small && a.mini) || a.preview || 'assets/' + a.image;
     return '<img alt="" loading="lazy" decoding="async" width="1536" height="1024"' +
-      (person ? ' class="jdPortrait"' : '') + ' src="' + esc(jmAsset(source)) + '">';
+      (person ? ' class="jdPortrait"' : '') +
+      jmReadingSource(source, !small && !person && 'auto, (max-width:720px) 88vw, min(40vw,460px)') + '>';
   }
   const score = () => scenes.filter((a) => solved[a.key] === 0).length;
   const played = () => scenes.filter(done).length;

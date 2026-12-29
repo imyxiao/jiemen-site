@@ -386,10 +386,6 @@ svg {
 }
 
 .profile .identity {
-  background:
-    linear-gradient(90deg, #071516f7 10%, #081517b8 52%, #0d202244),
-    linear-gradient(0deg, #0d2022, transparent 50%),
-    var(--art) center/cover;
   gap: 26px;
 }
 .profile .portrait {
@@ -401,45 +397,10 @@ svg {
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.profile .who {
-  font-size: 34px;
-}
-.profile .who small {
-  color: var(--paper);
-  font-size: 19px;
-}
-.stats {
-  justify-content: space-around;
-  text-align: center;
-  background: #091919a8;
-  padding: 14px 0;
-  border-block: 1px solid var(--line);
-  margin-bottom: 15px;
-}
-.stats span {
-  font: 600 18px var(--kai);
-  flex: 1;
-  color: var(--tone);
-}
-.stats span + span {
-  border-left: 1px solid var(--line);
-}
-.stats small {
-  display: block;
-  font: 13px/1.75 var(--serif);
-  letter-spacing: 0.18em;
-  color: var(--muted);
-}
 .bio p {
   margin-top: 10px;
   line-height: 1.85;
   color: #d6e1d9;
-}
-.bio .note {
-  border-left: 2px solid var(--tone);
-  padding-left: 13px;
-  color: #ebd5ab;
-  font: 18px/1.55 var(--kai);
 }
 .bio details {
   color: var(--muted);
@@ -454,8 +415,8 @@ svg {
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 600 19px var(--serif);
-  margin: 24px 0 0;
+  font: 600 var(--reader-size)/1.6 var(--serif);
+  margin: 24px 0 9px;
   color: var(--gold);
 }
 .verse {
@@ -614,7 +575,6 @@ nav,
 .inline,
 .line,
 .identity,
-.stats,
 .group,
 .switch,
 .qbar,
@@ -1264,18 +1224,10 @@ dialog[open] {
 .bio {
   padding: 16px var(--reader-inset) 18px;
 }
-.bio p,
-.bio .tale p {
+.bio p {
   font-size: var(--body);
   color: var(--ink);
   line-height: 1.95;
-}
-.bio .note,
-.bio .tale .note {
-  color: #f4d7a5;
-  font: var(--quote)/1.7 var(--kai);
-  border-left: 2px solid var(--tone);
-  padding: 0 0 0 13px;
 }
 .bio details {
   margin: 10px 0;
@@ -1488,24 +1440,14 @@ dialog[open] {
 @media (max-width: 760px) {
   .profile .identity {
     gap: 15px;
-    padding-block: 21px 22px;
+    padding-block: 12px 15px;
   }
   .profile .portrait {
     width: 69px;
     height: 69px;
   }
-  .profile .who {
-    font-size: 25px;
-    gap: 0 8px;
-  }
-  .profile .who small {
-    font-size: 15px;
-  }
   .profile .id {
     font-size: 13px;
-  }
-  .profile .rank {
-    font-size: 14px;
   }
   .bookmarks {
     padding-inline: 6px;
@@ -1514,9 +1456,6 @@ dialog[open] {
   .switch a {
     font-size: 15px;
     padding: 7px 4px;
-  }
-  .stats span {
-    font-size: 16px;
   }
   #content.gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1867,23 +1806,10 @@ dialog[open] {
     width: 60px;
     height: 60px;
   }
-  .profile .who {
-    font-size: 21px;
-  }
-  .profile .who small {
-    font-size: 14px;
-  }
   .switch button,
   .switch a,
-  .profile .rank,
   #back {
     font-size: 13px;
-  }
-  .stats span {
-    font-size: 14px;
-  }
-  .bio .stats small {
-    font-size: 12px;
   }
   #partNote {
     font-size: 14px;
@@ -2080,17 +2006,6 @@ dialog[open] {
 .tale {
   margin: 5px 0 24px;
 }
-.taleHead {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 0;
-  margin-top: 8px;
-  background: linear-gradient(100deg, transparent, #172f30);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
 .scene {
   width: 44%;
   flex: none;
@@ -2098,44 +2013,14 @@ dialog[open] {
 .scene .painting {
   background-image: var(--scenes);
 }
-.taleHead h2 {
-  font: 600 28px/1.5 var(--serif);
-  color: var(--paper);
-  margin: 9px 10px 9px 0;
-  text-wrap: balance;
-}
-.taleHead small,
-.ode small,
 .chapter > small,
 .folio p {
   color: #a9c2bd;
   font: 14px/1.7 var(--serif);
   letter-spacing: 1px;
 }
-.tale p {
-  font-size: 16px;
-  line-height: 1.9;
-}
 .tale details[open] {
   color: var(--paper);
-}
-.ode {
-  display: flex;
-  align-items: center;
-  margin: 20px 0;
-  background: #0c1719;
-  border-radius: 6px;
-  overflow: hidden;
-}
-.ode .painting {
-  width: 42%;
-}
-.ode > div {
-  flex: 1;
-  text-align: center;
-}
-.ode small {
-  color: var(--tone);
 }
 .shi {
   font: 20px/1.8 var(--kai);
@@ -2144,19 +2029,6 @@ dialog[open] {
 }
 .shi span {
   display: block;
-}
-.ode .shi {
-  font-size: 22px;
-  margin-top: 8px;
-}
-.sutra {
-  padding: 14px 10px 20px;
-  border-block: 1px solid var(--line);
-  background: linear-gradient(90deg, transparent, #1b3435, transparent);
-}
-.bio .sutra h3 {
-  margin: 0 0 9px;
-  justify-content: center;
 }
 .friends,
 .refs {
@@ -2860,8 +2732,6 @@ dialog[open] {
   padding: 4px 0 26px;
 }
 .folio p,
-.taleHead small,
-.ode small,
 .chapter > small,
 .seal,
 .ordeal .hint,
@@ -2936,7 +2806,6 @@ dialog[open] {
 .pair > div {
   min-width: 0;
 }
-.tale h2,
 .folio h2,
 .book strong,
 .chapter h2,
@@ -2944,38 +2813,10 @@ dialog[open] {
   line-height: 1.48;
   text-wrap: balance;
 }
-.taleHead > div:not(.scene) {
-  padding: 8px 8px 8px 0;
-}
-.taleHead h2 {
-  font-size: clamp(18px, 3.7vw, 28px);
-  letter-spacing: 0.07em;
-}
 .scene {
   align-self: center;
 }
-.tale .note {
-  margin: 16px 0 6px;
-}
-.taleHead div .painting {
-  min-width: 0;
-}
-.bio h3 {
-  font-size: 20px;
-  margin-bottom: 9px;
-  line-height: 1.6;
-}
-.stats span {
-  text-wrap: balance;
-  padding: 0 4px;
-}
-.stats small {
-  margin-bottom: 4px;
-}
-.bio .stats {
-  align-items: stretch;
-  margin-top: 16px;
-}
+
 .bio details {
   color: var(--ink);
   font-size: var(--body);
@@ -3167,7 +3008,7 @@ dialog[open] {
   color: var(--ink);
 }
 .excerpt .entry > p:last-of-type { margin-bottom: 1.2em; }
-.bio .tale p, .chapter p, .recordIntro { text-wrap: pretty; }
+.chapter p, .recordIntro { text-wrap: pretty; }
 .entry .group {
   padding: 11px 0;
 }
@@ -3436,16 +3277,7 @@ dialog[open] {
   .limbs b {
     font-size: 16px;
   }
-  .taleHead {
-    gap: 15px;
-  }
-  .taleHead small {
-    letter-spacing: 0;
-    font-size: 13px;
-  }
-  .ode .shi,
-  .chapter .shi,
-  .sutra .shi {
+  .chapter .shi {
     font-size: 20px;
   }
   .pair {
@@ -3621,9 +3453,7 @@ dialog[open] {
   .chapter h2 {
     font-size: 26px;
   }
-  .chapter .shi,
-  .ode .shi,
-  .sutra .shi {
+  .chapter .shi {
     font-size: 19px;
     letter-spacing: 0.07em;
   }
@@ -3634,46 +3464,6 @@ dialog[open] {
   .panorama h3 {
     font-size: 21px;
     margin: 0 0 3px;
-  }
-  .taleHead {
-    gap: 11px;
-  }
-  .taleHead h2 {
-    font-size: clamp(17px, 4.75vw, 24px);
-    letter-spacing: 0;
-    margin: 6px 0;
-    line-height: 1.55;
-    white-space: nowrap;
-  }
-  .taleHead small {
-    font-size: 12px;
-    display: block;
-    letter-spacing: 0;
-  }
-  .taleHead > div:not(.scene) {
-    padding-right: 2px;
-  }
-  .ode {
-    flex-direction: column;
-    padding: 15px 12px;
-  }
-  .ode .painting {
-    width: min(220px, 92%);
-    border-radius: 6px;
-    margin-bottom: 14px;
-  }
-  .bio h3 {
-    font-size: 18px;
-  }
-  .bio .stats span {
-    font-size: clamp(14px, 3.8vw, 17px);
-  }
-  .stats span:last-child {
-    flex: 1.23;
-  }
-  .stats small {
-    font-size: 12px;
-    letter-spacing: 0.08em;
   }
   .friends .mini {
     width: 28px;
@@ -3728,13 +3518,6 @@ dialog[open] {
   }
 }
 @media (max-width: 390px) {
-  .taleHead {
-    gap: 9px;
-  }
-  .taleHead small:last-child {
-    font-size: 12px;
-    letter-spacing: -0.02em;
-  }
   .tree .limbs button {
     gap: 5px;
     padding-inline: 5px;
@@ -3767,12 +3550,6 @@ dialog[open] {
   }
   .passes button {
     font-size: 14px;
-  }
-  .taleHead h2 {
-    font-size: 16px;
-  }
-  .taleHead .scene {
-    width: 43%;
   }
   .river .panorama {
     gap: 10px;
@@ -4196,9 +3973,6 @@ img.painting.portraitArt {
 .paint .who,
 .tree button > span:last-child,
 .profile .info,
-.taleHead > div:not(.scene),
-.ode > div,
-.sutra,
 #panelName,
 .study .lessonTitle > div,
 .handlist button b {
@@ -4251,13 +4025,6 @@ img.painting.portraitArt {
   #content.gallery .nightAd:nth-child(odd) {
     grid-column: 1 / -1;
   }
-}
-.profile .bio {
-  overflow-wrap: anywhere;
-}
-.taleHead.register h2,
-.taleHead:has(.individual) h2 {
-  white-space: normal;
 }
 
 /* 题名较长的眉批在窄屏下随文换行。 */

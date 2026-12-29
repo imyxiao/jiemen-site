@@ -837,7 +837,8 @@
   function painting(pic) {
     const caption = [37, 38].includes(pic.id) ? '看图读后话'
       : pic.id === 54 ? '看泰妍和七七的同游图' : '同游图 · 另读一则';
-    return `<button class="nwPrint" data-stage="painting-${pic.id}" aria-label="${caption}，${esc(pic.title)}"><img src="${esc(jmAsset('assets/' + pic.thumb))}" alt="${esc(pic.title)}"><span>${caption} ↗</span></button>`;
+    const source = jmReadingSource('assets/' + pic.thumb, '(max-width:920px) 90vw, min(46vw,566px)');
+    return `<button class="nwPrint" data-stage="painting-${pic.id}" aria-label="${caption}，${esc(pic.title)}"><img${source} alt="${esc(pic.title)}"><span>${caption} ↗</span></button>`;
   }
   function front(d) {
     const a = d.lead;
@@ -5045,17 +5046,17 @@
   function cover(t, small = false) {
     if (typeof t.cover === 'string' && t.cover.startsWith('portrait-')) {
       const portrait = archive.portraits.find(p => p.uid === t.cover.slice(9));
-      return jmAsset(small ? portrait.thumb : portrait.image);
+      return small ? portrait.thumb : portrait.image;
     }
     const row = archive.outings.find(a => a.id === t.cover);
-    return jmAsset((small && row.mini) || 'assets/' + row.thumb);
+    return (small && row.mini) || 'assets/' + row.thumb;
   }
 
   const latest = threads[threads.length - 1];
   $('#inkDoor').insertAdjacentHTML('afterbegin',
     '<div class="homeTitle"><h2>故事新卷</h2><button data-ink-route="directory-stories">全部故事' + icon('arrow') + '</button></div>' +
     '<button class="inkGate jrLatest" data-ink-route="' + latest.key + '">' +
-    jmHomeArt('<img alt="" loading="lazy" src="' + esc(cover(latest, true)) + '">') + '<span><small>' + latest.count +
+    jmHomeArt('<img alt="" loading="lazy" src="' + esc(jmAsset(cover(latest, true))) + '">') + '<span><small>' + latest.count +
     '</small><b>' + esc(latest.title) + '</b><small class="jrLead">' +
     esc(latest.lead) + '</small></span><em>从头读</em>' + icon('arrow') + '</button>');
 
@@ -5651,7 +5652,7 @@
           const index = specific && !scenes.includes(lastRead) ? scenes[0] : lastRead;
           const route = index < 0 ? t.key : t.key + '-' + (index+1);
           const hint = index < 0 ? '共' + t.count : t.part(index) + ' · ' + title(t.scenes[index][1]);
-          return '<button data-jr-card="' + t.key + '" data-read="' + route + '"><img loading="lazy" alt="" src="' + esc(cover(t,true)) +
+          return '<button data-jr-card="' + t.key + '" data-read="' + route + '"><img loading="lazy" alt="" src="' + esc(jmAsset(cover(t,true))) +
             '"><span><small>卷' + numeral(threads.indexOf(t)) + ' · ' + hint + '</small><b>' + title(t.title) +
             '</b>' + (hits ? shelfExcerpt(t,index,terms) : esc(t.lead)) + '</span></button>';
         }).join('');
@@ -5837,8 +5838,8 @@
       '<p>' + esc(t.lead) + '</p><div class="jrModes jrActions"><button data-star-book></button>' +
       (scenes.includes('class="jrSpeech"') ? '<button data-jr-times></button>' : '') +
       '<button data-quiet></button></div></div><button class="jrArt" data-read="' + esc(artKey) + '"><img alt="' +
-      (artKey.startsWith('portrait-') ? '读门人写照' : '展开这幅同游图') + '" src="' +
-      esc(cover(t)) + '"></button></div>' + scenes +
+      (artKey.startsWith('portrait-') ? '读门人写照' : '展开这幅同游图') + '"' +
+      jmReadingSource(cover(t), '(max-width:899px) 88vw, min(41vw,500px)') + '></button></div>' + scenes +
       (verse ? '<p class="jrVerse">' + esc(verse) + '</p>' : '') + more + '<div class="jrTop">' + shelfLink +
       '<button data-jr-step="top">回卷首' + icon('arrow') + '</button>' +
       (next ? button(next.key, '下卷 · ' + next.title) : '') + '</div></article>', '故事串读', false, key);

@@ -101,7 +101,7 @@
     const { place, name, verse, story } = portrait;
     const title = place + ' · ' + name;
     return `<section class="jpKeeper"><a target="_blank" rel="noopener" href="${esc(jmAsset('assets/' + portrait.art))}" aria-label="看原图，${esc(portrait.caption)}">
-      <img alt="${esc(portrait.caption)}" src="${esc(jmAsset(portrait.preview))}"><span>看原图 ↗</span></a>
+      <img alt="${esc(portrait.caption)}"${jmReadingSource(portrait.preview, '(max-width:560px) min(36vw,156px), min(26vw,308px)')}><span>看原图 ↗</span></a>
       <div><small>山中主人 · 观微演义</small><h3>${esc(title)}</h3><b>${esc(verse)}</b><p>${esc(story)}</p></div></section>`;
   }
   function picturePages(id) {
@@ -115,17 +115,17 @@
         '<span><small>' + esc(label) + '</small><b>' + esc(title) + '</b></span>' + icon('arrow') + '</button>');
     };
     archive.heroines.forEach((t, i) => {
-      if (String(t.room) === id) card('data-story-start data-river="' + i + '"', '问情列传', t.title, t.preview);
+      if (String(t.room) === id) card('data-story-start data-river="' + i + '"', '问情列传', t.title, t.mini || t.preview);
     });
     if (['5135383','12899567','9667590'].includes(id))
       card('data-peak-route="parallel"', '山外对读', '查猪与杰哥');
     for (const f of archive.folios) {
-      if (JMRead.library().docs.get(f.route).rooms.has(id)) card('data-peak-route="' + esc(f.route) + '"', '镜中人', f.title, f.mini);
+      if (JMRead.library().docs.get(f.route).rooms.has(id)) card('data-peak-route="' + esc(f.route) + '"', '镜中人', f.title, f.albumMini || f.mini);
     }
     const pictures = archive.outings.filter(a => String(a.room) === id || a.otherRooms?.includes(id));
     if (JMPortraitBook.keepers.has(id)) pictures.sort((a, b) => a.quotes[0]['时间'].localeCompare(b.quotes[0]['时间']));
     for (const a of pictures) {
-      card('data-plate="' + a.id + '"', '同游图 · 第' + hanNumber(a.id) + '幅', a.title, 'assets/' + a.thumb);
+      card('data-plate="' + a.id + '"', '同游图 · 第' + hanNumber(a.id) + '幅', a.title, a.mini || 'assets/' + a.thumb);
     }
     archive.drama.forEach((t, i) => {
       if (String(t.room) !== id) return;
@@ -196,7 +196,8 @@
     const hue = Number(id) % 4;
     const intro = note || remarks[id];
     const head = '<div class="jpVista jpTone' + hue + '">' +
-      (art ? '<img src="' + esc(jmAsset(art)) + '" alt="">' : '<div class="jpMountains" aria-hidden="true"></div>') +
+      (art ? '<img' + jmReadingSource(art, '(max-width:760px) 96vw, min(68vw,740px)') + ' alt="">' :
+        '<div class="jpMountains" aria-hidden="true"></div>') +
       '<div><small>' + esc([place(id), category, '房号 ' + id].filter(Boolean).join('　·　')) + '</small>' +
       '<h2>' + esc(room(id)) + '</h2>' +
       (names(id).length > 1 ? '<p>' + esc(names(id).slice(1).join('　/　')) + '</p>' : '') +

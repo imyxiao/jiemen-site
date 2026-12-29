@@ -21,6 +21,23 @@ const esc = (v) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
+// 图幅和版本均取自公开清单。浏览器按展示宽度、像素密度选图，缩略图不直连原稿。
+function jmReadingSet(file) {
+  const sizes = window.JM_READING?.[file];
+  if (!sizes) return '';
+  const [width, , large] = sizes;
+  return jmAsset(file) + ' ' + width + 'w, ' + jmAsset('previews/reading/' + file) + ' ' + large + 'w';
+}
+function jmReadingSource(file, sizes) {
+  const set = sizes && jmReadingSet(file);
+  return (set ? ' sizes="' + esc(sizes) + '" srcset="' + esc(set) + '"' : '') +
+    ' src="' + esc(jmAsset(file)) + '"';
+}
+// 浏览器选中高清图后若请求失败，不会自动重试 src。画册自带逐级回退，交给它自己的处理器。
+document.addEventListener('error', ({target}) => {
+  if (target instanceof HTMLImageElement && !target.onerror && target.srcset.includes('previews/reading/'))
+    target.removeAttribute('srcset');
+}, true);
 // 优先在句读处分行，长句仍能在窄屏内换行。
 const titleParts = (text) => '<span>' + esc(text).replace(/([，？！])(?=.)/g, '$1</span><span>') + '</span>';
 const icon = (n) => '<svg class="ico" aria-hidden="true"><use href="#' + n + '"/></svg>';
@@ -419,14 +436,13 @@ function pic(i, scene = false) {
     const thumb = scene === true ? p.sceneThumb : p.portraitThumb;
     const dedicated = /^avatars\/\d+-(?:portrait|scene)\.(?:jpg|png|webp)$/.test(image);
     const label = p.title + (dedicated ? (scene === true ? '故事插图' : '仙侠画像') : '头像');
-    return (
-      '<img class="painting individual' + (dedicated && scene !== true ? ' portraitArt' : '') +
-      '" loading="lazy" decoding="async" alt="' +
-      esc(label) +
-      '" src="' +
-      esc(jmAsset(dedicated ? thumb || image : p.face)) +
-      '">'
-    );
+    const source = dedicated ? thumb || image : p.face;
+    const [w, h] = window.JM_READING?.[source] || [3, 2];
+    const wide = dedicated && scene === true && w > h;
+    const kind = wide ? ' landscapeArt' : dedicated && scene !== true ? ' portraitArt' : '';
+    const sizes = wide ? 'auto, (max-width:640px) 90vw, min(40vw,478px)' : 'auto, min(40vw,308px)';
+    return '<img class="painting individual' + kind + '" loading="lazy" decoding="async" alt="' +
+      esc(label) + '"' + jmReadingSource(source, scene === true && sizes) + '>';
   }
   if (i === 16)
     return (
@@ -1414,7 +1430,7 @@ function companions(p) {
 }
 function life(p) {
   const lesson = lessonFor(p.i);
-  return (
+  const verses =
     (p.poem
       ? '<div class="ode">' +
         pic(p.i) +
@@ -1430,7 +1446,9 @@ function life(p) {
         '心诀</h3>' +
         poem(p.chant) +
         '</div>'
-      : '') +
+      : '');
+  return (
+    (verses ? '<div class="profilePoetry">' + verses + '</div>' : '') +
     (lesson
       ? '<div class="lessonHint"><b>祖师手札</b><blockquote>' +
         esc(lesson.master.m) +
@@ -2208,7 +2226,7 @@ function evidence(k) {
 function trialCue(item) {
   if (item.picture) {
     const plate = archive.outings.find(p => p.id === item.picture);
-    return `<img class="trialScene" alt="${esc(item.alt)}" src="${esc(jmAsset('assets/' + plate.thumb))}"
+    return `<img class="trialScene" alt="${esc(item.alt)}"${jmReadingSource('assets/' + plate.thumb, 'auto, min(40vw,420px)')}
       width="1536" height="1024" decoding="async" loading="lazy">`;
   }
   if (!item.cue) return '';
@@ -3021,7 +3039,7 @@ topBtn.onclick = () => {
   window.scrollTo(0, 0);
   $('[data-tab][aria-pressed=true]').focus({ preventScroll: true });
 };
-const profileSections = ['.tale', '.stats', '.ode, .sutra', '.sourceTitle', '.jmTogether'];
+const profileSections = ['.tale', '.stats', '.profilePoetry', '.sourceTitle', '.jmTogether'];
 function jumpTo(n) {
   const target = inner.querySelector(profileSections[n]);
   if (!target) return;

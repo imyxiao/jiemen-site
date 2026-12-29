@@ -6,8 +6,8 @@
   const find = uid => people.find(p => String(p.uid) === uid);
   const name = uid => find(uid).title;
   const label = i => String(i + 1).padStart(2, '0');
-  const img = (source, alt = '', lazy = false) =>
-    `<img src="${esc(jmAsset(source))}" alt="${esc(alt)}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
+  const img = (source, alt = '', lazy = false, sizes = '') =>
+    `<img${jmReadingSource(source, sizes)} alt="${esc(alt)}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
   const link = (key, contents, cls = '') =>
     `<button type="button" class="${cls}" data-ink-route="${esc(key)}">${contents}</button>`;
   const handle = r => 'portrait-' + r.uid;
@@ -63,7 +63,7 @@
     const snow = JMTopics.all.find(t => t.id === 'snow');
     const after = JMTopics.all.find(t => t.id === 'snowAfter');
     const sheets = archive.artworks.flatMap((item, i) => item.book === 'parallel' ? [
-      '<button class="inkPrint" data-scroll="' + i + '">' + img(item.preview || item.file, item.name) +
+      '<button class="inkPrint" data-scroll="' + i + '">' + img(item.preview || item.file, item.name, false, '(max-width:570px) 88vw, min(44vw,524px)') +
       '<span><small>' + (item.file.endsWith('.jpg') ? '贰 · 观微手记原卷' : '壹 · 五回合对照') +
       '</small><b>' + esc(item.name) + ' ↗</b></span></button>'
     ] : []).join('');
@@ -121,8 +121,9 @@
   }
   const card = t => {
     const preview = esc(jmAsset(t.mini));
-    const sizes = t.albumMini ? ` srcset="${esc(jmAsset(t.albumMini))} 240w, ${preview} 540w"
-      sizes="auto, (max-width:899px) 45vw, 330px"` : '';
+    const set = jmReadingSet(t.mini) || jmAsset(t.mini) + ' 540w';
+    const sizes = t.albumMini ? ` srcset="${esc(jmAsset(t.albumMini))} 240w, ${esc(set)}"
+      sizes="auto, (max-width:899px) 45vw, min(29vw,344px)"` : '';
     return link(t.route, `<img alt="" loading="lazy" decoding="async" src="${preview}"${sizes}>
       <span><small>${esc(t.head)}</small><b>${titleParts(t.title)}</b></span>`, 'inkPrint');
   };
@@ -131,7 +132,7 @@
     return (art ? JMAlbums.navigation('folios') : '') + `<section class="inkPage inkBook${art ? ' inkFolios' : ''}">
       ${art ? `<small>问情谱　/　观微手记</small><h2>镜中人</h2><h3 class="inkGroup">主播小像<small><span class="inkCount">${keepers.size} 幅 · </span>读诸峰小志</small></h3>` : ''}
       ${art ? guestBook() + `<h3 class="inkGroup">画中故事<small><span class="inkCount">${paintings.length} 幅 · </span>读镜中人手记</small></h3>` + shelf(paintings) : `<div class="inkWall">${cast.map((r, i) => link(handle(r),
-        img(r.thumb, '', i > 5) + `<span>${label(i)}　${esc(name(r.uid))}</span><small>${esc(r.title)}</small>`
+        img(r.thumb, '', i > 5, (i > 5 ? 'auto, ' : '') + '(max-width:570px) 44vw, (max-width:899px) 29vw, 220px') + `<span>${label(i)}　${esc(name(r.uid))}</span><small>${esc(r.title)}</small>`
       )).join('')}</div>`}
       ${art ? `<div class="inkLinks">${link('parallel', '山外对读 · 查猪与杰哥 →', 'inkButton')}
         ${link('portraits', '看门人写照 →', 'inkButton')}</div>` : ''}</section>`;
@@ -450,9 +451,12 @@
     const link = standalone ? 'target="_blank" rel="noopener"' : 'data-ja-link aria-haspopup="dialog"';
     const larger = a.keeper ? a.keeper.preview : a.mirror ? a.mirror.mini : a.preview;
     const small = esc(jmAsset(a.mini));
-    const width = a.keeper ? 380 : a.mirror ? 540 : a.season ? 620 : 780;
-    const sources = larger && larger !== a.mini ? ` srcset="${small} ${vertical ? 200 : 240}w, ${esc(jmAsset(larger))} ${width}w"
-      sizes="auto, (max-width:720px) 48vw, ${books[i].pics.length < 5 ? 'min(50vw, 610px)' : 'min(32vw, 400px)'}"` : '';
+    // 少于五幅的短册会排成大图。长册中的普通横图仍用目录预览，避免全册下载阅读图。
+    const short = books[i].pics.length < 5;
+    const width = window.JM_READING?.[larger]?.[0] || (a.season ? 620 : 780);
+    const cardSet = (short || a.mirror || a.keeper) && jmReadingSet(larger);
+    const sources = larger && larger !== a.mini ? ` srcset="${small} ${vertical ? 200 : 240}w, ${esc(cardSet || jmAsset(larger) + ' ' + width + 'w')}"
+      sizes="auto, (max-width:720px) 48vw, ${short ? 'min(50vw, 610px)' : 'min(32vw, 400px)'}"` : '';
     const style = `--span:${artSpan(a)};--large:${layout[0][n]};--medium:${layout[1][n]};--small:${layout[2][n]}`;
     return `<a class="jaPrint" style="${style}" ${link} href="${esc(href)}"
       aria-label="第 ${n + 1} 幅，${kind(a)}，${esc(a.title)}${standalone ? '，看原图' : ''}">
@@ -701,17 +705,26 @@
     // 新画先显示自己的小图。旧图的延迟响应不能盖到新题签上，放大时才取原图。
     const image = new Image();
     const mini = box.querySelector('.jaPhotos [aria-pressed=true] img').src;
-    const preview = jmAsset(item.keeper?.preview || (item.mirror && full.clientWidth * devicePixelRatio <= 540
-      ? item.mirror.mini : item.preview));
+    const file = item.keeper?.preview || (item.mirror && full.clientWidth * devicePixelRatio <= 800
+      ? item.mirror.mini : item.preview);
+    const preview = jmAsset(file);
     image.alt = item.title;
     image.fetchPriority = 'high';
     image.style.background = `center / contain no-repeat url("${mini}")`;
     image.onload = () => { image.style.background = ''; };
     image.onerror = () => {
       if (!image.isConnected) return;
-      if (image.getAttribute('src') !== preview && image.src !== mini) image.src = preview;
+      if (image.srcset) image.removeAttribute('srcset');
+      else if (image.getAttribute('src') !== preview && image.src !== mini) image.src = preview;
       else if (image.src !== mini) image.src = mini;
     };
+    const set = !large && jmReadingSet(file);
+    if (set) {
+      image.sizes = vertical
+        ? '(max-width:740px) min(66vw,32svh), (max-width:900px) and (orientation:portrait) 32svh, min(39svh,360px)'
+        : '(max-width:740px) 96vw, (max-width:900px) and (orientation:portrait) 96vw, min(66vw,802px)';
+      image.srcset = set;
+    }
     image.src = large ? jmAsset('assets/' + item.art) : preview;
     canvas.replaceChildren(image);
     if (large) canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2;
@@ -1384,7 +1397,8 @@
       esc(item.name) +
       '》">' +
       (p ? '<span class="scene">' + pic(p.i, true) + '</span>' :
-        '<img class="guestScroll" loading="lazy" src="' + esc(jmAsset(item.preview || item.file)) + '" alt="">') +
+        '<img class="guestScroll" loading="lazy"' +
+        jmReadingSource(item.preview || item.file, 'auto, min(46vw,410px)') + ' alt="">') +
       '<small>卷' +
       numeral(i) +
       '</small><b>展卷细读 ' +
@@ -10428,7 +10442,8 @@ window.JMFilms = archive.films.map((film, index) => ({
   const count = (file) => '第' + hanNumber(file.n) + '案';
   const meta = (file) => count(file) + '　·　' + esc(file.name);
   const art = (file) =>
-    '<img loading="lazy" decoding="async" alt="" src="' + esc(jmAsset('assets/' + file.art.thumb)) + '">';
+    '<img loading="lazy" decoding="async" alt=""' +
+    jmReadingSource('assets/' + file.art.thumb, 'auto, (max-width:580px) 90vw, min(48vw,540px)') + '>';
   function list() {
     readPicks();
     const all = picks.size === docket.length;
@@ -11918,9 +11933,9 @@ window.JMFilms = archive.films.map((film, index) => ({
     return { src: 'assets/' + plate.thumb, original: 'assets/' + plate.art, caption: plate.title };
   }
 
-  function artTag(img, lazy = false) {
+  function artTag(img, lazy = false, sizes = '') {
     return `<img width="780" height="520" decoding="async" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}
-      src="${esc(jmAsset(img.src))}" alt="${esc(img.caption)}">`;
+      ${jmReadingSource(img.src, sizes)} alt="${esc(img.caption)}">`;
   }
 
   function shelf(index, state) {
@@ -12016,7 +12031,7 @@ window.JMFilms = archive.films.map((film, index) => ({
       <div class="rxSpread">
         <figure class="rxPainting">
           <a href="${esc(jmAsset(img.original))}" target="_blank" rel="noopener" aria-label="看原图，${esc(img.caption)}">
-            ${artTag(img)}<i>${book.emblem}</i><span>看原图 ↗</span>
+            ${artTag(img, false, '(max-width:740px) 88vw, min(41vw,488px)')}<i>${book.emblem}</i><span>看原图 ↗</span>
           </a>
           <figcaption><b>${book.title}</b><span>${branch}</span></figcaption>
         </figure>

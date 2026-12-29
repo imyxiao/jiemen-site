@@ -2006,7 +2006,7 @@ body > header .mast {
 }
 .profile .jmTogether h3 {
   margin: 0 0 12px;
-  font: 600 1.18rem/1.5 var(--serif);
+  font: 600 var(--reader-size)/1.5 var(--serif);
   color: var(--paper);
 }
 /* 人物页上的同游目录。每组只露出用途和数量，展开后才摆出名字或画题。 */
@@ -2105,7 +2105,7 @@ body > header .mast {
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:0 14px;
+  gap:1px 14px;
 }
 .profileIds .id:first-child { width:100%; }
 .profileIds .id + .id { white-space:nowrap; overflow:visible; }
@@ -2130,7 +2130,7 @@ body > header .mast {
   gap:5px;
   white-space:nowrap;
   min-height:44px;
-  font:600 clamp(14px,4vw,16px)/1.4 var(--serif);
+  font:600 var(--body)/1.4 var(--serif);
 }
 .profile .switch .ico, .profile .bio .to .ico, .jmTogether .ico {
   width:1.05em;
@@ -2264,30 +2264,24 @@ body > header .mast {
 }
 @media (max-width:370px) {
   .profile .switch [data-profile-top] { font-size:13px; }
+  .profile .bookmarks button { font-size:14px; }
   .profile .bookmarks [data-ming] .ico { display:none; }
 }
-.profile .bio .taleHead small,
-.profile .who small,
 .profile .bio .meta,
-.profile .bio .tale small,
 .profile .jmCastDeck small {
   font-size: var(--caption);
 }
-.profile .bio .tale > p:not(.note),
-.profile .bio > p:not(.note),
 .chapter > p:not(.note, .vigil),
 .letters .case > p,
 .excerpt .entry > p {
   font-size: var(--reader-size);
 }
-.profile .bio .tale > p,
 .chapter > p,
 .entry > p,
 .vows article > p {
   line-height: 1.95;
   text-wrap: pretty;
 }
-.profile .bio .tale > p:not(.note),
 .entry > p,
 .chapter > p:not(.note, .vigil) {
   color: #d5e4df;
@@ -2367,11 +2361,6 @@ body:has(dialog[open]) #toTop {
   }
   .jmScroll [data-peak] {
     font-size: 16px;
-  }
-}
-@media (max-width: 374px) {
-  .profile .bookmarks button {
-    font-size: min(var(--body), 17px);
   }
 }
 @media (max-height: 480px) {
@@ -8405,6 +8394,16 @@ body:not([data-page='0']) #shelf .jmIssues { display:none; }
 }
 .jpVista::after { content:''; z-index:-1; background:linear-gradient(95deg,#061819f5 0%,#0a1b1cc9 34%,#0821201f 80%); }
 .jpVista > div:last-child { max-width:78%; }
+/* 宽屏横幅把原画留在右侧，减少裁掉人脸的幅度，左侧给房名留空间。 */
+@media (min-width:761px) {
+  .jpVista > img {
+    left:auto;
+    width:min(70%,740px);
+    object-position:50% 30%;
+    mask-image:linear-gradient(90deg,transparent,#000 18%);
+  }
+  .jpVista:has(>img) > div:last-child { max-width:56%; }
+}
 .jpVista h2 { margin:5px 0; font:500 clamp(28px,5vw,40px)/1.4 var(--kai); }
 .jpVista p { color:#dee7dd; line-height:1.65; font:var(--small)/1.6 var(--sans); }
 .jpVista small,.jpVista strong { color:#ffdaa1; font:600 var(--small)/1.6 var(--serif); }
@@ -8499,7 +8498,12 @@ body:not([data-page='0']) #shelf .jmIssues { display:none; }
 .jpKeeper small,.inkHosts small { color:#c9d4cd; font:14px/1.6 var(--sans); }
 .jpKeeper h3 { margin:4px 0 8px; word-break:keep-all; text-wrap:balance; }
 .jpKeeper b { font:1.17rem/1.7 var(--kai); color:#fedda4; }
-.jpKeeper p { font:var(--body)/1.86 var(--serif); margin:10px 0 0; }
+.jpKeeper p { font:var(--reader-size)/1.86 var(--serif); margin:10px 0 0; text-wrap:pretty; }
+@media (min-width:900px) {
+  .jpKeeper { gap:var(--reader-gap); }
+  .jpKeeper h3 { font-size:clamp(22px,2vw,28px); }
+  .jpKeeper b { font-size:clamp(20px,1.7vw,24px); }
+}
 .inkHosts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:15px 0; }
 .inkHosts > div { border:1px solid var(--line); background:linear-gradient(125deg,#2a3937,#102527); border-radius:9px; }
 .inkHosts > div:is(:hover,:focus-within) { border-color:#cca772; }
@@ -9500,4 +9504,232 @@ figure.inkQuote:has(+ .inkQuote) { margin-bottom: 0; }
 }
 .inkNext > :not(.inkHead, blockquote) { flex-basis: 100%; }
 .jgTime li.inkNext::before { content: none; }
+
+/* styles/profile.css */
+/* 小传的正文、题句与原笺随卷宽调整，名帖与目录单独控制。 */
+.profile {
+  --reader-size: clamp(1.125rem, 1rem + .48vw, 1.375rem);
+  --quote: clamp(1.19rem, 1.09rem + .45vw, 1.45rem);
+  --body: clamp(1rem, .92rem + .28vw, 1.125rem);
+  --small: clamp(.9rem, .82rem + .27vw, 1rem);
+  --caption: clamp(.8125rem, .75rem + .24vw, .9375rem);
+  --ink-original: 400 var(--quote)/1.75 var(--kai);
+  --ink-byline: 600 var(--small)/1.55 var(--sans);
+  --ink-meta: 400 var(--caption)/1.6 var(--sans);
+}
+.profile .who {
+  font-size: clamp(1.63rem, 1.3rem + 1.4vw, 2.5rem);
+  gap: 0 .4em;
+  margin-block: .05em .14em;
+}
+.profile .who small {
+  font-size: clamp(1rem, .85rem + .55vw, 1.36rem);
+  color: #f1d4a2;
+}
+.profile .rank { font-size: var(--small); }
+
+@media (min-width: 960px) {
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0,54fr) minmax(0,46fr);
+  }
+  .profile > * { grid-column: 1 / -1; min-width: 0; }
+  .profile > .jmCast {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+  }
+  .profile > .jmCast + .identity {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 20px clamp(22px,3vw,44px);
+    gap: clamp(18px,2vw,28px);
+    border-left: 1px solid var(--line);
+  }
+  .profile .jmCastView { flex: auto; }
+  .profile .portrait { width: 106px; height: 106px; }
+  #panel:has(.profile) #panelName { font-size: 17px; }
+}
+
+@media (min-width: 960px) and (min-height: 511px) {
+  .profile .jmCastVerse { font-size: 23px; }
+  .profile .jmCastArt { bottom: 74px; }
+}
+
+/* 初代画册为 4 × 4 合图，每幅只有约 313px。单独收录的插图按自身比例排。 */
+.taleHead {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  border: 1px solid #cbaa6c54;
+  border-radius: 8px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 65% 32%, #203e3b, #102729 73%);
+}
+.taleHead .scene { width: min(44%,308px); }
+.taleHead .scene:has(img.landscapeArt) { width: 45%; }
+.taleHead img.landscapeArt { aspect-ratio: auto 3/2; }
+.taleHead > div:not(.scene) {
+  min-width: 0;
+  flex: 1;
+  padding: 18px 12px;
+  text-align: center;
+}
+.taleHead small {
+  display: block;
+  letter-spacing: .07em;
+  font: var(--caption)/1.6 var(--sans);
+  color: #bcd1c9;
+}
+.taleHead small:first-child {
+  color: var(--tone);
+  font: 600 var(--body)/1.45 var(--serif);
+  letter-spacing: .13em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+.taleHead small:first-child::before,
+.taleHead small:first-child::after {
+  content: '';
+  height: 1px;
+  width: clamp(32px,5vw,62px);
+  background: linear-gradient(90deg,transparent,currentColor);
+  opacity: .7;
+}
+.taleHead small:first-child::after { transform: rotate(180deg); }
+.taleHead h2 {
+  margin: .32em 0 .38em;
+  letter-spacing: .096em;
+  font: 600 clamp(1.4rem, 3.2vw, 2.55rem)/1.46 var(--serif);
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+.profile .bio > p:not(.note),
+.profile .tale > p:not(.note) {
+  font: 500 var(--reader-size)/1.9 var(--serif);
+  letter-spacing: .02em;
+  margin-top: .75em;
+  color: #e0e9df;
+  text-wrap: pretty;
+}
+.profile .tale > p:first-of-type { margin-top: 1em; }
+.profile .bio .note {
+  color: #f4d7a5;
+  border-left: 2px solid var(--tone);
+  margin-block: .85em;
+  padding-inline-start: .86em;
+  font: 400 var(--quote)/1.78 var(--kai);
+  text-wrap: pretty;
+}
+.profile .bio .to { font-size: var(--small); }
+.stats {
+  display: flex;
+  text-align: center;
+  background: #091919a8;
+  padding: 17px 0;
+  border-block: 1px solid var(--line);
+  margin: 16px 0 15px;
+}
+.stats span {
+  flex: 1;
+  text-wrap: balance;
+  padding: 0 4px;
+  color: var(--tone);
+  font: 400 clamp(1.05rem, .9rem + .8vw, 1.5rem)/1.45 var(--kai);
+}
+.stats span + span { border-left: 1px solid var(--line); }
+.stats small {
+  display: block;
+  font: var(--caption)/1.75 var(--serif);
+  letter-spacing: .18em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.profilePoetry {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+  margin: 24px 0;
+  background: #0b1e20;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.profilePoetry > :only-child { grid-column: 1 / -1; }
+.ode { display: flex; align-items: center; }
+.ode > .painting { flex: none; width: min(46%,308px); }
+.ode > div { flex: 1; min-width: 0; padding: 18px 0; text-align: center; }
+.sutra {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 8px;
+  min-width: 0;
+  position: relative;
+}
+.ode + .sutra::before {
+  content: '';
+  width: 1px;
+  position: absolute;
+  inset: 9% auto 9% 0;
+  background: linear-gradient(transparent,var(--line) 20% 80%,transparent);
+}
+.bio .sutra h3, .ode small {
+  display: block;
+  text-align: center;
+  font: 600 clamp(1rem,1.48vw,1.2rem)/1.6 var(--serif);
+  letter-spacing: .05em;
+  color: var(--tone);
+  margin: 0 0 10px;
+}
+.profilePoetry .shi {
+  font-size: clamp(1.25rem,2.18vw,1.7rem);
+  letter-spacing: .085em;
+  line-height: 1.75;
+}
+.profile .inkGlance img { width: clamp(82px,8vw,114px); height: auto; aspect-ratio: 2/3; }
+.profile .inkGlance b { font-size: calc(var(--reader-size) + 1px); }
+.profile .inkGlance :is(small,em) { font-size: var(--small); }
+.profile .familyLink img { width: clamp(82px,9vw,120px); }
+
+@media (max-width: 900px) {
+  .profilePoetry { display: block; }
+  .ode > .painting { width: min(42%,264px); }
+  .ode + .sutra { border-top: 1px solid var(--line); }
+  .ode + .sutra::before { display: none; }
+  .profilePoetry .shi { font-size: clamp(1.25rem,3.2vw,1.62rem); }
+}
+@media (max-width: 640px) {
+  .profile .bio { padding-top: 8px; }
+  .taleHead small:first-child::before, .taleHead small:first-child::after { content: none; }
+  .taleHead > div:not(.scene) { padding: 9px 5px; }
+  .taleHead small { font-size: 12px; letter-spacing: 0; }
+  .taleHead small:first-child { font-size: 13px; letter-spacing: .04em; }
+  .taleHead h2 { font-size: clamp(1rem,4.82vw,1.48rem); letter-spacing: .02em; }
+  .taleHead:has(img.landscapeArt) { flex-direction: column-reverse; }
+  .taleHead .scene:has(img.landscapeArt) { width: 100%; }
+  .taleHead:has(img.landscapeArt) > div:not(.scene) { padding: 12px; }
+  .taleHead:has(img.landscapeArt) h2 { font-size: 1.4rem; letter-spacing: .06em; }
+  .stats { padding-block: 12px; }
+  .stats span { font-size: clamp(.98rem,4.1vw,1.25rem); }
+  .stats span:last-child { flex: 1.23; }
+  .stats small { letter-spacing: .07em; }
+}
+@media (max-width: 540px) {
+  .ode { flex-direction: column; }
+  .ode > .painting { width: min(75%,278px); margin: 18px auto 0; border-radius: 6px; }
+  .profilePoetry .shi { font-size: 1.4rem; }
+}
+@media (max-width: 370px) {
+  .profile .who { font-size: 23px; }
+  .profile .rank { font-size: 13px; }
+  .taleHead .scene { width: 42%; }
+  .taleHead small:last-child { letter-spacing: -.025em; }
+}
 
