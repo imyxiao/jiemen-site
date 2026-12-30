@@ -703,7 +703,15 @@ nav button[aria-pressed='true']:before {
 .sky {
   --art-x: 50%;
   --art-y: 15%;
-  background: var(--art) var(--art-x) var(--art-y) / cover no-repeat;
+}
+.skyArt {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--art-x) var(--art-y);
 }
 .skyCrane { display: none; }
 .sky:after {
@@ -1534,8 +1542,8 @@ dialog[open] {
   .sky {
     --art-x: 58%;
     --art-y: 0%;
-    background-size: auto 92%;
   }
+  .skyArt { height: 92%; }
   .sky:after {
     background:
       linear-gradient(0deg, var(--bg) 8%, #061415d6 26%, #06141550 53%, transparent 78%),
@@ -4066,6 +4074,8 @@ img.painting.portraitArt {
 /* styles/lights.css */
 /* 山门流光。静止状态直接沿用原画，不留遮罩或装饰层。 */
 @media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-painted]) :is(.skyCrane, #sparks),
+  .hero:not([data-painted]) .sky::before { display: none; }
   /* 3:1 的画面跟横幅共用取景。三只鹤自山间滑向原画的位置。 */
   @supports (width: 1cqh) and (mask-image: radial-gradient(black, transparent)) {
     :root:not(.still) .sky { container-type: size; }
@@ -4083,15 +4093,125 @@ img.painting.portraitArt {
     @media (max-width: 640px) {
       :root:not(.still) .skyCrane { width: 276cqh; }
     }
-    /* 只在月前 240 × 132 的范围借邻近月纹遮住原来的鹤，随收势一起淡出。 */
+    /* 横幅原尺寸 2172 × 724。只取风能吹动的局部，山、月和人物留在底画上。 */
+    .skyCrane > i {
+      position: absolute;
+      left: calc(var(--x) / 2172 * 100%);
+      top: calc(var(--y) / 724 * 100%);
+      width: calc(var(--w) / 2172 * 100%);
+      height: calc(var(--h) / 724 * 100%);
+    }
+    .skyPatch {
+      background: var(--art) calc(var(--x) / (2172 - var(--w)) * 100%)
+        calc(var(--y) / (724 - var(--h)) * 100%) / calc(2172 / var(--w) * 100%) auto;
+    }
+    .skyHalo {
+      --x: 1131; --y: -42; --w: 448; --h: 448;
+      background: radial-gradient(closest-side, transparent 52%, #ffda8d4d 73%, #ffbf5c1c 83%, transparent);
+      animation: jm-moonlight 8s ease-in-out -2s infinite alternate;
+    }
+    @keyframes jm-moonlight {
+      from { opacity: .08; }
+      to { opacity: .88; }
+    }
+    .skySash {
+      --x: 756; --y: 410; --w: 268; --h: 116;
+      mask-image:
+        radial-gradient(ellipse 34% 23% at 63% 37%, black 68%, transparent),
+        radial-gradient(ellipse 23% 25% at 34% 48%, black 67%, transparent),
+        radial-gradient(ellipse 19% 20% at 23% 65%, black 73%, transparent),
+        radial-gradient(ellipse 12% 30% at 53% 66%, black 60%, transparent),
+        radial-gradient(ellipse 8% 16% at 49% 82%, black 67%, transparent);
+      transform-origin: 100% 27%;
+      animation: jm-sash 6.8s ease-in-out infinite;
+    }
+    @keyframes jm-sash {
+      22% { transform: rotate(1.8deg) scale(1.015,.97); }
+      41% { transform: rotate(.5deg); }
+      59% { transform: rotate(1.2deg) scaleY(1.03); }
+      83% { transform: rotate(-.9deg) scaleX(.99); }
+    }
+    .skyCloud {
+      --x: 878; --y: 157; --w: 328; --h: 108;
+      mask-image:
+        radial-gradient(ellipse 38% 19% at 42% 42%, black 46%, transparent),
+        radial-gradient(ellipse 29% 23% at 73% 66%, black 56%, transparent);
+      animation: jm-cloud 11s ease-in-out -3s infinite alternate;
+    }
+    @keyframes jm-cloud {
+      to { transform: translate(-8%, -4%); }
+    }
+    /* 两层断续的水光沿崖下落，越过瀑口逐渐拉长，落入水雾前隐去。 */
+    .skyFall {
+      --x: 1450; --y: 319; --w: 78; --h: 200;
+      transform: rotate(11deg);
+      mask-image: radial-gradient(ellipse 49% 54%, black 62%, transparent);
+    }
+    .skyLower {
+      --x: 1682; --y: 543; --w: 60; --h: 135;
+      transform: rotate(17deg);
+    }
+    .skyFall::before, .skyFall::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 5% 25% at 24% 38%, #d5ffffed, transparent),
+        radial-gradient(ellipse 3% 17% at 41% 72%, #effffaae, transparent),
+        radial-gradient(ellipse 10% 30% at 57% 48%, #e1fffbc9, transparent),
+        radial-gradient(ellipse 3% 20% at 65% 60%, #fff, transparent),
+        radial-gradient(ellipse 3% 16% at 78% 24%, #b5f0ffb8, transparent);
+      animation: jm-cascade 1.95s cubic-bezier(.4,.15,.72,.58) -1.2s infinite;
+      animation-play-state: inherit;
+    }
+    .skyFall::after {
+      scale: -1 1;
+      animation-delay: -.38s;
+      animation-duration: 1.65s;
+    }
+    .skyLower::before { animation-duration: 1.53s; }
+    .skyLower::after { animation-duration: 1.29s; }
+    @keyframes jm-cascade {
+      from { transform: translate(7%, -85%) scaleY(.55); opacity: 0; }
+      27%, 68% { opacity: .94; }
+      to { transform: translate(2%, 103%) scaleY(1.45); opacity: 0; }
+    }
+    .skySpray {
+      --x: 1110; --y: 444; --w: 430; --h: 177;
+      mask-image:
+        radial-gradient(ellipse 32% 26% at 38% 41%, black 43%, transparent),
+        radial-gradient(ellipse 31% 29% at 69% 65%, black 54%, transparent),
+        radial-gradient(ellipse 17% 23% at 83% 38%, black 35%, transparent);
+      animation: jm-spray 9s ease-in-out -2s infinite;
+    }
+    @keyframes jm-spray {
+      from { transform: translate(4%, 4%); opacity: 0; }
+      35%, 55% { opacity: .83; }
+      to { transform: translate(-14%, -8%); opacity: 0; }
+    }
+    /* 殿内灯影错开明暗，不让整座楼一起闪。 */
+    .skyLight {
+      --w: 154; --h: 109;
+      background: radial-gradient(ellipse, #fff3bce6, #ffb33b87 23%, #ff89203d 46%, transparent 70%);
+      animation: jm-firelight 5.4s ease-in-out infinite alternate;
+    }
+    .skyPalace { --x: 1651; --y: 115; }
+    .skyGate { --x: 1502; --y: 210; animation-delay: -3.8s; animation-duration: 4.3s; }
+    .skyPavilion { --x: 1956; --y: 278; --w: 104; --h: 78; animation-delay: -1.7s; }
+    @keyframes jm-firelight {
+      from { opacity: .13; transform: scale(.72); }
+      37% { opacity: .67; }
+      54% { opacity: .47; }
+      to { opacity: .82; transform: scale(1.06); }
+    }
+    /* 用邻近月纹遮住画中原有的鹤。遮罩固定在月面，只有鹤群随风滑翔。 */
     .craneMotion {
+      --arrival: 4.12s;
       position: absolute;
       left: calc(1176 / 2172 * 100%);
       top: calc(116 / 724 * 100%);
       width: calc(240 / 2172 * 100%);
       aspect-ratio: 240 / 132;
-      opacity: 0;
-      animation: jm-crane 4.65s linear;
     }
     .craneMotion::before,
     .craneMotion::after {
@@ -4122,44 +4242,53 @@ img.painting.portraitArt {
       width: 100%;
       height: 100%;
       overflow: visible;
+      animation: jm-soar 15s ease-in-out var(--arrival) infinite;
     }
-    .craneFlight { --beat: 1.62s; --lag: .26s; }
-    .craneMiddle { --beat: 1.48s; --lag: .61s; }
-    .craneDistant { --beat: 1.35s; --lag: .93s; }
-    .craneGlide { animation: jm-glide 4.12s cubic-bezier(.3,.27,.63,1); }
+    .craneLead { --beat: 12.4s; --lag: .26s; --spread: -39deg; }
+    .craneMiddle { --beat: 11.8s; --lag: .61s; --spread: -25deg; }
+    .craneDistant { --beat: 10.9s; --lag: .93s; --spread: -48deg; }
+    .craneGlide { animation: jm-glide var(--arrival) cubic-bezier(.3,.27,.63,1); }
     .craneWing, .craneTip, .craneBack {
-      animation: jm-flap var(--beat) var(--lag) ease-in-out 2;
+      animation: jm-flap var(--beat) var(--lag) ease-in-out infinite;
     }
     .craneTip { animation-name: jm-feather; }
     .craneBack { animation-name: jm-far-wing; opacity: .77; }
     .craneLead .craneBack { transform: translate(-3px, -1px) rotate(-54deg) scale(.75); }
     .craneMiddle .craneBack { transform: rotate(24deg) scale(.85); }
     .craneDistant .craneBack { transform: rotate(31deg) scale(.9); }
-    @keyframes jm-crane { 0%, 88% { opacity: 1; } }
     @keyframes jm-glide {
       from { transform: translate(-92px, 20px); }
       to { transform: none; }
     }
-    /* 翼根先发力，翼尖晚一点收，远翼从背后展开。 */
+    /* 进场只走一次。此后整群借风起伏，循环交界仍在月前。 */
+    @keyframes jm-soar {
+      23% { transform: translate(6%,-6%) rotate(-2deg); }
+      52% { transform: translate(8%,1%) rotate(2deg); }
+      76% { transform: translate(2%,4%) rotate(-1deg); }
+    }
+    /* 每轮先拍两次翅，再长时间展翼。翼尖稍迟收起，后翼从背后展开。 */
     @keyframes jm-flap {
-      0%, 100% { transform: rotate(0); }
-      41% { transform: rotate(-105deg) scale(.98,.94); }
+      0%, 13%, 100% { transform: rotate(0); }
+      5%, 18% { transform: rotate(-97deg) scale(.98,.94); }
+      26%, 94% { transform: rotate(var(--spread)); }
     }
     @keyframes jm-feather {
-      0%, 100% { transform: rotate(0); }
-      27% { transform: rotate(30deg) scaleY(.93); }
-      51% { transform: rotate(-7deg); }
-      76% { transform: rotate(-43deg) scaleY(.76); }
+      0%, 13%, 100% { transform: rotate(0); }
+      3.5%, 16.5% { transform: rotate(30deg) scaleY(.93); }
+      7%, 20% { transform: rotate(-7deg); }
+      10%, 23% { transform: rotate(-43deg) scaleY(.76); }
+      27%, 94% { transform: rotate(8deg) scaleY(.86); }
     }
     @keyframes jm-far-wing {
-      25% { transform: rotate(30deg) scale(.82,.74); }
-      45% { transform: rotate(96deg) scale(.8); }
-      76% { transform: rotate(45deg) scale(.92,.57); }
+      13% { transform: rotate(-18deg) scale(.85); }
+      3%, 16% { transform: rotate(20deg) scale(.82,.74); }
+      6%, 19% { transform: rotate(96deg) scale(.8); }
+      10%, 23% { transform: rotate(24deg) scale(.92,.57); }
+      26%, 94% { transform: rotate(9deg) scale(.85,.98); }
     }
   }
-  /* 云过山腰，远近两层各走一向，不移动山、月、殿宇。 */
-  :root:not(.still) .hero .sky::before,
-  :root:not(.still) .hero #sparks::before {
+  /* 谷底薄雾沿山腰散开。 */
+  :root:not(.still) .hero .sky::before {
     content: '';
     position: absolute;
     pointer-events: none;
@@ -4174,20 +4303,9 @@ img.painting.portraitArt {
       radial-gradient(ellipse 44% 21% at 42% 63%, #8fbcb75e, transparent);
     animation: jm-river-mist 22s ease-in-out -6s infinite alternate;
   }
-  :root:not(.still) .hero #sparks::before {
-    bottom: 49%;
-    left: 36%;
-    width: 62%;
-    height: 24%;
-    background:
-      radial-gradient(ellipse 34% 8% at 38% 48%, #f6eac668, transparent),
-      radial-gradient(ellipse 23% 15% at 49% 40%, #edebd750, transparent),
-      radial-gradient(ellipse 22% 7% at 64% 36%, #fff5dc60, transparent);
-    animation: jm-river-mist 32s ease-in-out -23s infinite alternate-reverse;
-  }
   @keyframes jm-river-mist {
     0% { transform: translate3d(-19%, 3%, 0); opacity: 0.24; }
-    47% { opacity: 0.76; }
+    47% { opacity: 0.52; }
     100% { transform: translate3d(17%, -9%, 0); opacity: 0.38; }
   }
 
@@ -4271,12 +4389,6 @@ img.painting.portraitArt {
       width: 106%;
       height: 23%;
     }
-    :root:not(.still) .hero #sparks::before {
-      bottom: 69%;
-      left: 22%;
-      width: 95%;
-      height: 16%;
-    }
   }
 
   /* 只在精确指针上启用悬停，避免触摸翻页后残留亮边。 */
@@ -4356,7 +4468,7 @@ img.painting.portraitArt {
     }
   }
   :root:not(.still) :is(body:has(dialog[open]) .hero, .hero[data-away]) :is(.skyCrane *, #sparks i),
-  :root:not(.still) :is(body:has(dialog[open]) .hero, .hero[data-away]) :is(.sky,#sparks)::before {
+  :root:not(.still) :is(body:has(dialog[open]) .hero, .hero[data-away]) .sky::before {
     animation-play-state: paused;
   }
 }

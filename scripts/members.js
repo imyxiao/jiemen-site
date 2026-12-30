@@ -3416,7 +3416,11 @@ document.addEventListener('keydown', (e) => {
   }
 });
 field.addEventListener('input', render);
-$('#sparks').innerHTML = Array.from({ length: 38 }, () => {
+// jmShowHomeArt 挂图前先监听。直达内页不取横幅，慢网下等画面就绪再放飞鹤群。
+const skyArt = $('.sky template').content.querySelector('.skyArt');
+skyArt.onload = () => { $('.hero').dataset.painted = ''; };
+skyArt.onerror = () => { skyArt.hidden = true; };
+$('#sparks').innerHTML = Array.from({ length: 20 }, () => {
   let size = 1 + Math.random() * 2;
   return (
     '<i style="width:' +
